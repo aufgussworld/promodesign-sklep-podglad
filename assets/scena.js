@@ -170,11 +170,13 @@ export async function scena(el, swiat) {
     const f = plik.files?.[0];
     if (!f || f.size > 2_000_000) return;
     const r = new FileReader();
-    r.onload = () => { try { sessionStorage.setItem(LOGO, r.result); } catch { /* za duże do pamięci karty – pokaż tylko teraz */ } el.querySelectorAll('.nadruk-logo').forEach((i) => (i.src = r.result)); odswiezNadruki(el); stanPrzyciskow(); puls(el); };
+    r.onload = () => { try { sessionStorage.setItem(LOGO, r.result); } catch { /* za duże do pamięci karty – pokaż tylko teraz */ } el.querySelectorAll('.nadruk-logo').forEach((i) => (i.src = r.result)); odswiezNadruki(el); stanPrzyciskow(); puls(el); dispatchEvent(new Event('pd-logo')); };
     r.readAsDataURL(f);
   });
   el.querySelector('.wgraj').addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); plik.click(); } });
-  czysc.addEventListener('click', () => { localStorage.removeItem(NAZWA); sessionStorage.removeItem(LOGO); pole.value = ''; odswiezNadruki(el); stanPrzyciskow(); pole.focus(); });
+  czysc.addEventListener('click', () => { localStorage.removeItem(NAZWA); sessionStorage.removeItem(LOGO); pole.value = ''; odswiezNadruki(el); stanPrzyciskow(); pole.focus(); dispatchEvent(new Event('pd-logo')); });
+  // logo wgrane w pasku asystenta – ten sam podgląd na gadżetach
+  addEventListener('pd-logo', () => { const s = sessionStorage.getItem(LOGO); if (s) el.querySelectorAll('.nadruk-logo').forEach((i) => { if (i.getAttribute('src') !== s) i.src = s; }); odswiezNadruki(el); stanPrzyciskow(); });
   stanPrzyciskow();
 
   // obrazy wczytane → dopasuj nadruki i uruchom wejście

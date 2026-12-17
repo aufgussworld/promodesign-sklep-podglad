@@ -91,6 +91,8 @@ h1, h2, h3 { margin: 0; }
 .cena { font: 800 24px/1 var(--archivo); font-variant-numeric: tabular-nums; margin-top: 8px; }
 .warunek { font-size: 14px; line-height: 1.4; color: var(--olowek); }
 .stan { font-size: 14px; line-height: 1.4; margin-top: 4px; }
+.cena.wycena { font-size: 20px; line-height: 1.15; }
+.stan.zamowienie { color: var(--olowek); }
 .probka:hover .nazwa { text-decoration: underline; text-underline-offset: 3px; }
 
 .cisza { padding-block: 96px; }
@@ -252,7 +254,7 @@ h1, h2, h3 { margin: 0; }
 .nazwa-firmy input:not([type=file]) { height: 56px; width: min(360px, 100%); border: 2px solid var(--grafit); border-radius: 4px; padding: 0 16px; font: 600 18px/1 var(--open); background: var(--biel); }
 .nazwa-firmy input:not([type=file]):focus-visible { outline: 3px solid var(--grafit); outline-offset: 2px; }
 .nazwa-firmy .przycisk { min-height: 56px; }
-.wgraj { cursor: pointer; }
+.wgraj { cursor: pointer; position: relative; }
 .prywatnosc { margin: 12px 0 0; }
 /* odzież: zespół stoi przy dolnej krawędzi */
 .scena-odziez { place-items: center start; }
@@ -267,15 +269,35 @@ h1, h2, h3 { margin: 0; }
 .przedmiot.osoba .metka { bottom: 30%; }
 /* asystent pod sceną */
 .pasek-asystenta { display: grid; grid-template-columns: auto 1fr; gap: 24px; align-items: center; padding: 24px 0; border-bottom: 1px solid var(--linia); margin-bottom: 32px; }
-.pasek-asystenta .pola { grid-template-columns: repeat(4, minmax(0, 1fr)) auto; align-items: end; }
+.pasek-asystenta { grid-template-columns: 1fr; gap: 16px; }
+.pasek-asystenta .pola { grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1.5fr) auto; align-items: end; }
 .pasek-asystenta .przycisk { margin: 0; min-height: 44px; }
+.pole-z-jednostka { display: flex; }
+.pole-z-jednostka input { border-radius: 4px 0 0 4px; min-width: 0; }
+.pole-z-jednostka select { width: auto; flex: none; border-left: 0; border-radius: 0 4px 4px 0; padding: 0 8px; }
+.etykieta-pola { display: block; font: 600 14px/1.4 var(--open); margin-bottom: 4px; }
+.pole-logo .wgraj { width: 100%; }
+.logo-wgrane { display: flex; align-items: center; gap: 10px; min-height: 44px; border: 1px solid var(--obrys); border-radius: 4px; padding: 4px 12px 4px 4px; }
+.logo-wgrane img { width: 56px; height: 34px; object-fit: contain; background: var(--pole); border-radius: 2px; flex: none; }
+.logo-wgrane .meta { flex: 1; display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+.logo-wgrane .barwa { width: 14px; height: 14px; border-radius: 50%; border: 1px solid var(--obrys); display: inline-block; }
+.logo-wgrane .link-przycisk { cursor: pointer; position: relative; }
+.dopytanie { border: 1px solid var(--linia); border-radius: 4px; padding: 24px; margin: -8px 0 32px; display: grid; gap: 20px; }
+.dopytanie:focus { outline: none; }
+.dopytanie > p { margin: 0; max-width: 46em; }
+.pytanie { border: 0; padding: 0; margin: 0; display: grid; gap: 10px; }
+.pytanie legend { font: 600 15px/1.4 var(--open); padding: 0; margin-bottom: 10px; }
+.pytanie .opcje { display: flex; flex-wrap: wrap; gap: 8px; }
+.pytanie .opcja { max-width: 340px; }
+.dopytanie-akcje { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
 @media (prefers-reduced-motion: reduce) {
   .unos { animation: none; }
   .scena .przedmiot:not(.osoba), .scena .przedmiot.osoba { transform: rotate(var(--obrot)); opacity: 1; transition: none; }
 }
 @media (max-width: 1199px) {
   .pasek-asystenta { grid-template-columns: 1fr; }
-  .pasek-asystenta .pola { grid-template-columns: 1fr 1fr; }
+  .pasek-asystenta .pola { grid-template-columns: 1fr 1fr 1fr; }
+  .pasek-asystenta .pola > .przycisk { grid-column: 1 / -1; grid-row: auto; justify-self: start; }
 }
 @media (max-width: 1199px) {
   .scena { height: auto; display: block; padding-bottom: 32px; }
@@ -302,6 +324,9 @@ h1, h2, h3 { margin: 0; }
   .scena-odziez .scena-figury { height: 270px; margin-top: 8px; }
   .scena-gadzety .scena-figury { height: 300px; margin-top: 8px; }
   .pasek-asystenta .pola { grid-template-columns: 1fr; }
+  .pasek-asystenta .pola > .przycisk { justify-self: stretch; }
+  .dopytanie { padding: 16px; }
+  .pytanie .opcja { max-width: none; width: 100%; }
 }
 [hidden] { display: none !important; }
 /* osoby stoją na dolnej krawędzi sceny (zdjęcia są ucięte w połowie ud) */

@@ -190,12 +190,14 @@ function rysuj() {
   rysujPodglad(); rysujMiejsca();
   if (focus?.startsWith('s-')) $(focus)?.focus();
   $('naklady').innerHTML = k.naklady.map((n) => `<button type="button" class="opcja" data-v="${n}" aria-pressed="${n === stan.n}">${SZT(n)}</button>`).join('');
-  const c = cena(), bez = cena(stan.z.map((x) => ({ ...x, t: null }))), ile = czynne().length;
-  $('cena').textContent = $('cena-dol').textContent = zlGr(c);
-  $('opis-ceny').textContent = ile ? `za sztukę netto, z nadrukiem w ${ile} ${ile === 1 ? 'miejscu' : 'miejscach'} i przygotowaniem. Bez nadruku: ${zlGr(bez)}` : 'za sztukę netto, bez nadruku';
-  $('wartosc').innerHTML = `${szt(stan.n)} × ${zlGr(c)} = <strong>${zlGr(c * stan.n)}</strong> netto`;
+  // gadżetów bez zdobienia nie sprzedajemy (Kamil 18.12) – bez nadruku nie ma ceny
+  const c = cena(), ile = czynne().length;
+  $('cena').textContent = $('cena-dol').textContent = ile ? zlGr(c) : '–';
+  $('opis-ceny').textContent = ile ? `za sztukę netto, z nadrukiem w ${ile} ${ile === 1 ? 'miejscu' : 'miejscach'} i przygotowaniem` : 'Wybierz nadruk w co najmniej jednym miejscu – gadżety sprzedajemy wyłącznie ze zdobieniem.';
+  document.querySelectorAll('[data-link^="koszyk.html"]').forEach((b) => { b.disabled = !ile; });
+  $('wartosc').innerHTML = ile ? `${szt(stan.n)} × ${zlGr(c)} = <strong>${zlGr(c * stan.n)}</strong> netto` : '';
   $('uwagi').innerHTML = uwagi();
-  $('progi').innerHTML = k.naklady.map((n) => { const x = cena(stan.z, n); return `<tr${n === stan.n ? ' style="font-weight:700"' : ''}><td style="text-align:left">${szt(n)}</td><td style="text-align:right" class="liczba">${zlGr(x)}</td><td style="text-align:right" class="liczba">${zlGr(x * n)}</td></tr>`; }).join('');
+  $('progi').innerHTML = !ile ? '' : k.naklady.map((n) => { const x = cena(stan.z, n); return `<tr${n === stan.n ? ' style="font-weight:700"' : ''}><td style="text-align:left">${szt(n)}</td><td style="text-align:right" class="liczba">${zlGr(x)}</td><td style="text-align:right" class="liczba">${zlGr(x * n)}</td></tr>`; }).join('');
 }
 
 /* ── Zdarzenia ───────────────────────────────────────────────────────────── */

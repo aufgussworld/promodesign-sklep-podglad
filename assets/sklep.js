@@ -81,17 +81,21 @@ export function osadz(swiat) {
 }
 
 /** Kafel ściany próbek. Przy promocji: cena sprzed obniżki (też z nadrukiem) i różnica. */
-export function probka(p, href, wzor = true) {
+/** `przy` – cena przy nakładzie z filtra ceny: { cenaSzt, naklad } zamiast ceny „od”. */
+export function probka(p, href, wzor = true, przy = null) {
   if (p.karta) { href = `karta.html?p=${p.karta}`; wzor = true; }
   const z = p.warianty[0]?.zdjecie;
   const pasek = p.warianty.map((w) => `<span style="background:${w.barwa}"></span>`).join('');
-  const nadruk = p.cenaOd.technika ? 'z nadrukiem 1 kolor' : 'bez znakowania';
+  const nadruk = p.cenaOd?.technika ? 'z nadrukiem 1 kolor' : 'bez znakowania';
   const atrapa = wzor ? '' : ` data-makieta="W makiecie własną kartę mają tylko przykładowe produkty. W sklepie będzie ją miał każdy." data-link="${href}|Zobacz przykładową kartę"`;
   return `<a class="probka" href="${href}"${atrapa}>
     <div class="probka-pole">${z ? `<img src="${esc(z)}" alt="" loading="lazy" width="700" height="700">` : ''}<div class="warianty-pasek" aria-hidden="true">${pasek}</div></div>
     <div class="etykieta"><span class="kod">${esc(p.kod)}</span><span class="nazwa">${esc(p.nazwa)}</span>
-      <span class="cena liczba">od ${zl(p.cenaOd.cenaSzt)}</span>${p.cenaPrzed ? `<span class="obnizka"><span class="ukryte">Cena przed obniżką:</span><span class="stara">${zl(p.cenaPrzed)}</span><span class="roznica">−${zl((p.cenaPrzed - p.cenaOd.cenaSzt).toFixed(2))}</span></span>` : ''}
-      <span class="warunek">za szt. ${nadruk}, przy ${p.cenaOd.naklad} szt.</span>
-      <span class="stan">${p.warianty.length} ${odmiana(p.warianty.length, 'kolor', 'kolory', 'kolorów')}, ${szt(p.stan)} od ręki</span></div>
+      ${p.wycenaIndywidualna ? `<span class="cena wycena">Wycena indywidualna</span>
+      <span class="warunek">${p.minNaklad ? `Minimalny nakład: ${szt(p.minNaklad)}` : 'Minimalny nakład podamy w wycenie'}</span>
+      <span class="stan zamowienie">Produkcja na zamówienie, długi termin</span></div>`
+      : `<span class="cena liczba">${przy ? '' : 'od '}${zl((przy ?? p.cenaOd).cenaSzt)}</span>${p.cenaPrzed && !przy ? `<span class="obnizka"><span class="ukryte">Cena przed obniżką:</span><span class="stara">${zl(p.cenaPrzed)}</span><span class="roznica">−${zl((p.cenaPrzed - p.cenaOd.cenaSzt).toFixed(2))}</span></span>` : ''}
+      <span class="warunek">za szt. ${nadruk}, przy ${(przy ?? p.cenaOd).naklad} szt.</span>
+      <span class="stan">${p.warianty.length} ${odmiana(p.warianty.length, 'kolor', 'kolory', 'kolorów')}, ${szt(p.stan)} od ręki</span></div>`}
   </a>`;
 }

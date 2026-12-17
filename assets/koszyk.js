@@ -59,7 +59,7 @@ function sprawdzenie() {
     const alt = p.alternatywa;
     pkt.push({ poziom: 'uwaga', tytul: `Trwałość nadruku: ${p.nazwa}`, tresc: o.tekst.replace(/ Jeśli produkty.*$/, ''),
       dalej: alt ? `Ten sam produkt z nadrukiem wypalanym (${alt.opis}): <strong class="liczba">${zl(alt.cenaSzt)}</strong> za szt., czyli ${zl(alt.doplata)} więcej na sztuce. Taki nadruk można myć w zmywarce.` : '',
-      link: o.kolekcja ? ['index.html#katalog', `Zobacz kolekcję „${k.kolekcje?.[o.kolekcja] ?? 'Ceramika z nadrukiem wypalanym'}”`] : null, poz: p.kod });
+      poz: p.kod });
   }
   pkt.push(brakuje
     ? { poziom: 'info', tytul: 'Cena całego koszyka', tresc: `Do kolejnego poziomu cen brakuje ${zl(brakuje)} netto. Po jego przekroczeniu spadną ceny wszystkich pozycji, także tych, które już są w koszyku.` }
@@ -72,7 +72,7 @@ document.getElementById('sprawdz').addEventListener('click', (e) => {
   const el = document.getElementById('sprawdzenie'), pkt = sprawdzenie(), uwag = pkt.filter((x) => x.poziom === 'uwaga').length;
   el.innerHTML = `<h2 class="h2" id="t-sprawdzenie" tabindex="-1">Sprawdzenie koszyka</h2>
     <p class="meta">${uwag ? `${uwag} ${uwag === 1 ? 'sprawa wymaga' : 'sprawy wymagają'} Twojej decyzji przed zamówieniem.` : 'Nic nie wymaga Twojej decyzji.'} Wszystkie te uwagi trafią też do oferty PDF.</p>
-    <ul class="sprawdzenie-lista">${pkt.map((x) => `<li class="punkt-${x.poziom}">${ikona(x.poziom === 'uwaga' ? 'uwaga' : 'ok')}<div><strong>${esc(x.tytul)}</strong><p>${esc(x.tresc)}</p>${x.dalej ? `<p>${x.dalej}</p>` : ''}${x.link ? `<a class="link-przycisk" href="${x.link[0]}" data-makieta="W sklepie link otworzy katalog z zaznaczonym filtrem tej kolekcji.">${esc(x.link[1])}</a>` : ''}</div></li>`).join('')}</ul>`;
+    <ul class="sprawdzenie-lista">${pkt.map((x) => `<li class="punkt-${x.poziom}">${ikona(x.poziom === 'uwaga' ? 'uwaga' : 'ok')}<div><strong>${esc(x.tytul)}</strong><p>${esc(x.tresc)}</p>${x.dalej ? `<p>${x.dalej}</p>` : ''}</div></li>`).join('')}</ul>`;
   el.hidden = false;
   e.currentTarget.setAttribute('aria-expanded', 'true');
   for (const x of pkt) if (x.poz) { const z = document.querySelector(`[data-poz="${CSS.escape(x.poz)}"]`); z.hidden = false; z.innerHTML = `${ikona('uwaga')}<a href="#sprawdzenie">Nadruk nie do zmywarki – zobacz uwagę</a>`; }

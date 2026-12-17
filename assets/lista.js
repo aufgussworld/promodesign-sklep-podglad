@@ -1,16 +1,17 @@
 import { osadz, dane, probka, odmiana, notkaMakiety, esc, zl } from './sklep.js';
 import { scena } from './scena.js';
+import { pasekAsystenta, uruchomAsystenta } from './asystent.js';
 
 const TRESC = {
   gadzety: {
     dane: 'lista-gadzety', bloki: 'bloki-gadzety', karta: 'karta.html?p=parasol', wzor: '', tytul: 'Wszystkie gadżety',
-    filtry: ['dzial', 'kolekcje', 'grupy', 'techniki', 'cena', 'stan', 'miejsc'], nazwaDzialu: 'Kategoria', drzewo: true,
+    filtry: ['dzial', 'kolekcje', 'grupy', 'cena', 'stan', 'oznaczenia'], nazwaDzialu: 'Kategoria', drzewo: true,
     promocje: 'Ceny obniżone do odwołania albo do wyczerpania zapasu. Stara i nowa cena zawierają ten sam nadruk.',
     most: ['Koszulki i czapki do tego samego koszyka', 'Odzież reklamową liczymy razem z gadżetami: rabat za wartość koszyka obejmuje całe zamówienie.', 'odziez.html', 'Przejdź do odzieży'],
   },
   odziez: {
     dane: 'lista-odziez', bloki: 'bloki-odziez', karta: 'karta-odziez.html', wzor: 'PDJPJ2VU', tytul: 'Cała odzież',
-    filtry: ['dzial', 'grupy', 'rozmiary', 'techniki', 'cena', 'stan'], nazwaDzialu: 'Rodzaj',
+    filtry: ['dzial', 'grupy', 'rozmiary', 'cena', 'stan', 'oznaczenia'], nazwaDzialu: 'Rodzaj',
     promocje: 'Końcówki kolekcji, dostępne do wyczerpania zapasu.',
     most: ['Do koszulek – gadżety na to samo wydarzenie', 'Kubki, smycze i torby trafiają do tego samego koszyka ofertowego. Jedna oferta, jedna faktura.', 'index.html', 'Przejdź do gadżetów'],
   },
@@ -20,7 +21,7 @@ const t = TRESC[swiat];
 osadz(swiat);
 const [produkty, bloki, ogolem] = await Promise.all([dane(t.dane), dane(t.bloki), dane('ogolem')]);
 const liczba = ogolem[swiat].liczba;
-const kafel = (p) => probka(p, t.karta, p.kod === t.wzor);
+const kafel = (p) => probka(p, t.karta, p.kod === t.wzor, cenaPrzy(p));
 const produktow = (n) => `${n} ${odmiana(n, 'produkt', 'produkty', 'produktów')}`;
 
 /* ── Bloki nad katalogiem ────────────────────────────────────────────────── */
@@ -32,15 +33,7 @@ const BLOKI = [
 const strzalka = '<svg class="ikona" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
 document.getElementById('tresc').innerHTML = `
 <div id="scena"></div>
-<section class="kontener"><form class="pasek-asystenta" onsubmit="return false">
-  <div class="asystent-glowa" style="margin:0"><span class="awatar" aria-hidden="true"></span><div><strong>Nie wiesz, od czego zacząć?</strong><span class="meta">Opisz okazję, a asystent ułoży koszyk i przygotuje ofertę.</span></div></div>
-  <div class="pola">
-      <div class="pole"><label for="okazja">Na jaką okazję</label><input id="okazja" placeholder="np. targi"></div>
-      <div class="pole"><label for="ile">Ile osób</label><input id="ile" inputmode="numeric" placeholder="np. 300"></div>
-      <div class="pole"><label for="budzet">Budżet netto</label><input id="budzet" inputmode="numeric" placeholder="np. 5000 zł"></div>
-      <div class="pole"><label for="kiedy">Na kiedy</label><input id="kiedy" placeholder="np. 15 marca"></div>
-    <button class="przycisk">Ułóż propozycję</button></div>
-</form></section>
+${pasekAsystenta()}
 ${BLOKI.filter(([id]) => bloki[id].produkty.length).map(([id, tytul, opis]) => `
 <section class="kontener blok" id="${id}" aria-labelledby="h-${id}">
   <div class="blok-glowa"><div><h2 class="h2" id="h-${id}">${tytul}</h2><p class="meta">${esc(opis)}</p></div><div class="blok-akcja"></div></div>
@@ -86,15 +79,23 @@ const BARWY_GRUP = { czarny: '#1F1F21', 'biały i naturalny': '#F7F7F5', granato
 const FILTRY = {
   // gadżety: drzewo – dział (nagłówek, zaznacza cały dział) → kategorie; odzież: jedna lista rodzajów
   dzial: t.drzewo ? { nazwa: t.nazwaDzialu, lista: (p) => [p.kategoria], grupa: (p) => p.dzial } : { nazwa: t.nazwaDzialu, lista: (p) => [p.dzial] },
-  kolekcje: { nazwa: 'Kolekcje', lista: (p) => p.kolekcje ?? [], wstep: 'Kolekcje katalogów oraz zestawienia tematyczne, np. ceramika z nadrukiem wypalanym, którą można myć w zmywarce.' },
+  kolekcje: { nazwa: 'Kolekcje', lista: (p) => p.kolekcje ?? [], wstep: 'Kolekcje naszych katalogów. YourChoice to produkcja na zamówienie: duże nakłady, długi termin, każdą ofertę przygotowujemy indywidualnie.' },
   grupy: { nazwa: 'Kolor', lista: (p) => p.grupy, probki: true },
-  techniki: { nazwa: 'Znakowanie', lista: (p) => p.techniki },
   rozmiary: { nazwa: 'Rozmiar', lista: (p) => p.rozmiary ?? [], kolejnosc: ROZMIARY },
-  cena: { nazwa: 'Cena za sztukę', zakres: true },
-  stan: { nazwa: 'Na stanie od', progi: [100, 250, 500, 1000, 5000], opis: (n) => `${n} szt.`, wart: (p) => p.stan, wstep: 'Tyle sztuk dostępnych od ręki, łącznie we wszystkich kolorach.' },
-  miejsc: { nazwa: 'Miejsca zdobienia', progi: [2, 3, 4, 5], opis: (n) => `${n} lub więcej`, wart: (p) => p.miejsc, wstep: 'W tylu miejscach można jednocześnie umieścić nadruk.' },
+  cena: { nazwa: 'Cena', pola: ['naklad', 'max'] },
+  stan: { nazwa: 'Stan magazynowy', pola: ['naklad'] },
+  oznaczenia: { nazwa: 'Oznaczenie produktu', lista: (p) => p.oznaczenia ?? [], kolejnosc: ['Nowość', 'Promocja', 'Bestseller', 'Święta'] },
 };
-const wybrane = Object.fromEntries(t.filtry.map((f) => [f, FILTRY[f].lista ? new Set() : FILTRY[f].zakres ? { od: '', do: '' } : null]));
+const pusty = (f) => (FILTRY[f].lista ? new Set() : Object.fromEntries(FILTRY[f].pola.map((x) => [x, ''])));
+const wybrane = Object.fromEntries(t.filtry.map((f) => [f, pusty(f)]));
+/** Ceny przy nakładach znane makiecie; sklep liczy dokładnie dla każdego nakładu (najtańsze zdobienie przy tym nakładzie). */
+function cenaPrzy(p) {
+  const n = liczbaZ(wybrane.cena?.naklad ?? '');
+  if (n === null || !p.ceny) return null;
+  const progi = Object.keys(p.ceny).map(Number).sort((a, b) => a - b);
+  const prog = [...progi].reverse().find((x) => x <= n) ?? progi[0];
+  return prog === undefined ? null : { cenaSzt: p.ceny[prog], naklad: prog };
+}
 let otwarty = null, ileWidac = 24;
 const liczbaZ = (s) => { const n = Number(String(s).replace(',', '.')); return s === '' || !Number.isFinite(n) ? null : n; };
 function pasuje(p, bez = null) {
@@ -102,19 +103,25 @@ function pasuje(p, bez = null) {
     if (f === bez) return true;
     const d = FILTRY[f], w = wybrane[f];
     if (d.lista) return !w.size || d.lista(p).some((x) => w.has(x));
-    if (d.zakres) { const od = liczbaZ(w.od), doo = liczbaZ(w.do), c = Number(p.cenaOd.cenaSzt); return (od === null || c >= od) && (doo === null || c <= doo); }
-    return w === null || d.wart(p) >= w;
+    if (f === 'cena') {
+      const n = liczbaZ(w.naklad), max = liczbaZ(w.max);
+      if (n === null) return true;
+      const c = cenaPrzy(p); // produkty z wyceną indywidualną nie mają ceny – przy filtrze ceny odpadają
+      return !!c && (max === null || Number(c.cenaSzt) <= max);
+    }
+    const n = liczbaZ(w.naklad); // stan: tyle sztuk od ręki w jednym kolorze
+    return n === null || (!p.wycenaIndywidualna && (p.stanKolor ?? p.stan) >= n);
   });
 }
-const ileWybranych = (f) => (FILTRY[f].lista ? wybrane[f].size : FILTRY[f].zakres ? Number(wybrane[f].od !== '' || wybrane[f].do !== '') : Number(wybrane[f] !== null));
+const ileWybranych = (f) => (FILTRY[f].lista ? wybrane[f].size : Number(liczbaZ(wybrane[f].naklad) !== null));
 
 function rysujFiltry() {
   document.getElementById('filtry').innerHTML = t.filtry.map((f) => `<button class="filtr" type="button" data-filtr="${f}" aria-expanded="${otwarty === f}" aria-controls="filtr-panel">${FILTRY[f].nazwa}${ileWybranych(f) && FILTRY[f].lista ? ` (${ileWybranych(f)})` : ''}${strzalka}</button>`).join('');
   const zetony = t.filtry.flatMap((f) => {
     const d = FILTRY[f], w = wybrane[f];
     if (d.lista) return [...w].map((x) => [f, x, x]);
-    if (d.zakres) return ileWybranych(f) ? [[f, '', `${w.od !== '' ? `od ${w.od} zł` : ''}${w.od !== '' && w.do !== '' ? ' ' : ''}${w.do !== '' ? `do ${w.do} zł` : ''}`]] : [];
-    return w === null ? [] : [[f, '', f === 'stan' ? `od ${d.opis(w)} na stanie` : `${d.opis(w)} miejsc zdobienia`]];
+    if (!ileWybranych(f)) return [];
+    return [[f, '', f === 'cena' ? `${w.max !== '' ? `do ${w.max} zł/szt.` : 'cena'} przy ${w.naklad} szt.` : `${w.naklad} szt. od ręki`]];
   });
   document.getElementById('wybrane').innerHTML = zetony.map(([f, v, n]) => `<button type="button" class="zeton" data-zdejmij="${f}" data-v="${esc(v)}">${esc(n)}<span aria-hidden="true">×</span><span class="ukryte"> – usuń filtr</span></button>`).join('')
     + (zetony.length ? '<button type="button" class="link-przycisk" data-wyczysc>Wyczyść wszystkie</button>' : '');
@@ -139,15 +146,20 @@ function rysujPanel() {
       }).join('')}</div>`;
       el.querySelectorAll('[data-czesc]').forEach((x) => { x.indeterminate = true; });
     } else el.innerHTML = `${d.wstep ? `<p class="meta">${d.wstep}</p>` : ''}<div class="filtr-opcje">${opcje.map(opcja).join('')}</div>`;
-  } else if (d.zakres) {
-    el.innerHTML = `<p class="meta">${swiat === 'odziez' ? 'Cena netto bez znakowania' : 'Cena netto z nadrukiem 1 kolor'}, przy 250 szt.</p><div class="zakres"><div class="pole"><label for="cena-od">Od (zł)</label><input id="cena-od" inputmode="decimal" value="${esc(w.od)}"></div><div class="pole"><label for="cena-do">Do (zł)</label><input id="cena-do" inputmode="decimal" value="${esc(w.do)}"></div></div>`;
+  } else if (otwarty === 'cena') {
+    const inny = wybrane.stan?.naklad;
+    el.innerHTML = `<p class="meta">${swiat === 'odziez' ? 'Cena netto za sztukę bez znakowania (cennik znakowania odzieży jest w przygotowaniu).' : 'Cena netto za sztukę z najtańszym nadrukiem 1 kolor przy tym nakładzie.'} Podaj nakład, a pokażemy produkty, które się zmieszczą.</p>
+      <div class="zakres"><div class="pole"><label for="f-naklad">Nakład (szt.)</label><input id="f-naklad" data-pole="naklad" inputmode="numeric" placeholder="${esc(inny || 'np. 500')}" value="${esc(w.naklad)}"></div>
+      <div class="pole"><label for="f-max">Maks. cena za szt. (zł)</label><input id="f-max" data-pole="max" inputmode="decimal" placeholder="np. 12" value="${esc(w.max)}"></div></div>`;
   } else {
-    el.innerHTML = `<p class="meta">${d.wstep}</p><div class="opcje">${d.progi.map((n) => `<button type="button" class="opcja" data-prog="${n}" aria-pressed="${w === n}">${d.opis(n)}</button>`).join('')}</div>`;
+    const inny = wybrane.cena?.naklad;
+    el.innerHTML = `<p class="meta">Ile sztuk potrzebujesz? Pokażemy produkty, które mają tyle od ręki w jednym kolorze.</p>
+      <div class="zakres"><div class="pole"><label for="f-stan">Nakład (szt.)</label><input id="f-stan" data-pole="naklad" inputmode="numeric" placeholder="${esc(inny || 'np. 500')}" value="${esc(w.naklad)}"></div></div>`;
   }
 }
 function rysujKatalog() {
-  const pas = produkty.filter((p) => pasuje(p)), c = (p) => Number(p.cenaOd.cenaSzt);
-  const wg = { tanio: (a, b) => c(a) - c(b), drogo: (a, b) => c(b) - c(a), stan: (a, b) => b.stan - a.stan }[document.getElementById('kolejnosc').value];
+  const pas = produkty.filter((p) => pasuje(p)), c = (p) => { const x = cenaPrzy(p) ?? p.cenaOd; return x ? Number(x.cenaSzt) : Infinity; };
+  const wg = { tanio: (a, b) => c(a) - c(b), drogo: (a, b) => (c(b) === Infinity ? -1 : c(b)) - (c(a) === Infinity ? -1 : c(a)), stan: (a, b) => b.stan - a.stan }[document.getElementById('kolejnosc').value];
   if (wg) pas.sort(wg);
   const filtrowane = t.filtry.some(ileWybranych), widac = Math.min(ileWidac, pas.length);
   document.getElementById('wynik').textContent = filtrowane ? `${odmiana(pas.length, 'Pasuje', 'Pasują', 'Pasuje')} ${produktow(pas.length)} z ${produkty.length} wczytanych do makiety` : `${produktow(liczba)}, ceny od ${zl(ogolem[swiat].najtaniej)}`;
@@ -160,9 +172,8 @@ const katalog = document.getElementById('katalog');
 katalog.addEventListener('click', (e) => {
   const b = e.target.closest('button'); if (!b) return;
   if (b.dataset.filtr) { const f = b.dataset.filtr; otwarty = otwarty === f ? null : f; rysujFiltry(); rysujPanel(); document.querySelector(`[data-filtr="${f}"]`).focus(); }
-  else if (b.dataset.prog) { const n = +b.dataset.prog; wybrane[otwarty] = wybrane[otwarty] === n ? null : n; odswiez(); rysujPanel(); document.querySelector(`[data-prog="${n}"]`).focus(); }
-  else if (b.dataset.zdejmij) { const f = b.dataset.zdejmij, d = FILTRY[f]; if (d.lista) { for (const x of wybrane[f]) if (esc(x) === esc(b.dataset.v)) wybrane[f].delete(x); } else wybrane[f] = d.zakres ? { od: '', do: '' } : null; odswiez(); rysujPanel(); }
-  else if ('wyczysc' in b.dataset) { for (const f of t.filtry) wybrane[f] = FILTRY[f].lista ? new Set() : FILTRY[f].zakres ? { od: '', do: '' } : null; odswiez(); rysujPanel(); }
+  else if (b.dataset.zdejmij) { const f = b.dataset.zdejmij, d = FILTRY[f]; if (d.lista) { for (const x of wybrane[f]) if (esc(x) === esc(b.dataset.v)) wybrane[f].delete(x); } else wybrane[f] = pusty(f); odswiez(); rysujPanel(); }
+  else if ('wyczysc' in b.dataset) { for (const f of t.filtry) wybrane[f] = pusty(f); odswiez(); rysujPanel(); }
   else if (b.id === 'wiecej') {
     const pas = produkty.filter((p) => pasuje(p)).length;
     if (ileWidac < pas) { ileWidac += 24; rysujKatalog(); } else notkaMakiety(`Makieta ma wczytane ${pas} produktów. Kolejne dojdą po podłączeniu sklepu do silnika.`);
@@ -177,7 +188,7 @@ document.getElementById('filtr-panel').addEventListener('input', (e) => {
     odswiez(); rysujPanel(); document.querySelector(`[data-dzial="${CSS.escape(el.dataset.dzial)}"]`)?.focus(); return;
   }
   if (el.type === 'checkbox') { const x = [...new Set(produkty.flatMap(FILTRY[otwarty].lista))].find((y) => esc(y) === esc(el.value)); wybrane[otwarty][el.checked ? 'add' : 'delete'](x); }
-  else wybrane.cena[el.id === 'cena-od' ? 'od' : 'do'] = el.value.trim();
+  else if (el.dataset.pole) wybrane[otwarty][el.dataset.pole] = el.value.trim();
   odswiez();
 });
 document.getElementById('kolejnosc').addEventListener('change', () => { ileWidac = 24; rysujKatalog(); });
@@ -186,7 +197,5 @@ rysujFiltry(); rysujKatalog(); BLOKI.forEach(([id]) => rysujBlok(id));
 let kol = kolumny();
 addEventListener('resize', () => { if (kolumny() !== kol) { kol = kolumny(); BLOKI.forEach(([id]) => rysujBlok(id)); } });
 
-/* Makieta: pokazujemy, co zrobi sklep, zamiast martwych przycisków */
-document.querySelector('.pasek-asystenta').addEventListener('submit', () => notkaMakiety(
-  'W sklepie asystent ułoży tu koszyk z cenami i przygotuje ofertę. W makiecie ta część jeszcze nie działa.'));
+uruchomAsystenta();
 scena(document.getElementById('scena'), swiat);

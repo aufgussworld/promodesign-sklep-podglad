@@ -1,0 +1,69 @@
+/* Makieta sklepu PromoDesign – wspólne elementy wszystkich widoków (nagłówek, stopka, formaty). */
+const ZL = new Intl.NumberFormat('pl-PL', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const SZT = new Intl.NumberFormat('pl-PL');
+export const zl = (x) => (x == null ? '–' : ZL.format(Number(x)) + ' zł');
+export const szt = (x) => SZT.format(x) + ' szt.';
+/** Liczba mnoga po polsku: odmiana(5, 'kolor', 'kolory', 'kolorów'). */
+export function odmiana(n, jeden, kilka, wiele) {
+  if (n === 1) return jeden;
+  const j = n % 10, d = n % 100;
+  return j >= 2 && j <= 4 && (d < 12 || d > 14) ? kilka : wiele;
+}
+export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+export const dane = (n) => fetch(`dane/${n}.json`).then((r) => r.json());
+
+const POLSKIE = { Bialy: 'biały', Zolty: 'żółty', Pomaranczowy: 'pomarańczowy', Rozowy: 'różowy', Brazowy: 'brązowy', Bezowy: 'beżowy', Zloty: 'złoty', Blekitny: 'błękitny', Fioletowy: 'fioletowy' };
+/** Nazwa koloru po polsku, małą literą po pierwszym słowie („Przezroczysty Bialy” → „Przezroczysty biały”). */
+export function kolor(n) {
+  if (!n) return '';
+  const s = n.split(/\s+/).map((w, i) => { const p = POLSKIE[w] ?? w; return i ? p.toLowerCase() : p.charAt(0).toUpperCase() + p.slice(1); }).join(' ');
+  return s;
+}
+
+const IKONA = {
+  szukaj: '<svg class="ikona" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>',
+  koszyk: '<svg class="ikona" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg>',
+};
+export const ikona = (n) => IKONA[n];
+
+const STRONY = [['index.html', 'Gadżety'], ['odziez.html', 'Odzież'], ['karta.html', 'Karta gadżetu'], ['karta-odziez.html', 'Karta odzieży'], ['koszyk.html', 'Koszyk ofertowy']];
+
+/** Nagłówek z przełącznikiem światów. swiat: 'gadzety' | 'odziez' | null */
+export function naglowek(swiat) {
+  const tu = location.pathname.split('/').pop() || 'index.html';
+  const pasek = `<div class="makieta"><div class="kontener"><span>Makieta sklepu, kierunek „Wzornik”. Ceny netto z silnika, dane z 17.12.2026.</span>
+    <nav aria-label="Widoki makiety">${STRONY.map(([h, t]) => `<a href="${h}"${h === tu ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav></div></div>`;
+  const s = (k, h, t) => `<a href="${h}"${swiat === k ? ' aria-current="page"' : ''}>${t}</a>`;
+  return `${pasek}<header class="naglowek"><div class="kontener">
+    <a class="logo" href="index.html"><img src="assets/logo.svg" alt="PromoDesign – strona główna sklepu" width="120" height="30"></a>
+    <nav class="swiaty" aria-label="Dział sklepu">${s('gadzety', 'index.html', 'Gadżety')}${s('odziez', 'odziez.html', 'Odzież')}</nav>
+    <label class="szukaj">${ikona('szukaj')}<span class="ukryte">Szukaj produktu</span><input type="search" placeholder="Szukaj: kubek, długopis, kod PD…"></label>
+    <a class="do-koszyka" href="koszyk.html">${ikona('koszyk')}<span>Koszyk ofertowy</span><span class="licznik liczba">3</span></a>
+  </div></header>`;
+}
+
+export function stopka() {
+  return `<footer class="stopka"><div class="kontener">
+    <div><strong>Agencja Reklamowa PromoDesign</strong><br>Słupsk · <a href="https://promodesign.pl">promodesign.pl</a></div>
+    <div>Sprzedaż wyłącznie dla firm. Ceny netto, faktura VAT.<br>Makieta – nie składa zamówień.</div>
+  </div></footer>`;
+}
+
+export function osadz(swiat) {
+  document.getElementById('naglowek').innerHTML = naglowek(swiat);
+  document.getElementById('stopka').innerHTML = stopka();
+}
+
+/** Kafel ściany próbek. */
+export function probka(p, href) {
+  const z = p.warianty[0]?.zdjecie;
+  const pasek = p.warianty.map((w) => `<span style="background:${w.barwa}"></span>`).join('');
+  const nadruk = p.cenaOd.technika ? 'z nadrukiem 1 kolor' : 'bez znakowania';
+  return `<a class="probka" href="${href}">
+    <div class="probka-pole">${z ? `<img src="${esc(z)}" alt="" loading="lazy" width="700" height="700">` : ''}<div class="warianty-pasek" aria-hidden="true">${pasek}</div></div>
+    <div class="etykieta"><span class="kod">${esc(p.kod)}</span><span class="nazwa">${esc(p.nazwa)}</span>
+      <span class="cena liczba">od ${zl(p.cenaOd.cenaSzt)}</span>
+      <span class="warunek">za szt. ${nadruk}, przy ${p.cenaOd.naklad} szt.</span>
+      <span class="stan">${p.warianty.length} ${odmiana(p.warianty.length, 'kolor', 'kolory', 'kolorów')} · ${szt(p.stan)} od ręki</span></div>
+  </a>`;
+}

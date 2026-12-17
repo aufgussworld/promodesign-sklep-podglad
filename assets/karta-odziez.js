@@ -1,0 +1,68 @@
+import { osadz, dane, zl, szt, esc, kolor } from './sklep.js';
+
+osadz('odziez');
+const k = await dane('karta-odziez');
+const KOLEJNOSC = ['XXS', 'XS', 'S', 'M', 'L', 'XL', 'XXL', '3XL', '4XL', '5XL'];
+const stan = { k: Math.max(0, k.kolory.findIndex((x) => x.kod === k.kolorCen)), ilosci: { M: 20, L: 20, XL: 10 }, miejsca: new Set([0]) };
+const $ = (id) => document.getElementById(id);
+
+document.getElementById('tresc').innerHTML = `
+<div class="kontener"><nav class="okruchy" aria-label="Ścieżka"><a href="odziez.html">Odzież</a> / Koszulki / <span>${esc(k.nazwa)}</span></nav>
+<div class="karta">
+  <div>
+    <div class="galeria-glowna"><img id="foto" alt="" width="700" height="700"></div>
+    <div class="wybor"><span id="nazwa-koloru"></span>
+      <div class="opcje" id="kolory" role="group" aria-label="Kolor" style="gap:6px"></div></div>
+  </div>
+  <div class="panel">
+    <span class="kod" id="kod"></span>
+    <h1>${esc(k.nazwa)}</h1>
+    <div class="meta">${esc(k.material)}</div>
+    <div class="wybor"><span>Ilości w rozmiarach <small class="meta" style="font-weight:400">· pod polem: sztuki na stanie</small></span>
+      <div class="siatka-rozmiarow" id="rozm-pola"></div></div>
+    <div class="wybor"><span>Miejsca znakowania</span><div class="opcje" id="miejsca"></div></div>
+    <div class="kalkulacja" aria-live="polite">
+      <div class="duza-cena liczba" id="cena"></div>
+      <div class="meta">za koszulkę netto, bez znakowania</div>
+      <div class="wartosc" id="wartosc"></div>
+      <div class="uwaga" id="znak"></div>
+      <div id="uwagi"></div>
+      <button class="przycisk glowny" type="button">Dodaj do koszyka ofertowego</button>
+    </div>
+  </div>
+</div>
+<section class="opis"><div><h2 class="h2">O produkcie</h2><p>${esc(k.opis)}</p></div>
+  <div><h2 class="h2">Jak liczymy odzież</h2><p>Cena koszulki zależy od łącznej liczby sztuk we wszystkich rozmiarach i kolorach. Nadruk albo haft wykonuje nasza drukarnia partnerska – jego koszt dopisujemy w ofercie, zanim cokolwiek zamówisz.</p></div></section>
+</div>
+<div class="dolny-pasek"><span class="cena liczba" id="cena-dol"></span><button class="przycisk" type="button">Do koszyka</button></div>`;
+document.body.classList.add('z-paskiem');
+
+function rysuj() {
+  const kol = k.kolory[stan.k];
+  const foto = $('foto');
+  if (foto.getAttribute('src') !== kol.zdjecie) { if (foto.getAttribute('src')) { foto.style.opacity = 0; foto.onload = () => (foto.style.opacity = 1); } foto.src = kol.zdjecie; }
+  $('kod').textContent = kol.kod;
+  $('nazwa-koloru').textContent = `Kolor: ${kolor(kol.kolor)} (${k.kolory.length} do wyboru)`;
+  $('kolory').innerHTML = k.kolory.map((x, i) => `<button type="button" data-k="${i}" aria-pressed="${i === stan.k}" title="${esc(kolor(x.kolor))}" aria-label="${esc(kolor(x.kolor))}"
+    style="width:32px;height:32px;border-radius:2px;cursor:pointer;background:${x.barwa};border:1px solid ${i === stan.k ? 'var(--grafit)' : 'var(--linia)'};outline:${i === stan.k ? '2px solid var(--grafit)' : '0'};outline-offset:2px"></button>`).join('');
+  const rozm = KOLEJNOSC.filter((r) => r in kol.rozmiary);
+  $('rozm-pola').innerHTML = rozm.map((r) => `<label><b>${r}</b><input inputmode="numeric" data-r="${r}" value="${stan.ilosci[r] ?? ''}" placeholder="0"${!kol.rozmiary[r] ? ' disabled' : ''}>
+    <span class="st liczba">${kol.rozmiary[r] ? new Intl.NumberFormat('pl-PL').format(kol.rozmiary[r]) : 'brak'}</span></label>`).join('');
+  $('miejsca').innerHTML = k.miejsca.map((m, i) => `<button type="button" class="opcja" data-m="${i}" aria-pressed="${stan.miejsca.has(i)}">${esc(m.etykieta)}<small>${m.szerMm}×${m.wysMm} mm</small></button>`).join('');
+  liczenie();
+}
+function liczenie() {
+  const kol = k.kolory[stan.k];
+  const n = Object.values(stan.ilosci).reduce((a, b) => a + (b || 0), 0);
+  const c = n ? k.bezNadruku[Math.min(n, 300)] : null;
+  $('cena').textContent = zl(c); $('cena-dol').textContent = zl(c);
+  $('wartosc').innerHTML = n ? `${szt(n)} × ${zl(c)} = <strong>${zl((Number(c) * n).toFixed(2))}</strong> netto${n > 300 ? ' (powyżej 300 szt. cenę obniżymy w ofercie)' : ''}` : 'Wpisz ilości w rozmiarach.';
+  const m = [...stan.miejsca].map((i) => k.miejsca[i].etykieta.toLowerCase());
+  $('znak').innerHTML = m.length ? `<strong>Znakowanie: ${esc(m.join(', '))}</strong> – cenę nadruku lub haftu dopiszemy w ofercie.` : 'Bez znakowania.';
+  const braki = Object.entries(stan.ilosci).filter(([r, q]) => q > (kol.rozmiary[r] ?? 0));
+  $('uwagi').innerHTML = braki.map(([r, q]) => `<div class="uwaga"><strong>Rozmiar ${r}: na stanie ${szt(kol.rozmiary[r] ?? 0)}</strong>, zamawiasz ${szt(q)}. Resztę domówimy – termin w ofercie.</div>`).join('');
+}
+$('kolory').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { stan.k = +b.dataset.k; rysuj(); } });
+$('miejsca').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const i = +b.dataset.m; stan.miejsca.has(i) ? stan.miejsca.delete(i) : stan.miejsca.add(i); b.setAttribute('aria-pressed', String(stan.miejsca.has(i))); liczenie(); });
+$('rozm-pola').addEventListener('input', (e) => { const r = e.target.dataset.r; const v = parseInt(e.target.value.replace(/\D/g, ''), 10); if (v > 0) stan.ilosci[r] = v; else delete stan.ilosci[r]; liczenie(); });
+rysuj();

@@ -1,0 +1,46 @@
+import { osadz, dane, probka, odmiana } from './sklep.js';
+
+const TRESC = {
+  gadzety: {
+    h1: 'Gadżety z logo, z ceną od razu',
+    lead: 'Każda cena zawiera nadruk i przygotowanie. Stany magazynowe odświeżamy co godzinę. Im więcej dołożysz do koszyka, tym taniej wychodzi każda pozycja.',
+    liczba: 2254, dane: 'lista-gadzety', karta: 'karta.html',
+    filtry: ['Kategoria', 'Kolor', 'Znakowanie', 'Cena za sztukę', 'Na stanie od'],
+    most: ['Koszulki i czapki do tego samego koszyka', 'Odzież reklamową liczymy razem z gadżetami: rabat za wartość koszyka obejmuje całe zamówienie.', 'odziez.html', 'Przejdź do odzieży'],
+  },
+  odziez: {
+    h1: 'Odzież reklamowa w rozmiarach, które masz w zespole',
+    lead: 'Rozpisz ilości na rozmiary, a zobaczysz cenę i stan każdego z nich. Znakowanie – nadruk albo haft – dopisujemy w ofercie.',
+    liczba: 512, dane: 'lista-odziez', karta: 'karta-odziez.html',
+    filtry: ['Rodzaj', 'Kolor', 'Rozmiar', 'Gramatura', 'Krój'],
+    most: ['Do koszulek – gadżety na to samo wydarzenie', 'Kubki, smycze i torby trafiają do tego samego koszyka ofertowego. Jedna oferta, jedna faktura.', 'index.html', 'Przejdź do gadżetów'],
+  },
+};
+
+const swiat = document.body.dataset.swiat;
+const t = TRESC[swiat];
+osadz(swiat);
+const produkty = await dane(t.dane);
+document.getElementById('tresc').innerHTML = `
+<section class="kontener wejscie">
+  <div><h1 class="h1">${t.h1}</h1><p>${t.lead}</p></div>
+  <form class="asystent" onsubmit="return false">
+    <div class="asystent-glowa"><span class="awatar" aria-hidden="true"></span><div><strong>Nie wiesz, od czego zacząć?</strong><span class="meta">Opisz okazję, a asystent ułoży koszyk i przygotuje ofertę.</span></div></div>
+    <div class="pola">
+      <div class="pole"><label for="okazja">Na jaką okazję</label><input id="okazja" placeholder="np. targi, jubileusz firmy"></div>
+      <div class="pole"><label for="ile">Ile osób</label><input id="ile" inputmode="numeric" placeholder="np. 300"></div>
+      <div class="pole"><label for="budzet">Budżet netto</label><input id="budzet" inputmode="numeric" placeholder="np. 5000 zł"></div>
+      <div class="pole"><label for="kiedy">Na kiedy</label><input id="kiedy" placeholder="np. 15 marca"></div>
+    </div>
+    <button class="przycisk">Ułóż propozycję</button>
+  </form>
+</section>
+<section class="kontener">
+  <div class="pasek-listy"><h2 class="h2">${t.liczba} ${odmiana(t.liczba, 'produkt', 'produkty', 'produktów')}</h2>
+    <div class="filtry">${t.filtry.map((f) => `<button class="filtr" type="button">${f}<svg class="ikona" style="width:16px;height:16px" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>`).join('')}</div></div>
+  <div class="sciana">${produkty.map((p) => probka(p, t.karta)).join('')}</div>
+</section>
+<section class="kontener cisza"><div class="cisza-uklad">
+  <div class="most"><h2 class="h2">${t.most[0]}</h2><p>${t.most[1]}</p></div>
+  <div><a class="przycisk drugi" href="${t.most[2]}">${t.most[3]}</a></div>
+</div></section>`;

@@ -51,17 +51,42 @@ export function stopka() {
   </div></footer>`;
 }
 
+/** Notka makiety przy przycisku, który w sklepie coś zrobi: zawsze na dole ekranu, przy miejscu kliknięcia. */
+export function notkaMakiety(tekst, link = null) {
+  let n = document.getElementById('notka-makiety');
+  if (!n) {
+    n = document.createElement('div');
+    n.id = 'notka-makiety'; n.className = 'toast'; n.setAttribute('role', 'status');
+    document.body.append(n);
+  }
+  n.innerHTML = `<span>${esc(tekst)}</span>${link ? `<a href="${link[0]}">${esc(link[1])}</a>` : ''}<button type="button" aria-label="Zamknij">×</button>`;
+  n.querySelector('button').onclick = () => n.classList.remove('widoczna');
+  n.classList.add('widoczna');
+  clearTimeout(n._t); n._t = setTimeout(() => n.classList.remove('widoczna'), 7000);
+}
+
 export function osadz(swiat) {
   document.getElementById('naglowek').innerHTML = naglowek(swiat);
   document.getElementById('stopka').innerHTML = stopka();
+  // przyciski-atrapy: data-makieta="co zrobi sklep" (+ opcjonalnie data-link="adres|tekst")
+  document.addEventListener('click', (e) => {
+    const el = e.target.closest('[data-makieta]');
+    if (!el) return;
+    e.preventDefault();
+    notkaMakiety(el.dataset.makieta, el.dataset.link?.split('|'));
+  });
+  document.querySelector('.szukaj input').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') notkaMakiety('Wyszukiwarka zadziała po podłączeniu katalogu do silnika – po nazwie, kodzie PD i kodzie producenta.');
+  });
 }
 
 /** Kafel ściany próbek. */
-export function probka(p, href) {
+export function probka(p, href, wzor = true) {
   const z = p.warianty[0]?.zdjecie;
   const pasek = p.warianty.map((w) => `<span style="background:${w.barwa}"></span>`).join('');
   const nadruk = p.cenaOd.technika ? 'z nadrukiem 1 kolor' : 'bez znakowania';
-  return `<a class="probka" href="${href}">
+  const atrapa = wzor ? '' : ` data-makieta="W makiecie jest jedna przykładowa karta produktu. W sklepie każdy produkt ma własną." data-link="${href}|Zobacz przykładową kartę"`;
+  return `<a class="probka" href="${href}"${atrapa}>
     <div class="probka-pole">${z ? `<img src="${esc(z)}" alt="" loading="lazy" width="700" height="700">` : ''}<div class="warianty-pasek" aria-hidden="true">${pasek}</div></div>
     <div class="etykieta"><span class="kod">${esc(p.kod)}</span><span class="nazwa">${esc(p.nazwa)}</span>
       <span class="cena liczba">od ${zl(p.cenaOd.cenaSzt)}</span>

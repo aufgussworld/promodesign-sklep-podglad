@@ -41,7 +41,7 @@ document.getElementById('tresc').innerHTML = `
       <div class="rozbicie liczba" id="rozbicie"></div>
       <div class="wartosc" id="wartosc"></div>
       <div id="uwagi"></div>
-      <button class="przycisk glowny" type="button">Dodaj do koszyka ofertowego</button>
+      <button class="przycisk glowny" type="button" data-makieta="W sklepie produkt trafi do koszyka ofertowego razem z wybranym znakowaniem i nakładem. W makiecie koszyk ma przykładową zawartość." data-link="koszyk.html|Zobacz koszyk">Dodaj do koszyka ofertowego</button>
     </div>
   </div>
 </div>
@@ -51,7 +51,7 @@ document.getElementById('tresc').innerHTML = `
   <div><h2 class="h2">O produkcie</h2><p>${esc(k.opis)}</p>
     <dl><dt>Wymiary</dt><dd>${esc(k.wymiary)}</dd><dt>Materiał</dt><dd>${esc(k.material)}</dd><dt>Kolory</dt><dd>${k.warianty.length}</dd><dt>Kod</dt><dd class="kod">${esc(k.kod)}</dd></dl></div>
 </section></div>
-<div class="dolny-pasek"><span class="cena liczba" id="cena-dol"></span><button class="przycisk" type="button">Do koszyka</button></div>`;
+<div class="dolny-pasek"><span class="cena liczba" id="cena-dol"></span><button class="przycisk" type="button" data-makieta="W sklepie produkt trafi do koszyka ofertowego razem z wybranym znakowaniem i nakładem. W makiecie koszyk ma przykładową zawartość." data-link="koszyk.html|Zobacz koszyk">Do koszyka</button></div>`;
 document.body.classList.add('z-paskiem');
 
 const opcja = (wart, akt, tekst, mala = '', wyl = false) => `<button type="button" class="opcja" data-v="${wart}" aria-pressed="${akt}"${wyl ? ' disabled' : ''}>${tekst}${mala ? `<small>${mala}</small>` : ''}</button>`;
@@ -83,13 +83,15 @@ function rysuj() {
   const { dl, srednica } = wymiaryMm(k.wymiary);
   const pole = $('pole');
   const dookola = srednica && m.szerMm > srednica * 1.2; // nadruk dookoła: z przodu widać tylko część obwodu
-  const szer = dookola ? srednica * 0.85 : m.szerMm;
+  // z przodu kubka (stożek, uchwyt) płasko widać ok. 60% średnicy; reszta nadruku ucieka za krawędź
+  const szer = dookola ? srednica * 0.6 : m.szerMm;
   const skala = dl ? 78 / dl : null;
   const proc = (mm, maks) => Math.max(6, Math.min(maks, mm * skala));
   if (skala) { pole.style.width = proc(szer, 72) + '%'; pole.style.height = proc(m.wysMm, 72) + '%'; }
   else { const prop = m.wysMm / m.szerMm; pole.style.width = (prop > 0.75 ? 34 : 50) + '%'; pole.style.height = Math.max(10, Math.min(56, (prop > 0.75 ? 34 : 50) * prop)) + '%'; }
   if (dookola) $('wymiar').textContent += ' dookoła';
   $('nadruk-karta').innerHTML = poleNadruku(farbaDla(w.barwa, w.kolor), 'inset:8%');
+  $('nadruk-karta').classList.toggle('dookola', !!dookola);
   odswiezNadruki($('nadruk-karta'));
   $('cena').textContent = zl(r?.cenaSzt); $('cena-dol').textContent = zl(r?.cenaSzt);
   $('rozbicie').textContent = r ? `produkt ${zl(r.produktSzt)} + znakowanie ${zl(r.znakowanieSzt)}` : '';

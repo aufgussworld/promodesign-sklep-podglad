@@ -20,12 +20,13 @@ const NADRUK = {
   'mo9614-09': { l: 35, t: 51, w: 30, h: 4, r: -90, f: 'ciemna' },
   'mo8893-05': { l: 35, t: 44, w: 26, h: 4, r: -90, f: 'jasna' },
   'it2698-12': { l: 30, t: 46, w: 40, h: 9, r: -90, f: 'jasna' },
-  's11380-rd': { l: 40.5, t: 33, w: 19, h: 6, f: 'jasna' },
-  's11380-ny': { l: 40.5, t: 33, w: 19, h: 6, f: 'jasna' },
-  's11380-wh': { l: 40.5, t: 33, w: 19, h: 6, f: 'ciemna' },
-  's11380-or': { l: 40.5, t: 33, w: 19, h: 6, f: 'jasna' },
-  's11500-ap': { l: 42, t: 33, w: 17, h: 6, f: 'jasna' },
-  's03564-rb': { l: 39.5, t: 31.5, w: 19, h: 6, f: 'jasna' },
+  // nadruk na piersi: pole ok. A4 w poziomie – napis może przejść do drugiego wiersza
+  's11380-rd': { l: 40.5, t: 31, w: 19, h: 10, f: 'jasna' },
+  's11380-ny': { l: 40.5, t: 31, w: 19, h: 10, f: 'jasna' },
+  's11380-wh': { l: 40.5, t: 31, w: 19, h: 10, f: 'ciemna' },
+  's11380-or': { l: 40.5, t: 31, w: 19, h: 10, f: 'jasna' },
+  's11500-ap': { l: 42, t: 31, w: 17, h: 10, f: 'jasna' },
+  's03564-rb': { l: 39.5, t: 29.5, w: 19, h: 10, f: 'jasna' },
 };
 
 /* Kompozycja chmury gadżetów: x, y, s (rozmiar) w % szerokości sceny; g = głębia 0 (blisko) … 2 (daleko); r = obrót. */
@@ -34,7 +35,7 @@ const CHMURA = {
     ['mo9268-65', -3, 30, 25, 0, -5], ['mo9614-09', 19, 2, 12, 1, 32], ['it1332-08', 4, 0, 11, 2, 0],
     ['mo7455-38', 16, 70, 13, 1, -9], ['mo6923-04', 30, 86, 9, 2, 14], ['it2698-12', 33, -6, 8, 2, 24],
     ['ar1804-05', 64, -2, 14, 1, 11], ['mo9910-23', 86, 0, 13, 1, -8], ['mo9907-03', 79, 22, 18, 0, 6],
-    ['mo7208-37', 67, 57, 16, 0, -5], ['mo8893-05', 52, 80, 10, 2, 58], ['mo8913-10', 89, 74, 10, 2, -12],
+    ['mo7208-37', 73, 60, 15, 0, -5], ['mo8893-05', 52, 80, 10, 2, 58], ['mo8913-10', 89, 74, 10, 2, -12],
   ],
   waska: [
     ['mo9268-65', -7, 10, 50, 0, -6], ['mo9907-03', 60, 4, 36, 0, 7], ['mo9614-09', 38, 0, 22, 1, 34],
@@ -113,7 +114,7 @@ function formularz(swiat) {
     <label class="przycisk drugi wgraj" tabindex="0">
       <svg class="ikona" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0-4 4m4-4 4 4M5 15v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3"/></svg>
       <span>Wgraj logo</span><input type="file" accept="image/png,image/svg+xml,image/jpeg,image/webp" class="ukryte"></label>
-    <button type="button" class="przycisk drugi wyczysc" hidden>Wyczyść</button>
+    <button type="button" class="przycisk drugi wyczysc">Wyczyść</button>
   </form>
   <p class="meta prywatnosc">Podgląd powstaje w Twojej przeglądarce – nazwa ani logo nigdzie nie trafiają.${swiat === 'odziez' ? '' : ''}</p>`;
 }
@@ -124,7 +125,7 @@ function puls(el) {
 }
 
 export async function scena(el, swiat) {
-  const waska = matchMedia('(max-width: 1023px)').matches;
+  const waska = matchMedia('(max-width: 1199px)').matches;
   const lista = await dane(swiat === 'odziez' ? 'lista-odziez' : 'lista-gadzety');
   const info = (f) => {
     for (const p of lista) { const w = p.warianty.find((v) => v.zdjecie?.endsWith(`/${f}.jpg`)); if (p.warianty.some((v) => v.zdjecie?.includes(f.split('-')[0] + '-'))) return { p, w }; }
@@ -162,7 +163,8 @@ export async function scena(el, swiat) {
   const czysc = el.querySelector('.wyczysc');
   const plik = el.querySelector('input[type=file]');
   pole.value = localStorage.getItem(NAZWA) || '';
-  const stanPrzyciskow = () => { czysc.hidden = !pole.value && !sessionStorage.getItem(LOGO); };
+  // „Wyczyść” ma stałe miejsce (bez przesuwania pola), widać go tylko, gdy jest co czyścić
+  const stanPrzyciskow = () => { const puste = !pole.value && !sessionStorage.getItem(LOGO); czysc.style.visibility = puste ? 'hidden' : ''; czysc.tabIndex = puste ? -1 : 0; };
   pole.addEventListener('input', () => { localStorage.setItem(NAZWA, pole.value.trim()); odswiezNadruki(el); stanPrzyciskow(); puls(el); });
   plik.addEventListener('change', () => {
     const f = plik.files?.[0];
@@ -194,14 +196,15 @@ export async function scena(el, swiat) {
   if (spokoj) return;
 
   // paralaksa od myszy i przewijania
-  const figs = [...el.querySelectorAll('.przedmiot')].map((p) => ({ el: p.querySelector('.paralaksa'), k: GLEBIA[+p.dataset.g].p }));
+  // osoby stoją na krawędzi sceny – przewijanie ich nie unosi (inaczej widać ucięte zdjęcie)
+  const figs = [...el.querySelectorAll('.przedmiot')].map((p) => ({ el: p.querySelector('.paralaksa'), k: GLEBIA[+p.dataset.g].p, ks: p.classList.contains('osoba') ? 0 : GLEBIA[+p.dataset.g].p }));
   let mx = 0, my = 0, cx = 0, cy = 0;
   sc.addEventListener('pointermove', (e) => { const r = sc.getBoundingClientRect(); mx = (e.clientX - r.left) / r.width - 0.5; my = (e.clientY - r.top) / r.height - 0.5; });
   sc.addEventListener('pointerleave', () => { mx = 0; my = 0; });
   const klatka = () => {
     cx += (mx - cx) * 0.07; cy += (my - cy) * 0.07;
     const sy = Math.min(Math.max(0, -sc.getBoundingClientRect().top), 800); // paralaksa od chwili, gdy scena zaczyna znikać
-    for (const f of figs) f.el.style.transform = `translate3d(${(-cx * f.k * 2).toFixed(2)}px, ${(-cy * f.k * 2 - sy * f.k / 60).toFixed(2)}px, 0)`;
+    for (const f of figs) f.el.style.transform = `translate3d(${(-cx * f.k * 2).toFixed(2)}px, ${(-cy * f.k * 2 - sy * f.ks / 60).toFixed(2)}px, 0)`;
     requestAnimationFrame(klatka);
   };
   requestAnimationFrame(klatka);

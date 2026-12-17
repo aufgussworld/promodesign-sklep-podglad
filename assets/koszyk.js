@@ -15,7 +15,7 @@ document.getElementById('tresc').innerHTML = `
 <div class="kontener koszyk">
   <section aria-labelledby="t-koszyk">
     <h1 class="h1" id="t-koszyk" style="font-size:40px">Koszyk ofertowy</h1>
-    <p class="meta" style="margin:8px 0 16px">Ceny liczymy dla całego koszyka. Każda dołożona pozycja może obniżyć cenę pozostałych – nigdy jej nie podnosi.</p>
+    <p class="meta" style="margin:8px 0 16px">${esc('Ceny liczymy dla całego koszyka. Każda dołożona pozycja może obniżyć cenę pozostałych – nigdy jej nie podnosi.')}</p>
     ${k.pozycje.map((p) => {
       const r = Number(p.cenaSama) - Number(p.cenaSzt);
       return `<article class="pozycja">
@@ -38,10 +38,10 @@ document.getElementById('tresc').innerHTML = `
       <div class="skala-podpisy liczba">${PROGI.map((p) => `<span>${p ? 'od ' + new Intl.NumberFormat('pl-PL').format(p / 1000) + ' tys.' : 'start'}</span>`).join('')}</div>
     </div>
     <p class="meta">${brakuje ? `Do kolejnego poziomu brakuje <strong class="liczba" style="color:var(--grafit)">${zl(brakuje)}</strong> – wtedy spadną ceny wszystkich pozycji.` : 'Najniższy poziom cen.'}</p>
-    <button class="przycisk" type="button" style="width:100%;margin-top:8px">Poproś o ofertę PDF</button>
-    <button class="przycisk drugi" type="button" style="width:100%;margin-top:8px">Zapytaj asystenta o tańsze odpowiedniki</button>
+    <button class="przycisk" type="button" style="width:100%;margin-top:8px" data-makieta="W sklepie dostaniesz od razu ofertę PDF z cenami ważnymi przez określony czas, a kopia trafi do opiekuna w agencji.">Poproś o ofertę PDF</button>
+    <button class="przycisk drugi" type="button" style="width:100%;margin-top:8px" data-makieta="W sklepie asystent podpowie tańsze odpowiedniki z innych katalogów – wybór zawsze należy do Ciebie.">Zapytaj asystenta o tańsze odpowiedniki</button>
     <div class="opiekun"><span class="awatar" aria-hidden="true" style="width:40px;height:40px"></span><span>Nietypowe zamówienie? Asystent przekaże je opiekunowi w agencji PromoDesign.</span></div>
   </aside>
 </div>
-<div class="dolny-pasek"><span class="cena liczba">${zl(k.sumaNetto)}</span><a class="przycisk" href="#t-suma">Poproś o ofertę</a></div>`;
+<div class="dolny-pasek"><span class="cena liczba">${zl(k.sumaNetto)}</span><a class="przycisk" href="#t-suma" data-makieta="W sklepie dostaniesz od razu ofertę PDF z cenami ważnymi przez określony czas, a kopia trafi do opiekuna w agencji.">Poproś o ofertę</a></div>`;
 document.body.classList.add('z-paskiem');

@@ -407,6 +407,11 @@ h1, h2, h3 { margin: 0; }
 .filtr-opcja input { width: 18px; height: 18px; accent-color: var(--grafit); flex: none; margin: 0; }
 .filtr-opcja .meta { margin-left: auto; }
 .filtr-opcja.pusta { color: var(--olowek); }
+.filtr-drzewo { columns: 3 260px; column-gap: 32px; }
+.filtr-dzial { break-inside: avoid; border: 0; margin: 0 0 12px; padding: 0; }
+.filtr-dzial legend { padding: 0; width: 100%; }
+.filtr-dzial-glowa { font-weight: 600; border-bottom: 1px solid var(--linia); }
+.filtr-dzial > .filtr-opcja { padding-left: 28px; }
 .barwa { width: 20px; height: 20px; border-radius: 2px; border: 1px solid var(--linia); flex: none; }
 .zakres { display: grid; grid-template-columns: 140px 140px; gap: 12px; }
 .wybrane-filtry { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; padding-bottom: 16px; }
@@ -415,3 +420,17 @@ h1, h2, h3 { margin: 0; }
 .brak { grid-column: 1 / -1; padding: 48px 0; max-width: 36em; }
 @media (max-width: 767px) { .filtr-opcje { grid-template-columns: 1fr; } .kolejnosc { width: 100%; } .kolejnosc select { flex: 1; max-width: none; font-size: 16px; } .filtr-panel { padding: 12px 16px; } .blok { padding-top: 32px; } }
 @media (max-width: 767px) { .wachlarz { display: flex; overflow-x: auto; padding: 14px 3px 10px; margin: 0 -3px; scroll-snap-type: x proximity; } .wachlarz button { flex: 0 0 116px; scroll-snap-align: start; } }
+
+/* Sprawdzenie koszyka */
+.sprawdzenie { grid-column: 1 / -1; border-top: 1px solid var(--linia); padding-top: 32px; margin-top: 16px; }
+.sprawdzenie h2:focus { outline: none; }
+.sprawdzenie-lista { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: 12px; max-width: 880px; }
+.sprawdzenie-lista li { display: flex; gap: 12px; padding: 16px; border: 1px solid var(--linia); border-radius: 4px; }
+.sprawdzenie-lista li.punkt-uwaga { border-color: var(--czerwien); }
+.sprawdzenie-lista p { margin: 4px 0 0; font-size: 15px; line-height: 1.5; }
+.sprawdzenie-lista .link-przycisk { display: inline-block; margin-top: 8px; }
+.znak-uwaga, .znak-ok { flex: none; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font: 700 13px/1 var(--archivo); }
+.znak-uwaga { background: var(--czerwien); color: var(--biel); }
+.znak-ok { background: var(--tint-1); color: var(--grafit); }
+.znacznik-sprawdzenia { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 14px; }
+.znacznik-sprawdzenia a { color: var(--czerwien-wcisnieta); }

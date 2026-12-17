@@ -4,12 +4,12 @@ import { scena } from './scena.js';
 const TRESC = {
   gadzety: {
     dane: 'lista-gadzety', bloki: 'bloki-gadzety', karta: 'karta.html?p=parasol', wzor: '', tytul: 'Wszystkie gadżety',
-    filtry: ['dzial', 'grupy', 'techniki', 'cena', 'stan', 'miejsc'], nazwaDzialu: 'Kategoria',
+    filtry: ['dzial', 'kolekcje', 'grupy', 'techniki', 'cena', 'stan', 'miejsc'], nazwaDzialu: 'Kategoria', drzewo: true,
     promocje: 'Ceny obniżone do odwołania albo do wyczerpania zapasu. Stara i nowa cena zawierają ten sam nadruk.',
     most: ['Koszulki i czapki do tego samego koszyka', 'Odzież reklamową liczymy razem z gadżetami: rabat za wartość koszyka obejmuje całe zamówienie.', 'odziez.html', 'Przejdź do odzieży'],
   },
   odziez: {
-    dane: 'lista-odziez', bloki: 'bloki-odziez', karta: 'karta-odziez.html', wzor: 'PDPN2EZC', tytul: 'Cała odzież',
+    dane: 'lista-odziez', bloki: 'bloki-odziez', karta: 'karta-odziez.html', wzor: 'PDJPJ2VU', tytul: 'Cała odzież',
     filtry: ['dzial', 'grupy', 'rozmiary', 'techniki', 'cena', 'stan'], nazwaDzialu: 'Rodzaj',
     promocje: 'Końcówki kolekcji, dostępne do wyczerpania zapasu.',
     most: ['Do koszulek – gadżety na to samo wydarzenie', 'Kubki, smycze i torby trafiają do tego samego koszyka ofertowego. Jedna oferta, jedna faktura.', 'index.html', 'Przejdź do gadżetów'],
@@ -84,7 +84,9 @@ document.getElementById('tresc').addEventListener('click', (e) => {
 const ROZMIARY = ['XXS', 'XS', 'S', 'M', 'L', 'XL', 'XXL', '3XL', '4XL', '5XL'];
 const BARWY_GRUP = { czarny: '#1F1F21', 'biały i naturalny': '#F7F7F5', granatowy: '#1E2A4A', niebieski: '#2F6FB5', czerwony: '#C8262C', zielony: '#3E8A4A', 'żółty i złoty': '#E8C21E', pomarańczowy: '#E56A1C', różowy: '#D9478B', 'fioletowy i bordowy': '#6B2E6E', szary: '#7A7A7E', srebrny: '#B9BBBE', 'brązowy i drewno': '#9A6B43', przezroczysty: '#D8DEE2' };
 const FILTRY = {
-  dzial: { nazwa: t.nazwaDzialu, lista: (p) => [p.dzial] },
+  // gadżety: drzewo – dział (nagłówek, zaznacza cały dział) → kategorie; odzież: jedna lista rodzajów
+  dzial: t.drzewo ? { nazwa: t.nazwaDzialu, lista: (p) => [p.kategoria], grupa: (p) => p.dzial } : { nazwa: t.nazwaDzialu, lista: (p) => [p.dzial] },
+  kolekcje: { nazwa: 'Kolekcje', lista: (p) => p.kolekcje ?? [], wstep: 'Kolekcje katalogów oraz zestawienia tematyczne, np. ceramika z nadrukiem wypalanym, którą można myć w zmywarce.' },
   grupy: { nazwa: 'Kolor', lista: (p) => p.grupy, probki: true },
   techniki: { nazwa: 'Znakowanie', lista: (p) => p.techniki },
   rozmiary: { nazwa: 'Rozmiar', lista: (p) => p.rozmiary ?? [], kolejnosc: ROZMIARY },
@@ -125,7 +127,18 @@ function rysujPanel() {
     // przy każdej opcji: ile produktów zostanie przy pozostałych filtrach
     const ile = new Map(); for (const p of produkty) for (const x of d.lista(p)) if (x) ile.set(x, (ile.get(x) ?? 0) + (pasuje(p, otwarty) ? 1 : 0));
     const opcje = [...ile].sort((a, b) => (d.kolejnosc ? d.kolejnosc.indexOf(a[0]) - d.kolejnosc.indexOf(b[0]) : b[1] - a[1] || a[0].localeCompare(b[0], 'pl')));
-    el.innerHTML = `<div class="filtr-opcje">${opcje.map(([x, n]) => `<label class="filtr-opcja${n ? '' : ' pusta'}"><input type="checkbox" value="${esc(x)}"${w.has(x) ? ' checked' : ''}>${d.probki ? `<span class="barwa" style="background:${BARWY_GRUP[x] ?? '#D4D4D6'}"></span>` : ''}<span>${esc(x)}</span><span class="meta liczba">${n}</span></label>`).join('')}</div>`;
+    const opcja = ([x, n]) => `<label class="filtr-opcja${n ? '' : ' pusta'}"><input type="checkbox" value="${esc(x)}"${w.has(x) ? ' checked' : ''}>${d.probki ? `<span class="barwa" style="background:${BARWY_GRUP[x] ?? '#D4D4D6'}"></span>` : ''}<span>${esc(x)}</span><span class="meta liczba">${n}</span></label>`;
+    if (d.grupa) {
+      // drzewo: działy w kolejności liczby produktów, w każdym jego kategorie; nagłówek zaznacza cały dział
+      const dzialy = new Map();
+      for (const p of produkty) { const g = d.grupa(p), x = d.lista(p)[0]; if (!dzialy.has(g)) dzialy.set(g, new Set()); dzialy.get(g).add(x); }
+      const grupy = [...dzialy].map(([g, kat]) => [g, opcje.filter(([x]) => kat.has(x))]).sort((a, b) => b[1].reduce((s, o) => s + o[1], 0) - a[1].reduce((s, o) => s + o[1], 0) || a[0].localeCompare(b[0], 'pl'));
+      el.innerHTML = `<div class="filtr-drzewo">${grupy.map(([g, ops]) => {
+        const wszystkie = ops.every(([x]) => w.has(x)), czesc = !wszystkie && ops.some(([x]) => w.has(x));
+        return `<fieldset class="filtr-dzial"><legend><label class="filtr-opcja filtr-dzial-glowa"><input type="checkbox" data-dzial="${esc(g)}"${wszystkie ? ' checked' : ''}${czesc ? ' data-czesc' : ''}><span>${esc(g)}</span><span class="meta liczba">${ops.reduce((s, o) => s + o[1], 0)}</span></label></legend>${ops.map(opcja).join('')}</fieldset>`;
+      }).join('')}</div>`;
+      el.querySelectorAll('[data-czesc]').forEach((x) => { x.indeterminate = true; });
+    } else el.innerHTML = `${d.wstep ? `<p class="meta">${d.wstep}</p>` : ''}<div class="filtr-opcje">${opcje.map(opcja).join('')}</div>`;
   } else if (d.zakres) {
     el.innerHTML = `<p class="meta">${swiat === 'odziez' ? 'Cena netto bez znakowania' : 'Cena netto z nadrukiem 1 kolor'}, przy 250 szt.</p><div class="zakres"><div class="pole"><label for="cena-od">Od (zł)</label><input id="cena-od" inputmode="decimal" value="${esc(w.od)}"></div><div class="pole"><label for="cena-do">Do (zł)</label><input id="cena-do" inputmode="decimal" value="${esc(w.do)}"></div></div>`;
   } else {
@@ -157,6 +170,12 @@ katalog.addEventListener('click', (e) => {
 });
 document.getElementById('filtr-panel').addEventListener('input', (e) => {
   const el = e.target;
+  if (el.type === 'checkbox' && el.dataset.dzial !== undefined) {
+    const d = FILTRY[otwarty];
+    const kat = new Set(produkty.filter((p) => esc(d.grupa(p)) === esc(el.dataset.dzial)).map((p) => d.lista(p)[0]));
+    for (const x of kat) wybrane[otwarty][el.checked ? 'add' : 'delete'](x);
+    odswiez(); rysujPanel(); document.querySelector(`[data-dzial="${CSS.escape(el.dataset.dzial)}"]`)?.focus(); return;
+  }
   if (el.type === 'checkbox') { const x = [...new Set(produkty.flatMap(FILTRY[otwarty].lista))].find((y) => esc(y) === esc(el.value)); wybrane[otwarty][el.checked ? 'add' : 'delete'](x); }
   else wybrane.cena[el.id === 'cena-od' ? 'od' : 'do'] = el.value.trim();
   odswiez();

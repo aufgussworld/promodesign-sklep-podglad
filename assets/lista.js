@@ -1,4 +1,5 @@
 import { osadz, dane, probka, odmiana } from './sklep.js';
+import { scena } from './scena.js';
 
 const TRESC = {
   gadzety: {
@@ -22,20 +23,17 @@ const t = TRESC[swiat];
 osadz(swiat);
 const produkty = await dane(t.dane);
 document.getElementById('tresc').innerHTML = `
-<section class="kontener wejscie">
-  <div><h1 class="h1">${t.h1}</h1><p>${t.lead}</p></div>
-  <form class="asystent" onsubmit="return false">
-    <div class="asystent-glowa"><span class="awatar" aria-hidden="true"></span><div><strong>Nie wiesz, od czego zacząć?</strong><span class="meta">Opisz okazję, a asystent ułoży koszyk i przygotuje ofertę.</span></div></div>
-    <div class="pola">
+<div id="scena"></div>
+<section class="kontener"><form class="pasek-asystenta" onsubmit="return false">
+  <div class="asystent-glowa" style="margin:0"><span class="awatar" aria-hidden="true"></span><div><strong>Nie wiesz, od czego zacząć?</strong><span class="meta">Opisz okazję, a asystent ułoży koszyk i przygotuje ofertę.</span></div></div>
+  <div class="pola">
       <div class="pole"><label for="okazja">Na jaką okazję</label><input id="okazja" placeholder="np. targi, jubileusz firmy"></div>
       <div class="pole"><label for="ile">Ile osób</label><input id="ile" inputmode="numeric" placeholder="np. 300"></div>
       <div class="pole"><label for="budzet">Budżet netto</label><input id="budzet" inputmode="numeric" placeholder="np. 5000 zł"></div>
       <div class="pole"><label for="kiedy">Na kiedy</label><input id="kiedy" placeholder="np. 15 marca"></div>
-    </div>
-    <button class="przycisk">Ułóż propozycję</button>
-  </form>
-</section>
-<section class="kontener">
+    <button class="przycisk">Ułóż propozycję</button></div>
+</form></section>
+<section class="kontener" id="katalog">
   <div class="pasek-listy"><h2 class="h2">${t.liczba} ${odmiana(t.liczba, 'produkt', 'produkty', 'produktów')}</h2>
     <div class="filtry">${t.filtry.map((f) => `<button class="filtr" type="button">${f}<svg class="ikona" style="width:16px;height:16px" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>`).join('')}</div></div>
   <div class="sciana">${produkty.map((p) => probka(p, t.karta)).join('')}</div>
@@ -44,3 +42,5 @@ document.getElementById('tresc').innerHTML = `
   <div class="most"><h2 class="h2">${t.most[0]}</h2><p>${t.most[1]}</p></div>
   <div><a class="przycisk drugi" href="${t.most[2]}">${t.most[3]}</a></div>
 </div></section>`;
+
+scena(document.getElementById('scena'), swiat);

@@ -1,4 +1,5 @@
 import { osadz, dane, zl, szt, esc, kolor } from './sklep.js';
+import { poleNadruku, farbaDla, odswiezNadruki } from './scena.js';
 
 osadz('odziez');
 const k = await dane('karta-odziez');
@@ -10,7 +11,7 @@ document.getElementById('tresc').innerHTML = `
 <div class="kontener"><nav class="okruchy" aria-label="Ścieżka"><a href="odziez.html">Odzież</a> / Koszulki / <span>${esc(k.nazwa)}</span></nav>
 <div class="karta">
   <div>
-    <div class="galeria-glowna"><img id="foto" alt="" width="700" height="700"></div>
+    <div class="galeria-glowna"><img id="foto" alt="" width="700" height="700"><div id="nadruki-odziez" class="nadruki-odziez" aria-hidden="true"></div></div>
     <div class="wybor"><span id="nazwa-koloru"></span>
       <div class="opcje" id="kolory" role="group" aria-label="Kolor" style="gap:6px"></div></div>
   </div>
@@ -51,7 +52,17 @@ function rysuj() {
   $('miejsca').innerHTML = k.miejsca.map((m, i) => `<button type="button" class="opcja" data-m="${i}" aria-pressed="${stan.miejsca.has(i)}">${esc(m.etykieta)}<small>${m.szerMm}×${m.wysMm} mm</small></button>`).join('');
   liczenie();
 }
+/* Miejsca nadruku na zdjęciu modela (procent zdjęcia); zdjęcie zajmuje 78% pola, wyśrodkowane. */
+const NA_ZDJECIU = { FRONT: { l: 41, t: 35, w: 18, h: 9 }, CHEST: { l: 54, t: 33.5, w: 7, h: 3.6 } };
+function nadrukiNaZdjeciu() {
+  const kol = k.kolory[stan.k];
+  const farba = farbaDla(kol.barwa, kol.kolor);
+  $('nadruki-odziez').innerHTML = [...stan.miejsca].map((i) => NA_ZDJECIU[k.miejsca[i].nazwa]).filter(Boolean)
+    .map((m) => poleNadruku(farba, `left:${11 + m.l * 0.78}%;top:${11 + m.t * 0.78}%;width:${m.w * 0.78}%;height:${m.h * 0.78}%`)).join('');
+  odswiezNadruki($('nadruki-odziez'));
+}
 function liczenie() {
+  nadrukiNaZdjeciu();
   const kol = k.kolory[stan.k];
   const n = Object.values(stan.ilosci).reduce((a, b) => a + (b || 0), 0);
   const c = n ? k.bezNadruku[Math.min(n, 300)] : null;

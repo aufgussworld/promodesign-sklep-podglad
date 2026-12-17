@@ -1,4 +1,5 @@
 import { osadz, dane, zl, szt, esc, kolor, ikona } from './sklep.js';
+import { poleNadruku, farbaDla, odswiezNadruki } from './scena.js';
 
 osadz('gadzety');
 const k = await dane('karta-gadzet');
@@ -20,7 +21,7 @@ document.getElementById('tresc').innerHTML = `
 <div class="kontener"><nav class="okruchy" aria-label="Ścieżka"><a href="index.html">Gadżety</a> / ${esc(k.kategoria)} / <span>${esc(k.nazwa)}</span></nav>
 <div class="karta">
   <div>
-    <div class="galeria-glowna"><img id="foto" alt="" width="700" height="700"><div class="pole-nadruku" id="pole" aria-hidden="true"><i></i><i></i><i></i><i></i><b id="wymiar"></b></div></div>
+    <div class="galeria-glowna"><img id="foto" alt="" width="700" height="700"><div class="pole-nadruku" id="pole" aria-hidden="true"><i></i><i></i><i></i><i></i><b id="wymiar"></b><span id="nadruk-karta" class="nadruk-karta"></span></div></div>
     <div class="wachlarz" role="group" aria-label="Kolor produktu">${k.warianty.map((w, i) => `
       <button type="button" data-w="${i}" aria-pressed="false"><div class="w-pole"><img src="${esc(w.zdjecia[0])}" alt="" loading="lazy" width="96" height="96"></div>
       <div class="w-etykieta"><span class="kod">${esc(w.kod.slice(-2))}</span> ${esc(kolor(w.kolor))}<br><span class="liczba">${w.stan == null ? 'stan do potwierdzenia' : szt(w.stan)}</span></div></button>`).join('')}
@@ -74,6 +75,8 @@ function rysuj() {
   $('wymiar').textContent = `${m.szerMm} × ${m.wysMm} mm`;
   const pole = $('pole'); const prop = m.wysMm / m.szerMm;
   pole.style.width = (prop > 0.75 ? 34 : 50) + '%'; pole.style.height = Math.max(10, Math.min(56, (prop > 0.75 ? 34 : 50) * prop)) + '%';
+  $('nadruk-karta').innerHTML = poleNadruku(farbaDla(w.barwa, w.kolor), 'inset:8%');
+  odswiezNadruki($('nadruk-karta'));
   $('cena').textContent = zl(r?.cenaSzt); $('cena-dol').textContent = zl(r?.cenaSzt);
   $('rozbicie').textContent = r ? `produkt ${zl(r.produktSzt)} + znakowanie ${zl(r.znakowanieSzt)}` : '';
   $('wartosc').innerHTML = r ? `${szt(stan.n)} × ${zl(r.cenaSzt)} = <strong>${zl(r.wartosc)}</strong> netto` : 'Tej kombinacji nie wyceniamy automatycznie – zapytaj asystenta.';

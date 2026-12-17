@@ -28,11 +28,11 @@ const IKONA = {
 };
 export const ikona = (n) => IKONA[n];
 
-const STRONY = [['index.html', 'Gadżety'], ['odziez.html', 'Odzież'], ['karta.html', 'Karta gadżetu'], ['karta-odziez.html', 'Karta odzieży'], ['koszyk.html', 'Koszyk ofertowy']];
+const STRONY = [['index.html', 'Gadżety'], ['odziez.html', 'Odzież'], ['karta.html?p=parasol', 'Karta: parasol'], ['karta.html?p=butelka', 'Karta: butelka'], ['karta.html?p=parasol-raczka', 'Karta: parasol z rączką'], ['karta-odziez.html', 'Karta odzieży'], ['koszyk.html', 'Koszyk ofertowy']];
 
 /** Nagłówek z przełącznikiem światów. swiat: 'gadzety' | 'odziez' | null */
 export function naglowek(swiat) {
-  const tu = location.pathname.split('/').pop() || 'index.html';
+  const tu = (location.pathname.split('/').pop() || 'index.html') + location.search;
   const pasek = `<div class="makieta"><div class="kontener"><span>Makieta sklepu, kierunek „Wzornik”. Ceny netto z silnika, dane z 17.12.2026.</span>
     <nav aria-label="Widoki makiety">${STRONY.map(([h, t]) => `<a href="${h}"${h === tu ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav></div></div>`;
   const s = (k, h, t) => `<a href="${h}"${swiat === k ? ' aria-current="page"' : ''}>${t}</a>`;
@@ -80,16 +80,17 @@ export function osadz(swiat) {
   });
 }
 
-/** Kafel ściany próbek. */
+/** Kafel ściany próbek. Przy promocji: cena sprzed obniżki (też z nadrukiem) i różnica. */
 export function probka(p, href, wzor = true) {
+  if (p.karta) { href = `karta.html?p=${p.karta}`; wzor = true; }
   const z = p.warianty[0]?.zdjecie;
   const pasek = p.warianty.map((w) => `<span style="background:${w.barwa}"></span>`).join('');
   const nadruk = p.cenaOd.technika ? 'z nadrukiem 1 kolor' : 'bez znakowania';
-  const atrapa = wzor ? '' : ` data-makieta="W makiecie jest jedna przykładowa karta produktu. W sklepie każdy produkt ma własną." data-link="${href}|Zobacz przykładową kartę"`;
+  const atrapa = wzor ? '' : ` data-makieta="W makiecie własną kartę mają tylko przykładowe produkty. W sklepie będzie ją miał każdy." data-link="${href}|Zobacz przykładową kartę"`;
   return `<a class="probka" href="${href}"${atrapa}>
     <div class="probka-pole">${z ? `<img src="${esc(z)}" alt="" loading="lazy" width="700" height="700">` : ''}<div class="warianty-pasek" aria-hidden="true">${pasek}</div></div>
     <div class="etykieta"><span class="kod">${esc(p.kod)}</span><span class="nazwa">${esc(p.nazwa)}</span>
-      <span class="cena liczba">od ${zl(p.cenaOd.cenaSzt)}</span>
+      <span class="cena liczba">od ${zl(p.cenaOd.cenaSzt)}</span>${p.cenaPrzed ? `<span class="obnizka"><span class="ukryte">Cena przed obniżką:</span><span class="stara">${zl(p.cenaPrzed)}</span><span class="roznica">−${zl((p.cenaPrzed - p.cenaOd.cenaSzt).toFixed(2))}</span></span>` : ''}
       <span class="warunek">za szt. ${nadruk}, przy ${p.cenaOd.naklad} szt.</span>
       <span class="stan">${p.warianty.length} ${odmiana(p.warianty.length, 'kolor', 'kolory', 'kolorów')}, ${szt(p.stan)} od ręki</span></div>
   </a>`;

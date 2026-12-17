@@ -20,7 +20,7 @@ document.getElementById('tresc').innerHTML = `
       const r = Number(p.cenaSama) - Number(p.cenaSzt);
       return `<article class="pozycja">
         <div class="mini"><img src="${esc(p.zdjecie)}" alt="" width="112" height="112"><span style="background:${p.barwa}"></span></div>
-        <div><span class="kod">${esc(p.kod)}</span><h2 style="font:600 16px/1.35 var(--open);margin:2px 0">${p.kod.startsWith(KARTA) ? `<a href="karta.html" style="color:inherit">${esc(p.nazwa)}</a>` : esc(p.nazwa)}</h2>
+        <div><span class="kod">${esc(p.kod)}</span><h2 style="font:600 16px/1.35 var(--open);margin:2px 0">${p.kod.startsWith(KARTA) ? `<a href="karta.html?p=kubek" style="color:inherit">${esc(p.nazwa)}</a>` : esc(p.nazwa)}</h2>
           <div class="meta">${esc(kolor(p.kolor))}, ${esc(p.znakowanie)}</div>
           <div class="meta liczba" style="margin-top:6px">${szt(p.naklad)}</div></div>
         <div class="ceny"><span class="stara">${zl(p.cenaSama)}</span><span class="cena liczba" style="margin:0">${zl(p.cenaSzt)}</span>

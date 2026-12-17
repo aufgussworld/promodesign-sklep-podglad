@@ -1,7 +1,7 @@
 /* Scena wejściowa sklepu: prawdziwe produkty z katalogu + podgląd nadruku nazwy firmy albo logo, na żywo.
    Gadżety: „chmura” produktów (nawiązanie do slidera z promodesign.pl). Odzież: zespół w koszulkach.
    Nazwa i logo zostają w przeglądarce (localStorage / sessionStorage) – nic nie jest wysyłane. */
-import { dane, zl, esc } from './sklep.js';
+import { dane, zl, esc, odmiana } from './sklep.js';
 
 const CDN = (f) => `https://cdn1.midocean.com/image/700X700/${f}.jpg`;
 const NAZWA = 'pd-nazwa-firmy';
@@ -126,12 +126,12 @@ function puls(el) {
 
 export async function scena(el, swiat) {
   const waska = matchMedia('(max-width: 1199px)').matches;
-  const lista = await dane(swiat === 'odziez' ? 'lista-odziez' : 'lista-gadzety');
+  const [lista, ogolem] = await Promise.all([dane('scena'), dane('ogolem')]);
   const info = (f) => {
     for (const p of lista) { const w = p.warianty.find((v) => v.zdjecie?.endsWith(`/${f}.jpg`)); if (p.warianty.some((v) => v.zdjecie?.includes(f.split('-')[0] + '-'))) return { p, w }; }
     return null;
   };
-  const href = swiat === 'odziez' ? 'karta-odziez.html' : 'karta.html';
+  const href = swiat === 'odziez' ? 'karta-odziez.html' : 'karta.html?p=parasol';
   const metka = (f) => { const i = info(f); return i ? `${esc(i.p.nazwa)}, od ${zl(i.p.cenaOd.cenaSzt)}` : ''; };
 
   let uklad;
@@ -144,8 +144,8 @@ export async function scena(el, swiat) {
   const warstwa = (w) => uklad.map(([f, x, y, s2, g, r], i) => przedmiot(f, x, y, s2, g, r, i, w, metka(f), href, klasa)).join('');
   const figury = `<div class="warstwa warstwa-zdjec">${warstwa('zdjecie')}</div><div class="warstwa warstwa-nadrukow">${warstwa('nadruk')}</div>`;
   const tytul = swiat === 'odziez'
-    ? ['Ubierz zespół w&nbsp;swoją nazwę.', '512 modeli koszulek, polo, bluz i czapek. Ilości rozpisujesz na rozmiary, stany widzisz od razu.']
-    : ['Wpisz nazwę firmy. Nadrukujemy ją na wszystkim.', '2254 gadżety z ceną z nadrukiem – od 2,72 zł za sztukę, stany odświeżane co godzinę.'];
+    ? ['Ubierz zespół w&nbsp;swoją nazwę.', `${ogolem.odziez.liczba} ${odmiana(ogolem.odziez.liczba, 'model', 'modele', 'modeli')} koszulek, polo, bluz i czapek. Ilości rozpisujesz na rozmiary, stany widzisz od razu.`]
+    : ['Wpisz nazwę firmy. Nadrukujemy ją na wszystkim.', `${ogolem.gadzety.liczba} ${odmiana(ogolem.gadzety.liczba, 'gadżet', 'gadżety', 'gadżetów')} z ceną z nadrukiem, od ${zl(ogolem.gadzety.najtaniej)} za sztukę. Stany odświeżane co godzinę.`];
 
   el.innerHTML = `<section class="scena scena-${swiat}" aria-labelledby="scena-h1">
     <div class="scena-figury" aria-hidden="true">${figury}</div>

@@ -9,7 +9,9 @@ export function odmiana(n, jeden, kilka, wiele) {
   const j = n % 10, d = n % 100;
   return j >= 2 && j <= 4 && (d < 12 || d > 14) ? kilka : wiele;
 }
-export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+/** Polska typografia: jednoliterowe spójniki i przyimki nie zostają na końcu wiersza, liczba trzyma się jednostki. */
+export const bezSierotek = (t) => t.replace(/(^|[\s(„])([aiouwzAIOUWZ]) /g, '$1$2\u00a0').replace(/(\d) (ml|l|cm|mm|m|g|kg|szt\.|zł|%)(?=[\s,.;:)]|$)/g, '$1\u00a0$2');
+export const esc = (s) => bezSierotek(String(s ?? '')).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 export const dane = (n) => fetch(`dane/${n}.json`).then((r) => r.json());
 
 const POLSKIE = { Bialy: 'biały', Zolty: 'żółty', Pomaranczowy: 'pomarańczowy', Rozowy: 'różowy', Brazowy: 'brązowy', Bezowy: 'beżowy', Zloty: 'złoty', Blekitny: 'błękitny', Fioletowy: 'fioletowy' };
@@ -44,7 +46,7 @@ export function naglowek(swiat) {
 
 export function stopka() {
   return `<footer class="stopka"><div class="kontener">
-    <div><strong>Agencja Reklamowa PromoDesign</strong><br>Słupsk · <a href="https://promodesign.pl">promodesign.pl</a></div>
+    <div><strong>Agencja Reklamowa PromoDesign</strong><br>Słupsk, <a href="https://promodesign.pl">promodesign.pl</a></div>
     <div>Sprzedaż wyłącznie dla firm. Ceny netto, faktura VAT.<br>Makieta – nie składa zamówień.</div>
   </div></footer>`;
 }
@@ -64,6 +66,6 @@ export function probka(p, href) {
     <div class="etykieta"><span class="kod">${esc(p.kod)}</span><span class="nazwa">${esc(p.nazwa)}</span>
       <span class="cena liczba">od ${zl(p.cenaOd.cenaSzt)}</span>
       <span class="warunek">za szt. ${nadruk}, przy ${p.cenaOd.naklad} szt.</span>
-      <span class="stan">${p.warianty.length} ${odmiana(p.warianty.length, 'kolor', 'kolory', 'kolorów')} · ${szt(p.stan)} od ręki</span></div>
+      <span class="stan">${p.warianty.length} ${odmiana(p.warianty.length, 'kolor', 'kolory', 'kolorów')}, ${szt(p.stan)} od ręki</span></div>
   </a>`;
 }

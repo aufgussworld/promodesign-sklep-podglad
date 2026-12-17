@@ -81,13 +81,15 @@ export function farbaDla(hex, nazwa = '') {
 /** Odświeża wszystkie nadruki na stronie (nazwa albo logo). */
 export function odswiezNadruki(korzen = document) {
   const nazwa = localStorage.getItem(NAZWA) || '';
-  const logo = sessionStorage.getItem(LOGO);
+  const wlasne = sessionStorage.getItem(LOGO);
+  // bez nazwy i logo klienta: prawdziwe logo agencji (gadżety PromoDesign), nie makieta „Twoje logo”
+  const logo = wlasne || (nazwa ? null : new URL('logo.svg', import.meta.url).href);
   korzen.querySelectorAll('.nadruk').forEach((p) => {
     const t = p.querySelector('.nadruk-tekst'), l = p.querySelector('.nadruk-logo');
     p.classList.toggle('z-logo', !!logo);
     if (logo) { if (l.getAttribute('src') !== logo) l.src = logo; }
-    t.textContent = nazwa || 'Twoja firma';
-    p.classList.toggle('przyklad', !nazwa && !logo);
+    t.textContent = nazwa;
+    p.classList.toggle('przyklad', !nazwa && !wlasne);
     // obrócone pola: treść ma szerokość dłuższego boku
     const tr = p.querySelector('.nadruk-tresc');
     if (p.style.getPropertyValue('--r')) { tr.style.width = p.clientHeight + 'px'; tr.style.height = p.clientWidth + 'px'; } else { tr.style.width = ''; tr.style.height = ''; }
@@ -122,14 +124,14 @@ function puls(el) {
 }
 
 export async function scena(el, swiat) {
-  const waska = matchMedia('(max-width: 767px)').matches;
+  const waska = matchMedia('(max-width: 1023px)').matches;
   const lista = await dane(swiat === 'odziez' ? 'lista-odziez' : 'lista-gadzety');
   const info = (f) => {
     for (const p of lista) { const w = p.warianty.find((v) => v.zdjecie?.endsWith(`/${f}.jpg`)); if (p.warianty.some((v) => v.zdjecie?.includes(f.split('-')[0] + '-'))) return { p, w }; }
     return null;
   };
   const href = swiat === 'odziez' ? 'karta-odziez.html' : 'karta.html';
-  const metka = (f) => { const i = info(f); return i ? `${esc(i.p.nazwa)} · od ${zl(i.p.cenaOd.cenaSzt)}` : ''; };
+  const metka = (f) => { const i = info(f); return i ? `${esc(i.p.nazwa)}, od ${zl(i.p.cenaOd.cenaSzt)}` : ''; };
 
   let uklad;
   if (swiat === 'odziez') {
@@ -141,7 +143,7 @@ export async function scena(el, swiat) {
   const warstwa = (w) => uklad.map(([f, x, y, s2, g, r], i) => przedmiot(f, x, y, s2, g, r, i, w, metka(f), href, klasa)).join('');
   const figury = `<div class="warstwa warstwa-zdjec">${warstwa('zdjecie')}</div><div class="warstwa warstwa-nadrukow">${warstwa('nadruk')}</div>`;
   const tytul = swiat === 'odziez'
-    ? ['Ubierz zespół w swoją nazwę.', '512 modeli koszulek, polo, bluz i czapek. Ilości rozpisujesz na rozmiary, stany widzisz od razu.']
+    ? ['Ubierz zespół w&nbsp;swoją nazwę.', '512 modeli koszulek, polo, bluz i czapek. Ilości rozpisujesz na rozmiary, stany widzisz od razu.']
     : ['Wpisz nazwę firmy. Nadrukujemy ją na wszystkim.', '2254 gadżety z ceną z nadrukiem – od 2,72 zł za sztukę, stany odświeżane co godzinę.'];
 
   el.innerHTML = `<section class="scena scena-${swiat}" aria-labelledby="scena-h1">

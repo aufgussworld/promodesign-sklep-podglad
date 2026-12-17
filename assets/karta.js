@@ -30,7 +30,7 @@ document.getElementById('tresc').innerHTML = `
   <div class="panel">
     <span class="kod" id="kod"></span>
     <h1>${esc(k.nazwa)}</h1>
-    <div class="meta">${esc(k.wymiary)} · ${esc(k.material)}</div>
+    <div class="meta">${esc(k.wymiary)}, ${esc(k.material)}</div>
     <div class="wybor"><span>Miejsce znakowania</span><div class="opcje" id="miejsca"></div></div>
     <div class="wybor"><span>Technika</span><div class="opcje" id="techniki"></div></div>
     <div class="wybor"><span>Liczba kolorów nadruku</span><div class="opcje" id="kolory"></div></div>
@@ -57,6 +57,12 @@ document.body.classList.add('z-paskiem');
 const opcja = (wart, akt, tekst, mala = '', wyl = false) => `<button type="button" class="opcja" data-v="${wart}" aria-pressed="${akt}"${wyl ? ' disabled' : ''}>${tekst}${mala ? `<small>${mala}</small>` : ''}</button>`;
 const $ = (id) => document.getElementById(id);
 
+/** „Ø8X14 CM” → najdłuższy wymiar i średnica w mm (null, gdy opisu nie da się odczytać). */
+function wymiaryMm(t = '') {
+  const mn = /CM/i.test(t) ? 10 : 1;
+  const liczby = (t.match(/\d+(?:[.,]\d+)?/g) || []).map((x) => Number(x.replace(',', '.')) * mn);
+  return { dl: liczby.length ? Math.max(...liczby) : null, srednica: /Ø/.test(t) && liczby.length ? liczby[0] : null };
+}
 function rysuj() {
   const w = k.warianty[stan.w];
   const foto = $('foto');
@@ -73,8 +79,16 @@ function rysuj() {
   $('naklady').innerHTML = k.naklady.map((n) => opcja(n, n === stan.n, SZT(n), '', !cena(n))).join('');
   const r = cena();
   $('wymiar').textContent = `${m.szerMm} × ${m.wysMm} mm`;
-  const pole = $('pole'); const prop = m.wysMm / m.szerMm;
-  pole.style.width = (prop > 0.75 ? 34 : 50) + '%'; pole.style.height = Math.max(10, Math.min(56, (prop > 0.75 ? 34 : 50) * prop)) + '%';
+  // Pole w skali produktu: najdłuższy wymiar produktu zajmuje ok. 78% zdjęcia (zdjęcia dostawcy są kadrowane podobnie).
+  const { dl, srednica } = wymiaryMm(k.wymiary);
+  const pole = $('pole');
+  const dookola = srednica && m.szerMm > srednica * 1.2; // nadruk dookoła: z przodu widać tylko część obwodu
+  const szer = dookola ? srednica * 0.85 : m.szerMm;
+  const skala = dl ? 78 / dl : null;
+  const proc = (mm, maks) => Math.max(6, Math.min(maks, mm * skala));
+  if (skala) { pole.style.width = proc(szer, 72) + '%'; pole.style.height = proc(m.wysMm, 72) + '%'; }
+  else { const prop = m.wysMm / m.szerMm; pole.style.width = (prop > 0.75 ? 34 : 50) + '%'; pole.style.height = Math.max(10, Math.min(56, (prop > 0.75 ? 34 : 50) * prop)) + '%'; }
+  if (dookola) $('wymiar').textContent += ' dookoła';
   $('nadruk-karta').innerHTML = poleNadruku(farbaDla(w.barwa, w.kolor), 'inset:8%');
   odswiezNadruki($('nadruk-karta'));
   $('cena').textContent = zl(r?.cenaSzt); $('cena-dol').textContent = zl(r?.cenaSzt);

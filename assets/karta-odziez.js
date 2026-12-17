@@ -13,13 +13,14 @@ document.getElementById('tresc').innerHTML = `
   <div>
     <div class="galeria-glowna"><img id="foto" alt="" width="700" height="700"><div id="nadruki-odziez" class="nadruki-odziez" aria-hidden="true"></div></div>
     <div class="wybor"><span id="nazwa-koloru"></span>
-      <div class="opcje" id="kolory" role="group" aria-label="Kolor" style="gap:6px"></div></div>
+      <div class="kolory-odziez" id="kolory" role="group" aria-label="Kolor"></div>
+      <button type="button" class="link-przycisk" id="kolory-wiecej" aria-expanded="false">Pokaż wszystkie kolory (${k.kolory.length})</button></div>
   </div>
   <div class="panel">
     <span class="kod" id="kod"></span>
     <h1>${esc(k.nazwa)}</h1>
     <div class="meta">${esc(k.material)}</div>
-    <div class="wybor"><span>Ilości w rozmiarach <small class="meta" style="font-weight:400">· pod polem: sztuki na stanie</small></span>
+    <div class="wybor"><span>Ilości w rozmiarach <small class="meta" style="font-weight:400">(pod polem: sztuki na stanie)</small></span>
       <div class="siatka-rozmiarow" id="rozm-pola"></div></div>
     <div class="wybor"><span>Miejsca znakowania</span><div class="opcje" id="miejsca"></div></div>
     <div class="kalkulacja" aria-live="polite">
@@ -32,11 +33,16 @@ document.getElementById('tresc').innerHTML = `
     </div>
   </div>
 </div>
-<section class="opis"><div><h2 class="h2">O produkcie</h2><p>${esc(k.opis)}</p></div>
+<section class="opis"><div><h2 class="h2">O produkcie</h2><p>${esc(k.opis.split(/(?<=\.)\s+/).filter((z) => !/tabel/i.test(z)).join(' '))}</p></div>
   <div><h2 class="h2">Jak liczymy odzież</h2><p>Cena koszulki zależy od łącznej liczby sztuk we wszystkich rozmiarach i kolorach. Nadruk albo haft wykonuje nasza drukarnia partnerska – jego koszt dopisujemy w ofercie, zanim cokolwiek zamówisz.</p></div></section>
 </div>
 <div class="dolny-pasek"><span class="cena liczba" id="cena-dol"></span><button class="przycisk" type="button">Do koszyka</button></div>`;
 document.body.classList.add('z-paskiem');
+document.getElementById('kolory-wiecej').addEventListener('click', (e) => {
+  const roz = document.getElementById('kolory').classList.toggle('rozwiniete');
+  e.currentTarget.setAttribute('aria-expanded', String(roz));
+  e.currentTarget.textContent = roz ? 'Zwiń kolory' : `Pokaż wszystkie kolory (${k.kolory.length})`;
+});
 
 function rysuj() {
   const kol = k.kolory[stan.k];
@@ -45,7 +51,8 @@ function rysuj() {
   $('kod').textContent = kol.kod;
   $('nazwa-koloru').textContent = `Kolor: ${kolor(kol.kolor)} (${k.kolory.length} do wyboru)`;
   $('kolory').innerHTML = k.kolory.map((x, i) => `<button type="button" data-k="${i}" aria-pressed="${i === stan.k}" title="${esc(kolor(x.kolor))}" aria-label="${esc(kolor(x.kolor))}"
-    style="width:32px;height:32px;border-radius:2px;cursor:pointer;background:${x.barwa};border:1px solid ${i === stan.k ? 'var(--grafit)' : 'var(--linia)'};outline:${i === stan.k ? '2px solid var(--grafit)' : '0'};outline-offset:2px"></button>`).join('');
+    class="probka-koloru" style="background-color:${x.barwa}${x.zdjecie ? `;background-image:url('${esc(x.zdjecie)}')` : ''}"></button>`).join('');
+  $('kolory-wiecej').hidden = k.kolory.length <= 14;
   const rozm = KOLEJNOSC.filter((r) => r in kol.rozmiary);
   $('rozm-pola').innerHTML = rozm.map((r) => `<label><b>${r}</b><input inputmode="numeric" data-r="${r}" value="${stan.ilosci[r] ?? ''}" placeholder="0"${!kol.rozmiary[r] ? ' disabled' : ''}>
     <span class="st liczba">${kol.rozmiary[r] ? new Intl.NumberFormat('pl-PL').format(kol.rozmiary[r]) : 'brak'}</span></label>`).join('');

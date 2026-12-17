@@ -114,14 +114,14 @@ h1, h2, h3 { margin: 0; }
 .pole-nadruku i:nth-child(2) { right: 0; top: 0; border-right-width: 2px; border-top-width: 2px; }
 .pole-nadruku i:nth-child(3) { left: 0; bottom: 0; border-left-width: 2px; border-bottom-width: 2px; }
 .pole-nadruku i:nth-child(4) { right: 0; bottom: 0; border-right-width: 2px; border-bottom-width: 2px; }
-.pole-nadruku b { position: absolute; left: 50%; top: -30px; transform: translateX(-50%); font: 700 13px/1 var(--archivo); background: var(--grafit); color: var(--biel); padding: 5px 8px; border-radius: 2px; white-space: nowrap; font-variant-numeric: tabular-nums; }
-.wachlarz { display: flex; gap: 8px; overflow-x: auto; padding: 16px 0 8px; scrollbar-width: thin; }
-.wachlarz button { flex: none; width: 96px; border: 0; padding: 0; background: none; cursor: pointer; text-align: left; border-radius: 2px; outline-offset: 2px; display: flex; flex-direction: column; justify-content: flex-start; }
+.pole-nadruku b { position: absolute; left: 50%; top: -30px; transform: translateX(-50%); font: 700 14px/1 var(--archivo); background: var(--grafit); color: var(--biel); padding: 5px 8px; border-radius: 2px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.wachlarz { display: grid; grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); gap: 8px; padding: 16px 0 8px; }
+.wachlarz button { min-width: 0; border: 0; padding: 0; background: none; cursor: pointer; text-align: left; border-radius: 2px; outline-offset: 2px; display: flex; flex-direction: column; justify-content: flex-start; }
 .wachlarz .w-etykieta { flex: 1; }
-.wachlarz .w-pole { height: 96px; background: var(--pole); display: grid; place-items: center; }
+.wachlarz .w-pole { aspect-ratio: 1; background: var(--pole); display: grid; place-items: center; }
 .wachlarz img { width: 82%; height: 82%; object-fit: contain; mix-blend-mode: multiply; }
-.wachlarz .w-etykieta { padding: 6px 6px 8px; border: 1px solid var(--linia); border-top: 0; font-size: 13px; line-height: 1.3; transition: background 120ms, color 120ms; }
-.wachlarz .w-etykieta .kod { font-size: 13px; }
+.wachlarz .w-etykieta { padding: 6px 6px 8px; border: 1px solid var(--linia); border-top: 0; font-size: 14px; line-height: 1.3; transition: background 120ms, color 120ms; }
+.wachlarz .w-etykieta .kod { font-size: 14px; }
 .wachlarz button[aria-pressed="true"] { outline: 2px solid var(--grafit); }
 .wachlarz button[aria-pressed="true"] .w-etykieta { background: var(--grafit); color: var(--biel); border-color: var(--grafit); }
 .panel h1 { font: 700 28px/1.15 var(--archivo); font-stretch: 112%; margin: 6px 0 4px; }
@@ -129,7 +129,7 @@ h1, h2, h3 { margin: 0; }
 .wybor > span { display: block; font: 600 14px/1.4 var(--open); margin-bottom: 8px; }
 .opcje { display: flex; flex-wrap: wrap; gap: 8px; }
 .opcja { border: 1px solid var(--obrys); background: var(--biel); border-radius: 4px; min-height: 44px; padding: 6px 14px; font: 600 14px/1.25 var(--open); cursor: pointer; text-align: left; }
-.opcja small { display: block; font-weight: 400; color: var(--olowek); font-size: 13px; }
+.opcja small { display: block; font-weight: 400; color: var(--olowek); font-size: 14px; }
 .opcja[aria-pressed="true"] { background: var(--grafit); color: var(--biel); border-color: var(--grafit); }
 .opcja[aria-pressed="true"] small { color: #D4D4D6; }
 .opcja:disabled { opacity: .45; cursor: not-allowed; }
@@ -156,7 +156,7 @@ h1, h2, h3 { margin: 0; }
 .siatka-rozmiarow input { width: 100%; height: 44px; border: 1px solid var(--obrys); border-radius: 4px; text-align: center; font: 700 16px/1 var(--archivo); font-variant-numeric: tabular-nums; }
 .siatka-rozmiarow input:disabled { background: var(--pole); border-color: var(--linia); }
 .siatka-rozmiarow input::placeholder { color: var(--tint-3); }
-.siatka-rozmiarow .st { font-size: 12.5px; color: var(--olowek); line-height: 1.25; }
+.siatka-rozmiarow .st { font-size: 14px; color: var(--olowek); line-height: 1.25; }
 .rozmiary { width: 100%; border-collapse: collapse; font-size: 14px; }
 .rozmiary th { font: 700 14px/1 var(--archivo); padding: 8px 4px; }
 .rozmiary td { padding: 6px 4px; }
@@ -169,7 +169,7 @@ h1, h2, h3 { margin: 0; }
 .pozycja .mini span { position: absolute; left: 0; right: 0; bottom: 0; height: 6px; }
 .pozycja .ceny { text-align: right; display: grid; gap: 4px; justify-items: end; align-content: start; }
 .stara { font-size: 14px; color: var(--olowek); text-decoration: line-through; text-decoration-color: var(--olowek); font-variant-numeric: tabular-nums; }
-.roznica { font: 700 13px/1 var(--archivo); background: var(--grafit); color: var(--biel); padding: 5px 8px; border-radius: 2px; font-variant-numeric: tabular-nums; }
+.roznica { font: 700 14px/1 var(--archivo); background: var(--grafit); color: var(--biel); padding: 5px 8px; border-radius: 2px; font-variant-numeric: tabular-nums; }
 .podsumowanie { border: 1px solid var(--linia); border-radius: 4px; padding: 24px; position: sticky; top: 96px; }
 .suma { font: 800 40px/1 var(--archivo); font-variant-numeric: tabular-nums; margin: 4px 0; }
 .skala { margin: 28px 0 8px; }
@@ -177,15 +177,16 @@ h1, h2, h3 { margin: 0; }
 .skala-pola span { height: 28px; border: 1px solid var(--tint-3); }
 .skala-pola span.pelne { border-color: transparent; }
 .skala-pola .kropla { position: absolute; top: 0; width: 16px; height: 16px; background: var(--czerwien); border-radius: 50% 50% 0 50%; transform: rotate(45deg); transition: left 240ms 80ms; }
-.skala-podpisy { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; font-size: 12.5px; color: var(--olowek); margin-top: 6px; font-variant-numeric: tabular-nums; }
+.skala-podpisy { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; font-size: 14px; color: var(--olowek); margin-top: 6px; font-variant-numeric: tabular-nums; }
 .opiekun { display: flex; gap: 12px; align-items: center; margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--linia); font-size: 14px; line-height: 1.45; }
 .opiekun img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; }
 
 /* ── Telefon ─────────────────────────────────────────────── */
 @media (max-width: 1023px) {
-  .naglowek .kontener { grid-template-columns: auto 1fr auto; }
-  .szukaj { grid-column: 1 / -1; grid-row: 3; max-width: none; margin-bottom: 12px; }
-  .swiaty { grid-column: 1 / -1; grid-row: 2; justify-self: start; }
+  .naglowek .kontener { grid-template-columns: auto 1fr auto; row-gap: 12px; padding-bottom: 12px; }
+  .do-koszyka { grid-column: 3; grid-row: 1; justify-self: end; }
+  .swiaty { grid-column: 1; grid-row: 2; justify-self: start; }
+  .szukaj { grid-column: 2 / -1; grid-row: 2; max-width: none; margin: 0; }
   .wejscie, .cisza-uklad, .karta, .opis, .koszyk { grid-template-columns: minmax(0, 1fr); }
   .h1 { font-size: 34px; }
   .duza-cena { font-size: 40px; }
@@ -193,6 +194,8 @@ h1, h2, h3 { margin: 0; }
 }
 @media (max-width: 767px) {
   .naglowek .kontener { min-height: 56px; gap: 12px; }
+  .szukaj { grid-column: 1 / -1; grid-row: 3; }
+  .swiaty { grid-column: 1 / -1; }
   .logo img { height: 24px; }
   .pola { grid-template-columns: 1fr; }
   .cena { font-size: 20px; }
@@ -208,7 +211,7 @@ h1, h2, h3 { margin: 0; }
 @media (min-width: 768px) { .dolny-pasek { display: none; } }
 
 /* ── Scena wejściowa (efekt „wow”) ───────────────────────── */
-.scena { position: relative; height: clamp(560px, 46vw, 680px); overflow: hidden; background: radial-gradient(120% 90% at 50% 38%, #F7F7F7 0%, #ECECEE 62%, #E2E2E4 100%); border-bottom: 1px solid var(--linia); display: grid; place-items: center; }
+.scena { position: relative; height: clamp(560px, 46vw, 680px); overflow: hidden; background: var(--pole); border-bottom: 1px solid var(--linia); display: grid; place-items: center; }
 .scena-figury { position: absolute; top: 0; bottom: 0; left: 0; right: 0; margin: 0 auto; max-width: 1520px; }
 .warstwa { position: absolute; inset: 0; }
 .warstwa-nadrukow { pointer-events: none; }
@@ -233,13 +236,13 @@ h1, h2, h3 { margin: 0; }
 .nadruk-tekst { font: 800 10px/1 var(--archivo); font-stretch: 100%; white-space: nowrap; letter-spacing: -0.01em; }
 .nadruk-jasna .nadruk-tekst { color: #FFFFFF; opacity: .94; }
 .nadruk-ciemna .nadruk-tekst { color: #2A2A2C; opacity: .9; }
-.nadruk.przyklad .nadruk-tekst { opacity: .55; }
+.nadruk.przyklad .nadruk-logo { opacity: .8; }
 .nadruk-logo { display: none; max-width: 100%; max-height: 100%; object-fit: contain; }
 .nadruk.z-logo .nadruk-tekst { display: none; }
 .nadruk.z-logo .nadruk-logo { display: block; }
 .nadruk-jasna .nadruk-logo { filter: brightness(0) invert(1); opacity: .94; }
 .nadruk-ciemna .nadruk-logo { filter: brightness(0); opacity: .85; }
-.metka { position: absolute; left: 50%; bottom: 2%; transform: translate(-50%, 6px) rotate(calc(var(--obrot) * -1)); background: var(--grafit); color: var(--biel); font: 600 13px/1.2 var(--open); padding: 6px 10px; border-radius: 2px; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity 160ms, transform 160ms; font-variant-numeric: tabular-nums; }
+.metka { position: absolute; left: 50%; bottom: 2%; transform: translate(-50%, 6px) rotate(calc(var(--obrot) * -1)); background: var(--grafit); color: var(--biel); font: 600 14px/1.2 var(--open); padding: 6px 10px; border-radius: 2px; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity 160ms, transform 160ms; font-variant-numeric: tabular-nums; }
 .przedmiot.uniesiony .metka { opacity: 1; transform: translate(-50%, 0) rotate(calc(var(--obrot) * -1)); }
 /* tekst sceny */
 .scena-tekst { position: relative; z-index: 5; text-align: center; max-width: 780px; padding: 0 var(--margines); }
@@ -274,8 +277,16 @@ h1, h2, h3 { margin: 0; }
   .pasek-asystenta { grid-template-columns: 1fr; }
   .pasek-asystenta .pola { grid-template-columns: 1fr 1fr; }
 }
-@media (max-width: 767px) {
+@media (max-width: 1023px) {
   .scena { height: auto; display: block; padding-bottom: 32px; }
+  .scena-figury { position: relative; width: 100%; max-width: 640px; height: 440px; }
+  .scena-tekst { max-width: 640px; margin: 0 auto; }
+  .scena-odziez .scena-figury { height: 420px; }
+  .scena-odziez { display: flex; flex-direction: column-reverse; padding: 32px 0 0; }
+  .scena.scena-odziez { padding-bottom: 0; }
+  .scena-odziez .scena-tekst { padding: 0 16px 8px; }
+}
+@media (max-width: 767px) {
   .scena-figury { position: relative; width: 100%; height: 320px; }
   .scena-tekst { text-align: left; padding: 0 16px; }
   .scena .h1 { font-size: 34px; }
@@ -297,3 +308,13 @@ h1, h2, h3 { margin: 0; }
 .nadruk-karta { position: absolute; inset: 0; }
 .nadruki-odziez { position: absolute; inset: 0; pointer-events: none; }
 .nadruk.mnoz { mix-blend-mode: multiply; }
+/* Kolory odzieży: wycinek prawdziwego zdjęcia (pierś koszulki), nie przybliżona barwa; dwa rzędy + „pokaż wszystkie” */
+.kolory-odziez { display: flex; flex-wrap: wrap; gap: 6px; max-height: 94px; overflow: hidden; padding: 3px; margin: -3px; }
+.kolory-odziez.rozwiniete { max-height: none; }
+.probka-koloru { width: 44px; height: 44px; border: 1px solid var(--linia); border-radius: 2px; cursor: pointer; padding: 0; background-repeat: no-repeat; background-size: 520%; background-position: 50% 44%; }
+.probka-koloru[aria-pressed="true"] { border-color: var(--grafit); outline: 2px solid var(--grafit); outline-offset: 2px; }
+.link-przycisk { background: none; border: 0; padding: 10px 0; min-height: 44px; font: 600 14px/1.2 var(--open); color: var(--grafit); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+
+/* Odpowiedź makiety na przyciski, które w sklepie obsłuży silnik */
+.notka-makiety { grid-column: 1 / -1; margin: 4px 0 0; font-size: 14px; color: var(--olowek); }
+.stronicowanie { display: flex; align-items: center; justify-content: center; gap: 16px; flex-wrap: wrap; margin-top: 32px; }

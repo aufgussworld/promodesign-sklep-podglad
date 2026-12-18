@@ -5,122 +5,172 @@
 /** Kolejność = kolejność w przewodniku i w tabeli porównania. */
 export const TECHNIKI = [
   {
-    id: 'tampodruk', nazwa: 'Tampodruk',
-    krotko: 'Silikonowy tampon przenosi farbę z matrycy na przedmiot, więc dobrze radzi sobie z wypukłymi i nierównymi powierzchniami. Najczęstsza technika na długopisach i drobnych gadżetach.',
-    naCzym: 'Małe przedmioty z tworzyw, metalu, szkła, gumy', kolory: 'Zwykle 1–4 kolory Pantone', przygotowanie: 'Matryca na każdy kolor', trwalosc: 'Dobra odporność na ścieranie',
+    id: "tampodruk",
+    nazwa: "Tampodruk",
+    krotko: "Długopisy, breloki i pendrive’y znakuje się zwykle tampodrukiem. Silikonowy tampon zbiera farbę z metalowej płytki z logo i odbija ją na przedmiocie, układając się na jego krzywiźnie.",
+    naCzym: "Drobne gadżety z tworzyw, metalu, szkła, gumy",
+    kolory: "Zwykle 1–4 kolory Pantone",
+    przygotowanie: "Płytka na każdy kolor",
+    trwalosc: "Dobra odporność na ścieranie",
     tresc: [
-      'Wzór jest wytrawiony w metalowej płytce – matrycy. Miękki tampon zbiera z niej farbę i odbija ją na przedmiocie, dopasowując się do jego kształtu. Dzięki temu można znakować trzon długopisu, brelok czy piłkę.',
-      'Każdy kolor logo to osobna matryca i osobne przejście maszyny, dlatego koszt przygotowania rośnie z liczbą kolorów. Kolory miesza się według wzornika Pantone, więc łatwo trafić w kolor firmowy.',
+      "Tampodruk to pieczątka, tylko z miękkiego silikonu. Dlatego trafia w okrągły trzon długopisu i w piłeczkę antystresową, na których sito by się nie ułożyło.",
+      "Farbę miesza się według numeru Pantone. Każdy kolor logo ma własną płytkę i osobne przejście maszyny, więc logo czterokolorowe kosztuje wyraźnie więcej niż jednokolorowe."
     ],
-    uwaga: 'Pole nadruku jest małe i zależy od produktu. Zdjęć i przejść tonalnych tampodruk nie odda – do nich wybierz druk cyfrowy.',
+    uwaga: "Pole nadruku na długopisie jest wąskie. Logo i adres strony się zmieszczą, hasło w trzech linijkach już nie."
   },
   {
-    id: 'sitodruk', nazwa: 'Sitodruk',
-    krotko: 'Farba przechodzi przez sito z szablonem logo – jedno sito na każdy kolor. Daje mocny, kryjący kolor i opłaca się przy większych nakładach.',
-    naCzym: 'Płaskie i walcowe: torby, parasole, kubki, butelki, długopisy', kolory: 'Kolory Pantone, jedno sito na kolor', przygotowanie: 'Sito na każdy kolor', trwalosc: 'Odporny na ścieranie, wilgoć i słońce',
+    id: "sitodruk",
+    nazwa: "Sitodruk",
+    krotko: "Sito to drobna siatka z szablonem logo. Farba przechodzi tylko przez otwarte oczka, więc kolor wychodzi gruby, równy i mocno kryjący. Tak znakuje się torby, parasole, butelki i koszulki.",
+    naCzym: "Torby, parasole, kubki, butelki, długopisy, koszulki",
+    kolory: "Kolory Pantone, jedno sito na kolor",
+    przygotowanie: "Sito na każdy kolor",
+    trwalosc: "Odporny na ścieranie, wilgoć i słońce",
     tresc: [
-      'Na drobnej siatce rozpiętej na ramie powstaje szablon wzoru. Farba przechodzi przez siatkę tylko tam, gdzie jest logo. Na walcach – kubkach, butelkach, długopisach – stosuje się sitodruk na okrągło: przedmiot obraca się pod sitem.',
-      'Sitodruk daje grubą, kryjącą warstwę jednolitego koloru i pozwala na efekty specjalne, np. farby fluorescencyjne lub złocenie. Przygotowanie sit kosztuje tyle samo przy 50 i przy 5000 sztuk, więc cena za sztukę wyraźnie spada z nakładem.',
-      'Na kubkach ceramicznych trwałość w zmywarce daje dopiero wypalenie nadruku w piecu – przy każdym kubku podajemy, czy nadruk jest wypalany.',
+      "Okrągłe przedmioty, czyli kubki, butelki i długopisy, obracają się pod sitem, więc nadruk może je objąć dookoła.",
+      "Przy 5000 torbach koszt sita prawie znika, a przy 50 każda torba płaci za nie solidny kawałek. W zamian sitodruk daje farby, których drukarka nie zrobi: fluo, złoto i srebro.",
+      "Na kubku ceramicznym zmywarkę przeżyje tylko nadruk wypalony w piecu. Przy każdym kubku w sklepie piszemy, czy jego nadruk jest wypalany."
     ],
-    uwaga: 'Każdy kolor logo to osobne sito, więc przy wielokolorowym logo i małym nakładzie tańszy bywa druk cyfrowy albo transfer.',
+    uwaga: "Logo w pięciu kolorach to pięć sit. Przy małej serii policz też wariant z drukiem cyfrowym albo transferem, bo często wychodzi taniej."
   },
   {
-    id: 'cyfrowy', nazwa: 'Druk cyfrowy UV',
-    krotko: 'Drukarka nanosi farbę w pełnym kolorze, którą od razu utwardza światło UV. Bez kosztów sit i matryc – zdjęcia i przejścia kolorów w cenie.',
-    naCzym: 'Tworzywa, metal lakierowany, drewno, szkło', kolory: 'Pełny kolor (CMYK), także zdjęcia', przygotowanie: 'Brak matryc i sit', trwalosc: 'Odporny na ścieranie i słońce',
+    id: "cyfrowy",
+    nazwa: "Druk cyfrowy UV",
+    krotko: "Druk UV nie używa sit ani płytek. Drukarka nanosi kolor kropla po kropli, a lampa UV od razu go utwardza, więc logo w siedmiu kolorach kosztuje tyle samo co w jednym.",
+    naCzym: "Tworzywa, metal lakierowany, drewno, szkło",
+    kolory: "Pełny kolor (CMYK), także zdjęcia",
+    przygotowanie: "Bez płytek i sit",
+    trwalosc: "Odporny na ścieranie i słońce",
     tresc: [
-      'Farbę natryskuje się w drobnych kroplach i natychmiast utwardza lampą UV. Kolory powstają z mieszania czterech farb (CMYK), więc liczba kolorów logo nie zmienia ceny. Na ciemnych i przezroczystych powierzchniach drukuje się najpierw biały podkład.',
-      'Nie ma kosztów sit i matryc, więc druk cyfrowy dobrze sprawdza się przy małych nakładach i kolorowych projektach.',
+      "W środku to zwykła drukarka atramentowa, tylko zamiast kartki ma pod głowicą długopis, brelok albo pendrive’a. Wszystkie kolory składa z czterech farb, więc gradient i zdjęcie drukuje tak samo jak napis.",
+      "Na ciemnych i przezroczystych przedmiotach najpierw kładzie biały podkład. Bez niego kolory zlałyby się z tłem."
     ],
-    uwaga: 'Kolory firmowe z wzornika Pantone odda w przybliżeniu – przy bardzo jaskrawych i metalicznych barwach lepszy jest tampodruk albo sitodruk.',
+    uwaga: "Cztery farby nie odtworzą każdego odcienia. Bardzo jaskrawe i metaliczne kolory wychodzą w przybliżeniu, więc gdy numer Pantone jest nienaruszalny, lepszy będzie tampodruk albo sitodruk."
   },
   {
-    id: 'dookola', nazwa: 'Nadruk cyfrowy dookoła',
-    krotko: 'Druk cyfrowy na obracanym przedmiocie – pełnokolorowy wzór bez łączenia na całym obwodzie butelki albo kubka.',
-    naCzym: 'Butelki, kubki termiczne, kubki', kolory: 'Pełny kolor z przejściami', przygotowanie: 'Brak matryc i sit', trwalosc: 'Odporność w zmywarce – sprawdzamy dla produktu',
+    id: "dookola",
+    nazwa: "Nadruk cyfrowy dookoła",
+    krotko: "Butelka albo kubek obraca się pod głowicą, a grafika obiega go w całości, w pełnym kolorze i bez szwu.",
+    naCzym: "Butelki, kubki termiczne, kubki",
+    kolory: "Pełny kolor z przejściami",
+    przygotowanie: "Bez płytek i sit",
+    trwalosc: "Zmywarka: sprawdzamy dla produktu",
     tresc: [
-      'Przedmiot obraca się pod głowicą drukującą, więc nadruk obiega cały obwód bez szwu. To technika do grafik pełnych koloru, wzorów i zdjęć, które w sitodruku byłyby drogie albo niemożliwe.',
+      "Mapa miasta na całym obwodzie albo zdjęcie całego zespołu w sitodruku kosztowałyby majątek, o ile w ogóle dałoby się je zrobić. Tą techniką drukuje się je tak samo jak zwykłe logo."
     ],
-    uwaga: 'Nie zakładaj, że nadruk dookoła przetrwa zmywarkę. Przy każdym produkcie podajemy, co deklaruje producent.',
+    uwaga: "Odporność na zmywarkę zależy od modelu butelki i farby. Przy każdym produkcie podajemy to, co deklaruje producent, i nic ponad to."
   },
   {
-    id: 'grawer', nazwa: 'Grawer laserowy',
-    krotko: 'Laser odsłania lub przekształca wierzchnią warstwę materiału – bez farby. Najtrwalsze znakowanie, ale w jednym odcieniu, który zależy od materiału.',
-    naCzym: 'Metal, stal, drewno, bambus, szkło, ceramika szkliwiona', kolory: 'Jeden odcień zależny od materiału', przygotowanie: 'Brak matryc', trwalosc: 'Najwyższa, także w zmywarce (ceramika, szkło)',
+    id: "grawer",
+    nazwa: "Grawer laserowy",
+    krotko: "Laser wypala albo zdejmuje wierzchnią warstwę materiału. Farby nie ma, więc nie ma czego zetrzeć, ale logo ma jeden odcień: ten, który da materiał.",
+    naCzym: "Stal, metal, drewno, bambus, szkło, szkliwiona ceramika",
+    kolory: "Jeden odcień, zależny od materiału",
+    przygotowanie: "Bez płytek",
+    trwalosc: "Najwyższa, także w zmywarce (ceramika, szkło)",
     tresc: [
-      'Laser nie nakłada farby, tylko zdejmuje albo przyciemnia wierzchnią warstwę. Na stali logo jest jasne i metaliczne, na szkle matowe jak szron, na kolorowym szkliwie kubka odsłania jasny spód. Na drewnie i bambusie efekt wygląda naturalnie, ale różni się między sztukami – każdy kawałek drewna przyjmuje laser trochę inaczej.',
-      'Grawer nie ma kosztu matryc, więc opłaca się już przy małych seriach. Ścieraniem i zmywarką się nie przejmuje.',
+      "Na stalowym termosie logo wychodzi jasne i metaliczne, na szkle matowe jak szron. Z kolorowego kubka laser zdejmuje szkliwo i odsłania biały spód. Ścieraniem i zmywarką taki znak się nie przejmuje.",
+      "Drewno i bambus to materiał naturalny, więc dwa długopisy z jednej partii mogą mieć logo w odrobinę innym odcieniu brązu.",
+      "Płytek ani sit tu nie ma, więc grawer nie ma kosztu startowego, który trzeba by rozłożyć na nakład."
     ],
-    uwaga: 'Logo nie zachowa kolorów firmowych. Odcień graweru może się lekko różnić między partiami produktu.',
+    uwaga: "Logo w kolorach firmowych zrobi tylko nadruk. Grawer zostawia logo w kolorze stali, szkła albo drewna."
   },
   {
-    id: 'kalka', nazwa: 'Kalka wypalana',
-    krotko: 'Wzór drukowany farbami ceramicznymi na kalce nakłada się na kubek i wypala w piecu – nadruk staje się częścią szkliwa i znosi zmywarkę.',
-    naCzym: 'Ceramika, porcelana, szkło', kolory: 'Pantone albo pełny kolor, imitacja złota i srebra', przygotowanie: 'Druk arkuszy kalek', trwalosc: 'Na ceramice odporna na zmywarkę',
+    id: "kalka",
+    nazwa: "Kalka wypalana",
+    krotko: "Logo drukuje się na kalce ceramicznej, nakłada na kubek i wypala w piecu. Farba stapia się ze szkliwem i zostaje na nim na stałe.",
+    naCzym: "Ceramika, porcelana, szkło",
+    kolory: "Pantone albo pełny kolor, imitacja złota i srebra",
+    przygotowanie: "Druk arkuszy kalek",
+    trwalosc: "Na ceramice zmywarka jej nie szkodzi",
     tresc: [
-      'Kalkę z nadrukiem zwilża się i ręcznie nakłada na przedmiot, a potem wypala w piecu. Farba łączy się z powierzchnią na stałe. Tak można zdobić także ucho, rant i wnętrze kubka.',
-      'Wypał wydłuża realizację w porównaniu z drukiem cyfrowym, ale na ceramice daje najtrwalszy kolorowy nadruk.',
+      "Kalkę nakłada się ręcznie, więc da się ozdobić także ucho, rant i wnętrze kubka. Do wyboru są kolory Pantone, pełny kolor i imitacja złota albo srebra.",
+      "Piec swoje trwa, więc to nie jest technika na „pilne, na wczoraj”. Za to na ceramice daje najtrwalszy kolorowy nadruk, jaki znamy."
     ],
-    uwaga: 'Odporność w zmywarce dotyczy ceramiki. Szkło z kalką sprawdzamy dla konkretnego produktu.',
+    uwaga: "Na ceramice zmywarka kalce nie szkodzi. Na szkle sprawdzamy deklarację producenta konkretnego modelu."
   },
   {
-    id: 'sublimacja', nazwa: 'Sublimacja',
-    krotko: 'Barwnik pod wpływem temperatury wnika w poliester albo w specjalną powłokę – nadruk jest niewyczuwalny i w pełnym kolorze.',
-    naCzym: 'Jasny poliester, kubki z powłoką', kolory: 'Pełny kolor, zdjęcia', przygotowanie: 'Brak matryc i sit', trwalosc: 'Bardzo wysoka',
+    id: "sublimacja",
+    nazwa: "Sublimacja",
+    krotko: "W gorącej prasie barwnik zamienia się w gaz i wnika w poliester albo w powłokę kubka. Nadruk jest w materiale, a nie na nim, więc nie czuć go pod palcami.",
+    naCzym: "Jasny poliester, kubki z powłoką",
+    kolory: "Pełny kolor, zdjęcia",
+    przygotowanie: "Bez płytek i sit",
+    trwalosc: "Bardzo wysoka",
     tresc: [
-      'Obraz drukuje się na papierze, a w prasie barwnik przechodzi w tkaninę albo w powłokę kubka i staje się ich częścią. Nie tworzy warstwy na wierzchu, dlatego odzież sportowa z sublimacją dalej oddycha.',
-      'Działa tylko na jasnym poliestrze (najlepiej 100%) i na kubkach z fabryczną powłoką do sublimacji. Na bawełnie i ciemnych tkaninach nie zadziała.',
+      "Sportowa koszulka z sublimacją dalej oddycha, bo na tkaninie nie ma dodatkowej warstwy. Zdjęcie wychodzi z wszystkimi przejściami tonów.",
+      "Działa tylko na jasnym poliestrze, najlepiej stuprocentowym, i na kubkach z fabryczną powłoką do sublimacji."
     ],
-    uwaga: 'Na czarną bawełnianą koszulkę wybierz sitodruk, transfer DTF albo haft.',
+    uwaga: "Bawełna i ciemne kolory odpadają. Na czarną bawełnianą koszulkę lepszy będzie sitodruk, transfer DTF albo haft."
   },
   {
-    id: 'tloczenie', nazwa: 'Tłoczenie',
-    krotko: 'Rozgrzana matryca wgniata logo w materiał – na ślepo albo z kolorową lub metaliczną folią. Elegancko wygląda na notesach i skórze.',
-    naCzym: 'Skóra, ekoskóra, okładki notesów, tektura', kolory: 'Bez koloru albo jeden kolor folii', przygotowanie: 'Matryca na logo', trwalosc: 'Wzór jest częścią materiału',
+    id: "tloczenie",
+    nazwa: "Tłoczenie",
+    krotko: "Rozgrzana płytka z logo wgniata wzór w okładkę notesu albo w skórę. Wzór staje się częścią materiału, więc nie ma czego zetrzeć.",
+    naCzym: "Skóra, ekoskóra, okładki notesów, tektura",
+    kolory: "Bez koloru albo jeden kolor folii",
+    przygotowanie: "Płytka z logo",
+    trwalosc: "Wzór jest częścią materiału",
     tresc: [
-      'Tłoczenie na ślepo zostawia bezbarwne wgłębienie. Tłoczenie z folią przenosi na materiał złotą, srebrną albo kolorową folię tylko tam, gdzie dociska matryca. Matrycę robi się raz dla logo.',
+      "Tłoczenie na ślepo zostawia samo wgłębienie, bez grama farby. Tłoczenie z folią przenosi złoto, srebro albo kolor tylko tam, gdzie docisnęła płytka. Płytkę robi się raz i wytrzymuje tysiące odbić."
     ],
-    uwaga: 'Drobne detale i cienkie linie wychodzą słabiej – proste logo daje ostrzejszy efekt. Przy nowym materiale zalecamy próbę.',
+    uwaga: "Włoskowate linie i drobne literki w tłoczeniu się zacierają. Przy nowym materiale zaczynamy od próby."
   },
   {
-    id: 'doming', nazwa: 'Naklejka wypukła (doming)',
-    krotko: 'Pełnokolorowa naklejka pokryta przezroczystą żywicą, która tworzy wypukłą soczewkę. Daje efekt 3D i chroni nadruk.',
-    naCzym: 'Breloki, parasole, gadżety z płaskim polem', kolory: 'Pełny kolor', przygotowanie: 'Wykrojnik naklejki', trwalosc: 'Odporna na wodę i zarysowania',
+    id: "doming",
+    nazwa: "Naklejka wypukła (doming)",
+    krotko: "Kolorowa naklejka zalana przezroczystą żywicą, która zastyga w wypukłą soczewkę. Żywica chroni nadruk przed wodą i zarysowaniami.",
+    naCzym: "Breloki, parasole, gadżety z płaskim polem",
+    kolory: "Pełny kolor",
+    przygotowanie: "Wykrojnik naklejki",
+    trwalosc: "Odporna na wodę i zarysowania",
     tresc: [
-      'Na wyciętą naklejkę wylewa się żywicę, która sama układa się w wypukłą kroplę. Naklejka może mieć dowolny kształt i pełny kolor.',
+      "Żywicę wylewa się na wyciętą naklejkę. Krawędź zatrzymuje kroplę, a ta zastyga gładko i równo. Naklejka może mieć dowolny kształt i wszystkie kolory projektu."
     ],
-    uwaga: 'Odporność na żółknięcie na słońcu zależy od rodzaju żywicy – przy produktach na zewnątrz pytaj o nią w ofercie.',
+    uwaga: "Niektóre żywice na słońcu z czasem żółkną. Jeśli brelok ma wisieć przy plecaku przez całe lato, zapytaj o to w ofercie."
   },
   {
-    id: 'transfer', nazwa: 'Transfer (DTF, sitotransfer, odblaskowy)',
-    krotko: 'Wzór drukuje się najpierw na folii, a prasa termiczna przenosi go na wyrób. Pozwala znakować miejsca, do których sito nie dojdzie.',
-    naCzym: 'Tkaniny, parasole, torby, czapki', kolory: 'DTF: pełny kolor; sitotransfer: Pantone', przygotowanie: 'DTF bez matryc; sitotransfer: sita', trwalosc: 'Dobra, przy praniu zgodnie z metką',
+    id: "transfer",
+    nazwa: "Transfer (DTF, sitotransfer, odblaskowy)",
+    krotko: "Wzór drukuje się najpierw na folii, a gorąca prasa przenosi go na materiał. Tak logo trafia na parasol, kaptur albo kieszeń, gdzie sito się nie ułoży.",
+    naCzym: "Tkaniny, parasole, torby, czapki",
+    kolory: "DTF: pełny kolor. Sitotransfer: Pantone",
+    przygotowanie: "DTF bez sit, sitotransfer z sitami",
+    trwalosc: "Dobra, przy praniu zgodnie z metką",
     tresc: [
-      'W transferze cyfrowym (DTF) pełnokolorowy wzór drukuje się na folii, pokrywa klejem i wprasowuje w materiał. Nie ma kosztów sit, więc to dobra droga do kolorowego logo w małej serii. Sitotransfer drukuje się sitodrukiem na nośniku – lepiej oddaje drobne detale niż sitodruk bezpośredni. Transfer odblaskowy odbija światło reflektorów.',
-      'Transfer leży na tkaninie jak cienka warstwa, więc pod dużym nadrukiem materiał słabiej oddycha.',
+      "DTF, czyli transfer cyfrowy, drukuje pełnokolorowy wzór na folii, pokrywa go klejem i wprasowuje w tkaninę. Kolorowe logo na 30 koszulek nie zrujnuje budżetu integracji.",
+      "Sitotransfer drukuje się sitodrukiem na nośniku i dopiero potem przenosi. Drobne detale trzyma lepiej niż sitodruk prosto na tkaninie. Transfer odblaskowy wieczorem świeci w światłach samochodu.",
+      "Mały nadruk transferowy jest niewyczuwalny. Duży na plecach tworzy cienką warstwę, pod którą materiał słabiej oddycha."
     ],
-    uwaga: 'Na ciemnym poliestrze barwnik tkaniny może przebarwić biały podkład – przy takiej odzieży zalecamy próbny nadruk.',
+    uwaga: "Na ciemnym poliestrze barwnik tkaniny potrafi przebić przez biały podkład i zabarwić go na różowo. Taką odzież najpierw sprawdzamy na jednej sztuce."
   },
   {
-    id: 'haft', nazwa: 'Haft',
-    krotko: 'Maszyna wyszywa logo nićmi według programu przygotowanego raz dla wzoru. Najtrwalsze i najbardziej prestiżowe znakowanie odzieży.',
-    naCzym: 'Polo, bluzy, polary, kurtki, czapki, torby', kolory: 'Kolory nici najbliższe Pantone', przygotowanie: 'Program haftu (raz dla wzoru)', trwalosc: 'Bardzo wysoka, znosi częste pranie',
+    id: "haft",
+    nazwa: "Haft",
+    krotko: "Maszyna wyszywa logo nićmi według programu. Haft wygląda porządnie po latach prania, dlatego trafia na polo, bluzy i czapki.",
+    naCzym: "Polo, bluzy, polary, kurtki, czapki, torby",
+    kolory: "Nici najbliższe kolorom Pantone",
+    przygotowanie: "Program haftu, robiony raz",
+    trwalosc: "Bardzo wysoka, znosi częste pranie",
     tresc: [
-      'Cena haftu zależy głównie od liczby ściegów, czyli od wielkości i gęstości logo, a mniej od liczby kolorów. Program haftu przygotowuje się raz i używa przy kolejnych zamówieniach.',
-      'Haft najlepiej wygląda na grubszych tkaninach. Na bardzo cienkiej dzianinie może ściągać materiał.',
+      "Program haftu przygotowuje się raz i trzyma na kolejne zamówienia. Cena zależy głównie od liczby ściegów, czyli od wielkości i gęstości logo, a mniej od liczby kolorów nici.",
+      "Haft potrzebuje grubej tkaniny. Na cienkiej koszulce potrafi ściągnąć materiał w harmonijkę."
     ],
-    uwaga: 'Haft nie odda zdjęć, przejść kolorów ani bardzo drobnych detali. Litery powinny mieć co najmniej ok. 6–7 mm wysokości.',
+    uwaga: "Litery niższe niż 6–7 mm zamieniają się w nieczytelne supełki."
   },
   {
-    id: 'flex', nazwa: 'Flex i flock',
-    krotko: 'Wzór wycięty z kolorowej folii i wprasowany w tkaninę – gładki (flex) albo aksamitny (flock). Do nazwisk, numerów i prostych napisów.',
-    naCzym: 'Koszulki, odzież sportowa i robocza', kolory: 'Zwykle do 3 kolorów folii', przygotowanie: 'Brak matryc, praca ręczna', trwalosc: 'Dobra, po wielu praniach krawędzie mogą odchodzić',
+    id: "flex",
+    nazwa: "Flex i flock",
+    krotko: "Ploter wycina wzór z kolorowej folii, a prasa wtapia go w tkaninę. Folia gładka to flex, aksamitna to flock.",
+    naCzym: "Koszulki, odzież sportowa i robocza",
+    kolory: "Zwykle do 3 kolorów folii",
+    przygotowanie: "Bez płytek, praca ręczna",
+    trwalosc: "Dobra, po wielu praniach krawędzie mogą odchodzić",
     tresc: [
-      'Ploter wycina wzór z jednobarwnej folii, nadmiar usuwa się ręcznie, a wzór wprasowuje w tkaninę. To prosty sposób na personalizację – każda koszulka może mieć inne nazwisko.',
+      "Każda koszulka może dostać inne nazwisko i numer, dlatego tak robi się stroje na firmowe turnieje. Nadmiar folii wybiera się ręcznie, litera po literze."
     ],
-    uwaga: 'Zdjęć i przejść kolorów nie da się wykonać. Przy wielu drobnych elementach koszt rośnie, bo każdy wymaga pracy ręcznej.',
-  },
+    uwaga: "Z folii wycina się tylko jednolite kolory. Dużo drobnych elementów to dużo ręcznej pracy i wyższa cena."
+  }
 ];
 
 /** Nazwa techniki z karty produktu → id w przewodniku (np. „Sitodruk na okrągło” → sitodruk). */
@@ -147,8 +197,8 @@ export function modulWiedzy(nazwyTechnik) {
   const t = TECHNIKI.filter((x) => ids.includes(x.id));
   if (!t.length) return '';
   return `<section class="zanim" aria-labelledby="zanim-tytul">
-  <h2 class="h2" id="zanim-tytul">Zanim zamówisz: znakowanie tego produktu</h2>
-  <div class="zanim-siatka">${t.map((x) => `<div class="zanim-technika"><h3 class="h3">${x.nazwa}</h3><p>${x.krotko}</p><p class="meta">${x.uwaga}</p><a href="wiedza-znakowanie.html#${x.id}">Więcej o tej technice</a></div>`).join('')}</div>
-  <p class="zanim-dalej"><a href="wiedza-znakowanie.html">Porównanie wszystkich technik</a><a href="wiedza-ceny.html">Ile kosztują gadżety z logo</a></p>
+  <h2 class="h2" id="zanim-tytul">Jak oznakujemy ten produkt</h2>
+  <div class="zanim-siatka">${t.map((x) => `<div class="zanim-technika"><h3 class="h3">${x.nazwa}</h3><p>${x.krotko}</p><p class="meta">${x.uwaga}</p><a href="wiedza-znakowanie.html#${x.id}">Więcej o technice: ${x.nazwa.split(' (')[0].toLowerCase()}</a></div>`).join('')}</div>
+  <p class="zanim-dalej"><a href="wiedza-znakowanie.html">Wszystkie techniki w jednym miejscu</a><a href="wiedza-ceny.html">Ile kosztują gadżety z logo</a></p>
 </section>`;
 }

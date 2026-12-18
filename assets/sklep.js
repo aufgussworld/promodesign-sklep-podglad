@@ -23,12 +23,13 @@ export function kolor(n) {
 }
 
 const IKONA = {
+  ksiazka: '<svg class="ikona" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H10a2 2 0 0 1 2 2v14a1.5 1.5 0 0 0-1.5-1.5h-5A1.5 1.5 0 0 1 4 17z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H14a2 2 0 0 0-2 2v14a1.5 1.5 0 0 1 1.5-1.5h5a1.5 1.5 0 0 0 1.5-1.5z"/></svg>',
   szukaj: '<svg class="ikona" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>',
   koszyk: '<svg class="ikona" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg>',
 };
 export const ikona = (n) => IKONA[n];
 
-const STRONY = [['index.html', 'Gadżety'], ['odziez.html', 'Odzież'], ['karta.html?p=parasol', 'Karta: parasol'], ['karta.html?p=butelka', 'Karta: butelka'], ['karta.html?p=parasol-raczka', 'Karta: parasol z rączką'], ['karta-odziez.html', 'Karta odzieży'], ['koszyk.html', 'Koszyk ofertowy']];
+const STRONY = [['index.html', 'Gadżety'], ['odziez.html', 'Odzież'], ['karta.html?p=parasol', 'Karta: parasol'], ['karta.html?p=butelka', 'Karta: butelka'], ['karta.html?p=parasol-raczka', 'Karta: parasol z rączką'], ['karta-odziez.html', 'Karta odzieży'], ['koszyk.html', 'Koszyk ofertowy'], ['wiedza.html', 'Wiedza']];
 
 /** Nagłówek z przełącznikiem światów. swiat: 'gadzety' | 'odziez' | null */
 export function naglowek(swiat) {
@@ -40,6 +41,7 @@ export function naglowek(swiat) {
     <a class="logo" href="index.html"><img src="assets/logo.svg" alt="PromoDesign – strona główna sklepu" width="120" height="30"></a>
     <nav class="swiaty" aria-label="Dział sklepu">${s('gadzety', 'index.html', 'Gadżety')}${s('odziez', 'odziez.html', 'Odzież')}</nav>
     <label class="szukaj">${ikona('szukaj')}<span class="ukryte">Szukaj produktu</span><input type="search" placeholder="Szukaj: kubek, długopis, kod PD…"></label>
+    <a class="link-wiedzy" href="wiedza.html"${tu.startsWith('wiedza') ? ' aria-current="page"' : ''}>${ikona('ksiazka')}<span>Wiedza</span></a>
     <a class="do-koszyka" href="koszyk.html">${ikona('koszyk')}<span>Koszyk ofertowy</span><span class="licznik liczba">3</span></a>
   </div></header>`;
 }

@@ -1,6 +1,7 @@
 import { osadz, dane, zl, szt, esc, kolor, odmiana } from './sklep.js';
 import { poleNadruku, farbaDla, odswiezNadruki } from './scena.js';
 import { konfiguracje, klucz } from './konfiguracje.js';
+import { modulWiedzy } from './wiedza-techniki.js';
 
 osadz('gadzety');
 const KARTY = ['parasol', 'butelka', 'parasol-raczka', 'kubek'];
@@ -98,7 +99,8 @@ document.getElementById('tresc').innerHTML = `
     <table class="rozmiary" style="text-align:left"><thead><tr><th style="text-align:left">Nakład</th><th style="text-align:right">Cena za szt.</th><th style="text-align:right">Razem netto</th></tr></thead><tbody id="progi"></tbody></table></div>
   <div><h2 class="h2">O produkcie</h2><p>${esc(k.opis)}</p>
     <dl><dt>Wymiary</dt><dd>${esc(wymiary)}</dd><dt>Materiał</dt><dd>${esc(k.material)}</dd><dt>Kolory</dt><dd>${k.warianty.length}</dd><dt>Kod</dt><dd class="kod">${esc(k.kod)}</dd></dl></div>
-</section></div>
+</section>
+${modulWiedzy(k.miejsca.flatMap((m) => m.techniki.map((t) => t.nazwa)))}</div>
 <div class="dolny-pasek"><span class="cena liczba" id="cena-dol"></span><button class="przycisk" type="button" ${atrapa}>Do koszyka</button></div>`;
 document.body.classList.add('z-paskiem');
 

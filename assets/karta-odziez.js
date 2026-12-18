@@ -1,5 +1,6 @@
 import { osadz, dane, zl, szt, esc, kolor } from './sklep.js';
 import { poleNadruku, farbaDla, odswiezNadruki } from './scena.js';
+import { modulWiedzy } from './wiedza-techniki.js';
 
 osadz('odziez');
 const k = await dane('karta-odziez');
@@ -35,7 +36,7 @@ document.getElementById('tresc').innerHTML = `
 </div>
 <section class="opis"><div><h2 class="h2">O produkcie</h2><p>${esc(k.opis.split(/(?<=\.)\s+/).filter((z) => !/tabel/i.test(z)).join(' '))}</p></div>
   <div><h2 class="h2">Jak liczymy odzież</h2><p>Cena koszulki zależy od łącznej liczby sztuk we wszystkich rozmiarach i kolorach. Nadruk albo haft wykonuje nasza drukarnia partnerska – jego koszt dopisujemy w ofercie, zanim cokolwiek zamówisz.</p></div></section>
-</div>
+${modulWiedzy(k.miejsca.flatMap((m) => (m.techniki ?? []).map((t) => t.nazwa)))}</div>
 <div class="dolny-pasek"><span class="cena liczba" id="cena-dol"></span><button class="przycisk" type="button" data-makieta="W sklepie produkt trafi do koszyka ofertowego razem z wybranym znakowaniem i nakładem. W makiecie koszyk ma przykładową zawartość." data-link="koszyk.html|Zobacz koszyk">Do koszyka</button></div>`;
 document.body.classList.add('z-paskiem');
 document.getElementById('kolory-wiecej').addEventListener('click', (e) => {

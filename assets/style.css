@@ -36,7 +36,7 @@ button, input, select { font: inherit; color: inherit; }
 
 /* ── Nagłówek ────────────────────────────────────────────── */
 .naglowek { border-bottom: 1px solid var(--linia); background: var(--biel); position: sticky; top: 0; z-index: 10; }
-.naglowek .kontener { display: grid; grid-template-columns: auto auto 1fr auto; gap: 24px; align-items: center; min-height: 72px; }
+.naglowek .kontener { display: grid; grid-template-columns: auto auto 1fr auto auto; gap: 24px; align-items: center; min-height: 72px; }
 .logo img { height: 30px; width: auto; }
 .swiaty { display: flex; border: 1px solid var(--obrys); border-radius: 4px; padding: 3px; gap: 3px; }
 .swiaty a { font: 600 14px/1 var(--open); text-decoration: none; padding: 10px 14px; border-radius: 2px; min-height: 36px; display: flex; align-items: center; }
@@ -45,6 +45,8 @@ button, input, select { font: inherit; color: inherit; }
 .szukaj input { border: 0; outline: 0; width: 100%; font-size: 15px; background: transparent; }
 .szukaj:focus-within { outline: 2px solid var(--grafit); outline-offset: 2px; }
 .ikona { width: 24px; height: 24px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.link-wiedzy { font: 600 14px/1.2 var(--open); text-decoration: none; min-height: 44px; display: flex; align-items: center; gap: 8px; }
+.link-wiedzy[aria-current="page"] { text-decoration: underline; text-underline-offset: 6px; }
 .do-koszyka { display: flex; align-items: center; gap: 8px; font: 600 14px/1.2 var(--open); text-decoration: none; min-height: 44px; }
 .licznik { font: 700 13px/1 var(--archivo); background: var(--czerwien); color: var(--biel); min-width: 24px; height: 24px; display: grid; place-items: center; border-radius: 50% 50% 50% 0; padding: 0 6px; }
 
@@ -188,8 +190,9 @@ h1, h2, h3 { margin: 0; }
 
 /* ── Telefon ─────────────────────────────────────────────── */
 @media (max-width: 1023px) {
-  .naglowek .kontener { grid-template-columns: auto 1fr auto; row-gap: 12px; padding-bottom: 12px; }
-  .do-koszyka { grid-column: 3; grid-row: 1; justify-self: end; }
+  .naglowek .kontener { grid-template-columns: auto 1fr auto auto; row-gap: 12px; padding-bottom: 12px; }
+  .link-wiedzy { grid-column: 3; grid-row: 1; justify-self: end; }
+  .do-koszyka { grid-column: 4; grid-row: 1; justify-self: end; }
   .swiaty { grid-column: 1; grid-row: 2; justify-self: start; }
   .szukaj { grid-column: 2 / -1; grid-row: 2; max-width: none; margin: 0; }
   .wejscie, .cisza-uklad, .karta, .opis, .koszyk { grid-template-columns: minmax(0, 1fr); }
@@ -476,3 +479,77 @@ h1, h2, h3 { margin: 0; }
 .znak-ok { background: var(--tint-1); color: var(--grafit); }
 .znacznik-sprawdzenia { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 14px; }
 .znacznik-sprawdzenia a { color: var(--czerwien-wcisnieta); }
+
+/* ── Wiedza (poradniki – treść w HTML, cytowalna przez AI) ─── */
+.wiedza-wstep { padding: 4px 0 8px; max-width: 46em; }
+.wiedza-wstep p { margin: 16px 0 0; font-size: 18px; line-height: 1.6; }
+.polka { margin-top: 48px; }
+.polka > .meta { margin: 8px 0 0; }
+.kafle-wiedzy { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
+.kafel-wiedzy { display: grid; align-content: start; gap: 8px; text-align: left; padding: 20px; border: 1px solid var(--linia); border-radius: 4px; background: var(--biel); text-decoration: none; cursor: pointer; min-height: 140px; transition: border-color 150ms ease-out; }
+.kafel-wiedzy:hover { border-color: var(--grafit); }
+.kafel-wiedzy.wkrotce { background: var(--pole); border-color: var(--pole); }
+.kafel-wiedzy.wkrotce:hover { border-color: var(--tint-3); }
+.znacznik { justify-self: start; font: 600 12px/1 var(--open); letter-spacing: .02em; color: var(--olowek); border: 1px solid var(--tint-3); border-radius: 2px; padding: 4px 6px; }
+.branze-wiedzy { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.notka-wiedzy { margin: 64px 0 48px; padding: 20px; border-left: 4px solid var(--tint-3); background: var(--pole); max-width: 52em; font-size: 15px; }
+.notka-wiedzy p { margin: 8px 0 0; }
+.artykul { max-width: 760px; padding-bottom: 48px; }
+.artykul > p, .artykul .faq p, .lista-wiedzy li { font-size: 17px; line-height: 1.7; }
+.artykul > .h2 { margin-top: 48px; }
+.artykul > p { margin: 12px 0 0; }
+.nadtytul { margin: 4px 0 8px; font: 600 14px/1.2 var(--open); color: var(--olowek); }
+.podpis { font-size: 14px; color: var(--olowek); margin: 16px 0 0; }
+.w-skrocie { margin-top: 32px; padding: 20px 24px; background: var(--pole); border-left: 4px solid var(--grafit); }
+.w-skrocie p { margin: 8px 0 0; font-size: 17px; line-height: 1.65; }
+.tabela-ramka { margin-top: 16px; overflow-x: auto; }
+.tabela-wiedzy { width: 100%; border-collapse: collapse; font-size: 15px; }
+.tabela-wiedzy th, .tabela-wiedzy td { padding: 10px 8px; border-bottom: 1px solid var(--linia); text-align: right; vertical-align: top; }
+.tabela-wiedzy thead th { font: 700 14px/1.2 var(--archivo); border-bottom: 2px solid var(--grafit); }
+.tabela-wiedzy th[scope="row"], .tabela-wiedzy thead th:first-child { text-align: left; font-weight: 600; }
+.tabela-wiedzy .meta { display: block; font-weight: 400; }
+.legenda-tabeli { display: none; }
+.lista-wiedzy { padding-left: 20px; margin: 12px 0 0; }
+.lista-wiedzy li + li { margin-top: 8px; }
+.faq .h3 { margin-top: 24px; }
+.faq p { margin: 6px 0 0; }
+.dalej { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--linia); display: grid; gap: 8px; }
+.dalej a { font-weight: 600; min-height: 32px; }
+.porownanie th[scope="row"] a, .dobor .meta a { font-weight: 600; }
+.porownanie td, .porownanie th, .dobor td, .dobor th { text-align: left; }
+.dobor { margin-top: 16px; }
+.dobor .meta { margin-top: 4px; }
+.technika { margin-top: 32px; scroll-margin-top: 96px; }
+.technika p { margin: 8px 0 0; font-size: 17px; line-height: 1.7; }
+.technika-fakty { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; margin: 12px 0 0; font-size: 15px; }
+.technika-fakty dt { color: var(--olowek); }
+.technika-fakty dd { margin: 0; }
+.uwaga-wiedzy { padding: 12px 16px; background: var(--pole); font-size: 15px !important; }
+.slownik { margin: 12px 0 0; }
+.slownik dt { font-weight: 700; margin-top: 16px; }
+.slownik dd { margin: 4px 0 0; font-size: 16px; line-height: 1.65; }
+/* moduł „Zanim zamówisz” na kartach produktu */
+.zanim { margin-top: 48px; padding-top: 32px; border-top: 1px solid var(--linia); }
+.zanim-siatka { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; margin-top: 16px; }
+.zanim-technika { padding: 20px; border: 1px solid var(--linia); border-radius: 4px; display: grid; gap: 8px; align-content: start; }
+.zanim-technika p { margin: 0; }
+.zanim-technika a { font-weight: 600; min-height: 32px; display: inline-flex; align-items: center; }
+.zanim-dalej { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 16px 0 0; }
+.zanim-dalej a { font-weight: 600; min-height: 44px; display: inline-flex; align-items: center; }
+@media (max-width: 1023px) { .kafle-wiedzy { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+@media (max-width: 767px) {
+  .kafle-wiedzy { grid-template-columns: minmax(0, 1fr); }
+  .kafel-wiedzy { min-height: 0; }
+  .tabela-wiedzy { font-size: 14px; }
+  .tabela-wiedzy th, .tabela-wiedzy td { padding: 8px 4px; }
+  .wiedza-wstep p { font-size: 17px; }
+  .tabela-wiedzy .slowo { display: none; }
+  .legenda-tabeli { display: block; margin: 12px 0 0; }
+  .porownanie thead { display: none; }
+  .porownanie, .porownanie tbody, .porownanie tr, .porownanie th, .porownanie td { display: block; }
+  .porownanie tr { padding: 12px 0; border-bottom: 1px solid var(--linia); }
+  .porownanie th, .porownanie td { border: 0; padding: 2px 0; }
+  .porownanie td::before { content: attr(data-l) ": "; color: var(--olowek); }
+  .technika-fakty { grid-template-columns: 1fr; gap: 0; }
+  .technika-fakty dd { margin-bottom: 8px; }
+}

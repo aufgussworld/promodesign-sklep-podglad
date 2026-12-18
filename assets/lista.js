@@ -202,7 +202,7 @@ function rysujPanel() {
       el.innerHTML = `${d.wstep ? `<p class="meta">${d.wstep}</p>` : ''}<div class="filtr-drzewo">${grupy.map(([g, ops]) => {
         const wszystkie = ops.every(([x]) => w.has(x)), czesc = !wszystkie && ops.some(([x]) => w.has(x));
         return `<fieldset class="filtr-dzial"><legend><label class="filtr-opcja filtr-dzial-glowa"><input type="checkbox" data-dzial="${esc(g)}"${wszystkie ? ' checked' : ''}${czesc ? ' data-czesc' : ''}><span>${esc(g)}</span><span class="meta liczba">${d.grupaOpcji ? produkty.filter((p) => pasuje(p, otwarty) && d.lista(p).some((x) => d.grupaOpcji(x) === g)).length : ops.reduce((s, o) => s + o[1], 0)}</span></label></legend>${!d.rozwiniete ? ops.map(opcja).join('')
-          : `<details data-grupa="${esc(g)}"${d.rozwiniete.includes(g) || rozwiniete.has(g) || ops.some(([x]) => w.has(x)) ? ' open' : ''}><summary>Pokaż ${ops.length} ${odmiana(ops.length, 'rozmiar', 'rozmiary', 'rozmiarów')}</summary>${ops.map(opcja).join('')}</details>`}</fieldset>`;
+          : `<details data-grupa="${esc(g)}"${rozwiniete.has(g) || (!zwiniete.has(g) && (d.rozwiniete.includes(g) || ops.some(([x]) => w.has(x)))) ? ' open' : ''}><summary><span class="gdy-zwiniete">Pokaż ${ops.length} ${odmiana(ops.length, 'rozmiar', 'rozmiary', 'rozmiarów')}${ops.some(([x]) => w.has(x)) ? ` · zaznaczone: ${ops.filter(([x]) => w.has(x)).length}` : ''}</span><span class="gdy-rozwiniete">Zwiń</span></summary>${ops.map(opcja).join('')}</details>`}</fieldset>`;
       }).join('')}</div>`;
       el.querySelectorAll('[data-czesc]').forEach((x) => { x.indeterminate = true; });
     } else el.innerHTML = `${d.wstep ? `<p class="meta">${d.wstep}</p>` : ''}<div class="filtr-opcje">${opcje.map(opcja).join('')}</div>`;
@@ -268,8 +268,14 @@ document.getElementById('filtr-panel').addEventListener('input', (e) => {
   odswiez();
 });
 // zwinięte grupy (rozmiary): pamiętamy, co klient rozwinął, bo panel rysuje się od nowa po każdym kliknięciu
-const rozwiniete = new Set();
-document.getElementById('filtr-panel').addEventListener('toggle', (e) => { const g = e.target.dataset?.grupa; if (g) rozwiniete[e.target.open ? 'add' : 'delete'](g); }, true);
+const rozwiniete = new Set(), zwiniete = new Set();
+document.getElementById('filtr-panel').addEventListener('toggle', (e) => {
+  const g = e.target.dataset?.grupa; if (!g) return;
+  if (e.target.open) { rozwiniete.add(g); zwiniete.delete(g); } else { rozwiniete.delete(g); zwiniete.add(g); }
+  // panel nie rysuje się od nowa po kliknięciu rozmiaru – licznik zaznaczonych odświeżamy przy zwijaniu
+  const n = e.target.querySelectorAll('input:checked').length, opis = e.target.querySelector('.gdy-zwiniete');
+  if (opis) opis.textContent = opis.textContent.replace(/ · zaznaczone: \d+$/, '') + (n ? ` · zaznaczone: ${n}` : '');
+}, true);
 document.getElementById('kolejnosc').addEventListener('change', () => { ileWidac = 24; rysujKatalog(); });
 
 przelicz(); rysujFiltry(); rysujKatalog(); BLOKI.forEach(([id]) => rysujBlok(id));

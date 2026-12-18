@@ -45,7 +45,7 @@ ${BLOKI.filter(([id]) => bloki[id].produkty.length).map(([id, tytul, opis]) => `
 </section>`).join('')}
 <section class="kontener" id="katalog" aria-labelledby="h-katalog">
   <div class="pasek-listy"><div><h2 class="h2" id="h-katalog">${t.tytul}</h2><p class="meta" id="wynik" role="status"></p></div>
-    <label class="kolejnosc">Kolejność<select id="kolejnosc"><option value="los">losowa, nowa każdego dnia</option><option value="tanio">od najtańszych</option><option value="drogo">od najdroższych</option><option value="stan">najwięcej na stanie</option></select></label></div>
+    <label class="kolejnosc">Kolejność<select id="kolejnosc"><option value="pop" selected>najpopularniejsze</option><option value="tanio">od najtańszych</option><option value="drogo">od najdroższych</option><option value="stan">najwięcej na stanie</option><option value="los">losowa, nowa każdego dnia</option></select></label></div>
   <div class="filtry" id="filtry"></div>
   <div class="filtr-panel" id="filtr-panel" hidden></div>
   <div class="wybrane-filtry" id="wybrane"></div>
@@ -174,13 +174,16 @@ function oznaczPola() {
   const pod = document.getElementById('f-podpowiedz');
   if (pod) pod.hidden = n || liczbaZ(w.max ?? '') === null;
 }
+const naZamowienie = (p) => (p.wycenaIndywidualna || p.dzial === 'Produkcja na zamówienie' ? 1 : 0);
+const PRZEGRODA = `<div class="przegroda-zamowienie" role="note"><h3 class="h3">Produkcja na zamówienie</h3><p class="meta">Te produkty powstają od zera pod Twoje logo. Cenę i minimalny nakład podajemy w wycenie, a termin jest wyraźnie dłuższy niż przy produktach z magazynu.</p></div>`;
 function rysujKatalog() {
   const pas = produkty.filter((p) => pasuje(p) && pasujeSzukane(p)), c = (p) => { const x = cenaPrzy(p) ?? p.cenaOd; return x ? Number(x.cenaSzt) : Infinity; };
-  const wg = { tanio: (a, b) => c(a) - c(b), drogo: (a, b) => (c(b) === Infinity ? -1 : c(b)) - (c(a) === Infinity ? -1 : c(a)), stan: (a, b) => b.stan - a.stan }[document.getElementById('kolejnosc').value];
-  if (wg) pas.sort(wg);
+  const wg = { tanio: (a, b) => c(a) - c(b), drogo: (a, b) => (c(b) === Infinity ? -1 : c(b)) - (c(a) === Infinity ? -1 : c(a)), stan: (a, b) => b.stan - a.stan, pop: (a, b) => (b.pop ?? 0) - (a.pop ?? 0) }[document.getElementById('kolejnosc').value];
+  // produkcja na zamówienie zawsze za produktami z magazynu, przy każdej kolejności
+  pas.sort((a, b) => naZamowienie(a) - naZamowienie(b) || (wg ? wg(a, b) : 0));
   const filtrowane = t.filtry.some(ileWybranych) || !!szukane, widac = Math.min(ileWidac, pas.length);
   document.getElementById('wynik').textContent = filtrowane ? `${odmiana(pas.length, 'Pasuje', 'Pasują', 'Pasuje')} ${produktow(pas.length)} z ${produkty.length}${szukane ? ` dla „${esc(szukane)}”` : ''}` : `${produktow(liczba)}, ceny od ${zl(ogolem[swiat].najtaniej)}`;
-  document.getElementById('sciana').innerHTML = pas.slice(0, widac).map(kafel).join('') || '<p class="brak">Nic nie pasuje do wszystkich filtrów naraz. Usuń jeden z nich albo opisz potrzebę asystentowi.</p>';
+  document.getElementById('sciana').innerHTML = pas.slice(0, widac).map((p, i, l) => (naZamowienie(p) && (i === 0 || !naZamowienie(l[i - 1])) ? PRZEGRODA : '') + kafel(p)).join('') || '<p class="brak">Nic nie pasuje do wszystkich filtrów naraz. Usuń jeden z nich albo opisz potrzebę asystentowi.</p>';
   document.getElementById('stronicowanie').innerHTML = !pas.length ? '' : `<span class="meta">Pokazano ${widac} z ${filtrowane ? pas.length : liczba}</span>${widac < pas.length || !filtrowane ? `<button class="przycisk drugi" type="button" id="wiecej">Pokaż kolejne</button>` : ''}`;
 }
 function odswiez() { ileWidac = 24; rysujFiltry(); rysujKatalog(); }

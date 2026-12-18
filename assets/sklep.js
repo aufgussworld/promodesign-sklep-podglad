@@ -78,14 +78,20 @@ export function osadz(swiat) {
     notkaMakiety(el.dataset.makieta, el.dataset.link?.split('|'));
   });
   document.querySelector('.szukaj input').addEventListener('keydown', (e) => {
-    if (e.key === 'Enter') notkaMakiety('Wyszukiwarka zadziała po podłączeniu katalogu do silnika – po nazwie, kodzie PD i kodzie producenta.');
+    if (e.key !== 'Enter') return;
+    const q = e.target.value.trim();
+    if (!q) return;
+    if (document.body.dataset.lista) document.dispatchEvent(new CustomEvent('szukaj', { detail: q }));
+    else location.href = `${swiat === 'odziez' ? 'odziez.html' : 'index.html'}?q=${encodeURIComponent(q)}#katalog`;
   });
 }
 
 /** Kafel ściany próbek. Przy promocji: cena sprzed obniżki (też z nadrukiem) i różnica. */
 /** `przy` – cena przy nakładzie z filtra ceny: { cenaSzt, naklad } zamiast ceny „od”. */
 export function probka(p, href, wzor = true, przy = null) {
-  if (p.karta) { href = `karta.html?p=${p.karta}`; wzor = true; }
+  const wlasna = p.rozmiary ? `karta-odziez.html?k=${p.kod}` : `produkt.html?k=${p.kod}`;
+  if (p.karta) { href = p.karta.startsWith('produkt.html') ? wlasna : p.karta.includes('.html') ? p.karta : `karta.html?p=${p.karta}`; wzor = true; }
+  else if (p.kod) { href = wlasna; wzor = true; }
   const z = p.warianty[0]?.zdjecie;
   const pasek = p.warianty.map((w) => `<span style="background:${w.barwa}"></span>`).join('');
   const nadruk = p.cenaOd?.technika ? 'z nadrukiem 1 kolor' : 'bez znakowania';

@@ -521,6 +521,8 @@ h1, h2, h3 { margin: 0; }
 .dobor .meta { margin-top: 4px; }
 .technika { margin-top: 32px; scroll-margin-top: 96px; }
 .technika p { margin: 8px 0 0; font-size: 17px; line-height: 1.7; }
+.technika-foto { margin: 12px 0 4px; }
+.technika-foto img { display: block; width: 100%; max-width: 560px; height: auto; border-radius: 4px; background: #EDEDED; }
 .technika-fakty { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; margin: 12px 0 0; font-size: 15px; }
 .technika-fakty dt { color: var(--olowek); }
 .technika-fakty dd { margin: 0; }

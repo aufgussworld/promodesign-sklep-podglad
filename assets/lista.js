@@ -4,13 +4,13 @@ import { pasekAsystenta, uruchomAsystenta } from './asystent.js';
 
 const TRESC = {
   gadzety: {
-    dane: 'lista-gadzety', bloki: 'bloki-gadzety', karta: 'karta.html?p=parasol', wzor: '', tytul: 'Wszystkie gadżety',
+    dane: 'katalog-gadzety', bloki: 'bloki-gadzety', karta: 'karta.html?p=parasol', wzor: '', tytul: 'Wszystkie gadżety',
     filtry: ['dzial', 'branze', 'kolekcje', 'grupy', 'cena', 'stan', 'oznaczenia'], nazwaDzialu: 'Kategoria', drzewo: true,
     promocje: 'Ceny obniżone do odwołania albo do wyczerpania zapasu. Stara i nowa cena zawierają ten sam nadruk.',
     most: ['Koszulki i czapki do tego samego koszyka', 'Odzież reklamową liczymy razem z gadżetami: rabat za wartość koszyka obejmuje całe zamówienie.', 'odziez.html', 'Przejdź do odzieży'],
   },
   odziez: {
-    dane: 'lista-odziez', bloki: 'bloki-odziez', karta: 'karta-odziez.html', wzor: 'PDJPJ2VU', tytul: 'Cała odzież',
+    dane: 'katalog-odziez', bloki: 'bloki-odziez', karta: 'karta-odziez.html', wzor: 'PDJPJ2VU', tytul: 'Cała odzież',
     filtry: ['dzial', 'branze', 'grupy', 'rozmiary', 'cena', 'stan', 'oznaczenia'], nazwaDzialu: 'Rodzaj',
     promocje: 'Końcówki kolekcji, dostępne do wyczerpania zapasu.',
     most: ['Do koszulek – gadżety na to samo wydarzenie', 'Kubki, smycze i torby trafiają do tego samego koszyka ofertowego. Jedna oferta, jedna faktura.', 'index.html', 'Przejdź do gadżetów'],
@@ -20,7 +20,11 @@ const swiat = document.body.dataset.swiat;
 const t = TRESC[swiat];
 osadz(swiat);
 const [produkty, bloki, ogolem] = await Promise.all([dane(t.dane), dane(t.bloki), dane('ogolem')]);
-const liczba = ogolem[swiat].liczba;
+const liczba = produkty.length;
+document.body.dataset.lista = '1';
+let szukane = new URLSearchParams(location.search).get('q')?.trim() ?? '';
+const bezOgonkow = (s) => String(s ?? '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ł/g, 'l');
+const pasujeSzukane = (p) => !szukane || bezOgonkow(szukane).split(/\s+/).every((s) => bezOgonkow(`${p.nazwa} ${p.kod} ${p.kategoria} ${p.techniki?.join(' ')}`).includes(s));
 const kafel = (p) => probka(p, t.karta, p.kod === t.wzor, cenaPrzy(p));
 const produktow = (n) => `${n} ${odmiana(n, 'produkt', 'produkty', 'produktów')}`;
 
@@ -171,15 +175,16 @@ function oznaczPola() {
   if (pod) pod.hidden = n || liczbaZ(w.max ?? '') === null;
 }
 function rysujKatalog() {
-  const pas = produkty.filter((p) => pasuje(p)), c = (p) => { const x = cenaPrzy(p) ?? p.cenaOd; return x ? Number(x.cenaSzt) : Infinity; };
+  const pas = produkty.filter((p) => pasuje(p) && pasujeSzukane(p)), c = (p) => { const x = cenaPrzy(p) ?? p.cenaOd; return x ? Number(x.cenaSzt) : Infinity; };
   const wg = { tanio: (a, b) => c(a) - c(b), drogo: (a, b) => (c(b) === Infinity ? -1 : c(b)) - (c(a) === Infinity ? -1 : c(a)), stan: (a, b) => b.stan - a.stan }[document.getElementById('kolejnosc').value];
   if (wg) pas.sort(wg);
-  const filtrowane = t.filtry.some(ileWybranych), widac = Math.min(ileWidac, pas.length);
-  document.getElementById('wynik').textContent = filtrowane ? `${odmiana(pas.length, 'Pasuje', 'Pasują', 'Pasuje')} ${produktow(pas.length)} z ${produkty.length} wczytanych do makiety` : `${produktow(liczba)}, ceny od ${zl(ogolem[swiat].najtaniej)}`;
+  const filtrowane = t.filtry.some(ileWybranych) || !!szukane, widac = Math.min(ileWidac, pas.length);
+  document.getElementById('wynik').textContent = filtrowane ? `${odmiana(pas.length, 'Pasuje', 'Pasują', 'Pasuje')} ${produktow(pas.length)} z ${produkty.length}${szukane ? ` dla „${esc(szukane)}”` : ''}` : `${produktow(liczba)}, ceny od ${zl(ogolem[swiat].najtaniej)}`;
   document.getElementById('sciana').innerHTML = pas.slice(0, widac).map(kafel).join('') || '<p class="brak">Nic nie pasuje do wszystkich filtrów naraz. Usuń jeden z nich albo opisz potrzebę asystentowi.</p>';
   document.getElementById('stronicowanie').innerHTML = !pas.length ? '' : `<span class="meta">Pokazano ${widac} z ${filtrowane ? pas.length : liczba}</span>${widac < pas.length || !filtrowane ? `<button class="przycisk drugi" type="button" id="wiecej">Pokaż kolejne</button>` : ''}`;
 }
 function odswiez() { ileWidac = 24; rysujFiltry(); rysujKatalog(); }
+document.addEventListener('szukaj', (e) => { szukane = e.detail; history.replaceState(null, '', `?q=${encodeURIComponent(szukane)}#katalog`); odswiez(); document.getElementById('katalog').scrollIntoView({ behavior: 'smooth' }); });
 
 const katalog = document.getElementById('katalog');
 katalog.addEventListener('click', (e) => {
@@ -188,7 +193,7 @@ katalog.addEventListener('click', (e) => {
   else if (b.dataset.zdejmij) { const f = b.dataset.zdejmij, d = FILTRY[f]; if (d.lista) { for (const x of wybrane[f]) if (esc(x) === esc(b.dataset.v)) wybrane[f].delete(x); } else wybrane[f] = pusty(f); odswiez(); rysujPanel(); }
   else if ('wyczysc' in b.dataset) { for (const f of t.filtry) wybrane[f] = pusty(f); odswiez(); rysujPanel(); }
   else if (b.id === 'wiecej') {
-    const pas = produkty.filter((p) => pasuje(p)).length;
+    const pas = produkty.filter((p) => pasuje(p) && pasujeSzukane(p)).length;
     if (ileWidac < pas) { ileWidac += 24; rysujKatalog(); } else notkaMakiety(`Makieta ma wczytane ${pas} produktów. Kolejne dojdą po podłączeniu sklepu do silnika.`);
   }
 });
@@ -212,3 +217,4 @@ addEventListener('resize', () => { if (kolumny() !== kol) { kol = kolumny(); BLO
 
 uruchomAsystenta();
 scena(document.getElementById('scena'), swiat);
+if (szukane) { document.querySelector('.szukaj input').value = szukane; requestAnimationFrame(() => document.getElementById('katalog').scrollIntoView()); }

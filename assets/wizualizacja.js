@@ -1,81 +1,148 @@
-/* Makieta: wzór wizualizacji do akceptacji w koszyku (projekt B1 konfiguratora). Logo klienta jest zmyślone.
-   Ta sama strona = PDF dla klienta i wzorzec do porównania z makietą (proofem) z drukarni. */
+/* Makieta: wzór wizualizacji do akceptacji (projekt B1 konfiguratora). Logo klienta jest zmyślone.
+   Trzy przypadki: ?p=prosty (1 nadruk), ?p=parasol (4 nadruki, 2 techniki), ?p=dookola (pełny kolor dookoła).
+   ZASADA: logo i zdjęcia produktów nigdy nie zmieniają proporcji – grafiki mają stały stosunek boków, skalujemy jedną skalą. */
 import { osadz, esc } from './sklep.js';
 
-const karta = await (await fetch('dane/karta-butelka.json')).json();
-const wariant = karta.warianty.find((w) => w.kolor === 'Bialy') ?? karta.warianty[0];
-const miejsce = karta.miejsca.find((m) => m.nazwa === 'FRONT');
-const P = { szer: miejsce.szerMm, wys: miejsce.wysMm }; // pole zdobienia w mm
-const L = { x: 2.5, y: 33, szer: 30, wys: 14 };          // logo w polu, mm (środek: 17,5 × 40)
-const KOLOR = { nazwa: 'PANTONE 349 C', hex: '#046A38' }; // próbka ekranowa = przybliżenie
-const projekt = { nr: 'PRJ-2026-00142', wersja: 1, data: '18.12.2026, 14:32' };
+// ---------- Grafiki klienta (wektor, naturalne proporcje w mm) ----------
+const GRAFIKI = {
+  logo: { w: 30, h: 14, svg: (k) => `<g fill="${k}">
+    <path d="M7 2.2c-3.6 2-5.6 5.3-5.6 8.6 0 1.7.6 3 1.6 3.6l1-2.2c.9-2 2-3.6 3.4-5-1 1.7-1.8 3.6-2.3 5.8 2.6-.3 4.6-2.6 4.6-5.7 0-1.9-.9-3.7-2.7-5.1z"/>
+    <text x="11.5" y="8.2" font-family="Archivo, sans-serif" font-weight="800" font-size="5.4" textLength="18" lengthAdjust="spacingAndGlyphs">POD LIPĄ</text>
+    <text x="11.6" y="12.6" font-family="Open Sans, sans-serif" font-weight="600" font-size="2.9" textLength="18" lengthAdjust="spacingAndGlyphs">KAWIARNIA · SŁUPSK</text></g>` },
+  www: { w: 40, h: 6, svg: (k) => `<text x="20" y="4.9" fill="${k}" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="700" font-size="5.6" textLength="39" lengthAdjust="spacingAndGlyphs">podlipa.pl</text>` },
+  opaska: { w: 232, h: 100, pelnyKolor: true, svg: () => `<defs><linearGradient id="g-op" x1="0" x2="1"><stop offset="0" stop-color="#cfe6d4"/><stop offset=".5" stop-color="#eef6ef"/><stop offset="1" stop-color="#cfe6d4"/></linearGradient></defs>
+    <rect width="232" height="100" fill="url(#g-op)"/>
+    ${[[12, 18, 20], [40, 70, -30], [64, 22, 40], [168, 24, -20], [190, 72, 30], [214, 30, 10], [100, 86, 15], [138, 12, -40]].map(([x, y, r]) => `<path transform="translate(${x} ${y}) rotate(${r}) scale(1.4)" fill="#7fb38a" d="M0-6c-3 1.7-4.7 4.4-4.7 7.2 0 1.4.5 2.5 1.3 3l.9-1.8c.7-1.7 1.7-3 2.8-4.2-.8 1.4-1.5 3-1.9 4.9 2.2-.3 3.8-2.2 3.8-4.8 0-1.6-.8-3.1-2.2-4.3z"/>`).join('')}
+    <g transform="translate(86 30) scale(2)">${GRAFIKI.logo.svg('#046A38')}</g>
+    <text x="38" y="50" fill="#046A38" font-family="Archivo, sans-serif" font-weight="800" font-size="8" text-anchor="middle">Kawa, która</text>
+    <text x="38" y="60" fill="#046A38" font-family="Archivo, sans-serif" font-weight="800" font-size="8" text-anchor="middle">pachnie lipą</text>
+    <text x="194" y="54" fill="#046A38" font-family="Open Sans, sans-serif" font-weight="700" font-size="6.5" text-anchor="middle">podlipa.pl</text>` },
+};
 
-/** Zmyślone logo klienta, jednokolorowe (wersja po zmniejszeniu z 2 kolorów), w układzie 30 × 14 mm. */
-const logo = (kolor) => `<g fill="${kolor}">
-  <path d="M7 1.2c-3.6 2-5.6 5.3-5.6 8.6 0 1.7.6 3 1.6 3.6l1-2.2c.9-2 2-3.6 3.4-5-1 1.7-1.8 3.6-2.3 5.8 2.6-.3 4.6-2.6 4.6-5.7 0-1.9-.9-3.7-2.7-5.1z"/>
-  <text x="11.5" y="7.2" font-family="Archivo, sans-serif" font-weight="800" font-size="5.4" textLength="18" lengthAdjust="spacingAndGlyphs">POD LIPĄ</text>
-  <text x="11.6" y="11.6" font-family="Open Sans, sans-serif" font-weight="600" font-size="2.9" textLength="18" lengthAdjust="spacingAndGlyphs">KAWIARNIA · SŁUPSK</text></g>`;
+const ZIELEN = { nazwa: 'PANTONE 349 C', hex: '#046A38', opis: 'dobrany do koloru z Twojego logo, różnica niewidoczna dla oka' };
+const BIEL = { nazwa: 'Biały kryjący', hex: '#FFFFFF', opis: 'na czarnym materiale' };
+const CMYK = { nazwa: 'Pełny kolor (CMYK)', hex: 'linear-gradient(90deg,#00a0e0,#e6007e,#ffe500,#1d1d1b)', opis: 'kolory jak w Twoim pliku, bez numerów Pantone' };
 
-/** Strzałka wymiarowa z opisem (mm). */
-const wymiar = (x1, y1, x2, y2, opis, tx, ty, obrot = 0) => `<g class="wymiar">
-  <line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" marker-start="url(#grot)" marker-end="url(#grot)"/>
-  <text x="${tx}" y="${ty}" ${obrot ? `transform="rotate(${obrot} ${tx} ${ty})"` : ''}>${opis}</text></g>`;
+// ---------- Przypadki ----------
+const PRZYPADKI = {
+  prosty: { karta: 'butelka', kolor: 'Bialy', tytul: 'Butelka – jedno logo z przodu', naklad: 100, nadruki: [
+    { miejsce: 'FRONT', technika: 'Tampodruk', kolory: [ZIELEN], grafika: 'logo', x: 2.5, y: 33, szer: 30, obrot: 0, uwaga: 'Wersja jednokolorowa logo (plik ma 2 kolory) – zaakceptowana przez Ciebie.' }] },
+  parasol: { karta: 'parasol-raczka', kolor: null, tytul: 'Parasol – trzy panele i rączka', naklad: 50, nadruki: [
+    { miejsce: 'Panel 1', technika: 'Sitodruk', kolory: [BIEL], grafika: 'logo', x: 25, y: 40, szer: 150, obrot: 0 },
+    { miejsce: 'Panel 2', technika: 'Sitodruk', kolory: [BIEL], grafika: 'logo', x: 25, y: 40, szer: 150, obrot: 0, takSamoJak: 1 },
+    { miejsce: 'Panel 3', technika: 'Sitodruk', kolory: [BIEL], grafika: 'logo', x: 25, y: 40, szer: 150, obrot: 0, takSamoJak: 1 },
+    { miejsce: 'Rączka', technika: 'Tampodruk', kolory: [BIEL], grafika: 'www', x: 0.25, y: 5, szer: 50, obrot: 270, uwaga: 'Napis biegnie wzdłuż rączki, czytany od dołu.' }] },
+  dookola: { karta: 'butelka', kolor: 'Bialy', tytul: 'Butelka – nadruk dookoła w pełnym kolorze', naklad: 100, nadruki: [
+    { miejsce: '360', technika: 'Nadruk cyfrowy dookoła', kolory: [CMYK], grafika: 'opaska', x: 0, y: 0, szer: 232, obrot: 0, dookola: true, widoczne: [[0, 72], [80, 152], [160, 232]],
+      uwaga: 'Projekt przygotowany z Twojego logo. Krawędzie lewa i prawa stykają się na produkcie – w tym miejscu jest łączenie.' }] },
+};
 
-const pole = `<svg class="wz-pole" viewBox="-15 -12 66 104" role="img" aria-label="Pole zdobienia ${P.szer} × ${P.wys} mm z logo ${L.szer} × ${L.wys} mm">
-  <defs><marker id="grot" viewBox="0 0 6 6" refX="3" refY="3" markerWidth="3.2" markerHeight="3.2" orient="auto-start-reverse"><path d="M0 0 6 3 0 6z" fill="currentColor"/></marker></defs>
-  <rect class="wz-ramka" x="0" y="0" width="${P.szer}" height="${P.wys}"/>
-  <g transform="translate(${L.x} ${L.y})"><rect class="wz-obrys-logo" width="${L.szer}" height="${L.wys}"/><g transform="translate(0 1)">${logo(KOLOR.hex)}</g></g>
-  ${wymiar(0, -6, P.szer, -6, `pole ${P.szer} mm`, P.szer / 2, -7.6)}
-  ${wymiar(-6, 0, -6, P.wys, `pole ${P.wys} mm`, -7.8, P.wys / 2, -90)}
-  ${wymiar(L.x, L.y - 3, L.x + L.szer, L.y - 3, `logo ${L.szer} mm`, L.x + L.szer / 2, L.y - 4.4)}
-  ${wymiar(P.szer + 5, L.y, P.szer + 5, L.y + L.wys, `${L.wys} mm`, P.szer + 7.2, L.y + L.wys / 2, 90)}
-  ${wymiar(P.szer + 5, 0, P.szer + 5, L.y, `${L.y} mm`, P.szer + 7.2, L.y / 2, 90)}
-</svg>`;
+const p = new URLSearchParams(location.search).get('p');
+const P = PRZYPADKI[p] ?? PRZYPADKI.prosty;
+const karta = await (await fetch(`dane/karta-${P.karta}.json`)).json();
+const wariant = (P.kolor && karta.warianty.find((w) => w.kolor === P.kolor)) || karta.warianty[0];
+const mm = (v) => String(Math.round(v * 10) / 10).replace('.', ',');
 
-const [px, py, pw, ph] = miejsce.pole;
-const podglad = `<figure class="wz-zdjecie">
-  <div class="wz-scena" style="aspect-ratio:${miejsce.w}/${miejsce.h}">
-    <img src="${miejsce.obraz.replace('{k}', wariant.k)}" alt="${esc(karta.nazwa)}, kolor biały, widok miejsca nadruku z przodu">
-    <svg class="wz-naklad" viewBox="0 0 ${P.szer} ${P.wys}" preserveAspectRatio="none" style="left:${px}%;top:${py}%;width:${pw}%;height:${ph}%">
-      <g transform="translate(${L.x} ${L.y + 1})">${logo(KOLOR.hex)}</g></svg>
-  </div>
-  <figcaption>Podgląd na produkcie. Wiążące są wymiary i kolory z rysunku technicznego.</figcaption></figure>`;
+// geometria każdego nadruku: wymiary logo liczone z JEDNEJ skali (proporcje grafiki nienaruszalne)
+const nadruki = P.nadruki.map((n, i) => {
+  const m = karta.miejsca.find((x) => x.nazwa === n.miejsce);
+  const g = GRAFIKI[n.grafika];
+  const skala = n.szer / g.w, w = n.szer, h = g.h * skala;
+  const [bw, bh] = n.obrot % 180 ? [h, w] : [w, h]; // obrys po obrocie
+  return { ...n, nr: i + 1, m, g, skala, w, h, bw, bh };
+});
+
+/** Grafika w polu (współrzędne mm pola). */
+function wPolu(n) {
+  const rot = n.obrot === 90 ? `translate(${n.bw} 0) rotate(90)` : n.obrot === 270 ? `translate(0 ${n.bh}) rotate(270)` : n.obrot === 180 ? `translate(${n.bw} ${n.bh}) rotate(180)` : '';
+  return `<g transform="translate(${n.x} ${n.y})"><g transform="${rot}"><g transform="scale(${n.skala})">${n.g.svg(n.kolory[0].hex)}</g></g></g>`;
+}
+
+/** Nakładka nadruku na zdjęcie: pole zdobienia w % zdjęcia, obrót pola wg dostawcy. Bez rozciągania (meet). */
+function naklad(n) {
+  const { m } = n, [l, t, w, h] = m.pole, W = m.szerMm, H = m.wysMm;
+  const r = m.obrot || 0, vb = r % 180 ? `0 0 ${H} ${W}` : `0 0 ${W} ${H}`;
+  const rot = r === 90 ? `translate(${H} 0) rotate(90)` : r === 270 ? `translate(0 ${W}) rotate(270)` : r === 180 ? `translate(${W} ${H}) rotate(180)` : '';
+  // nadruk dookoła: zdjęcie pokazuje produkt z trzech stron – każda trzecia część projektu na swoim widoku, tło między widokami bez nadruku
+  const klip = n.widoczne ? `<clipPath id="klip-${n.nr}">${n.widoczne.map(([a, b]) => `<rect x="${a}" y="0" width="${b - a}" height="${H}" rx="4"/>`).join('')}</clipPath>` : '';
+  return `<svg class="wz-naklad${n.widoczne ? ' dookola' : ''}" viewBox="${vb}" style="left:${l}%;top:${t}%;width:${w}%;height:${h}%">${klip}<g transform="${rot}"${klip ? ` clip-path="url(#klip-${n.nr})"` : ''}>${wPolu(n)}</g></svg>`;
+}
+
+const widoki = [...new Set(nadruki.map((n) => n.m.obraz))].map((obraz) => {
+  const tu = nadruki.filter((n) => n.m.obraz === obraz);
+  return `<figure class="wz-widok"><div class="wz-scena"><img src="${obraz.replace('{k}', wariant.k ?? '')}" alt="${esc(karta.nazwa)} – widok: ${tu.map((n) => n.m.etykieta).join(', ')}">${tu.map(naklad).join('')}</div>
+    <figcaption>${tu.map((n) => `<span class="wz-nr">${n.nr}</span>${esc(n.m.etykieta)}`).join(' ')}</figcaption></figure>`;
+}).join('');
+
+/** Rysunek techniczny jednego nadruku 1:1 (w mm), z wymiarami. */
+function rysunek(n) {
+  const W = n.m.szerMm, H = n.m.wysMm, s = Math.max(W, H) / 80; // skala opisów
+  const t = 2.6 * s, odst = 6 * s, pad = 14 * s;
+  const strz = (x1, y1, x2, y2, opis, tx, ty, o = 0) => `<g class="wymiar"><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke-width="${0.22 * s}" marker-start="url(#grot)" marker-end="url(#grot)"/><text x="${tx}" y="${ty}" font-size="${t}" ${o ? `transform="rotate(${o} ${tx} ${ty})"` : ''}>${opis}</text></g>`;
+  const szwy = n.dookola ? `<line class="wz-szew" x1="0" y1="${-2 * s}" x2="0" y2="${H + 2 * s}"/><line class="wz-szew" x1="${W}" y1="${-2 * s}" x2="${W}" y2="${H + 2 * s}"/>
+    <text class="wz-opis-szwu" x="${W / 2}" y="${H + 9 * s}" font-size="${t}">krawędzie lewa i prawa stykają się na produkcie (łączenie)</text>` : '';
+  return `<svg class="wz-pole${n.dookola ? ' szerokie' : ''}" viewBox="${-pad} ${-pad} ${W + 2 * pad + 4 * s} ${H + 2 * pad}" role="img" aria-label="Pole ${W} × ${H} mm, grafika ${mm(n.bw)} × ${mm(n.bh)} mm">
+    <defs><marker id="grot" viewBox="0 0 6 6" refX="3" refY="3" markerWidth="3.2" markerHeight="3.2" orient="auto-start-reverse"><path d="M0 0 6 3 0 6z" fill="currentColor"/></marker></defs>
+    <rect class="wz-ramka" fill="${wariant.barwa || "#fff"}" x="0" y="0" width="${W}" height="${H}" stroke-width="${0.35 * s}" stroke-dasharray="${1.4 * s} ${0.9 * s}"/>
+    ${wPolu(n)}${n.dookola ? '' : `<rect class="wz-obrys-logo" x="${n.x}" y="${n.y}" width="${n.bw}" height="${n.bh}" stroke-width="${0.15 * s}" stroke-dasharray="${0.6 * s} ${0.5 * s}"/>`}${szwy}
+    ${strz(0, -odst, W, -odst, `pole ${mm(W)} mm`, W / 2, -odst - 1.6 * s)}
+    ${strz(-odst, 0, -odst, H, `pole ${mm(H)} mm`, -odst - 1.8 * s, H / 2, -90)}
+    ${n.dookola ? '' : `${strz(n.x, H + odst, n.x + n.bw, H + odst, `logo ${mm(n.bw)} mm`, n.x + n.bw / 2, H + odst + 1.8 * s)}
+    ${strz(W + odst, n.y, W + odst, n.y + n.bh, `${mm(n.bh)} mm`, W + odst + 2 * s, n.y + n.bh / 2, 90)}
+    ${strz(W + odst, 0, W + odst, n.y, `${mm(n.y)} mm`, W + odst + 2 * s, n.y / 2, 90)}`}
+  </svg>`;
+}
 
 const ok = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-const kontrole = [
-  'Plik wektorowy (PDF), teksty zamienione na krzywe',
-  'Logo mieści się w polu zdobienia',
-  'Liczba kolorów: 1 – wersja jednokolorowa, zaakceptowana przez Ciebie (plik ma 2 kolory)',
-  'Najcieńsza linia 0,35 mm – wystarczy dla tampodruku',
-];
+const probka = (k) => `<span class="wz-probka" style="background:${k.hex}"></span><strong>${k.nazwa}</strong>`;
+const wymiarLogo = (n) => n.dookola ? `${mm(n.w)} × ${mm(n.h)} mm (całe pole)` : `${mm(n.bw)} × ${mm(n.bh)} mm, proporcje oryginału${n.obrot ? `, obrót ${n.obrot === 270 ? 90 : n.obrot}°` : ''}`;
+const polozenie = (n) => n.dookola ? 'całe pole dookoła' : `${mm(n.y)} mm od górnej krawędzi pola, ${Math.abs(n.x + n.bw / 2 - n.m.szerMm / 2) < 0.1 ? 'wyśrodkowane w poziomie' : `${mm(n.x)} mm od lewej`}`;
 
-const wiersze = [
-  ['Produkt', `${esc(karta.nazwa)} · ${karta.kod}`], ['Kolor produktu', 'Biały'], ['Miejsce', 'Przód (pole 35 × 80 mm)'],
-  ['Technika', 'Tampodruk, 1 kolor'], ['Wymiar logo', `${L.szer} × ${L.wys} mm, wyśrodkowane w poziomie, ${L.y} mm od górnej krawędzi pola`],
-  ['Nakład', '100 szt.'],
-];
+function kontrole(n) {
+  const k = [n.g.pelnyKolor ? 'Grafika 300 dpi w rozmiarze nadruku (nadruk pełnokolorowy)' : 'Plik wektorowy, teksty zamienione na krzywe',
+    'Grafika mieści się w polu zdobienia', 'Proporcje logo zgodne z oryginałem'];
+  if (!n.g.pelnyKolor) k.push(`Liczba kolorów: ${n.kolory.length} – mieści się w limicie techniki (${n.m.techniki.find((t) => t.nazwa === n.technika)?.maxKolory ?? '?'})`);
+  return `<ul class="wz-kontrole">${k.map((x) => `<li>${ok}<span>${x}</span></li>`).join('')}</ul>`;
+}
 
+const karty = nadruki.map((n) => `<section class="wz-karta" id="nadruk-${n.nr}" aria-labelledby="wz-k${n.nr}">
+  <h2 id="wz-k${n.nr}"><span class="wz-nr duzy">${n.nr}</span>Nadruk ${n.nr} z ${nadruki.length}: ${esc(n.m.etykieta)} <span class="wz-szary">· ${esc(n.technika)}</span></h2>
+  ${n.takSamoJak ? `<p class="wz-takie-samo">Ten sam projekt co nadruk ${n.takSamoJak} – to samo logo, rozmiar i kolor. Jedna matryca, bez dodatkowej przygotowalni.</p>` : ''}
+  <div class="wz-karta-uklad"><figure class="wz-techniczny">${rysunek(n)}<figcaption>Rysunek techniczny w milimetrach. Tło = kolor produktu. Ramka pola nie jest drukowana.</figcaption></figure>
+    <div><table class="wz-tabela"><tbody>
+      <tr><th scope="row">Miejsce</th><td>${esc(n.m.etykieta)} (pole ${mm(n.m.szerMm)} × ${mm(n.m.wysMm)} mm)</td></tr>
+      <tr><th scope="row">Technika</th><td>${esc(n.technika)}${n.g.pelnyKolor ? '' : `, ${n.kolory.length} kolor`}</td></tr>
+      <tr><th scope="row">Wymiar</th><td>${wymiarLogo(n)}</td></tr>
+      <tr><th scope="row">Położenie</th><td>${polozenie(n)}</td></tr>
+      <tr><th scope="row">Kolor</th><td>${n.kolory.map((k) => `${probka(k)} <span class="wz-szary">– ${k.opis}</span>`).join('<br>')}</td></tr>
+      ${n.uwaga ? `<tr><th scope="row">Uwaga</th><td>${n.uwaga}</td></tr>` : ''}</tbody></table>
+      <h3>Sprawdzone przez robota</h3>${kontrole(n)}</div></div>
+</section>`).join('');
+
+const zestawienie = `<table class="wz-tabela wz-zestaw"><thead><tr><th>#</th><th>Miejsce</th><th>Technika</th><th>Kolor</th><th>Wymiar</th></tr></thead><tbody>
+  ${nadruki.map((n) => `<tr><td><a class="wz-nr" href="#nadruk-${n.nr}">${n.nr}</a></td><td>${esc(n.m.etykieta)}</td><td>${esc(n.technika)}</td><td>${n.kolory.map(probka).join(' ')}</td><td>${n.dookola ? `${mm(n.w)} × ${mm(n.h)} mm` : `${mm(n.bw)} × ${mm(n.bh)} mm`}${n.takSamoJak ? ` <span class="wz-szary">(jak ${n.takSamoJak})</span>` : ''}</td></tr>`).join('')}
+</tbody></table>`;
+
+const projekt = { nr: 'PRJ-2026-00142', wersja: 1, data: '18.12.2026, 14:32' };
+const wiele = nadruki.length > 1;
 document.getElementById('tresc').innerHTML = `<div class="kontener wz">
-  <p class="okruchy"><a href="koszyk.html">Koszyk ofertowy</a> / Wizualizacja</p>
+  <nav class="wz-przypadki" aria-label="Przykłady (tylko w makiecie)">${Object.entries(PRZYPADKI).map(([k, v]) => `<a href="?p=${k}"${P === v ? ' aria-current="page"' : ''}>${v.tytul}</a>`).join('')}</nav>
   <header class="wz-glowa">
     <div><p class="wz-etykieta">Wizualizacja do akceptacji</p><h1>Ostatni rzut oka przed produkcją</h1></div>
     <dl class="wz-numer"><div><dt>Projekt</dt><dd class="liczba">${projekt.nr}</dd></div><div><dt>Wersja</dt><dd class="liczba">${projekt.wersja}</dd></div><div><dt>Utworzono</dt><dd class="liczba">${projekt.data}</dd></div></dl>
   </header>
-  <section class="wz-rysunki" aria-label="Wizualizacja">${podglad}
-    <figure class="wz-techniczny">${pole}<figcaption>Rysunek techniczny 1:1 w milimetrach. Ramka pola nie jest drukowana.</figcaption></figure>
+  <section class="wz-przeglad" aria-labelledby="wz-przeglad">
+    <h2 id="wz-przeglad">${esc(karta.nazwa)}${wariant.kolor ? `, ${esc(wariant.kolor.toLowerCase().replace('bialy', 'biały'))}` : ''} · ${P.naklad} szt. · ${nadruki.length} ${nadruki.length === 1 ? 'nadruk' : 'nadruki'}</h2>
+    <div class="wz-widoki">${widoki}</div>
+    <p class="wz-szary wz-maly">Podgląd na zdjęciu pokazuje miejsce i proporcje. Wiążące są wymiary i kolory z rysunków technicznych poniżej.</p>
+    ${wiele ? zestawienie : ''}
   </section>
-  <section class="wz-dane">
-    <div><h2>Co drukujemy</h2><table class="wz-tabela"><tbody>${wiersze.map(([a, b]) => `<tr><th scope="row">${a}</th><td>${b}</td></tr>`).join('')}
-      <tr><th scope="row">Kolor nadruku</th><td><span class="wz-probka" style="background:${KOLOR.hex}"></span><strong>${KOLOR.nazwa}</strong> <span class="wz-szary">– dobrany do koloru z Twojego logo, różnica niewidoczna dla oka</span></td></tr></tbody></table></div>
-    <div><h2>Sprawdzone przez robota</h2><ul class="wz-kontrole">${kontrole.map((k) => `<li>${ok}<span>${k}</span></li>`).join('')}</ul>
-      <h2>Warto wiedzieć</h2><ul class="wz-uwagi"><li>Kolor na ekranie to przybliżenie. Wiążący jest numer Pantone.</li>
-      <li>Na kolorowym produkcie ta sama farba wygląda inaczej niż na białym.</li>
-      <li>Masz księgę znaku z innym numerem Pantone? <a href="#" data-makieta="W sklepie: pole na własny numer Pantone, nowa wersja wizualizacji.">Wpisz go</a>.</li><li class="wz-szary">PANTONE® jest znakiem towarowym Pantone LLC. Sklep nie jest powiązany z Pantone.</li></ul></div>
-  </section>
+  ${karty}
   <section class="wz-akceptacja" aria-labelledby="wz-warunki">
     <h2 id="wz-warunki">Warunki akceptacji projektu</h2>
-    <p>Sprawdź dokładnie cały projekt: treść i pisownię, logo, kolory, rozmiar i miejsce nadruku. Do złożenia zamówienia możesz go zmieniać bez opłat – każda zmiana to nowa wersja do akceptacji. Akceptacja oznacza zgodę na produkcję w tej postaci. Zmiany po złożeniu zamówienia są płatne, zależnie od etapu realizacji i nakładu pracy, a po rozpoczęciu produkcji mogą być niemożliwe. Za błędy widoczne w zaakceptowanym projekcie, których nie zgłoszono przed akceptacją, odpowiada zamawiający. Pełne zasady: <a href="#" data-makieta="W sklepie: regulamin sklepu.">regulamin</a>.</p>
-    <label class="wz-zgoda"><input type="checkbox" id="wz-zgoda"><span>Sprawdziłem(-am) projekt i akceptuję go do produkcji zgodnie z warunkami akceptacji.</span></label>
+    <p>Sprawdź dokładnie cały projekt: treść i pisownię, logo, kolory, rozmiar i miejsce każdego nadruku. Do złożenia zamówienia możesz go zmieniać bez opłat – każda zmiana to nowa wersja do akceptacji. Akceptacja oznacza zgodę na produkcję w tej postaci. Zmiany po złożeniu zamówienia są płatne, zależnie od etapu realizacji i nakładu pracy, a po rozpoczęciu produkcji mogą być niemożliwe. Za błędy widoczne w zaakceptowanym projekcie, których nie zgłoszono przed akceptacją, odpowiada zamawiający. Pełne zasady: <a href="#" data-makieta="W sklepie: regulamin sklepu.">regulamin</a>.</p>
+    <ul class="wz-uwagi"><li>Kolor na ekranie to przybliżenie. Wiążący jest numer Pantone, a przy pełnym kolorze – kolory z pliku.</li><li>Na kolorowym produkcie ta sama farba wygląda inaczej niż na białym.</li><li class="wz-szary">PANTONE® jest znakiem towarowym Pantone LLC. Sklep nie jest powiązany z Pantone.</li></ul>
+    <label class="wz-zgoda"><input type="checkbox" id="wz-zgoda"><span>Sprawdziłem(-am) ${wiele ? `wszystkie nadruki (${nadruki.length})` : 'projekt'} i akceptuję ${wiele ? 'je' : 'go'} do produkcji zgodnie z warunkami akceptacji.</span></label>
     <div class="wz-przyciski"><button type="button" class="przycisk" id="wz-akceptuj" disabled>Akceptuję projekt</button>
       <a class="przycisk drugi" href="#" data-makieta="W sklepie: powrót do edytora, zmiany tworzą wersję 2.">Wróć do edycji</a>
       <a class="przycisk drugi" href="#" data-makieta="W sklepie: PDF tej strony (bez danych dostawcy).">Pobierz PDF</a></div>
@@ -88,6 +155,6 @@ const zgoda = document.getElementById('wz-zgoda'), przycisk = document.getElemen
 zgoda.addEventListener('change', () => { przycisk.disabled = !zgoda.checked; });
 przycisk.addEventListener('click', () => {
   const s = document.getElementById('wz-stempel');
-  s.innerHTML = `${ok}<span>Zaakceptowano: Jan Przykładowy, Kawiarnia Pod Lipą (przykład), jan@example.com · 18.12.2026, 14:41 · wersja 1. Ten zapis trafia do PDF i do zamówienia.</span>`;
+  s.innerHTML = `${ok}<span>Zaakceptowano: Jan Przykładowy, Kawiarnia Pod Lipą (przykład), jan@example.com · 18.12.2026, 14:41 · wersja 1${wiele ? `, nadruki 1–${nadruki.length}` : ''}. Ten zapis trafia do PDF i do zamówienia.</span>`;
   s.hidden = false; przycisk.disabled = true; zgoda.disabled = true;
 });

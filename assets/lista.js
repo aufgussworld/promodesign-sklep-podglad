@@ -78,6 +78,29 @@ document.getElementById('tresc').addEventListener('click', (e) => {
 });
 
 /* ── Filtry katalogu ─────────────────────────────────────────────────────── */
+/* Rozmiar w grupach. Ten sam napis znaczy różne rzeczy („38” to rozmiar damski, but albo kołnierzyk koszuli),
+   więc grupę ustalamy z produktu. Wartość filtra: „grupa|rozmiar”. */
+const GRUPY_ROZMIAROW = ['Rozmiary klasyczne', 'Rozmiary damskie', 'Rozmiary męskie', 'Rozmiary dziecięce', 'Obuwie', 'Kołnierzyk koszuli', 'Spodnie: pas / długość', 'Jeden rozmiar'];
+const LITEROWY = /^(XXS|XS|S|M|L|XL|XXL|[3-9]XL)$/;
+function rozmiaryProduktu(p) {
+  const dziecieca = (p.dlaKogo ?? []).includes('Dziecko') && !(p.dlaKogo ?? []).some((d) => d !== 'Dziecko');
+  const damska = (p.dlaKogo ?? []).includes('Ona') && !(p.dlaKogo ?? []).includes('On');
+  return [...new Set((p.rozmiary ?? []).map((r0) => {
+    const r = ({ '2XL': 'XXL', XXXL: '3XL' })[r0.replace(/\s*\(original\)$/i, '')] ?? r0.replace(/\s*\(original\)$/i, '');
+    if (/^(uni|nastawialna|one ?size)$/i.test(r)) return `Jeden rozmiar|${/nastaw/i.test(r) ? 'Regulowany' : 'Uniwersalny'}`;
+    if (/cm|lat/.test(r) || (dziecieca && LITEROWY.test(r))) return `Rozmiary dziecięce|${r}`;
+    if (LITEROWY.test(r)) return `Rozmiary klasyczne|${r}`;
+    if (p.cechy?.Typ?.includes('Obuwie')) return `Obuwie|${r}`;
+    const wl = r.match(/^(\d\d)\/(3[0-6])$/);
+    if (wl && Number(wl[1]) < 44) return `Spodnie: pas / długość|${r}`;
+    if (damska) return `Rozmiary damskie|${r}`;
+    if (p.dzial === 'Koszule i marynarki' && /^\d\d$/.test(r)) return `Kołnierzyk koszuli|${r}`;
+    return `Rozmiary męskie|${r.replace(/ long$/, ' (wydłużony)')}`;
+  }))];
+}
+const grupaRozmiaru = (x) => x.split('|')[0], samRozmiar = (x) => x.split('|')[1];
+const etykietaRozmiaru = (x) => ({ 'Kołnierzyk koszuli': `${samRozmiar(x)} cm`, 'Rozmiary dziecięce': samRozmiar(x) }[grupaRozmiaru(x)] ?? samRozmiar(x));
+const zetonRozmiaru = (x) => `${samRozmiar(x)} (${{ 'Rozmiary klasyczne': 'rozmiar', 'Rozmiary damskie': 'damski', 'Rozmiary męskie': 'męski', 'Rozmiary dziecięce': 'dziecięcy', Obuwie: 'but', 'Kołnierzyk koszuli': 'kołnierzyk', 'Spodnie: pas / długość': 'pas/długość', 'Jeden rozmiar': 'rozmiar' }[grupaRozmiaru(x)]})`;
 const BARWY_GRUP = { czarny: '#1F1F21', 'biały i naturalny': '#F7F7F5', granatowy: '#1E2A4A', niebieski: '#2F6FB5', czerwony: '#C8262C', zielony: '#3E8A4A', 'żółty i złoty': '#E8C21E', pomarańczowy: '#E56A1C', różowy: '#D9478B', 'fioletowy i bordowy': '#6B2E6E', szary: '#7A7A7E', srebrny: '#B9BBBE', 'brązowy i drewno': '#9A6B43', przezroczysty: '#D8DEE2' };
 const FILTRY = {
   // gadżety: drzewo – dział (nagłówek, zaznacza cały dział) → kategorie; odzież: jedna lista rodzajów
@@ -88,12 +111,15 @@ const FILTRY = {
   marka: { nazwa: 'Marka', lista: (p) => (p.marka ? [p.marka] : []), grupa: (p) => (p.klasa ? `Klasa ${p.klasa.toLowerCase()}` : 'Pozostałe marki'),
     kolejnoscGrup: ['Klasa premium', 'Klasa standard', 'Klasa ekonomiczna', 'Pozostałe marki'],
     wstep: 'Marka mówi o koszulce więcej niż opis. Dzielimy marki na klasy: premium to najlepsze dzianiny i szycie, standard – solidna jakość na co dzień, ekonomiczna – gdy liczy się duży nakład w dobrej cenie. Nagłówek klasy zaznacza wszystkie jej marki.' },
-  dlaKogo: { nazwa: 'Dla kogo', lista: (p) => p.dlaKogo ?? [], kolejnosc: ['Męska i unisex', 'Damska', 'Dziecięca'] },
+  dlaKogo: { nazwa: 'Dla kogo', lista: (p) => p.dlaKogo ?? [], kolejnosc: ['On', 'Ona', 'Dziecko'], etykieta: (x) => x.toUpperCase(),
+    wstep: 'Produkty unisex są i pod ON, i pod ONA.' },
   sklad: { nazwa: 'Skład', lista: (p) => p.sklad ?? [], kolejnosc: ['100% bawełna', 'Bawełna z domieszką', 'Poliester', 'Mieszanka', 'Z elastanem'], ukryjPuste: true },
   eko: { nazwa: 'Eko', lista: (p) => p.eko ?? [], ukryjPuste: true },
   grupy: { nazwa: 'Kolor', lista: (p) => p.grupy, probki: true },
   // dostawcy piszą 2XL albo XXL – w filtrze jedna wartość
-  rozmiary: { nazwa: 'Rozmiar', lista: (p) => [...new Set((p.rozmiary ?? []).map((r) => ({ '2XL': 'XXL', XXXL: '3XL' })[r] ?? r))], sortuj: (a, b) => porownajRozmiary(a[0], b[0]), ukryjPuste: true },
+  rozmiary: { nazwa: 'Rozmiar', lista: rozmiaryProduktu, grupaOpcji: grupaRozmiaru, rozwiniete: ['Rozmiary klasyczne'], etykieta: etykietaRozmiaru, zeton: zetonRozmiaru, kolejnoscGrup: GRUPY_ROZMIAROW,
+    sortuj: (a, b) => porownajRozmiary(samRozmiar(a[0]), samRozmiar(b[0])), ukryjPuste: true,
+    wstep: 'Rozmiary w grupach, bo „38” bywa rozmiarem damskim, butem albo kołnierzykiem. Dziecięce oznaczenia literowe (np. XL) to rozmiary dziecięce według tabeli producenta – podajemy ją na karcie produktu.' },
   cena: { nazwa: 'Cena', pola: ['naklad', 'max'] },
   stan: { nazwa: 'Stan magazynowy', pola: ['naklad'] },
   oznaczenia: { nazwa: 'Oznaczenie produktu', lista: (p) => p.oznaczenia ?? [], kolejnosc: ['Nowość', 'Promocja', 'Bestseller', 'Święta'] },
@@ -150,7 +176,7 @@ function rysujFiltry() {
   document.getElementById('filtry').innerHTML = aktywne.map((f) => `<button class="filtr${FILTRY[f].rodzaju ? ' filtr-rodzaju' : ''}${ileWybranych(f) ? ' aktywny' : ''}" type="button" data-filtr="${f}" aria-expanded="${otwarty === f}" aria-controls="filtr-panel">${FILTRY[f].nazwa}${ileWybranych(f) ? `<span class="licznik" aria-label="aktywne: ${ileWybranych(f)}">${ileWybranych(f)}</span>` : ''}${strzalka}</button>`).join('');
   const zetony = aktywne.flatMap((f) => {
     const d = FILTRY[f], w = wybrane[f];
-    if (d.lista) return [...w].map((x) => [f, x, x]);
+    if (d.lista) return [...w].map((x) => [f, x, d.zeton ? d.zeton(x) : x]);
     if (!ileWybranych(f)) return [];
     return [[f, '', f === 'cena' ? `${w.max !== '' ? `do ${w.max} zł/szt.` : 'cena'} przy ${w.naklad} szt.` : `${w.naklad} szt. od ręki`]];
   });
@@ -166,15 +192,17 @@ function rysujPanel() {
     // przy każdej opcji: ile produktów zostanie przy pozostałych filtrach
     const ile = new Map(); for (const p of produkty) for (const x of d.lista(p)) if (x) ile.set(x, (ile.get(x) ?? 0) + (pasuje(p, otwarty) ? 1 : 0));
     const opcje = [...ile].filter(([x, n]) => n || !d.ukryjPuste || w.has(x)).sort((a, b) => (d.sortuj ? d.sortuj(a, b) : d.kolejnosc ? d.kolejnosc.indexOf(a[0]) - d.kolejnosc.indexOf(b[0]) : b[1] - a[1] || a[0].localeCompare(b[0], 'pl')));
-    const opcja = ([x, n]) => `<label class="filtr-opcja${n ? '' : ' pusta'}"><input type="checkbox" value="${esc(x)}"${w.has(x) ? ' checked' : ''}>${d.probki ? `<span class="barwa" style="background:${BARWY_GRUP[x] ?? '#D4D4D6'}"></span>` : ''}<span>${esc(x)}</span><span class="meta liczba">${n}</span></label>`;
-    if (d.grupa) {
+    const opcja = ([x, n]) => `<label class="filtr-opcja${n ? '' : ' pusta'}"><input type="checkbox" value="${esc(x)}"${w.has(x) ? ' checked' : ''}>${d.probki ? `<span class="barwa" style="background:${BARWY_GRUP[x] ?? '#D4D4D6'}"></span>` : ''}<span>${esc(d.etykieta ? d.etykieta(x) : x)}</span><span class="meta liczba">${n}</span></label>`;
+    if (d.grupa || d.grupaOpcji) {
       // drzewo: działy w kolejności liczby produktów, w każdym jego kategorie; nagłówek zaznacza cały dział
       const dzialy = new Map();
-      for (const p of produkty) { const g = d.grupa(p), x = d.lista(p)[0]; if (!x) continue; if (!dzialy.has(g)) dzialy.set(g, new Set()); dzialy.get(g).add(x); }
+      if (d.grupaOpcji) for (const [x] of opcje) { const g = d.grupaOpcji(x); if (!dzialy.has(g)) dzialy.set(g, new Set()); dzialy.get(g).add(x); }
+      else for (const p of produkty) { const g = d.grupa(p), x = d.lista(p)[0]; if (!x) continue; if (!dzialy.has(g)) dzialy.set(g, new Set()); dzialy.get(g).add(x); }
       const grupy = [...dzialy].map(([g, kat]) => [g, opcje.filter(([x]) => kat.has(x))]).filter(([, ops]) => ops.length).sort((a, b) => (d.kolejnoscGrup ? d.kolejnoscGrup.indexOf(a[0]) - d.kolejnoscGrup.indexOf(b[0]) : 0) || b[1].reduce((s, o) => s + o[1], 0) - a[1].reduce((s, o) => s + o[1], 0) || a[0].localeCompare(b[0], 'pl'));
       el.innerHTML = `${d.wstep ? `<p class="meta">${d.wstep}</p>` : ''}<div class="filtr-drzewo">${grupy.map(([g, ops]) => {
         const wszystkie = ops.every(([x]) => w.has(x)), czesc = !wszystkie && ops.some(([x]) => w.has(x));
-        return `<fieldset class="filtr-dzial"><legend><label class="filtr-opcja filtr-dzial-glowa"><input type="checkbox" data-dzial="${esc(g)}"${wszystkie ? ' checked' : ''}${czesc ? ' data-czesc' : ''}><span>${esc(g)}</span><span class="meta liczba">${ops.reduce((s, o) => s + o[1], 0)}</span></label></legend>${ops.map(opcja).join('')}</fieldset>`;
+        return `<fieldset class="filtr-dzial"><legend><label class="filtr-opcja filtr-dzial-glowa"><input type="checkbox" data-dzial="${esc(g)}"${wszystkie ? ' checked' : ''}${czesc ? ' data-czesc' : ''}><span>${esc(g)}</span><span class="meta liczba">${d.grupaOpcji ? produkty.filter((p) => pasuje(p, otwarty) && d.lista(p).some((x) => d.grupaOpcji(x) === g)).length : ops.reduce((s, o) => s + o[1], 0)}</span></label></legend>${!d.rozwiniete ? ops.map(opcja).join('')
+          : `<details data-grupa="${esc(g)}"${d.rozwiniete.includes(g) || rozwiniete.has(g) || ops.some(([x]) => w.has(x)) ? ' open' : ''}><summary>Pokaż ${ops.length} ${odmiana(ops.length, 'rozmiar', 'rozmiary', 'rozmiarów')}</summary>${ops.map(opcja).join('')}</details>`}</fieldset>`;
       }).join('')}</div>`;
       el.querySelectorAll('[data-czesc]').forEach((x) => { x.indeterminate = true; });
     } else el.innerHTML = `${d.wstep ? `<p class="meta">${d.wstep}</p>` : ''}<div class="filtr-opcje">${opcje.map(opcja).join('')}</div>`;
@@ -230,7 +258,8 @@ document.getElementById('filtr-panel').addEventListener('input', (e) => {
   const el = e.target;
   if (el.type === 'checkbox' && el.dataset.dzial !== undefined) {
     const d = FILTRY[otwarty];
-    const kat = new Set(produkty.filter((p) => esc(d.grupa(p)) === esc(el.dataset.dzial)).map((p) => d.lista(p)[0]).filter(Boolean));
+    const kat = d.grupaOpcji ? new Set(produkty.flatMap(d.lista).filter((x) => esc(d.grupaOpcji(x)) === esc(el.dataset.dzial)))
+      : new Set(produkty.filter((p) => esc(d.grupa(p)) === esc(el.dataset.dzial)).map((p) => d.lista(p)[0]).filter(Boolean));
     for (const x of kat) wybrane[otwarty][el.checked ? 'add' : 'delete'](x);
     odswiez(); rysujPanel(); document.querySelector(`[data-dzial="${CSS.escape(el.dataset.dzial)}"]`)?.focus(); return;
   }
@@ -238,6 +267,9 @@ document.getElementById('filtr-panel').addEventListener('input', (e) => {
   else if (el.dataset.pole) { wybrane[otwarty][el.dataset.pole] = el.value.trim(); oznaczPola(); }
   odswiez();
 });
+// zwinięte grupy (rozmiary): pamiętamy, co klient rozwinął, bo panel rysuje się od nowa po każdym kliknięciu
+const rozwiniete = new Set();
+document.getElementById('filtr-panel').addEventListener('toggle', (e) => { const g = e.target.dataset?.grupa; if (g) rozwiniete[e.target.open ? 'add' : 'delete'](g); }, true);
 document.getElementById('kolejnosc').addEventListener('change', () => { ileWidac = 24; rysujKatalog(); });
 
 przelicz(); rysujFiltry(); rysujKatalog(); BLOKI.forEach(([id]) => rysujBlok(id));

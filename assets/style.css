@@ -459,7 +459,9 @@ h1, h2, h3 { margin: 0; }
 .filtr-dzial { break-inside: avoid; border: 0; margin: 0 0 12px; padding: 0; }
 .filtr-dzial legend { padding: 0; width: 100%; }
 .filtr-dzial-glowa { font-weight: 600; border-bottom: 1px solid var(--linia); }
-.filtr-dzial > .filtr-opcja { padding-left: 28px; }
+.filtr-dzial > .filtr-opcja, .filtr-dzial details > .filtr-opcja { padding-left: 28px; }
+.filtr-dzial summary { padding: 8px 0 8px 28px; min-height: 44px; display: flex; align-items: center; cursor: pointer; color: var(--grafit, #3C3C3E); font-size: 14px; text-decoration: underline; text-underline-offset: 3px; }
+.filtr-dzial details[open] > summary { position: absolute; width: 1px; height: 1px; min-height: 0; padding: 0; overflow: hidden; clip: rect(0 0 0 0); }
 .barwa { width: 20px; height: 20px; border-radius: 2px; border: 1px solid var(--linia); flex: none; }
 .zakres { display: grid; grid-template-columns: 160px 160px; gap: 12px; align-items: end; }
 .wybrane-filtry { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; padding-bottom: 16px; }

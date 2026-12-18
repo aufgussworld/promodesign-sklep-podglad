@@ -119,8 +119,8 @@ const karty = nadruki.map((n) => `<section class="wz-karta" id="nadruk-${n.nr}" 
       <h3>Sprawdzone przez robota</h3>${kontrole(n)}</div></div>
 </section>`).join('');
 
-const zestawienie = `<table class="wz-tabela wz-zestaw"><thead><tr><th>#</th><th>Miejsce</th><th>Technika</th><th>Kolor</th><th>Wymiar</th></tr></thead><tbody>
-  ${nadruki.map((n) => `<tr><td><a class="wz-nr" href="#nadruk-${n.nr}">${n.nr}</a></td><td>${esc(n.m.etykieta)}</td><td>${esc(n.technika)}</td><td>${n.kolory.map(probka).join(' ')}</td><td>${n.dookola ? `${mm(n.w)} × ${mm(n.h)} mm` : `${mm(n.bw)} × ${mm(n.bh)} mm`}${n.takSamoJak ? ` <span class="wz-szary">(jak ${n.takSamoJak})</span>` : ''}</td></tr>`).join('')}
+const zestawienie = `<table class="wz-tabela wz-zestaw"><thead><tr><th scope="col">#</th><th scope="col">Miejsce</th><th scope="col" class="kol-technika">Technika</th><th scope="col" class="kol-kolor">Kolor</th><th scope="col">Wymiar</th></tr></thead><tbody>
+  ${nadruki.map((n) => `<tr><td><a class="wz-nr" href="#nadruk-${n.nr}">${n.nr}</a></td><td>${esc(n.m.etykieta)}<span class="technika-pod">${esc(n.technika)}</span></td><td class="kol-technika">${esc(n.technika)}</td><td class="kol-kolor">${n.kolory.map((k) => `<span class="bez-lamania">${probka(k)}</span>`).join(' ')}</td><td><span class="bez-lamania">${n.dookola ? `${mm(n.w)} × ${mm(n.h)} mm` : `${mm(n.bw)} × ${mm(n.bh)} mm`}</span>${n.takSamoJak ? ` <span class="wz-szary bez-lamania">jak nr ${n.takSamoJak}</span>` : ''}</td></tr>`).join('')}
 </tbody></table>`;
 
 const projekt = { nr: 'PRJ-2026-00142', wersja: 1, data: '18.12.2026, 14:32' };

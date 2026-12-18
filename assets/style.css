@@ -587,6 +587,14 @@ h1, h2, h3 { margin: 0; }
 .wz-maly { font-size: 14px; margin: 12px 0; }
 .wz-zestaw { margin-top: 8px; }
 .wz-zestaw thead th { font-size: 13px; color: var(--olowek); font-weight: 600; }
+.wz-zestaw td:first-child, .wz-zestaw th:first-child { width: 44px; }
+.wz-zestaw .bez-lamania { white-space: nowrap; }
+.wz-zestaw .technika-pod { display: none; }
+@media (max-width: 600px) {
+  .wz-zestaw .kol-technika { display: none; }
+  .wz-zestaw .technika-pod { display: block; font-size: 13px; color: var(--olowek); }
+  .wz-zestaw .kol-kolor .bez-lamania { white-space: normal; }
+}
 .wz-karta { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--linia); }
 .wz-karta h3 { font: 700 16px/1.3 var(--archivo); margin: 20px 0 8px; }
 .wz-karta-uklad { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; }
@@ -605,7 +613,7 @@ h1, h2, h3 { margin: 0; }
 .wz-dane h2 + .wz-uwagi, .wz-kontrole + h2 { margin-top: 20px; }
 .wz-tabela { width: 100%; border-collapse: collapse; font-size: 15px; }
 .wz-tabela th, .wz-tabela td { text-align: left; vertical-align: top; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--linia); }
-.wz-tabela th { width: 34%; font-weight: 600; color: var(--olowek); }
+.wz-tabela tbody th { width: 34%; font-weight: 600; color: var(--olowek); }
 .wz-probka { display: inline-block; width: 18px; height: 18px; border-radius: 3px; vertical-align: -3px; margin-right: 8px; border: 1px solid rgba(0,0,0,.15); }
 .wz-szary { color: var(--olowek); }
 .wz-kontrole, .wz-uwagi { list-style: none; margin: 0; padding: 0; font-size: 15px; }

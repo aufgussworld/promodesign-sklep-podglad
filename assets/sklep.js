@@ -41,11 +41,14 @@ export const ikona = (n) => IKONA[n];
 
 const STRONY = [['index.html', 'Gadżety'], ['odziez.html', 'Odzież'], ['karta.html?p=parasol', 'Karta: parasol'], ['karta.html?p=butelka', 'Karta: butelka'], ['karta.html?p=parasol-raczka', 'Karta: parasol z rączką'], ['karta-odziez.html', 'Karta odzieży'], ['asystent.html', 'Asystent'], ['koszyk.html', 'Koszyk ofertowy'], ['wizualizacja.html', 'Wizualizacja'], ['wiedza.html', 'Wiedza']];
 
+// Sklepy branżowe (strony inspiracji): w pasku makiety jeden link, między branżami przełącza lista na dole każdej z nich.
+STRONY.splice(STRONY.findIndex(([h]) => h === 'odziez.html') + 1, 0, ['branza-medycyna.html', 'Branże']);
+
 /** Nagłówek z przełącznikiem światów. swiat: 'gadzety' | 'odziez' | null */
 export function naglowek(swiat) {
   const tu = (location.pathname.split('/').pop() || 'index.html') + location.search;
   const pasek = `<div class="makieta"><div class="kontener"><span>Makieta sklepu, kierunek „Wzornik”. Ceny netto z silnika, dane z 17.12.2026.</span>
-    <nav aria-label="Widoki makiety">${STRONY.map(([h, t]) => `<a href="${h}"${h === tu ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav></div></div>`;
+    <nav aria-label="Widoki makiety">${STRONY.map(([h, t]) => `<a href="${h}"${h === tu || (h.startsWith('branza-') && tu.startsWith('branza-')) ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav></div></div>`;
   const s = (k, h, t) => `<a href="${h}"${swiat === k ? ' aria-current="page"' : ''}>${t}</a>`;
   return `${pasek}<header class="naglowek"><div class="kontener">
     <a class="logo" href="index.html"><img src="assets/logo.svg" alt="PromoDesign – strona główna sklepu" width="120" height="30"></a>

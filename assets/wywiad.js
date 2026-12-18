@@ -358,8 +358,9 @@ function policz(id, rodzaj) {
   const grawerChce = !!s.grawer;
   const dodaj = (x, i, n, grupa) => {
     const kod = zamiany[`${id}|${rodzaj}|${i}`] ?? x.kod;
-    const c = cenaSzt(kod, n, grawerChce);
-    pozycje.push({ ...x, i, kod, kodOryg: x.kod, ilosc: n, grupa, cena: c?.g ?? null, technika: c?.technika ?? null, wartosc: c ? c.g * n : null, grawerUzyty: grawerChce && !!P[kod].cenyGrawer, grawerBrak: grawerChce && !P[kod].cenyGrawer });
+    const grawer = grawerChce && x.slot !== 'opakowanie'; // pudełko dostaje nadruk, grawer idzie na upominek
+    const c = cenaSzt(kod, n, grawer);
+    pozycje.push({ ...x, i, kod, kodOryg: x.kod, ilosc: n, grupa, cena: c?.g ?? null, technika: c?.technika ?? null, wartosc: c ? c.g * n : null, grawerUzyty: grawer && !!P[kod].cenyGrawer, grawerBrak: grawer && !P[kod].cenyGrawer });
   };
   const lista = sc.warianty[rodzaj] ?? [];
   if (id === 'progi') {

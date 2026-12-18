@@ -375,7 +375,7 @@ const SCIEZKI = {
     licz: () => ({ warianty: pakiet({ sloty: ['dz_worek', 'dz_odblask', 'dz_rysowanie', 'dz_bidon', 'dz_sniadaniowka'], ile: 3, n: 400, budzet: 2000 }), grupy: [{ id: 'pakiet', nazwa: 'Pakiet dla dziecka', ilosc: 400 }] }),
   },
   vip: {
-    tytul: 'Kluczowi kontrahenci: upominek dla 50 osób',
+    tytul: 'Upominek VIP dla 50 kontrahentów',
     odpowiedzi: { odbiorca: 'kontrahenci', akcja: 'vip', cel: 'podziekowanie', osoby: 50, budzet: 350, budzetNa: 'sztuka', opakowanie: true, grawer: true, imie: true, dostawa: 'wysylka' },
     licz: () => ({ warianty: pakiet({ sloty: ['vip_glowny', 'vip_dodatek'], ile: 2, stale: ['opakowanie'], n: 50, budzet: 35000, grawer: true, minimum: { vip_glowny: 10500, vip_dodatek: 2500 } }), grupy: [{ id: 'pakiet', nazwa: 'Upominek', ilosc: 50 }] }),
   },

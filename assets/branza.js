@@ -4,7 +4,8 @@
    - hotspoty z kartą produktu, pasek produktów sceny i „Pokaż wszystko ze sceny”,
    - tryb podglądu (RTG / Wymiarowanie), lista (recepta / skrzynka) zapisana w tej przeglądarce,
    - „Pokaż więcej” w sekcjach sklepu, tryb ?punkty=1 do ustawiania hotspotów na gotowych zdjęciach.
-   Animacje tylko przez transform i opacity (poza maską EKG, która z definicji jest clip-path). */
+   Animacje tylko przez transform i opacity (poza maskami odsłaniającymi kolejną scenę, które z definicji są clip-path).
+   Przejście branży to obiekt w PRZEJSCIA (klucz = motyw.przejscie); haki opisane nad PRZEJSCIA. */
 import { osadz, probka, esc, notkaMakiety } from './sklep.js';
 
 osadz(null);
@@ -32,9 +33,10 @@ let lista = (() => { try { return (JSON.parse(localStorage.getItem(KLUCZ)) ?? []
 const naLiscie = (kod) => lista.includes(kod);
 const widzet = document.createElement('div');
 widzet.className = 'lista-branzy'; widzet.hidden = true;
-widzet.innerHTML = `<button type="button" class="lista-otworz" aria-expanded="false" aria-controls="lista-panel"><span class="lista-znak" aria-hidden="true">${esc(M.lista.znak)}</span><span class="lista-nazwa">${esc(M.lista.nazwa)}</span><span class="lista-licznik liczba"></span></button>
+const znakListy = M.lista.znak && M.lista.znak !== M.lista.nazwa ? M.lista.znak : '';
+widzet.innerHTML = `<button type="button" class="lista-otworz" aria-expanded="false" aria-controls="lista-panel">${znakListy ? `<span class="lista-znak" aria-hidden="true">${esc(znakListy)}</span><span class="lista-nazwa">${esc(M.lista.nazwa)}</span>` : `<span class="lista-znak lista-znak-nazwa" aria-hidden="true">${esc(M.lista.nazwa)}</span>`}<span class="lista-licznik liczba"></span></button>
   <section class="lista-panel" id="lista-panel" aria-labelledby="lista-tytul" hidden>
-    <div class="lista-panel-glowa"><h2 id="lista-tytul">${esc(M.lista.znak)}</h2><button type="button" aria-label="Zamknij">×</button></div>
+    <div class="lista-panel-glowa"><h2 id="lista-tytul">${esc(znakListy || M.lista.nazwa)}</h2><button type="button" aria-label="Zamknij">×</button></div>
     <ul class="lista-pozycje"></ul>
     <button type="button" class="przycisk lista-cta">${esc(M.lista.cta)}</button>
     <p class="meta">Lista zostaje w tej przeglądarce. Makieta niczego nie wysyła.</p>
@@ -85,7 +87,7 @@ function otworzKarte(btn, przypnij, klawiatura = false) {
   if (zrodlo && zrodlo !== btn) zrodlo.setAttribute('aria-expanded', 'false');
   karta.innerHTML = `<button type="button" class="kp-zamknij" aria-label="Zamknij">×</button>
     <span class="kp-foto"><img src="${esc(p.zdjecie)}" alt="" width="700" height="700"></span>
-    <div class="kp-glowa"><span class="kp-typ">${p.typ === 'odziez' ? 'Odzież' : 'Gadżet'}</span><h3 class="kp-nazwa" id="kp-nazwa">${esc(p.nazwa)}</h3></div>
+    <div class="kp-glowa"><span class="kp-typ">${p.typ === 'odziez' ? 'Odzież' : 'Gadżet'}${p.kolor ? ` · ${esc(p.kolor)}` : ''}</span><h3 class="kp-nazwa" id="kp-nazwa">${esc(p.nazwa)}</h3></div>
     ${p.rola ? `<p class="kp-rola">${esc(p.rola)}</p>` : ''}
     <p class="kp-cena">${cenaHtml(p)}</p>
     <div class="kp-akcje"><a class="przycisk" href="${p.link}">Zobacz produkt</a><button type="button" class="przycisk drugi dopisz-duzy" data-i="${i}" data-p="${j}" aria-pressed="${na}">${esc(na ? M.lista.usun : M.lista.dopisz)}</button></div>`;
@@ -154,20 +156,20 @@ function pokazWszystko(i) {
   okno.scrollTop = 0;
   rozsyp();
 }
-/** Karty rozsypują się wachlarzem ze środka (medycyna i domyślnie) albo zsypują z góry jak z taczki (budownictwo). */
+/** Karty w oknie „Pokaż wszystko” wchodzą po swojemu (hak rozsyp przejścia); domyślnie wachlarzem ze środka okna. */
 function rozsyp() {
   if (!RUCH) return;
   const karty = [...okno.querySelectorAll('.ws-karta:not([hidden])')], r0 = okno.getBoundingClientRect();
-  const cx = r0.left + r0.width / 2, cy = r0.top + Math.min(r0.height, innerHeight) / 2, winda = M.przejscie === 'winda';
+  const cx = r0.left + r0.width / 2, cy = r0.top + Math.min(r0.height, innerHeight) / 2;
   karty.forEach((k, n) => {
     const r = k.getBoundingClientRect(); if (r.top > innerHeight) return;
-    const obrot = (n - karty.length / 2) * 3;
-    k.animate(winda
-      ? [{ transform: `translateY(${-innerHeight * 0.55}px) rotate(${n % 2 ? 7 : -7}deg)`, opacity: 0 }, { transform: 'translateY(8px) rotate(0)', opacity: 1, offset: 0.78 }, { transform: 'none', opacity: 1 }]
-      : [{ transform: `translate(${cx - r.left - r.width / 2}px, ${cy - r.top - r.height / 2}px) scale(.45) rotate(${obrot}deg)`, opacity: 0 }, { transform: 'none', opacity: 1 }],
-    { duration: winda ? 640 : 560, delay: n * 26, easing: winda ? 'cubic-bezier(.5, 0, .7, 1)' : 'cubic-bezier(.2, .9, .25, 1)', fill: 'backwards' });
+    const c = { n, ile: karty.length, dx: cx - r.left - r.width / 2, dy: cy - r.top - r.height / 2, doDolu: r0.top + Math.min(r0.height, innerHeight) - r.top - r.height / 2 };
+    k.animate(...(przejscie.rozsyp ?? ROZSYP_WACHLARZ)(c));
   });
 }
+const ROZSYP_WACHLARZ = ({ n, ile, dx, dy }) => [[{ transform: `translate(${dx}px, ${dy}px) scale(.45) rotate(${(n - ile / 2) * 3}deg)`, opacity: 0 }, { transform: 'none', opacity: 1 }],
+  { duration: 560, delay: n * 26, easing: 'cubic-bezier(.2, .9, .25, 1)', fill: 'backwards' }];
+const WLOT_Z_GLEBI = (n) => [[{ transform: 'scale(.6)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 460, delay: 80 + n * 50, easing: 'cubic-bezier(.2, .9, .25, 1)', fill: 'backwards' }];
 okno.addEventListener('click', (e) => {
   if (e.target === okno || e.target.closest('.ws-zamknij')) return okno.close();
   const f = e.target.closest('[data-filtr]');
@@ -193,14 +195,17 @@ sekcja.addEventListener('click', (e) => {
   if (s) przewinDo(+s.dataset.do);
 });
 
-/** Hotspoty, które wypadły poza przycięty kadr (telefon, bardzo szeroki ekran), chowamy – ich produkty są w pasku pod sceną. */
+/** Hotspoty, które wypadły poza przycięty kadr (telefon, bardzo szeroki ekran) albo leżą pod stałym elementem interfejsu
+    sceny (postęp, przyciski, datownik, identyfikator…), chowamy – ich produkty są w pasku pod sceną. */
 function ukryjPozaKadrem() {
   const kd = sceny[0].querySelector('.kadr'), ob = sceny[0].querySelector('.obraz');
   const cw = kd.offsetWidth, ch = kd.offsetHeight, iw = ob.offsetWidth, ih = ob.offsetHeight;
   if (!cw || !iw) return;
+  const zajete = RUCH ? [...przyp.querySelectorAll('.odslony-ui > :not(.efekt):not(.deck-tlo):not(.odcisk-lot), .akcje-scen')]
+    .filter((el) => !el.hidden && el.offsetWidth).map((el) => [el.offsetLeft - 10, el.offsetTop - 10, el.offsetLeft + el.offsetWidth + 10, el.offsetTop + el.offsetHeight + 10]) : [];
   sceny.forEach((s, i) => s.querySelectorAll('.punkt').forEach((b) => {
-    const p = produkt(i, +b.dataset.p), dx = Math.abs((p.x / 100 - 0.5) * iw), dy = Math.abs((p.y / 100 - 0.5) * ih);
-    b.classList.toggle('poza', dx > cw / 2 - 14 || dy > ch / 2 - 14);
+    const p = produkt(i, +b.dataset.p), x = (p.x / 100 - 0.5) * iw, y = (p.y / 100 - 0.5) * ih, px = cw / 2 + x, py = ch / 2 + y;
+    b.classList.toggle('poza', Math.abs(x) > cw / 2 - 14 || Math.abs(y) > ch / 2 - 14 || zajete.some(([l, t, r, d]) => px > l && px < r && py > t && py < d));
   }));
 }
 
@@ -231,13 +236,31 @@ function napisLicznika(b, n, e) {
   return Math.abs(r) < 0.005 ? '±0,00' : `${r > 0 ? '+' : '−'}${Math.abs(r).toFixed(2).replace('.', ',')}`;
 }
 
+/** Znak-arkada (urzędy) w jednostkach: 100 szerokości, 70 wysokości, środek w (0, 0); dwa łuki w dolnej krawędzi. */
+const ARKADA = 'M -50 -25 Q -50 -35 -40 -35 L 40 -35 Q 50 -35 50 -25 L 50 35 L 36 35 A 14.5 14.5 0 0 0 7 35 L -7 35 A 14.5 14.5 0 0 0 -36 35 L -50 35 Z';
+function arkada(cx, cy, s) {
+  const p = (x, y) => `${(cx + x * s).toFixed(1)} ${(cy + y * s).toFixed(1)}`, r = (14.5 * s).toFixed(1);
+  return `path('M ${p(-50, -25)} Q ${p(-50, -35)} ${p(-40, -35)} L ${p(40, -35)} Q ${p(50, -35)} ${p(50, -25)} L ${p(50, 35)} L ${p(36, 35)} A ${r} ${r} 0 0 0 ${p(7, 35)} L ${p(-7, 35)} A ${r} ${r} 0 0 0 ${p(-36, 35)} L ${p(-50, 35)} Z')`;
+}
 /** Maska „załamka” EKG: wielokąt rośnie od szczytu na boki, przy r = 1 kryje cały kadr. */
 function zalamek(r) {
   const w = r * 165, h = r * 270, p = (x, y) => `${(50 + x).toFixed(2)}% ${(100 - y).toFixed(2)}%`;
   return `polygon(${p(-w, -1)}, ${p(-w * 0.28, h * 0.55)}, ${p(-w * 0.12, h * 0.42)}, ${p(0, h)}, ${p(w * 0.12, h * 0.45)}, ${p(w * 0.3, h * 0.55)}, ${p(w, -1)})`;
 }
+/* Przejście branży (motyw.przejscie) – obiekt z hakami, wszystkie poza klatka opcjonalne:
+   init()                      raz na starcie: dokłada swoje elementy (efektEl, ui) – tylko w trybie z ruchem
+   mierz()                     po zmianie rozmiaru: zapamiętuje wymiary (geo, efektEl.offsetWidth…)
+   para(baza, nast)            gdy zmienia się para scen (nast = -1 na postoju): podmiana treści, stan startowy masek
+   klatka(A, B, e, f, n)       co klatkę: A/B = { el, kadr, zajawka } sceny bieżącej i następnej (B = null na postoju),
+                               e = 0…1 postęp przejścia (wygładzony), f = pozycja w scenach (0…N−1), n = indeks B
+   ruch(kat)                   prędkość przewijania jako „przechył” (−9…9), wygasa po zatrzymaniu
+   wlot(n) → [klatki, opcje]   jak n-ta karta paska wchodzi z nową sceną (WAAPI)
+   rozsyp(c) → [klatki, opcje] jak karta wchodzi do okna „Pokaż wszystko” (c: n, ile, dx/dy do środka, doDolu)
+   wlasnyLicznik: true         przejście samo pokazuje licznik (wtedy duży licznik w rogu znika)
+   Animujemy transform i opacity; clip-path tylko na masce sceny B. */
 const PRZEJSCIA = {
   ekg: {
+    para(baza, nast) { if (nast >= 0) warstwy[nast].kadr.style.clipPath = zalamek(0.0001); },
     init() {
       const SEG = 1000, B = 52;
       let d = `M 0 ${B}`;
@@ -268,6 +291,11 @@ const PRZEJSCIA = {
       ui.append(p); this.poz = p; this.babel = p.querySelector('.poziomica-babel');
     },
     mierz() { this.hk = efektEl.offsetHeight; this.hs = this.strop.offsetHeight; },
+    /** produkty spadają jak z palety, w oknie zsypują się z góry jak z taczki */
+    wlot: (n) => [[{ transform: `translateY(-80px) rotate(${n % 2 ? 6 : -6}deg)`, opacity: 0 }, { transform: 'translateY(5px)', opacity: 1, offset: 0.75 }, { transform: 'none', opacity: 1 }],
+      { duration: 520, delay: 80 + n * 50, easing: 'cubic-bezier(.5, 0, .7, 1)', fill: 'backwards' }],
+    rozsyp: ({ n }) => [[{ transform: `translateY(${-innerHeight * 0.55}px) rotate(${n % 2 ? 7 : -7}deg)`, opacity: 0 }, { transform: 'translateY(8px) rotate(0)', opacity: 1, offset: 0.78 }, { transform: 'none', opacity: 1 }],
+      { duration: 640, delay: n * 26, easing: 'cubic-bezier(.5, 0, .7, 1)', fill: 'backwards' }],
     klatka(A, B, e, f, n) {
       if (!B) { A.kadr.style.transform = ''; this.strop.style.opacity = '0'; return; }
       A.kadr.style.transform = `translate3d(0, ${(e * 100).toFixed(3)}%, 0)`;
@@ -281,6 +309,112 @@ const PRZEJSCIA = {
       this.poz.style.transform = Math.abs(kat) < 0.05 ? '' : `rotate(${kat.toFixed(2)}deg)`;
       this.babel.style.transform = Math.abs(kat) < 0.05 ? '' : `translateX(${(-kat * 2.6).toFixed(1)}px)`;
     },
+  },
+  /* Urzędy: datownik nad sceną kręci taśmami z datą, opada na środek kadru i przybija; scena ugina się, a następna
+     wyłania się z odcisku w kształcie znaku-arkady z postrzępionym brzegiem tuszu. Mały odcisk leci do paszportu. */
+  datownik: {
+    wlasnyLicznik: true,
+    init() {
+      const czesci = D.sceny.map((s) => String(s.krotko ?? s.licznik ?? '').split(' '));
+      const tasma = (k) => `<span class="tasma"><span class="tasma-rolka">${czesci.map((c) => `<span>${esc(c[k] ?? '')}</span>`).join('')}</span></span>`;
+      const d = document.createElement('div');
+      d.className = 'datownik'; d.setAttribute('aria-hidden', 'true');
+      d.innerHTML = `<span class="datownik-raczka"></span><span class="datownik-korpus">${tasma(0)}${tasma(1)}</span><span class="datownik-guma"></span>`;
+      ui.append(d);
+      efektEl.innerHTML = `<div class="ugniecie"></div>
+        <svg class="tusz" viewBox="-60 -45 120 90" aria-hidden="true"><defs><filter id="tusz-brzeg" x="-15%" y="-15%" width="130%" height="130%"><feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="4"/></filter></defs><path d="${ARKADA}" filter="url(#tusz-brzeg)"/></svg>`;
+      // mały odcisk leci nad paszportem, więc mieszka w warstwie interfejsu, nie w efekcie pod nim
+      const lot = document.createElement('span');
+      lot.className = 'odcisk-lot'; lot.setAttribute('aria-hidden', 'true');
+      lot.innerHTML = '<span class="odcisk-znak"></span><span class="odcisk-data"></span>';
+      ui.append(lot);
+      Object.assign(this, { d, rolki: [...d.querySelectorAll('.tasma-rolka')], ugn: efektEl.querySelector('.ugniecie'), tusz: efektEl.querySelector('.tusz'),
+        lot, lotData: lot.querySelector('.odcisk-data') });
+    },
+    mierz() {
+      this.kw = efektEl.offsetWidth; this.kh = efektEl.offsetHeight;
+      this.lh = this.rolki[0].firstElementChild.offsetHeight;
+      // pozycje z układu (offset*), nie z getBoundingClientRect – te uwzględniają bieżące przesunięcie datownika
+      this.dy = this.kh / 2 - (this.d.offsetTop + this.d.offsetHeight) + 6; // gumą w środek kadru
+      this.s0 = (this.d.offsetWidth * 1.3) / 100; // odcisk wielkości stopki datownika (arkada ma 100 jednostek szerokości)
+      this.smax = Math.max(this.kw / 100, this.kh / 2 / 20.5) * 1.12;
+      const rp = przyp.getBoundingClientRect();
+      this.cele = [...postep.querySelectorAll('[data-do]')].map((b) => { const r = b.getBoundingClientRect(); return [r.left + r.width / 2 - rp.left, r.top + r.height / 2 - rp.top]; });
+    },
+    para(baza, nast) {
+      if (nast >= 0) { warstwy[nast].kadr.style.clipPath = 'inset(50%)'; this.lotData.textContent = D.sceny[nast].krotko ?? D.sceny[nast].licznik ?? ''; }
+      this.tusz.style.opacity = '0'; this.lot.style.opacity = '0'; this.ugn.style.opacity = '0';
+    },
+    klatka(A, B, e) {
+      const baza = +A.el.dataset.i, rolka = B ? gladko(ogranicz(e / 0.3)) : 0;
+      for (const x of this.rolki) x.style.transform = `translate3d(0, ${(-(baza + rolka) * this.lh).toFixed(1)}px, 0)`;
+      if (!B) { this.d.style.transform = ''; A.kadr.style.transform = ''; return; }
+      // datownik opada (0,22–0,48), przybija, wraca na miejsce (0,5–0,74)
+      const dol = e < 0.48 ? ogranicz((e - 0.22) / 0.26) ** 2 : 1 - gladko(ogranicz((e - 0.5) / 0.24));
+      this.d.style.transform = dol ? `translate3d(0, ${(dol * this.dy).toFixed(1)}px, 0) scale(${(1 + 0.3 * dol).toFixed(3)})` : '';
+      const uderz = e > 0.47 && e < 0.63 ? Math.sin((Math.PI * (e - 0.47)) / 0.16) : 0;
+      A.kadr.style.transform = uderz ? `scaleY(${(1 - 0.015 * uderz).toFixed(4)})` : '';
+      this.ugn.style.opacity = (0.18 * uderz).toFixed(3);
+      // następna scena wyłania się z odcisku: arkada rośnie od środka do pełnego kadru
+      const u = ogranicz((e - 0.47) / 0.53), s = this.s0 + (this.smax - this.s0) * gladko(u) ** 1.7;
+      B.kadr.style.clipPath = u >= 1 ? '' : u <= 0 ? 'inset(50%)' : arkada(this.kw / 2, this.kh / 2, s);
+      const t = ogranicz((e - 0.47) / 0.25);
+      this.tusz.style.opacity = u > 0 && t < 1 ? (0.6 * (1 - t)).toFixed(3) : '0';
+      if (u > 0) this.tusz.style.transform = `translate(-50%, -50%) scale(${(s / 2).toFixed(4)})`; // .tusz: 240 px na 120 jednostek
+      // mały odcisk z datą leci do pola paszportu następnej sceny
+      const l = ogranicz((e - 0.56) / 0.34), cel = this.cele[+B.el.dataset.i];
+      this.lot.style.opacity = l > 0 && l < 1 ? (l < 0.85 ? 1 : (1 - l) / 0.15).toFixed(3) : '0';
+      if (l > 0 && cel) { const g = gladko(l); this.lot.style.transform = `translate(-50%, -50%) translate(${((cel[0] - this.kw / 2) * g).toFixed(1)}px, ${((cel[1] - this.kh / 2) * g).toFixed(1)}px) scale(${(1.2 - 0.75 * g).toFixed(3)}) rotate(${(-8 * g).toFixed(1)}deg)`; }
+    },
+    /** karty wysuwają się spod datownika; w oknie „Pokaż wszystko” obracają się jak pocztówki na stojaku */
+    wlot: (n) => [[{ transform: 'translateY(-44px) scale(.92)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 440, delay: 60 + n * 45, easing: 'cubic-bezier(.2, .9, .25, 1)', fill: 'backwards' }],
+    rozsyp: ({ n }) => [[{ transform: 'perspective(900px) rotateY(-80deg)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 520, delay: n * 40, easing: 'cubic-bezier(.2, .9, .25, 1)', fill: 'backwards' }],
+  },
+  /* Konferencje: identyfikator na smyczy obraca się (rotateY), na odwrocie czeka rola następnej sceny; okienko karty
+     rośnie do pełnego ekranu i odsłania scenę. Smycz zmienia kolor na kolor przepustki, przy szybkim przewijaniu się buja. */
+  identyfikator: {
+    wlasnyLicznik: true,
+    init() {
+      const s = document.createElement('div');
+      s.className = 'smycz'; s.setAttribute('aria-hidden', 'true');
+      s.innerHTML = '<span class="smycz-tasma"></span><span class="smycz-tasma smycz-nast"></span><span class="smycz-zaczep"></span><span class="id-obrot"><span class="id-strona id-przod"></span><span class="id-strona id-tyl"></span></span>';
+      ui.append(s);
+      Object.assign(this, { s, tasma: s.querySelector('.smycz-tasma'), nastT: s.querySelector('.smycz-nast'), obrot: s.querySelector('.id-obrot'), przod: s.querySelector('.id-przod'), tyl: s.querySelector('.id-tyl') });
+    },
+    strona(el, k) {
+      const sc = D.sceny[k];
+      el.style.setProperty('--s-kolor', sc.kolor ?? 'var(--b-akcent)');
+      el.innerHTML = `<span class="id-pasek"><span class="id-otwor"></span></span><span class="id-znak"></span><span class="id-rola">${esc(sc.tytul)}</span><span class="id-godzina liczba">${esc(sc.licznik ?? '')}</span>`;
+    },
+    mierz() {
+      // przycinamy kadr następnej sceny, więc liczymy w jego układzie: kadr widocznej sceny ma te same wymiary i położenie
+      const kd = przyp.querySelector('.odslona.widoczna .kadr') ?? warstwy[0].kadr, rk = kd.getBoundingClientRect(), ru = ui.getBoundingClientRect();
+      this.kw = kd.offsetWidth; this.kh = kd.offsetHeight;
+      // okienko karty: offset* (bez obrotu i bujania) + przesunięcie warstwy interfejsu względem kadru
+      this.okno = { l: ru.left - rk.left + this.s.offsetLeft + this.obrot.offsetLeft, t: ru.top - rk.top + this.s.offsetTop + this.obrot.offsetTop, w: this.obrot.offsetWidth, h: this.obrot.offsetHeight };
+    },
+    para(baza, nast) {
+      this.strona(this.przod, baza);
+      this.tasma.style.setProperty('--s-kolor', D.sceny[baza].kolor ?? 'var(--b-akcent)');
+      if (nast >= 0) { this.strona(this.tyl, nast); this.nastT.style.setProperty('--s-kolor', D.sceny[nast].kolor ?? 'var(--b-akcent)'); warstwy[nast].kadr.style.clipPath = 'inset(50%)'; }
+      this.nastT.style.opacity = '0';
+    },
+    klatka(A, B, e) {
+      const k = B ? gladko(ogranicz(e / 0.5)) * 180 : 0;
+      this.obrot.style.transform = k ? `rotateY(${k.toFixed(1)}deg)` : '';
+      if (!B) return;
+      this.nastT.style.opacity = ogranicz((e - 0.1) / 0.35).toFixed(3);
+      // okienko karty rośnie do pełnego kadru
+      const u = gladko(ogranicz((e - 0.4) / 0.6)), o = this.okno, z = 1 - u;
+      B.kadr.style.clipPath = u >= 1 ? '' : u <= 0 ? 'inset(50%)'
+        : `inset(${(o.t * z).toFixed(1)}px ${((this.kw - o.l - o.w) * z).toFixed(1)}px ${((this.kh - o.t - o.h) * z).toFixed(1)}px ${(o.l * z).toFixed(1)}px round ${(10 * z).toFixed(1)}px)`;
+    },
+    ruch(kat) { this.s.style.transform = Math.abs(kat) < 0.05 ? '' : `rotate(${(-kat * 0.9).toFixed(2)}deg)`; },
+    /** karty paska wysuwają się jak z drukarki identyfikatorów; w oknie wysypują się z dołu, z torby */
+    wlot: (n) => [[{ transform: 'translateY(-22px)', clipPath: 'inset(0 0 100% 0)', opacity: 0 }, { transform: 'none', clipPath: 'inset(0 0 0 0)', opacity: 1 }],
+      { duration: 480, delay: 60 + n * 55, easing: 'cubic-bezier(.2, .9, .25, 1)', fill: 'backwards' }],
+    rozsyp: ({ n, ile, doDolu }) => [[{ transform: `translateY(${doDolu}px) scale(.4) rotate(${(n - ile / 2) * 4}deg)`, opacity: 0 }, { transform: 'none', opacity: 1 }],
+      { duration: 600, delay: n * 30, easing: 'cubic-bezier(.2, .9, .25, 1)', fill: 'backwards' }],
   },
   przenikanie: {
     init() {}, mierz() {},
@@ -305,7 +439,7 @@ function mierz() {
   document.documentElement.style.setProperty('--deck-h-strony', `${przyp.offsetHeight - sceny[0].querySelector('.kadr').offsetHeight}px`);
   ukryjPozaKadrem();
   przyp.classList.remove('mierz');
-  przejscie.mierz();
+  przejscie.mierz?.();
 }
 
 function klatka() {
@@ -326,7 +460,7 @@ function klatka() {
       w.kadr.style.transform = ''; w.kadr.style.clipPath = ''; w.kadr.style.opacity = ''; // stan warstw ustawia od nowa przejscie.klatka
       if (w.zajawka && k !== baza) w.zajawka.style.opacity = '';
     });
-    if (nast >= 0 && M.przejscie === 'ekg') warstwy[nast].kadr.style.clipPath = zalamek(0.0001);
+    przejscie.para?.(baza, nast);
     para = klucz;
   }
   if (akt !== aktywna) {
@@ -338,7 +472,7 @@ function klatka() {
   }
   przejscie.klatka(warstwy[baza], nast >= 0 ? warstwy[nast] : null, e, f, nast);
   const zaj = warstwy[baza].zajawka; if (zaj) zaj.style.opacity = nast >= 0 ? Math.sin(Math.PI * e).toFixed(3) : '0';
-  const napis = napisLicznika(baza, nast, e); if (licznikDuzy.textContent !== napis) licznikDuzy.textContent = napis;
+  if (!przejscie.wlasnyLicznik) { const napis = napisLicznika(baza, nast, e); if (licznikDuzy.textContent !== napis) licznikDuzy.textContent = napis; }
   postep.style.setProperty('--p', (f / Math.max(1, N - 1)).toFixed(4));
 
   const w = ogranicz(f / 0.28);
@@ -357,14 +491,10 @@ function klatka() {
 }
 const plan = () => { if (!zaplanowane) { zaplanowane = true; requestAnimationFrame(klatka); } };
 
-/** Gdy scena przychodzi: opis wjeżdża, produkty wlatują z głębi (EKG) albo spadają jak z palety (winda). */
+/** Gdy scena przychodzi: opis wjeżdża, karty paska wchodzą po swojemu (hak wlot przejścia, domyślnie z głębi). */
 function wlot(el) {
-  const winda = M.przejscie === 'winda';
   el.querySelector('.odslona-opis').animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 360, easing: 'ease-out' });
-  [...el.querySelectorAll('.mini')].slice(0, 8).forEach((k, n) => k.animate(winda
-    ? [{ transform: `translateY(-80px) rotate(${n % 2 ? 6 : -6}deg)`, opacity: 0 }, { transform: 'translateY(5px)', opacity: 1, offset: 0.75 }, { transform: 'none', opacity: 1 }]
-    : [{ transform: 'scale(.6)', opacity: 0 }, { transform: 'none', opacity: 1 }],
-  { duration: winda ? 520 : 460, delay: 80 + n * 50, easing: winda ? 'cubic-bezier(.5, 0, .7, 1)' : 'cubic-bezier(.2, .9, .25, 1)', fill: 'backwards' }));
+  [...el.querySelectorAll('.mini')].slice(0, 8).forEach((k, n) => k.animate(...(przejscie.wlot ?? WLOT_Z_GLEBI)(n)));
 }
 
 /** Skok do sceny k (przyciski postępu): na środek postoju tej sceny, potem fokus na jej tytule. */
@@ -378,7 +508,8 @@ function przewinDo(k) {
 }
 
 if (RUCH && N > 1) {
-  przejscie.init();
+  przejscie.init?.();
+  if (przejscie.wlasnyLicznik) licznikDuzy.hidden = true;
   mierz();
   klatka();
   addEventListener('scroll', plan, { passive: true });

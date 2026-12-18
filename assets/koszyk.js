@@ -3,6 +3,51 @@ import { osadz, dane, zl, szt, esc, kolor } from './sklep.js';
 const KARTA = 'PDJ58SJ7';
 
 osadz(null);
+/* Wariant przyjęty w asystencie kampanii (asystent.html → „Biorę ten wariant”): koszyk z grupami (pakiet, progi nagród).
+   Bez niego – przykładowy koszyk z dane/koszyk.json. */
+const zAsystenta = (() => { try { return JSON.parse(sessionStorage.getItem('pd-koszyk-asystent')); } catch { return null; } })();
+if (zAsystenta) koszykAsystenta(zAsystenta); else await koszykPrzykladowy();
+
+function koszykAsystenta(a) {
+  const PDF = 'W sklepie dostaniesz od razu ofertę PDF z cenami ważnymi przez określony czas. W ofercie będą grupy z wywiadu, Twój opis akcji i wszystkie uwagi z wariantu. Kopia trafi do opiekuna w agencji.';
+  const doPotw = a.grupy.some((g) => g.pozycje.some((p) => p.cenaSzt == null || p.brak || p.imie));
+  document.getElementById('tresc').innerHTML = `
+<div class="kontener koszyk">
+  <section aria-labelledby="t-koszyk">
+    <h1 class="h1" id="t-koszyk" style="font-size:40px">Koszyk ofertowy</h1>
+    <p class="meta" style="margin:8px 0 0">Wariant „${esc(a.wariant)}” z asystenta kampanii. Ceny za sztukę z nadrukiem 1 kolor, każda pozycja liczona osobno.</p>
+    ${a.grupy.map((g) => `<section class="grupa-koszyka" aria-label="${esc(g.nazwa)}"><h2>${esc(g.nazwa)} <span class="meta liczba">${esc(g.opis)}</span></h2>
+      ${g.pozycje.map((p) => `<article class="pozycja">
+        <div class="mini">${p.zdjecie ? `<img src="${esc(p.zdjecie)}" alt="" width="112" height="112">` : ''}<span style="background:${p.barwa ?? 'transparent'}"></span></div>
+        <div><span class="kod">${esc(p.kod)}</span><h3 style="font:600 16px/1.35 var(--open);margin:2px 0"><a href="produkt.html?k=${esc(p.kod)}" style="color:inherit">${esc(p.nazwa)}</a></h3>
+          <div class="meta">${esc(p.znakowanie)}</div>
+          <div class="meta liczba" style="margin-top:6px">${szt(p.ilosc)}</div>
+          ${p.brak ? '<span class="flaga">Nie ma na stanie w całości: termin do potwierdzenia</span>' : ''}
+          ${p.imie ? '<span class="flaga">Imię na każdej sztuce: cena do potwierdzenia</span>' : ''}</div>
+        <div class="ceny"><span class="cena liczba" style="margin:0">${p.cenaSzt != null ? zl(p.cenaSzt) : 'do potwierdzenia'}</span>
+          <span class="meta">za szt.${p.wartosc != null ? `, razem ${zl(p.wartosc)}` : ''}</span></div>
+      </article>`).join('')}</section>`).join('')}
+  </section>
+  <aside class="podsumowanie" aria-labelledby="t-suma">
+    <h2 id="t-suma" class="meta" style="font-weight:600;color:var(--grafit)">Razem netto</h2>
+    <div class="suma liczba">${zl(a.suma)}</div>
+    <div class="meta">Dostawa i VAT 23% w ofercie.${doPotw ? ' Część pozycji ma flagę „do potwierdzenia”.' : ''}</div>
+    <div class="uwaga" style="margin-top:16px">Cenę za wartość całego koszyka policzy sklep. Makieta jej nie dolicza, więc w ofercie suma może wyjść niższa, nigdy wyższa.</div>
+    <h3 class="meta" style="font-weight:600;color:var(--grafit);margin:20px 0 6px">Z wywiadu</h3>
+    <ul class="z-asystenta meta">${a.podsumowanie.map((x) => `<li>${esc(x)}</li>`).join('')}${a.opis ? `<li>Opis: „${esc(a.opis)}”</li>` : ''}</ul>
+    <button class="przycisk" type="button" style="width:100%;margin-top:8px" data-makieta="${esc(PDF)}">Poproś o ofertę PDF</button>
+    <a class="przycisk drugi" style="width:100%;margin-top:8px" href="asystent.html#warianty">Wróć do wariantów</a>
+    <button class="link-przycisk" type="button" id="przykladowy">Pokaż przykładowy koszyk</button>
+    <div class="opiekun"><span class="awatar" aria-hidden="true" style="width:40px;height:40px"></span><span>Nietypowe zamówienie? Asystent przekaże je opiekunowi w agencji PromoDesign.</span></div>
+  </aside>
+</div>
+<div class="dolny-pasek"><span class="cena liczba">${zl(a.suma)}</span><a class="przycisk" href="#t-suma" data-makieta="${esc(PDF)}">Poproś o ofertę</a></div>`;
+  document.body.classList.add('z-paskiem');
+  document.getElementById('przykladowy').addEventListener('click', () => { sessionStorage.removeItem('pd-koszyk-asystent'); location.reload(); });
+}
+
+/* Przykładowy koszyk: dawny kod modułu, zamknięty w funkcji bez zmiany wcięć. */
+async function koszykPrzykladowy() {
 const k = await dane('koszyk');
 // Progi wartości koszyka (sprzedaż netto), od których spada cena wszystkich pozycji. PRZYKŁADOWE – do decyzji, czy pokazywać kwoty.
 const PROGI = [0, 1000, 3200, 7000, 13000];
@@ -78,3 +123,4 @@ document.getElementById('sprawdz').addEventListener('click', (e) => {
   for (const x of pkt) if (x.poz) { const z = document.querySelector(`[data-poz="${CSS.escape(x.poz)}"]`); z.hidden = false; z.innerHTML = `${ikona('uwaga')}<a href="#sprawdzenie">Nadruk nie do zmywarki – zobacz uwagę</a>`; }
   document.getElementById('t-sprawdzenie').focus();
 });
+}

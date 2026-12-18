@@ -24,7 +24,7 @@ button, input, select { font: inherit; color: inherit; }
 :focus-visible { outline: 2px solid var(--grafit); outline-offset: 2px; }
 .liczba { font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; }
 .kontener { max-width: var(--kontener); margin: 0 auto; padding: 0 var(--margines); }
-.ukryte { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.ukryte { position: absolute; left: 0; top: 0; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: 0ms !important; animation-duration: 0ms !important; } }
 
 /* ── Pasek makiety ───────────────────────────────────────── */
@@ -64,7 +64,7 @@ h1, h2, h3 { margin: 0; }
 .asystent-glowa strong { display: block; font-size: 15px; line-height: 1.3; }
 .pola { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .pole label { display: block; font: 600 14px/1.4 var(--open); margin-bottom: 4px; }
-.pole input, .pole select { width: 100%; min-height: 44px; border: 1px solid var(--obrys); border-radius: 4px; padding: 0 12px; background: var(--biel); }
+.pole input, .pole select { width: 100%; height: 44px; min-height: 44px; border: 1px solid var(--obrys); border-radius: 4px; padding: 0 12px; background: var(--biel); }
 .przycisk { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 20px; border-radius: 4px; border: 0; background: var(--czerwien); color: var(--biel); font: 600 15px/1.2 var(--open); cursor: pointer; text-decoration: none; transition: background 120ms; }
 .przycisk:hover { background: var(--czerwien-wcisnieta); }
 .przycisk.drugi { background: var(--biel); color: var(--grafit); border: 1px solid var(--obrys); }
@@ -131,6 +131,9 @@ h1, h2, h3 { margin: 0; }
 .wybor > span { display: block; font: 600 14px/1.4 var(--open); margin-bottom: 8px; }
 .opcje { display: flex; flex-wrap: wrap; gap: 8px; }
 .opcja { border: 1px solid var(--obrys); background: var(--biel); border-radius: 4px; min-height: 44px; padding: 6px 14px; font: 600 14px/1.25 var(--open); cursor: pointer; text-align: left; }
+.inny-naklad { display: grid; gap: 4px; max-width: 200px; margin-top: 12px; font: 600 14px/1.3 var(--open); }
+.inny-naklad input.aktywne { border-color: var(--grafit); box-shadow: inset 0 0 0 1px var(--grafit); font-weight: 600; }
+#naklad-info { margin: 8px 0 0; }
 .opcja small { display: block; font-weight: 400; color: var(--olowek); font-size: 14px; }
 .opcja[aria-pressed="true"] { background: var(--grafit); color: var(--biel); border-color: var(--grafit); }
 .opcja[aria-pressed="true"] small { color: #D4D4D6; }
@@ -235,11 +238,16 @@ h1, h2, h3 { margin: 0; }
 /* nadruk */
 .nadruk { position: absolute; display: grid; place-items: center; }
 .nadruk-tresc { display: grid; place-items: center; width: 100%; height: 100%; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(var(--r, 0deg)); }
+/* pole obrócone o 90° (długopisy, sztyfty): treść układamy w polu o zamienionych bokach – inaczej logo
+   nie dopasowuje się do obudowy i wychodzi poza nią */
+.nadruk.obrot90 { container-type: size; }
+.nadruk.obrot90 .nadruk-tresc { width: 100cqh; height: 100cqw; }
 .nadruk-tekst { font: 800 10px/1 var(--archivo); font-stretch: 100%; letter-spacing: -0.01em; text-align: center; text-wrap: balance; overflow-wrap: normal; }
 .nadruk-jasna .nadruk-tekst { color: #FFFFFF; opacity: .94; }
 .nadruk-ciemna .nadruk-tekst { color: #2A2A2C; opacity: .9; }
 .nadruk.przyklad .nadruk-logo { opacity: .8; }
-.nadruk-logo { display: none; max-width: 100%; max-height: 100%; object-fit: contain; }
+/* logo wypełnia pole nadruku i skaluje się w nim (object-fit) – procentowe max-* w siatce bywały ignorowane */
+.nadruk-logo { display: none; width: 100%; height: 100%; min-width: 0; min-height: 0; object-fit: contain; }
 .nadruk.z-logo .nadruk-tekst { display: none; }
 .nadruk.z-logo .nadruk-logo { display: block; }
 .nadruk-jasna .nadruk-logo { filter: brightness(0) invert(1); opacity: .94; }
@@ -272,13 +280,16 @@ h1, h2, h3 { margin: 0; }
 .pasek-asystenta { grid-template-columns: 1fr; gap: 16px; }
 .pasek-asystenta .pola { grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1.5fr) auto; align-items: end; }
 .pasek-asystenta .przycisk { margin: 0; min-height: 44px; }
-.pole-z-jednostka { display: flex; }
-.pole-z-jednostka input { border-radius: 4px 0 0 4px; min-width: 0; }
-.pole-z-jednostka select { width: auto; flex: none; border-left: 0; border-radius: 0 4px 4px 0; padding: 0 8px; }
+/* pole z jednostką: jedno obramowanie, w środku cienka kreska */
+.pole-z-jednostka { display: flex; height: 44px; border: 1px solid var(--obrys); border-radius: 4px; background: var(--biel); }
+.pole-z-jednostka:focus-within { outline: 2px solid var(--grafit); outline-offset: 1px; }
+.pole .pole-z-jednostka input, .pole .pole-z-jednostka select { height: 42px; min-height: 42px; border: 0; border-radius: 4px; outline: none; }
+.pole-z-jednostka input { min-width: 0; flex: 1; }
+.pole-z-jednostka select { width: auto; flex: none; border-left: 1px solid var(--linia) !important; border-radius: 0 4px 4px 0; padding: 0 8px; background: transparent; }
 .etykieta-pola { display: block; font: 600 14px/1.4 var(--open); margin-bottom: 4px; }
-.pole-logo .wgraj { width: 100%; }
-.logo-wgrane { display: flex; align-items: center; gap: 10px; min-height: 44px; border: 1px solid var(--obrys); border-radius: 4px; padding: 4px 12px 4px 4px; }
-.logo-wgrane img { width: 56px; height: 34px; object-fit: contain; background: var(--pole); border-radius: 2px; flex: none; }
+.pole-logo .wgraj { width: 100%; height: 44px; min-height: 44px; }
+.logo-wgrane { display: flex; align-items: center; gap: 10px; height: 44px; border: 1px solid var(--obrys); border-radius: 4px; padding: 4px 12px 4px 4px; }
+.logo-wgrane img { width: 52px; height: 32px; object-fit: contain; background: var(--pole); border-radius: 2px; flex: none; }
 .logo-wgrane .meta { flex: 1; display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
 .logo-wgrane .barwa { width: 14px; height: 14px; border-radius: 50%; border: 1px solid var(--obrys); display: inline-block; }
 .logo-wgrane .link-przycisk { cursor: pointer; position: relative; }
@@ -423,7 +434,13 @@ h1, h2, h3 { margin: 0; }
 #katalog .filtry { padding-bottom: 16px; }
 .filtr { cursor: pointer; min-height: 44px; }
 .filtr .ikona { width: 16px; height: 16px; transition: transform 120ms; }
-.filtr[aria-expanded="true"] { background: var(--grafit); color: var(--biel); border-color: var(--grafit); }
+/* Stany filtra (czerwień zostaje dla błędów i głównej akcji):
+   otwarty – grafitowy obrys; aktywny (zawęża wyniki) – grafitowe wypełnienie + licznik, tak jak wybrane opcje w całym sklepie */
+.filtr[aria-expanded="true"] { border-color: var(--grafit); box-shadow: inset 0 0 0 1px var(--grafit); }
+.filtr.aktywny { background: var(--grafit); color: var(--biel); border-color: var(--grafit); }
+.filtr .licznik { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 10px; background: var(--biel); color: var(--grafit); font: 700 12px/1 var(--open); font-variant-numeric: tabular-nums; }
+.filtr-panel .podpowiedz { color: var(--grafit); font-weight: 600; margin: 8px 0 0; }
+.filtr-panel .pole input.aktywne { border-color: var(--grafit); background: var(--pole); box-shadow: inset 0 0 0 1px var(--grafit); font-weight: 600; }
 .filtr[aria-expanded="true"] .ikona { transform: rotate(180deg); }
 .filtr-panel { border: 1px solid var(--linia); border-radius: 4px; padding: 16px 20px; margin-bottom: 16px; }
 .filtr-panel > p { margin: 0 0 12px; }
@@ -438,7 +455,7 @@ h1, h2, h3 { margin: 0; }
 .filtr-dzial-glowa { font-weight: 600; border-bottom: 1px solid var(--linia); }
 .filtr-dzial > .filtr-opcja { padding-left: 28px; }
 .barwa { width: 20px; height: 20px; border-radius: 2px; border: 1px solid var(--linia); flex: none; }
-.zakres { display: grid; grid-template-columns: 140px 140px; gap: 12px; }
+.zakres { display: grid; grid-template-columns: 160px 160px; gap: 12px; align-items: end; }
 .wybrane-filtry { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; padding-bottom: 16px; }
 .zeton { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; border: 0; border-radius: 4px; background: var(--pole); padding: 0 12px; font: 600 14px/1.2 var(--open); cursor: pointer; }
 .zeton:hover { background: var(--tint-2); }

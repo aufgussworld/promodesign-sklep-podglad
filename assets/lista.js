@@ -5,13 +5,13 @@ import { pasekAsystenta, uruchomAsystenta } from './asystent.js';
 const TRESC = {
   gadzety: {
     dane: 'lista-gadzety', bloki: 'bloki-gadzety', karta: 'karta.html?p=parasol', wzor: '', tytul: 'Wszystkie gadżety',
-    filtry: ['dzial', 'kolekcje', 'grupy', 'cena', 'stan', 'oznaczenia'], nazwaDzialu: 'Kategoria', drzewo: true,
+    filtry: ['dzial', 'branze', 'kolekcje', 'grupy', 'cena', 'stan', 'oznaczenia'], nazwaDzialu: 'Kategoria', drzewo: true,
     promocje: 'Ceny obniżone do odwołania albo do wyczerpania zapasu. Stara i nowa cena zawierają ten sam nadruk.',
     most: ['Koszulki i czapki do tego samego koszyka', 'Odzież reklamową liczymy razem z gadżetami: rabat za wartość koszyka obejmuje całe zamówienie.', 'odziez.html', 'Przejdź do odzieży'],
   },
   odziez: {
     dane: 'lista-odziez', bloki: 'bloki-odziez', karta: 'karta-odziez.html', wzor: 'PDJPJ2VU', tytul: 'Cała odzież',
-    filtry: ['dzial', 'grupy', 'rozmiary', 'cena', 'stan', 'oznaczenia'], nazwaDzialu: 'Rodzaj',
+    filtry: ['dzial', 'branze', 'grupy', 'rozmiary', 'cena', 'stan', 'oznaczenia'], nazwaDzialu: 'Rodzaj',
     promocje: 'Końcówki kolekcji, dostępne do wyczerpania zapasu.',
     most: ['Do koszulek – gadżety na to samo wydarzenie', 'Kubki, smycze i torby trafiają do tego samego koszyka ofertowego. Jedna oferta, jedna faktura.', 'index.html', 'Przejdź do gadżetów'],
   },
@@ -79,6 +79,8 @@ const BARWY_GRUP = { czarny: '#1F1F21', 'biały i naturalny': '#F7F7F5', granato
 const FILTRY = {
   // gadżety: drzewo – dział (nagłówek, zaznacza cały dział) → kategorie; odzież: jedna lista rodzajów
   dzial: t.drzewo ? { nazwa: t.nazwaDzialu, lista: (p) => [p.kategoria], grupa: (p) => p.dzial } : { nazwa: t.nazwaDzialu, lista: (p) => [p.dzial] },
+  branze: { nazwa: 'Branża', lista: (p) => p.branze ?? [], wstep: 'Gadżety, które firmy z danej branży zamawiają najczęściej – na inspirację. Jeden produkt pasuje zwykle do kilku branż.',
+    kolejnosc: ['Szkoły i uczelnie', 'Medycyna i zdrowie', 'Budownictwo', 'Przemysł i produkcja', 'Transport i logistyka', 'Motoryzacja', 'Finanse i ubezpieczenia', 'Biuro i usługi dla firm', 'IT i nowe technologie', 'Konferencje i targi', 'Gastronomia i hotele', 'Sport i kluby', 'Urzędy i samorządy', 'Fundacje i NGO', 'Rolnictwo'] },
   kolekcje: { nazwa: 'Kolekcje', lista: (p) => p.kolekcje ?? [], wstep: 'Kolekcje naszych katalogów. YourChoice to produkcja na zamówienie: duże nakłady, długi termin, każdą ofertę przygotowujemy indywidualnie.' },
   grupy: { nazwa: 'Kolor', lista: (p) => p.grupy, probki: true },
   rozmiary: { nazwa: 'Rozmiar', lista: (p) => p.rozmiary ?? [], kolejnosc: ROZMIARY },
@@ -116,7 +118,7 @@ function pasuje(p, bez = null) {
 const ileWybranych = (f) => (FILTRY[f].lista ? wybrane[f].size : Number(liczbaZ(wybrane[f].naklad) !== null));
 
 function rysujFiltry() {
-  document.getElementById('filtry').innerHTML = t.filtry.map((f) => `<button class="filtr" type="button" data-filtr="${f}" aria-expanded="${otwarty === f}" aria-controls="filtr-panel">${FILTRY[f].nazwa}${ileWybranych(f) && FILTRY[f].lista ? ` (${ileWybranych(f)})` : ''}${strzalka}</button>`).join('');
+  document.getElementById('filtry').innerHTML = t.filtry.map((f) => `<button class="filtr${ileWybranych(f) ? ' aktywny' : ''}" type="button" data-filtr="${f}" aria-expanded="${otwarty === f}" aria-controls="filtr-panel">${FILTRY[f].nazwa}${ileWybranych(f) ? `<span class="licznik" aria-label="aktywne: ${ileWybranych(f)}">${ileWybranych(f)}</span>` : ''}${strzalka}</button>`).join('');
   const zetony = t.filtry.flatMap((f) => {
     const d = FILTRY[f], w = wybrane[f];
     if (d.lista) return [...w].map((x) => [f, x, x]);
@@ -129,6 +131,7 @@ function rysujFiltry() {
 function rysujPanel() {
   const el = document.getElementById('filtr-panel');
   el.hidden = !otwarty; if (!otwarty) return;
+  queueMicrotask(oznaczPola);
   const d = FILTRY[otwarty], w = wybrane[otwarty];
   if (d.lista) {
     // przy każdej opcji: ile produktów zostanie przy pozostałych filtrach
@@ -150,12 +153,22 @@ function rysujPanel() {
     const inny = wybrane.stan?.naklad;
     el.innerHTML = `<p class="meta">${swiat === 'odziez' ? 'Cena netto za sztukę bez znakowania (cennik znakowania odzieży jest w przygotowaniu).' : 'Cena netto za sztukę z najtańszym nadrukiem 1 kolor przy tym nakładzie.'} Podaj nakład, a pokażemy produkty, które się zmieszczą.</p>
       <div class="zakres"><div class="pole"><label for="f-naklad">Nakład (szt.)</label><input id="f-naklad" data-pole="naklad" inputmode="numeric" placeholder="${esc(inny || 'np. 500')}" value="${esc(w.naklad)}"></div>
-      <div class="pole"><label for="f-max">Maks. cena za szt. (zł)</label><input id="f-max" data-pole="max" inputmode="decimal" placeholder="np. 12" value="${esc(w.max)}"></div></div>`;
+      <div class="pole"><label for="f-max">Cena maks. (zł/szt.)</label><input id="f-max" data-pole="max" inputmode="decimal" placeholder="np. 12" value="${esc(w.max)}"></div></div>
+      <p class="meta podpowiedz" id="f-podpowiedz" hidden>Wpisz nakład – bez niego nie policzymy ceny ze zdobieniem.</p>`;
   } else {
     const inny = wybrane.cena?.naklad;
     el.innerHTML = `<p class="meta">Ile sztuk potrzebujesz? Pokażemy produkty, które mają tyle od ręki w jednym kolorze.</p>
       <div class="zakres"><div class="pole"><label for="f-stan">Nakład (szt.)</label><input id="f-stan" data-pole="naklad" inputmode="numeric" placeholder="${esc(inny || 'np. 500')}" value="${esc(w.naklad)}"></div></div>`;
   }
+}
+/** Pola filtra na czerwono, gdy naprawdę zawężają wyniki; cena maks. działa dopiero z nakładem. */
+function oznaczPola() {
+  const w = wybrane[otwarty]; if (!w || FILTRY[otwarty].lista) return;
+  const n = liczbaZ(w.naklad ?? '') !== null;
+  document.querySelector('#filtr-panel [data-pole="naklad"]')?.classList.toggle('aktywne', n);
+  document.getElementById('f-max')?.classList.toggle('aktywne', n && liczbaZ(w.max ?? '') !== null);
+  const pod = document.getElementById('f-podpowiedz');
+  if (pod) pod.hidden = n || liczbaZ(w.max ?? '') === null;
 }
 function rysujKatalog() {
   const pas = produkty.filter((p) => pasuje(p)), c = (p) => { const x = cenaPrzy(p) ?? p.cenaOd; return x ? Number(x.cenaSzt) : Infinity; };
@@ -188,7 +201,7 @@ document.getElementById('filtr-panel').addEventListener('input', (e) => {
     odswiez(); rysujPanel(); document.querySelector(`[data-dzial="${CSS.escape(el.dataset.dzial)}"]`)?.focus(); return;
   }
   if (el.type === 'checkbox') { const x = [...new Set(produkty.flatMap(FILTRY[otwarty].lista))].find((y) => esc(y) === esc(el.value)); wybrane[otwarty][el.checked ? 'add' : 'delete'](x); }
-  else if (el.dataset.pole) wybrane[otwarty][el.dataset.pole] = el.value.trim();
+  else if (el.dataset.pole) { wybrane[otwarty][el.dataset.pole] = el.value.trim(); oznaczPola(); }
   odswiez();
 });
 document.getElementById('kolejnosc').addEventListener('change', () => { ileWidac = 24; rysujKatalog(); });

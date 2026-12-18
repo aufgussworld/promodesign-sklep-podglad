@@ -21,6 +21,7 @@ const stan = {
 };
 for (const s of k.start ?? []) Object.assign(stan.z[k.miejsca.findIndex((m) => m.nazwa === s.m)], { t: s.t, kol: s.k, logo: s.logo, tenSam: !!s.tenSam });
 
+const PRZYCISKI = [50, 100, 250, 500, 1000, 2500].filter((n) => k.naklady.includes(n));
 const technika = (m, z = stan.z) => k.miejsca[m].techniki.find((t) => t.id === z[m].t);
 const czynne = (z = stan.z) => z.flatMap((x, i) => (x.t ? [i] : []));
 /** Miejsce o innym polu, w którym może być ten sam nadruk (ta sama technika, liczba kolorów i logo). */
@@ -46,7 +47,8 @@ function cena(z = stan.z, n = stan.n) {
     const konf = [...opcje].sort((a, b) => a[0] - b[0]).map(([o, x]) => [o, x.ile, g.wspolna ? x.logo.size : 0]);
     idx = idx * indeksy[gi].size + indeksy[gi].get(klucz(konf));
   });
-  return ceny[idx * k.naklady.length + k.naklady.indexOf(n)] || null; // grosze
+  const i = k.naklady.indexOf(n);
+  return i < 0 ? null : ceny[idx * k.naklady.length + i] || null; // grosze; nakład spoza przeliczonych – w makiecie bez ceny
 }
 const zmien = (m, zm, z = stan.z) => z.map((x, i) => (i === m ? { ...x, ...zm } : x));
 const zlGr = (gr) => zl(gr == null ? null : gr / 100);
@@ -79,7 +81,9 @@ document.getElementById('tresc').innerHTML = `
       <p class="meta">W każdym miejscu wybierz osobną technikę, liczbę kolorów i logo.</p>
       <div id="miejsca"></div>
       <button type="button" class="link-przycisk" data-makieta="W sklepie to pytanie trafi do agencji razem z wybranym produktem. Odpowiedź z ceną przyjdzie w ofercie.">Inne miejsce albo technika? Zapytaj o wycenę</button></div>
-    <div class="wybor"><span>Nakład</span><div class="opcje" id="naklady"></div></div>
+    <div class="wybor"><span>Nakład</span><div class="opcje" id="naklady"></div>
+      <label class="pole inny-naklad"><span>Inny nakład (szt.)</span><input id="inny-naklad" type="number" inputmode="numeric" min="1" step="1" placeholder="np. 300"></label>
+      <p class="meta" id="naklad-info" hidden></p></div>
     <div class="kalkulacja" aria-live="polite">
       <div class="duza-cena liczba" id="cena"></div>
       <div class="meta" id="opis-ceny"></div>
@@ -189,11 +193,18 @@ function rysuj() {
   $('kod').textContent = k.warianty[stan.w].kod;
   rysujPodglad(); rysujMiejsca();
   if (focus?.startsWith('s-')) $(focus)?.focus();
-  $('naklady').innerHTML = k.naklady.map((n) => `<button type="button" class="opcja" data-v="${n}" aria-pressed="${n === stan.n}">${SZT(n)}</button>`).join('');
+  // przyciski z najczęstszymi nakładami, każdy inny – w polu obok (Kamil 18.12: „jak zamówić 300 parasoli?”)
+  const inny = $('inny-naklad');
+  if (document.activeElement !== inny) inny.value = PRZYCISKI.includes(stan.n) ? '' : String(stan.n);
+  inny.classList.toggle('aktywne', !PRZYCISKI.includes(stan.n));
+  const znany = k.naklady.includes(stan.n);
+  $('naklad-info').hidden = znany;
+  $('naklad-info').textContent = znany ? '' : `W sklepie cenę dla ${szt(stan.n)} policzymy od razu. W makiecie ceny są przeliczone dla nakładów: ${k.naklady.join(', ')} szt.`;
+  $('naklady').innerHTML = PRZYCISKI.map((n) => `<button type="button" class="opcja" data-v="${n}" aria-pressed="${n === stan.n}">${SZT(n)}</button>`).join('');
   // gadżetów bez zdobienia nie sprzedajemy (Kamil 18.12) – bez nadruku nie ma ceny
-  const c = cena(), ile = czynne().length;
+  const c = cena(), ile = c != null ? czynne().length : 0;
   $('cena').textContent = $('cena-dol').textContent = ile ? zlGr(c) : '–';
-  $('opis-ceny').textContent = ile ? `za sztukę netto, z nadrukiem w ${ile} ${ile === 1 ? 'miejscu' : 'miejscach'} i przygotowaniem` : 'Wybierz nadruk w co najmniej jednym miejscu – gadżety sprzedajemy wyłącznie ze zdobieniem.';
+  $('opis-ceny').textContent = czynne().length && c == null ? 'Cenę dla tego nakładu policzy gotowy sklep – w makiecie wybierz nakład z listy.' : ile ? `za sztukę netto, z nadrukiem w ${ile} ${ile === 1 ? 'miejscu' : 'miejscach'} i przygotowaniem` : 'Wybierz nadruk w co najmniej jednym miejscu – gadżety sprzedajemy wyłącznie ze zdobieniem.';
   document.querySelectorAll('[data-link^="koszyk.html"]').forEach((b) => { b.disabled = !ile; });
   $('wartosc').innerHTML = ile ? `${szt(stan.n)} × ${zlGr(c)} = <strong>${zlGr(c * stan.n)}</strong> netto` : '';
   $('uwagi').innerHTML = uwagi();
@@ -229,4 +240,5 @@ $('miejsca').addEventListener('change', (e) => {
   if (pole === 't') { const t = k.miejsca[m].techniki.find((x) => x.id === el.value); z.t = t?.id ?? null; if (t) z.kol = t.pelnyKolor ? 1 : Math.min(z.kol, t.maxKolory); } else z[pole] = +el.value;
   pokaz(m); rysuj();
 });
+$('inny-naklad').addEventListener('input', (e) => { const n = Math.round(+e.target.value); if (n >= 1) { stan.n = n; rysuj(); } });
 rysuj();

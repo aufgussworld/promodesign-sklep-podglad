@@ -3,6 +3,7 @@
    Zanim asystent poda ceny, patrzy na logo: liczy jego kolory i dopytuje o nadruk jednokolorowy oraz grawer laserowy
    (Kamil 18.12: cennik bez obejrzenia logo jest ryzykowny). */
 import { esc, notkaMakiety, odmiana } from './sklep.js';
+import { zapiszLogo } from './logo.js';
 
 const LOGO = 'pd-logo';
 const ikonaWgraj = '<svg class="ikona" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0-4 4m4-4 4 4M5 15v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3"/></svg>';
@@ -85,7 +86,7 @@ export function uruchomAsystenta() {
     if (!f) return;
     if (f.size > 2_000_000) { notkaMakiety('Plik jest większy niż 2 MB. Wgraj mniejszy albo prześlij logo w ofercie.'); return; }
     const r = new FileReader();
-    r.onload = () => { try { sessionStorage.setItem(LOGO, r.result); } catch { /* za duże do pamięci karty */ } dispatchEvent(new Event('pd-logo')); };
+    r.onload = () => zapiszLogo(r.result); // bez tła – inaczej podgląd nadruku pokazałby prostokąt
     r.readAsDataURL(f);
   });
   pole.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('.wgraj')) { e.preventDefault(); e.target.querySelector('input').click(); } });

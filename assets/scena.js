@@ -2,6 +2,7 @@
    Gadżety: „chmura” produktów (nawiązanie do slidera z promodesign.pl). Odzież: zespół w koszulkach.
    Nazwa i logo zostają w przeglądarce (localStorage / sessionStorage) – nic nie jest wysyłane. */
 import { dane, zl, esc, odmiana } from './sklep.js';
+import { zapiszLogo, poprawZapisane } from './logo.js';
 
 const CDN = (f) => `https://cdn1.midocean.com/image/700X700/${f}.jpg`;
 const NAZWA = 'pd-nazwa-firmy';
@@ -61,7 +62,7 @@ function nadruk(f) {
   const n = NADRUK[f];
   if (!n) return '';
   const [w, h] = n.r ? [n.h, n.w] : [n.w, n.h]; // pole przed obrotem
-  return `<span class="nadruk nadruk-${n.f}" style="left:${n.l + n.w / 2 - w / 2}%;top:${n.t + n.h / 2 - h / 2}%;width:${w}%;height:${h}%;${n.r ? `--r:${n.r}deg` : ''}">
+  return `<span class="nadruk nadruk-${n.f}${Math.abs(n.r || 0) === 90 ? ' obrot90' : ''}" style="left:${n.l + n.w / 2 - w / 2}%;top:${n.t + n.h / 2 - h / 2}%;width:${w}%;height:${h}%;${n.r ? `--r:${n.r}deg` : ''}">
     <span class="nadruk-tresc"><span class="nadruk-tekst"></span><img class="nadruk-logo" alt=""></span></span>`;
 }
 
@@ -170,13 +171,14 @@ export async function scena(el, swiat) {
     const f = plik.files?.[0];
     if (!f || f.size > 2_000_000) return;
     const r = new FileReader();
-    r.onload = () => { try { sessionStorage.setItem(LOGO, r.result); } catch { /* za duże do pamięci karty – pokaż tylko teraz */ } el.querySelectorAll('.nadruk-logo').forEach((i) => (i.src = r.result)); odswiezNadruki(el); stanPrzyciskow(); puls(el); dispatchEvent(new Event('pd-logo')); };
+    r.onload = async () => { const src = await zapiszLogo(r.result); el.querySelectorAll('.nadruk-logo').forEach((i) => (i.src = src)); odswiezNadruki(el); stanPrzyciskow(); puls(el); };
     r.readAsDataURL(f);
   });
   el.querySelector('.wgraj').addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); plik.click(); } });
   czysc.addEventListener('click', () => { localStorage.removeItem(NAZWA); sessionStorage.removeItem(LOGO); pole.value = ''; odswiezNadruki(el); stanPrzyciskow(); pole.focus(); dispatchEvent(new Event('pd-logo')); });
   // logo wgrane w pasku asystenta – ten sam podgląd na gadżetach
   addEventListener('pd-logo', () => { const s = sessionStorage.getItem(LOGO); if (s) el.querySelectorAll('.nadruk-logo').forEach((i) => { if (i.getAttribute('src') !== s) i.src = s; }); odswiezNadruki(el); stanPrzyciskow(); });
+  poprawZapisane(); // logo wgrane przed usuwaniem tła
   stanPrzyciskow();
 
   // obrazy wczytane → dopasuj nadruki i uruchom wejście

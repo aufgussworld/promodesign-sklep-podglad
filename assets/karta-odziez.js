@@ -23,7 +23,7 @@ document.getElementById('tresc').innerHTML = `
   <div class="panel">
     <span class="kod" id="kod"></span>
     <h1>${esc(k.nazwa)}</h1>
-    <div class="meta">${esc(k.material)}</div>
+    <div class="meta">${[k.marka, k.material].filter(Boolean).map(esc).join(' · ')}</div>
     <div class="wybor"><span>Ilości w rozmiarach <small class="meta" style="font-weight:400">(pod polem: sztuki na stanie)</small></span>
       <div class="siatka-rozmiarow" id="rozm-pola"></div></div>
     <div class="wybor"><span>Miejsca znakowania</span><div class="opcje" id="miejsca"></div></div>

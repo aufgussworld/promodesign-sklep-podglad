@@ -108,7 +108,7 @@ export function probka(p, href, wzor = true, przy = null) {
   const atrapa = wzor ? '' : ` data-makieta="W makiecie własną kartę mają tylko przykładowe produkty. W sklepie będzie ją miał każdy." data-link="${href}|Zobacz przykładową kartę"`;
   return `<a class="probka" href="${href}"${atrapa}>
     <div class="probka-pole">${z ? `<img src="${esc(z)}" alt="" loading="lazy" width="700" height="700">` : ''}<div class="warianty-pasek" aria-hidden="true">${pasek}</div></div>
-    <div class="etykieta"><span class="kod">${esc(p.kod)}</span><span class="nazwa">${esc(p.nazwa)}</span>
+    <div class="etykieta"><span class="kod">${esc(p.kod)}${p.marka ? ` · ${esc(p.marka)}` : ''}</span><span class="nazwa">${esc(p.nazwa)}</span>
       ${p.wycenaIndywidualna ? `<span class="cena wycena">Wycena indywidualna</span>
       <span class="warunek">${p.minNaklad ? `Minimalny nakład: ${szt(p.minNaklad)}` : 'Minimalny nakład podamy w wycenie'}</span>
       <span class="stan zamowienie">Produkcja na zamówienie, długi termin</span></div>`

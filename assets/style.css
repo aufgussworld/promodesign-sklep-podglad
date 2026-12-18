@@ -443,6 +443,7 @@ h1, h2, h3 { margin: 0; }
    otwarty – grafitowy obrys; aktywny (zawęża wyniki) – grafitowe wypełnienie + licznik, tak jak wybrane opcje w całym sklepie */
 .filtr[aria-expanded="true"] { border-color: var(--grafit); box-shadow: inset 0 0 0 1px var(--grafit); }
 .filtr.aktywny { background: var(--grafit); color: var(--biel); border-color: var(--grafit); }
+.filtr-rodzaju:not(.aktywny) { background: var(--pole); } /* cechy wybranego rodzaju (odzież): dochodzą po wyborze rodzaju */
 .filtr .licznik { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 10px; background: var(--biel); color: var(--grafit); font: 700 12px/1 var(--open); font-variant-numeric: tabular-nums; }
 .filtr-panel .podpowiedz { color: var(--grafit); font-weight: 600; margin: 8px 0 0; }
 .filtr-panel .pole input.aktywne { border-color: var(--grafit); background: var(--pole); box-shadow: inset 0 0 0 1px var(--grafit); font-weight: 600; }

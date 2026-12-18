@@ -41,7 +41,8 @@ $('tresc').innerHTML = `
       <p class="meta">${k.minNaklad ? `Minimalny nakład: ${szt(k.minNaklad)}. ` : ''}Produkcja na zamówienie. Cenę z nadrukiem podamy w ofercie.</p>
       <button class="przycisk glowny" type="button" data-makieta="W sklepie zapytanie trafi do agencji razem z produktem. Odpowiedź z ceną przyjdzie w ofercie.">Zapytaj o wycenę</button></div>` : `
     <div class="wybor"><span>Miejsce nadruku</span><div class="opcje" id="miejsca"></div></div>
-    <div class="wybor"><span>Technika</span><div class="opcje" id="techniki"></div><div id="kolory"></div></div>
+    <div class="wybor"><span>Technika</span><div class="opcje" id="techniki"></div></div>
+    <div class="wybor"><span>Liczba kolorów w logo</span><div id="kolory"></div></div>
     <div class="wybor"><span>Nakład</span><div class="opcje" id="naklady"></div>
       <label class="pole inny-naklad"><span>Inny nakład (szt.)</span><input id="inny-naklad" type="number" inputmode="numeric" min="1" step="1" placeholder="np. 300"></label>
       <p class="meta" id="naklad-info" hidden></p></div>
@@ -77,7 +78,7 @@ function rysuj() {
   $('miejsca').innerHTML = k.miejsca.map((m, i) => `<button type="button" class="opcja" data-m="${i}" aria-pressed="${i === stan.m}">${esc(m.etykieta)}${m.szerMm ? `<small>${m.szerMm}×${m.wysMm} mm</small>` : ''}</button>`).join('');
   $('techniki').innerHTML = k.miejsca[stan.m].techniki.map((x, i) => `<button type="button" class="opcja" data-t="${i}" aria-pressed="${i === stan.t}">${esc(x.nazwa)}</button>`).join('');
   const ile = t.ceny.length;
-  $('kolory').innerHTML = t.pelnyKolor ? '<p class="meta">Pełny kolor, cena nie zależy od liczby kolorów w logo.</p>'
+  $('kolory').innerHTML = t.pelnyKolor ? '<p class="meta">Pełny kolor, cena nie zależy od liczby kolorów.</p>'
     : ile > 1 ? `<div class="opcje" role="group" aria-label="Liczba kolorów logo">${t.ceny.map((_, i) => `<button type="button" class="opcja" data-kol="${i + 1}" aria-pressed="${i + 1 === stan.kol}">${i + 1} ${odmiana(i + 1, 'kolor', 'kolory', 'kolorów')}</button>`).join('')}</div>${t.maxKolory > ile ? `<p class="meta">Więcej kolorów (do ${t.maxKolory}) wyceni sklep w koszyku.</p>` : ''}`
     : `<p class="meta">${/graw|tłocz/i.test(t.nazwa) ? 'Bez koloru: znak w kolorze materiału.' : 'Logo w 1 kolorze.'}</p>`;
   $('naklady').innerHTML = PRZYCISKI.map((n) => `<button type="button" class="opcja" data-n="${n}" aria-pressed="${n === stan.n}">${n} szt.</button>`).join('');

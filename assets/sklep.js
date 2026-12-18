@@ -12,6 +12,16 @@ export function odmiana(n, jeden, kilka, wiele) {
 /** Polska typografia: jednoliterowe spójniki i przyimki nie zostają na końcu wiersza, liczba trzyma się jednostki. */
 export const bezSierotek = (t) => t.replace(/(^|[\s(„])([aiouwzAIOUWZ]) /g, '$1$2\u00a0').replace(/(\d) (ml|l|cm|mm|m|g|kg|szt\.|zł|%)(?=[\s,.;:)]|$)/g, '$1\u00a0$2');
 export const esc = (s) => bezSierotek(String(s ?? '')).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+// Kolejność rozmiarów odzieży: najpierw dziecięce (w cm), potem literowe (2XL = XXL), na końcu reszta.
+const LITEROWE = ['XXS', 'XS', 'S', 'M', 'L', 'XL', 'XXL', '3XL', '4XL', '5XL', '6XL'];
+const rangaRozmiaru = (r) => {
+  const cm = /^(\d+)\s*cm/i.exec(r);
+  if (cm) return Number(cm[1]);
+  const l = String(r).replace(/\s*\(.*\)\s*$/, '').trim().toUpperCase().replace(/^2XL$/, 'XXL').replace(/^XXXL$/, '3XL');
+  const i = LITEROWE.indexOf(l);
+  return i >= 0 ? 1000 + i : 5000;
+};
+export const porownajRozmiary = (a, b) => rangaRozmiaru(a) - rangaRozmiaru(b) || String(a).localeCompare(String(b), 'pl', { numeric: true });
 export const dane = (n) => fetch(`dane/${n}.json`).then((r) => r.json());
 
 const POLSKIE = { Bialy: 'biały', Zolty: 'żółty', Pomaranczowy: 'pomarańczowy', Rozowy: 'różowy', Brazowy: 'brązowy', Bezowy: 'beżowy', Zloty: 'złoty', Blekitny: 'błękitny', Fioletowy: 'fioletowy' };

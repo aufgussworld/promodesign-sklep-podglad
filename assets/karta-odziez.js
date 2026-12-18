@@ -1,4 +1,4 @@
-import { osadz, dane, zl, szt, esc, kolor } from './sklep.js';
+import { osadz, dane, zl, szt, esc, kolor, porownajRozmiary } from './sklep.js';
 import { poleNadruku, farbaDla, odswiezNadruki } from './scena.js';
 import { modulWiedzy } from './wiedza-techniki.js';
 import { etykietyPl } from './miejsca-pl.js';
@@ -6,7 +6,6 @@ import { etykietyPl } from './miejsca-pl.js';
 osadz('odziez');
 const kodK = new URLSearchParams(location.search).get('k');
 const k = /^PD[A-Z0-9]+$/.test(kodK ?? '') ? await fetch(`dane/p/${kodK}.json`).then((r) => r.json()) : await dane('karta-odziez');
-const KOLEJNOSC = ['XXS', 'XS', 'S', 'M', 'L', 'XL', 'XXL', '3XL', '4XL', '5XL'];
 const stan = { k: Math.max(0, k.kolory.findIndex((x) => x.kod === k.kolorCen)), ilosci: { M: 20, L: 20, XL: 10 }, miejsca: new Set([0]) };
 if (kodK) { document.title = `${k.nazwa} (makieta)`; const r = k.rozmiarCen ?? Object.keys(k.kolory[stan.k]?.rozmiary ?? {})[0]; stan.ilosci = r ? { [r]: 50 } : { szt: 50 }; if (!k.miejsca.length) stan.miejsca = new Set(); etykietyPl(k.miejsca); }
 const bezCeny = !k.bezNadruku.some(Boolean);
@@ -58,7 +57,7 @@ function rysuj() {
   $('kolory').innerHTML = k.kolory.map((x, i) => `<button type="button" data-k="${i}" aria-pressed="${i === stan.k}" title="${esc(kolor(x.kolor))}" aria-label="${esc(kolor(x.kolor))}"
     class="probka-koloru" style="background-color:${x.barwa}${x.zdjecie ? `;background-image:url('${esc(x.zdjecie)}')` : ''}"></button>`).join('');
   $('kolory-wiecej').hidden = k.kolory.length <= 14;
-  const rozm = [...KOLEJNOSC.filter((r) => r in kol.rozmiary), ...Object.keys(kol.rozmiary).filter((r) => !KOLEJNOSC.includes(r))];
+  const rozm = Object.keys(kol.rozmiary).sort(porownajRozmiary);
   $('rozm-pola').innerHTML = !rozm.length ? `<label><b>Ilość</b><input inputmode="numeric" data-r="szt" value="${stan.ilosci.szt ?? ''}" placeholder="0"><span class="st">szt.</span></label>` : rozm.map((r) => `<label><b>${r}</b><input inputmode="numeric" data-r="${r}" value="${stan.ilosci[r] ?? ''}" placeholder="0"${!kol.rozmiary[r] ? ' disabled' : ''}>
     <span class="st liczba">${kol.rozmiary[r] ? new Intl.NumberFormat('pl-PL').format(kol.rozmiary[r]) : 'brak'}</span></label>`).join('');
   $('miejsca').innerHTML = k.miejsca.map((m, i) => `<button type="button" class="opcja" data-m="${i}" aria-pressed="${stan.miejsca.has(i)}">${esc(m.etykieta)}<small>${m.szerMm}×${m.wysMm} mm</small></button>`).join('');

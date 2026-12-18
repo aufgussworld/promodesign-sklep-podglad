@@ -1,4 +1,4 @@
-import { osadz, dane, probka, odmiana, notkaMakiety, esc, zl } from './sklep.js';
+import { osadz, dane, probka, odmiana, notkaMakiety, esc, zl, porownajRozmiary } from './sklep.js';
 import { scena } from './scena.js';
 import { pasekAsystenta, uruchomAsystenta } from './asystent.js';
 
@@ -78,7 +78,6 @@ document.getElementById('tresc').addEventListener('click', (e) => {
 });
 
 /* ── Filtry katalogu ─────────────────────────────────────────────────────── */
-const ROZMIARY = ['XXS', 'XS', 'S', 'M', 'L', 'XL', 'XXL', '3XL', '4XL', '5XL'];
 const BARWY_GRUP = { czarny: '#1F1F21', 'biały i naturalny': '#F7F7F5', granatowy: '#1E2A4A', niebieski: '#2F6FB5', czerwony: '#C8262C', zielony: '#3E8A4A', 'żółty i złoty': '#E8C21E', pomarańczowy: '#E56A1C', różowy: '#D9478B', 'fioletowy i bordowy': '#6B2E6E', szary: '#7A7A7E', srebrny: '#B9BBBE', 'brązowy i drewno': '#9A6B43', przezroczysty: '#D8DEE2' };
 const FILTRY = {
   // gadżety: drzewo – dział (nagłówek, zaznacza cały dział) → kategorie; odzież: jedna lista rodzajów
@@ -87,7 +86,7 @@ const FILTRY = {
     kolejnosc: ['Szkoły i uczelnie', 'Medycyna i zdrowie', 'Budownictwo', 'Przemysł i produkcja', 'Transport i logistyka', 'Motoryzacja', 'Finanse i ubezpieczenia', 'Biuro i usługi dla firm', 'IT i nowe technologie', 'Konferencje i targi', 'Gastronomia i hotele', 'Sport i kluby', 'Urzędy i samorządy', 'Fundacje i NGO', 'Rolnictwo'] },
   kolekcje: { nazwa: 'Kolekcje', lista: (p) => p.kolekcje ?? [], wstep: 'Kolekcje naszych katalogów. YourChoice to produkcja na zamówienie: duże nakłady, długi termin, każdą ofertę przygotowujemy indywidualnie.' },
   grupy: { nazwa: 'Kolor', lista: (p) => p.grupy, probki: true },
-  rozmiary: { nazwa: 'Rozmiar', lista: (p) => p.rozmiary ?? [], kolejnosc: ROZMIARY },
+  rozmiary: { nazwa: 'Rozmiar', lista: (p) => p.rozmiary ?? [], sortuj: (a, b) => porownajRozmiary(a[0], b[0]) },
   cena: { nazwa: 'Cena', pola: ['naklad', 'max'] },
   stan: { nazwa: 'Stan magazynowy', pola: ['naklad'] },
   oznaczenia: { nazwa: 'Oznaczenie produktu', lista: (p) => p.oznaczenia ?? [], kolejnosc: ['Nowość', 'Promocja', 'Bestseller', 'Święta'] },
@@ -140,7 +139,7 @@ function rysujPanel() {
   if (d.lista) {
     // przy każdej opcji: ile produktów zostanie przy pozostałych filtrach
     const ile = new Map(); for (const p of produkty) for (const x of d.lista(p)) if (x) ile.set(x, (ile.get(x) ?? 0) + (pasuje(p, otwarty) ? 1 : 0));
-    const opcje = [...ile].sort((a, b) => (d.kolejnosc ? d.kolejnosc.indexOf(a[0]) - d.kolejnosc.indexOf(b[0]) : b[1] - a[1] || a[0].localeCompare(b[0], 'pl')));
+    const opcje = [...ile].sort((a, b) => (d.sortuj ? d.sortuj(a, b) : d.kolejnosc ? d.kolejnosc.indexOf(a[0]) - d.kolejnosc.indexOf(b[0]) : b[1] - a[1] || a[0].localeCompare(b[0], 'pl')));
     const opcja = ([x, n]) => `<label class="filtr-opcja${n ? '' : ' pusta'}"><input type="checkbox" value="${esc(x)}"${w.has(x) ? ' checked' : ''}>${d.probki ? `<span class="barwa" style="background:${BARWY_GRUP[x] ?? '#D4D4D6'}"></span>` : ''}<span>${esc(x)}</span><span class="meta liczba">${n}</span></label>`;
     if (d.grupa) {
       // drzewo: działy w kolejności liczby produktów, w każdym jego kategorie; nagłówek zaznacza cały dział

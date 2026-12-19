@@ -1,0 +1,210 @@
+{
+ "id": "it",
+ "tytul": "Gadżety i odzież reklamowa dla firm IT i nowych technologii",
+ "dataAktualizacji": "2026-12-19",
+ "odpowiedz": "Pendrive udający gadżet z konferencji branżowej kosztował jedną z firm 3 dni ograniczonego dostępu do CRM [1]. Nośnik z nadrukiem logo zamówisz tu od 11,76 zł netto, ale w software housie najpierw pokaż go CISO. Stan prawny na 19 grudnia 2026 r.",
+ "pytania": [
+  {
+   "pytanie": "Ile koszulek w kroju damskim zamówić na hackathon?",
+   "odpowiedz": "Zamów tyle damskich koszulek, ile osób wybierze ten krój w formularzu zapisów, w którym krój i rozmiar to dwa osobne pytania. Wiele osób z branży trzyma w szafie koszulki z konferencji w rozmiarze, który zgadł za nie organizator. Bez formularza oprzyj się na statystyce: kobiety to 16,6% zatrudnionych specjalistów ICT w Polsce w szacunku Eurostatu za 2025 r. [2]. To mniej więcej co szósta osoba, więc przy 120 uczestnikach wychodzi około 20 koszulek. Hackathon studencki albo z zespołem produktowym może mieć inny skład, a część kobiet i tak wybierze krój unisex. Tylko 3 koszulki unisex i 1 męska mają tu rozmiar XXS, więc osobom w tym rozmiarze zaproponuj unisex.",
+   "zrodla": [
+    2
+   ]
+  },
+  {
+   "pytanie": "Czy dział bezpieczeństwa wpuści pendrive z logo do firmowych laptopów?",
+   "odpowiedz": "Pendrive z logo dla własnego zespołu staje się nośnikiem firmowym dopiero wtedy, gdy każdy egzemplarz dostanie unikalny numer lub kod QR i trafi do rejestru wydanych nośników [1]. Samo logo, identyczne na całej partii, nie odróżni jednego nośnika od drugiego. Według poradnika NASK z 2026 r. dane na każdym nośniku powinny być zaszyfrowane narzędziem systemu albo sprzętowo, na pendrivie z PIN-em. Żaden z 14 pendrive’ów na tej stronie nie ma w opisie szyfrowania sprzętowego.\n\nPendrive dla klientów to nośnik, który ich dział IT może zablokować albo przeskanować. Po infekcji z konferencyjnego pendrive’a jedna z firm zaczęła zatwierdzać i skanować w dziale IT każdy nowy nośnik oraz wyłączyła autoodtwarzanie na wszystkich komputerach [1].",
+   "zrodla": [
+    1
+   ]
+  },
+  {
+   "pytanie": "Czy welcome pack i nagroda za wewnętrzny hackathon to dla programisty przychód?",
+   "odpowiedz": "Obowiązkowy welcome pack z logo ma po swojej stronie interpretację KIS z września 2026 r. [3]. Bluza za wygrany hackathon może być przychodem, bo to nagroda za wynik [4]. W sprawie z września każdy nowy pracownik sieci sklepów musiał odebrać pakiet, a w centrali notatnik i smycz do karty dostępu miały mu pomóc we wdrożeniu [3]. O przychodzie decydują trzy warunki z wyroku Trybunału Konstytucyjnego z 2014 r.: dobrowolne przyjęcie, interes pracownika i korzyść, którą da się policzyć i przypisać jemu [5].\n\nW listopadzie 2026 r. za przychód nie uznano też bluz i butelek z logo, które pracownicy innej spółki dostawali za punkty z programu aktywności [6]. Tamta nagroda nie zależała od wyników pracy [6], w przeciwieństwie do wygranej w hackathonie. Na każdą z tych interpretacji może się powołać tylko firma, która o nią wystąpiła. Pakiet, w którym junior sam wybiera między bluzą a plecakiem, trzeba więc ocenić według trzech warunków od nowa.",
+   "zrodla": [
+    3,
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "pytanie": "Czy podstawka pod laptop to obowiązek pracodawcy?",
+   "odpowiedz": "W biurze programista, który pracuje na laptopie co najmniej pół dnia, dostaje od pracodawcy osobną klawiaturę i mysz oraz podstawkę albo stacjonarny monitor [7]. Laptop musi być przeznaczony do pracy przy tym biurku, przy pełnym etacie przez 4 godziny lub dłużej [7]. Podstawka ma podnieść ekran tak, by jego górna krawędź była na wysokości oczu.\n\nW domu pracownik sam urządza stanowisko i dba przy tym o ergonomię [8]. Pracodawca ocenia jednak ryzyko pracy zdalnej, w tym jej wpływ na wzrok i układ ruchu [8]. Z przepisów wprost nie wynika, czy podstawka do domowego biurka jest narzędziem niezbędnym do pracy zdalnej. Składana podstawka do laptopów do 15 cali kosztuje od 28,20 zł, a klawiatury w tym dziale sklepu nie ma. Katalog nie zdradza, na jaką wysokość się rozkłada, więc przed zamówieniem dla całego zespołu sprawdź jeden egzemplarz.",
+   "zrodla": [
+    7,
+    8
+   ]
+  },
+  {
+   "pytanie": "Programista na B2B dostał bluzę z logo: kto rozlicza podatek?",
+   "odpowiedz": "Jeśli bluza z logo jest przychodem programisty na B2B, wykazuje ją on sam w przychodach z działalności gospodarczej [4]. Firma nie pobiera od niej zaliczki ani nie wystawia mu PIT-8C [9]. Programista przyjmuje wartość bluzy według ceny rynkowej podobnej rzeczy [4]. Zwolnienie gadżetów reklamowych do 200 zł odpada i dla niego, i dla etatowca, bo nie przysługuje osobom związanym z firmą umową o pracę ani umową cywilnoprawną [4].",
+   "zrodla": [
+    4,
+    9
+   ]
+  },
+  {
+   "pytanie": "Czy słuchawki i myszy z logo muszą ładować się przez USB-C?",
+   "odpowiedz": "Tak, jeśli są bezprzewodowe i ładują się przewodem: od 28 grudnia 2024 r. takie słuchawki i myszy muszą mieć gniazdo USB typu C [10]. Bezprzewodowa mysz na dwie baterie AAA w ogóle nie ładuje się przewodem i gniazda mieć nie musi. Na liście urządzeń z obowiązkowym gniazdem typu C nie ma powerbanków [10]. Urządzenie z listy ładowane napięciem powyżej 5 V, prądem powyżej 3 A lub mocą powyżej 15 W musi też obsługiwać USB Power Delivery [10].\n\nKabel USB-C do USB-C, od 17,40 zł, przeniesie takie ładowanie do 100 W, a jego wyświetlacz mocy rozstrzygnie w open space spór o to, czyja ładowarka ładuje najszybciej. Na tej stronie 10 z 22 modeli słuchawek bezprzewodowych ma w opisie złącze lub kabel typu C, w tym douszne TWS z tabeli.",
+   "zrodla": [
+    10
+   ]
+  },
+  {
+   "pytanie": "Czy zaślepka kamery ma sens przy firmowym laptopie?",
+   "odpowiedz": "Ma, choć przy MacBooku osłona kamery może według Apple uszkodzić wyświetlacz, gdy zamyka się pokrywę [11]. Przed zamknięciem MacBooka trzeba zdjąć każdą osłonę grubszą niż 0,1 mm, czyli od kartki papieru [11]. Zaślepka działa też wtedy, gdy kamerę laptopa przejmie złośliwe oprogramowanie. Zaklejanie kamerki to według NASK najprostsze zabezpieczenie laptopa [12]. Zestaw w etui z zaślepką kamery oraz blokerami danych i dźwięku kosztuje od 15,90 zł, ale jego opis nie podaje grubości zaślepki.",
+   "zrodla": [
+    11,
+    12
+   ]
+  },
+  {
+   "pytanie": "Czy firma musi dać zespołowi zdalnemu słuchawki?",
+   "odpowiedz": "Pracodawca daje słuchawki pracownikowi zdalnemu wtedy, gdy są niezbędne do pracy, albo, jeśli się z nim umówi, płaci ekwiwalent za używanie własnych [8]. Ani słuchawki, ani ekwiwalent nie są wtedy przychodem pracownika. Douszne TWS z tabeli grają na jednym ładowaniu około 3 godzin, krócej niż pół dniówki na pełnym etacie. W dniu, w którym retro i planowanie sprintu idą jedno po drugim, stacja ładująca z zestawu nie zdąży ostygnąć. Kto pracuje z domu tylko okazjonalnie, do 24 dni w roku, nie może wymagać słuchawek ani ekwiwalentu na podstawie przepisów o pracy zdalnej [8].",
+   "zrodla": [
+    8
+   ]
+  }
+ ],
+ "tabela": {
+  "naglowki": [
+   "Produkt i okazja w firmie IT",
+   "Cena od, zł (netto za sztukę przy 250 szt., z nadrukiem w 1 kolorze, o ile nie napisano inaczej)",
+   "Znakowanie, parametry i rozmiary"
+  ],
+  "wiersze": [
+   [
+    "Pendrive 8 GB w kształcie karty kredytowej: welcome pack z numerem w rejestrze nośników",
+    "11,76",
+    "Tampodruk. 83 × 52 × 3 mm, USB 2.0. Przy zapisie 4 MB/s pełne 8 GB wgrywa się około 33 minut. Mieści się w portfelu."
+   ],
+   [
+    "Zestaw w etui z zaślepką kamery oraz blokerami danych i dźwięku: laptop w podróży służbowej",
+    "15,90",
+    "Tampodruk. Etui z polipropylenu, 8 × 7,5 × 1,7 cm."
+   ],
+   [
+    "Składana podstawka pod laptop do 15 cali: hot desk w biurze albo biurko w domu",
+    "28,20",
+    "Tampodruk. Regulacja kąta, silikonowe elementy antypoślizgowe, woreczek z włókniny w zestawie."
+   ],
+   [
+    "Mysz bezprzewodowa: zestaw na pierwszy dzień nowej osoby w zespole",
+    "19,57",
+    "Tampodruk. Obudowa z tworzywa ABS z recyklingu. Dwie baterie AAA trzeba dokupić."
+   ],
+   [
+    "Słuchawki douszne TWS z mikrofonem i wejściem typu C: spotkania online przy pracy zdalnej",
+    "35,50",
+    "Tampodruk. Akumulator 30 mAh, automatyczne parowanie, stacja ładująca 180 mAh w zestawie."
+   ],
+   [
+    "Kabel USB-C do USB-C, 100 W: welcome pack albo upominek na hackathon",
+    "17,40 (grawer laserowy)",
+    "Długość 1 m, transfer 480 Mb/s."
+   ],
+   [
+    "Koszulka unisex z czesanej bawełny, 175 g/m²: koszulka zespołu na hackathon",
+    "17,11 (bez znakowania)",
+    "XXS–4XL, krój dopasowany. Szary melanż ma 15% wiskozy."
+   ],
+   [
+    "Damska koszulka z bawełny, z rozmiarem XS: dla uczestniczek hackathonu",
+    "13,85 (bez znakowania)",
+    "XS–XXL, krój dopasowany. Dwa kolory mają domieszkę wiskozy."
+   ],
+   [
+    "Bluza z kapturem unisex: welcome pack",
+    "36,31 (bez znakowania)",
+    "XS–4XL, wnętrze drapane, 280 g/m², pół na pół bawełna i poliester. Sprzedawana tylko z nadrukiem."
+   ]
+  ]
+ },
+ "zrodla": [
+  {
+   "nr": 1,
+   "tytul": "Sprzęt firmowy pod kontrolą – 12 filarów bezpieczeństwa, rozdz. 1 „Oznakowanie” i rozdz. 5 „Pamięci przenośne i pendrive’y – małe urządzenia, duże ryzyko”",
+   "wydawca": "NASK – Państwowy Instytut Badawczy, 2026 (ISBN 978-83-68356-56-4)",
+   "url": "https://www.nask.pl/media/2026/05/Sprzet-firmowy-pod-kontrola.pdf",
+   "dostep": "2026-12-19"
+  },
+  {
+   "nr": 2,
+   "tytul": "Employed ICT specialists by sex (tabela isoc_sks_itsps)",
+   "wydawca": "Eurostat (urząd statystyczny Unii Europejskiej)",
+   "url": "https://ec.europa.eu/eurostat/databrowser/view/isoc_sks_itsps/default/table?lang=en",
+   "dostep": "2026-12-19"
+  },
+  {
+   "nr": 3,
+   "tytul": "Interpretacja indywidualna Dyrektora Krajowej Informacji Skarbowej z 23 września 2026 r., sygn. 0114-KDIP3-2.4011.754.2026.2.JM (zestawy powitalne dla nowych pracowników)",
+   "wydawca": "Krajowa Informacja Skarbowa, baza EUREKA Ministerstwa Finansów",
+   "url": "https://eureka.mf.gov.pl/informacje/podglad/711652",
+   "dostep": "2026-12-19"
+  },
+  {
+   "nr": 4,
+   "tytul": "Ustawa z dnia 26 lipca 1991 r. o podatku dochodowym od osób fizycznych, tekst jednolity Dz.U. 2026 poz. 592 z późn. zm., art. 11 ust. 2, art. 12 ust. 1, art. 14 ust. 2 pkt 8, art. 21 ust. 1 pkt 68a, art. 42a ust. 1",
+   "wydawca": "Sejm RP, Dziennik Ustaw (ELI/ISAP)",
+   "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/592/text/T/D20260592L.pdf",
+   "dostep": "2026-12-19"
+  },
+  {
+   "nr": 5,
+   "tytul": "Wyrok Trybunału Konstytucyjnego z 8 lipca 2014 r., sygn. akt K 7/13 (OTK ZU 7/A/2014, poz. 69)",
+   "wydawca": "Trybunał Konstytucyjny, Orzecznictwo Trybunału Konstytucyjnego – Zbiór Urzędowy",
+   "url": "https://otkzu.trybunal.gov.pl/downloadOrzeczenieDoc?dok=44635",
+   "dostep": "2026-12-19"
+  },
+  {
+   "nr": 6,
+   "tytul": "Interpretacja indywidualna Dyrektora Krajowej Informacji Skarbowej z 12 listopada 2026 r., sygn. 0115-KDIT2.4011.572.2026.2.ENB (nagrody z logo w programie aktywności fizycznej pracowników)",
+   "wydawca": "Krajowa Informacja Skarbowa, baza EUREKA Ministerstwa Finansów",
+   "url": "https://eureka.mf.gov.pl/informacje/podglad/720233",
+   "dostep": "2026-12-19"
+  },
+  {
+   "nr": 7,
+   "tytul": "Rozporządzenie Ministra Pracy i Polityki Socjalnej z dnia 1 grudnia 1998 r. w sprawie bezpieczeństwa i higieny pracy na stanowiskach wyposażonych w monitory ekranowe, tekst jednolity Dz.U. 2025 poz. 58, § 2 pkt 4, § 3 pkt 4, § 4, załącznik pkt 1.2",
+   "wydawca": "Minister Rodziny, Pracy i Polityki Społecznej, Dziennik Ustaw (ELI)",
+   "url": "https://api.sejm.gov.pl/eli/acts/DU/2025/58/text.pdf",
+   "dostep": "2026-12-19"
+  },
+  {
+   "nr": 8,
+   "tytul": "Ustawa z dnia 26 czerwca 1974 r. – Kodeks pracy, tekst jednolity Dz.U. 2026 poz. 1245, art. 67²⁴, 67²⁵, 67³¹ § 5 i § 8, 67³³",
+   "wydawca": "Sejm RP, Dziennik Ustaw (ELI/ISAP)",
+   "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/1245/text/T/D20261245L.pdf",
+   "dostep": "2026-12-19"
+  },
+  {
+   "nr": 9,
+   "tytul": "Interpretacja indywidualna Dyrektora Krajowej Informacji Skarbowej z 31 stycznia 2025 r., sygn. 0114-KDIP3-1.4011.873.2024.3.AK (akcja promocyjna, osoby prowadzące działalność gospodarczą)",
+   "wydawca": "Krajowa Informacja Skarbowa, baza EUREKA Ministerstwa Finansów",
+   "url": "https://eureka.mf.gov.pl/informacje/podglad/625154",
+   "dostep": "2026-12-19"
+  },
+  {
+   "nr": 10,
+   "tytul": "Rozporządzenie Ministra Cyfryzacji z dnia 7 października 2024 r. w sprawie umożliwienia ładowania urządzeń za pośrednictwem gniazda USB typu C (Dz.U. 2024 poz. 1515), § 2–5 i § 8",
+   "wydawca": "Minister Cyfryzacji, Dziennik Ustaw (ELI)",
+   "url": "https://api.sejm.gov.pl/eli/acts/DU/2024/1515/text.pdf",
+   "dostep": "2026-12-19"
+  },
+  {
+   "nr": 11,
+   "tytul": "Nie zamykaj MacBooka, MacBooka Air ani MacBooka Pro z osłoną na kamerze (dokument 102177)",
+   "wydawca": "Wsparcie Apple (PL), data publikacji 3 czerwca 2026 r.",
+   "url": "https://support.apple.com/pl-pl/102177",
+   "dostep": "2026-12-19"
+  },
+  {
+   "nr": 12,
+   "tytul": "Czy ktoś cię obserwuje? O cyberbezpieczeństwie kamer",
+   "wydawca": "NASK – Państwowy Instytut Badawczy, aktualność z 9 lipca 2025 r.",
+   "url": "https://www.nask.pl/aktualnosci/czy-ktos-cie-obserwuje-o-cyberbezpieczenstwie-kamer",
+   "dostep": "2026-12-19"
+  }
+ ]
+}

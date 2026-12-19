@@ -9,7 +9,7 @@ Makiety sklepu B2B Agencji Reklamowej PromoDesign, kierunek „Wzornik”. Stron
 | Karta gadżetu z kalkulatorem | `karta.html` |
 | Karta odzieży z siatką rozmiarów | `karta-odziez.html` |
 | Koszyk ofertowy (spadek cen, poziomy koszyka) | `koszyk.html` |
-| Sklepy branżowe (sceny z hotspotami, gadżety i odzież dla branży) | `branza-<id>.html` – budowane przez `node narzedzia/buduj-branze.mjs <id>` |
+| Branżowe inspiracje i porady (sceny z hotspotami, gadżety i odzież dla branży) | `branza-<id>.html` – budowane przez `node narzedzia/buduj-branze.mjs <id>` |
 
 Ceny netto policzył silnik katalogu na danych z 17.12.2026 (`dane/*.json` – wyłącznie ceny sprzedaży i stany).
 Makieta niczego nie zamawia. Zdjęcia produktów ładowane z serwerów producenta (w sklepie pójdą przez własny serwer).

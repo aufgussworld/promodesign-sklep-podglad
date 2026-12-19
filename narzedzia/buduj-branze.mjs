@@ -464,7 +464,7 @@ function strona(d, wszystkie) {
 <section class="sceny" id="sceny" aria-labelledby="h-branza" style="--sceny:${N}">
   <div class="przypiecie">
     <header class="wstep">
-      <nav class="okruchy" aria-label="Ścieżka"><a href="index.html">Gadżety</a> / <a href="branze.html">Sklepy branżowe</a> / <span>${esc(d.nazwa)}</span></nav>
+      <nav class="okruchy" aria-label="Ścieżka"><a href="index.html">Gadżety</a> / <a href="branze.html">Branżowe inspiracje i porady</a> / <span>${esc(d.nazwa)}</span></nav>
       <h1 class="h1" id="h-branza">${esc(d.naglowek)}</h1>
       <p class="wstep-lead">${esc(d.podtytul)}</p>
     </header>
@@ -497,7 +497,7 @@ ${poradnikTeraz(d.id, nazwaDla, d.nazwa)}
 <!-- PORADNIK:KONIEC -->
 </section>
 
-<nav class="kontener inne-branze" aria-labelledby="h-inne-branze"><h2 class="h3" id="h-inne-branze"><a href="branze.html">Sklepy branżowe</a></h2><ul>${inne}</ul></nav>
+<nav class="kontener inne-branze" aria-labelledby="h-inne-branze"><h2 class="h3" id="h-inne-branze"><a href="branze.html">Branżowe inspiracje i porady</a></h2><ul>${inne}</ul></nav>
 </main>
 <div id="stopka"></div>
 <script type="application/json" id="dane-branzy">${JSON.stringify(daneStrony).replace(/</g, '\\u003c')}</script>
@@ -542,7 +542,7 @@ function spisBranz(wszystkie) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <!-- Wygenerowane przez narzedzia/buduj-branze.mjs ze wszystkich dane/branze/<id>.json – nie edytować ręcznie. -->
-<title>Sklepy branżowe: gadżety i odzież reklamowa z logo dla branż (makieta)</title>
+<title>Branżowe inspiracje i porady: gadżety i odzież reklamowa z logo dla branż (makieta)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,600..800&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
@@ -552,9 +552,9 @@ function spisBranz(wszystkie) {
 <body class="spis-branz-strona">
 <div id="naglowek"></div>
 <main id="tresc" class="kontener spis-branz">
-  <nav class="okruchy" aria-label="Ścieżka"><a href="index.html">Gadżety</a> / <span>Sklepy branżowe</span></nav>
-  <h1 class="h1">Sklepy branżowe</h1>
-  <p class="spis-wstep">Każda branża ma swój sklep w sklepie: osiem scen z ludźmi tej branży, produkty ze scen, a pod nimi gadżety i odzież dobrane pod tę pracę.</p>
+  <nav class="okruchy" aria-label="Ścieżka"><a href="index.html">Gadżety</a> / <span>Branżowe inspiracje i porady</span></nav>
+  <h1 class="h1">Branżowe inspiracje i porady</h1>
+  <p class="spis-wstep">Każda branża dostaje osiem scen z ludźmi przy ich pracy i produktami z logo, które w tych scenach naprawdę się przydają. Pod scenami gadżety i odzież dla tej branży, a na samym dole porady: co się sprawdza, na co uważać i co mówią przepisy.</p>
   <ul class="spis-lista">${karty}
   </ul>
 </main>

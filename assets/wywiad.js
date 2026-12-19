@@ -653,14 +653,7 @@ function ekranWynikow() {
   </section>`;
 }
 // Szczegóły wariantów („Dlaczego te rzeczy…”) są zwinięte na każdej szerokości: na wierzchu zostaje lista rzeczy i suma.
-// Pasek porównania przykleja się pod nagłówkiem sklepu, jeśli ten zostaje na ekranie (na telefonie ma dwa–trzy rzędy,
-// więc wysokość mierzymy). W makiecie nagłówek siedzi w krótkim opakowaniu i odjeżdża, wtedy pasek trzyma się samej góry.
-const wysokoscNaglowka = () => {
-  const h = $('.naglowek'); if (!h) return;
-  const zostaje = getComputedStyle(h).position === 'sticky' && h.parentElement.offsetHeight > innerHeight * 1.5;
-  document.documentElement.style.setProperty('--wys-naglowka', `${zostaje ? h.offsetHeight : 0}px`);
-};
-addEventListener('resize', wysokoscNaglowka);
+// Pasek porównania przykleja się pod nagłówkiem sklepu; jego wysokość (--wys-naglowka) mierzy sklep.js.
 
 /* ── Rysowanie i nawigacja ─────────────────────────────────────────────────────────────────────────── */
 const krokTeraz = () => { const m = /^#krok-([1-4])$/.exec(location.hash); return m ? Number(m[1]) : location.hash === '#warianty' || /^#w-/.test(location.hash) ? 5 : 1; };
@@ -696,7 +689,6 @@ function rysuj(przewin = true) {
   rysujPodsumowanie();
   if (k === 4) rysujLogo();
   if (k === 3 && pokazBledy) pokazBraki();
-  if (k === 5) wysokoscNaglowka();
   zamianaTeraz = null;
   if (przewin) {
     const h = $('#h-krok') ?? $('#h-wyniki');

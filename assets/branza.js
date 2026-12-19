@@ -110,7 +110,8 @@ function ustawKarte() {
   const r = zrodlo.getBoundingClientRect(), w = karta.offsetWidth, h = karta.offsetHeight;
   const naPrawo = r.left + r.width / 2 < innerWidth * 0.58;
   karta.style.left = ogranicz(naPrawo ? r.right + 6 : r.left - 6 - w, 12, innerWidth - w - 12) + 'px';
-  karta.style.top = ogranicz(r.top + r.height / 2 - h / 2, 12, innerHeight - h - 12) + 'px';
+  const g = document.querySelector('.naglowek')?.getBoundingClientRect().bottom ?? 0;
+  karta.style.top = ogranicz(r.top + r.height / 2 - h / 2, g + 12, innerHeight - h - 12) + 'px';
 }
 function zamknijKarte(wroc = false) {
   if (karta.hidden) return;
@@ -727,7 +728,8 @@ function mierz() {
   przyp.classList.remove('mierz');
   przyp.style.setProperty('--opis-h', Math.ceil(h) + 'px');
   const r = sekcja.getBoundingClientRect();
-  geo = { top: r.top + scrollY, zakres: Math.max(1, sekcja.offsetHeight - przyp.offsetHeight), vh: przyp.offsetHeight, vw: przyp.offsetWidth };
+  const pod = parseFloat(getComputedStyle(przyp).top) || 0; // wysokość przypiętego nagłówka
+  geo = { top: r.top + scrollY - pod, zakres: Math.max(1, sekcja.offsetHeight - przyp.offsetHeight), vh: przyp.offsetHeight, vw: przyp.offsetWidth };
   przyp.classList.add('mierz');
   document.documentElement.style.setProperty('--deck-h-strony', `${przyp.offsetHeight - sceny[0].querySelector('.kadr').offsetHeight}px`);
   ukryjPozaKadrem();

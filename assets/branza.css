@@ -3,7 +3,6 @@
    prefers-reduced-motion) sceny są pionową galerią; z nią – przypiętym kadrem sterowanym rolką. */
 
 .strona-branzy { background: var(--b-lista); color: var(--b-tekst); }
-.strona-branzy .naglowek { position: relative; } /* scena dostaje cały ekran, więc nagłówek się nie przykleja */
 .strona-branzy .przycisk { background: var(--b-akcent); color: var(--b-na-akcencie); }
 .strona-branzy .przycisk:hover { background: color-mix(in srgb, var(--b-akcent) 85%, #000); }
 .strona-branzy .przycisk.drugi { background: var(--biel); color: var(--grafit); border: 1px solid var(--obrys); }
@@ -109,8 +108,9 @@
 /* ── UI przypiętej sceny (tylko z ruchem) ────────────────── */
 .odslony-ui { display: none; }
 
-.ruch .sceny { height: calc((var(--sceny) - 1) * var(--odcinek, 100svh) + 100svh); overflow-x: clip; }
-.ruch .przypiecie { position: sticky; top: 0; height: 100svh; overflow: hidden; background: var(--b-tlo); --opis-w: min(420px, 34vw); --pasek-h: 142px; --deck-h: max(var(--opis-h, 150px), var(--pasek-h)); }
+/* nagłówek sklepu zostaje przypięty (prośba Kamila 19.12), scena przypina się pod nim i zajmuje resztę ekranu */
+.ruch .sceny { height: calc((var(--sceny) - 1) * var(--odcinek, 100svh) + 100svh - var(--wys-naglowka, 72px)); overflow-x: clip; }
+.ruch .przypiecie { position: sticky; top: var(--wys-naglowka, 72px); height: calc(100svh - var(--wys-naglowka, 72px)); overflow: hidden; background: var(--b-tlo); --opis-w: min(420px, 34vw); --pasek-h: 142px; --deck-h: max(var(--opis-h, 150px), var(--pasek-h)); }
 .ruch .wstep { position: absolute; z-index: 7; left: var(--margines); top: calc((100% - var(--deck-h)) / 2); translate: 0 -50%; width: min(620px, calc(100% - 2 * var(--margines))); margin: 0; padding: 8px 32px 30px; background: var(--b-lista); border-radius: 8px; box-shadow: var(--cien); will-change: opacity, transform; }
 .ruch .wstep.zniknal { visibility: hidden; }
 .ruch .akcje-scen { position: absolute; z-index: 6; right: var(--margines); top: 20px; margin: 0; padding: 0; max-width: none; }

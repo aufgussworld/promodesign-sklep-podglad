@@ -82,7 +82,32 @@ export function notkaMakiety(tekst, link = null) {
 }
 
 export function osadz(swiat) {
-  document.getElementById('naglowek').innerHTML = naglowek(swiat);
+  // Nagłówek trafia wprost do <body>: w krótkim opakowaniu #naglowek position: sticky kończyło się razem z nim
+  // i menu odjeżdżało (prośba Kamila 19.12: menu ma być zawsze na górze). Na komputerze przypięty jest cały.
+  // Na tablecie i telefonie ma 2–3 rzędy (do 168 px): przy przewijaniu dolne rzędy (Gadżety/Odzież, wyszukiwarka)
+  // chowają się pod dolną krawędzią (clip-path, bez przesuwania strony), na górze zostaje rząd z logo, Wiedzą
+  // i Koszykiem. --wys-naglowka = to, co zostaje; czytają ją skoki do kotwic, sceny stron branż i paski
+  // przyklejane pod nagłówkiem.
+  document.getElementById('naglowek').outerHTML = naglowek(swiat);
+  const nag = document.querySelector('.naglowek'), makieta = document.querySelector('.makieta');
+  let h = 0, rzad1 = 0, start = 0, zaplanowany = false;
+  const zwin = () => {
+    zaplanowany = false;
+    const u = h > rzad1 ? Math.min(Math.max(0, scrollY - start), h - rzad1) : 0;
+    nag.style.clipPath = u > 0 ? `inset(0 0 ${u}px 0)` : '';
+    nag.classList.toggle('zwiniety', u > 0 && u >= h - rzad1);
+  };
+  const wys = () => {
+    h = nag.offsetHeight; start = makieta ? makieta.getBoundingClientRect().bottom + scrollY : 0;
+    const g = nag.getBoundingClientRect().top;
+    const r1 = nag.querySelector('.do-koszyka').getBoundingClientRect().bottom - g, r2 = nag.querySelector('.swiaty').getBoundingClientRect().top - g;
+    rzad1 = r2 > r1 ? Math.round((r1 + r2) / 2) : h;
+    nag.style.setProperty('--rzad1', `${rzad1}px`);
+    document.documentElement.style.setProperty('--wys-naglowka', `${rzad1}px`);
+    zwin();
+  };
+  wys(); new ResizeObserver(wys).observe(nag);
+  addEventListener('scroll', () => { if (!zaplanowany) { zaplanowany = true; requestAnimationFrame(zwin); } }, { passive: true });
   document.getElementById('stopka').innerHTML = stopka();
   // przyciski-atrapy: data-makieta="co zrobi sklep" (+ opcjonalnie data-link="adres|tekst")
   document.addEventListener('click', (e) => {

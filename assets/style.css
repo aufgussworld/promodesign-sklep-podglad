@@ -35,7 +35,9 @@ button, input, select { font: inherit; color: inherit; }
 .makieta a[aria-current="page"] { color: var(--grafit); text-decoration: underline; text-underline-offset: 4px; }
 
 /* ── Nagłówek ────────────────────────────────────────────── */
+html { scroll-padding-top: var(--wys-naglowka, 72px); } /* skoki do kotwic nie chowają się pod przypiętym nagłówkiem */
 .naglowek { border-bottom: 1px solid var(--linia); background: var(--biel); position: sticky; top: 0; z-index: 10; }
+.naglowek.zwiniety::after { content: ""; position: absolute; left: 0; right: 0; top: calc(var(--rzad1) - 1px); height: 1px; background: var(--linia); } /* telefon: linia pod zwiniętym nagłówkiem */
 .naglowek .kontener { display: grid; grid-template-columns: auto auto 1fr auto auto; gap: 24px; align-items: center; min-height: 72px; }
 .logo img { height: 30px; width: auto; }
 .swiaty { display: flex; border: 1px solid var(--obrys); border-radius: 4px; padding: 3px; gap: 3px; }
@@ -529,7 +531,7 @@ h1, h2, h3 { margin: 0; }
 .porownanie td, .porownanie th, .dobor td, .dobor th { text-align: left; }
 .dobor { margin-top: 16px; }
 .dobor .meta { margin-top: 4px; }
-.technika { margin-top: 32px; scroll-margin-top: 96px; }
+.technika { margin-top: 32px; scroll-margin-top: 24px; }
 .technika p { margin: 8px 0 0; font-size: 17px; line-height: 1.7; }
 .technika-foto { margin: 12px 0 4px; }
 .technika-foto img { display: block; width: 100%; max-width: 560px; height: auto; border-radius: 4px; background: #EDEDED; }
@@ -767,7 +769,7 @@ button.postep-pole:hover .postep-nazwa { text-decoration: underline; text-underl
 .karta-ani .przycisk { margin: 16px 16px 0 0; }
 .warianty { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; align-items: stretch; }
 /* karta wariantu w kolumnie: przycisk „Biorę…” zawsze na dole, na jednej wysokości we wszystkich trzech */
-.wariant { display: flex; flex-direction: column; border: 1px solid var(--linia); border-radius: 4px; padding: 20px; scroll-margin-top: calc(var(--wys-naglowka, 72px) + 96px); }
+.wariant { display: flex; flex-direction: column; border: 1px solid var(--linia); border-radius: 4px; padding: 20px; scroll-margin-top: 96px; }
 .wariant-glowa { padding-bottom: 16px; border-bottom: 2px solid var(--grafit); }
 .wariant-nazwa { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font: 800 26px/1.1 var(--archivo); font-stretch: 112%; margin: 0; }
 .znacznik { font: 600 13px/1 var(--open); border: 1px solid var(--grafit); border-radius: 2px; padding: 4px 6px; }

@@ -8,7 +8,7 @@ import { rzadWyroznionych } from './wyroznione.js';
 
 const TRESC = {
   gadzety: {
-    dane: 'katalog-gadzety', bloki: 'bloki-gadzety', karta: 'karta.html?p=parasol', wzor: '', tytul: 'Wszystkie gadżety',
+    dane: 'katalog-gadzety', bloki: 'bloki-gadzety', karta: 'karta.html?p=parasol', wzor: '', tytul: 'Kolekcja gadżetów',
     promocje: 'Ceny obniżone do odwołania albo do wyczerpania zapasu. Stara i nowa cena zawierają ten sam nadruk.',
     nowosci: 'Ostatnio dodane do katalogu. Dla firm, które zwykłe gadżety już rozdały i szukają czegoś świeżego.',
     bestsellery: 'Produkty, które firmy zamawiają najczęściej.',

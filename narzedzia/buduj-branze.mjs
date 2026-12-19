@@ -312,10 +312,18 @@ function celLinku(cel, gdzie) {
 /** Wspólne zastrzeżenie pod źródłami każdego poradnika (z szablonu, nie z JSON) – autorzy nie powtarzają go w odpowiedziach. */
 const ZASTRZEZENIE_PORADNIKA = 'Poradnik ma charakter informacyjny i nie jest poradą prawną ani podatkową. Stan prawny i ceny – na dzień podany wyżej.';
 
-/** Poradnik jako statyczny HTML (czytają go też roboty AI): odpowiedź, pytania w <details>, tabela, źródła, zastrzeżenie, FAQPage. */
+/** Tabela pod pytaniami jest wyłączona (Kamil, 2026-12-19: nic nie wnosi). Dane zostają w JSON – true przywraca ją na stronach. */
+const POKAZ_TABELE_PORADNIKA = false;
+
+/** Poradnik jako statyczny HTML (czytają go też roboty AI): odpowiedź, pytania w <details>, źródła, zastrzeżenie, FAQPage.
+    Źródła: tylko te, do których prowadzi przypis w pokazanym tekście, ponumerowane od 1 w kolejności listy. */
 function poradnikHtml(p, id) {
-  const nry = new Set((p.zrodla ?? []).map((z) => z.nr));
-  const przypisyTylko = (t) => esc(t).replace(/\[(\d+)\]/g, (w, n) => (nry.has(+n) ? `<a class="przypis" href="#zr-${id}-${n}" aria-label="Źródło ${n}">[${n}]</a>` : w));
+  const t = POKAZ_TABELE_PORADNIKA ? p.tabela : null;
+  const widoczne = [p.odpowiedz, ...(p.pytania ?? []).map((q) => q.odpowiedz), ...(t?.wiersze ?? []).flat()].join(' ');
+  const cytowane = new Set([...String(widoczne).matchAll(/\[(\d+)\]/g)].map((m) => +m[1]));
+  const zrodlaWidoczne = (p.zrodla ?? []).filter((z) => cytowane.has(z.nr));
+  const nowyNr = new Map(zrodlaWidoczne.map((z, i) => [z.nr, i + 1]));
+  const przypisyTylko = (t) => esc(t).replace(/\[(\d+)\]/g, (w, n) => { const k = nowyNr.get(+n); return k ? `<a class="przypis" href="#zr-${id}-${k}" aria-label="Źródło ${k}">[${k}]</a>` : w; });
   // tekst → HTML: najpierw wycinamy linki [tekst](cel), resztę escapujemy i zamieniamy przypisy [n] na odnośniki do źródeł
   const przypisy = (t) => {
     const s = String(t ?? ''); let html = '', od = 0;
@@ -330,16 +338,15 @@ function poradnikHtml(p, id) {
   const bezPrzypisow = (t) => String(t ?? '').replace(LINK_MD, '$1').replace(/\s?\[\d+\]/g, '').replace(/\s+/g, ' ').trim();
   const pytania = (p.pytania ?? []).map((q, n) => `
   <details class="poradnik-pytanie" id="pyt-${id}-${n + 1}"><summary><h3>${esc(q.pytanie)}</h3></summary><div class="poradnik-tresc">${akapity(q.odpowiedz)}</div></details>`).join('');
-  const t = p.tabela;
   const tabela = t?.naglowki?.length ? `
   <div class="poradnik-tabela"><table>
     <thead><tr>${t.naglowki.map((h) => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead>
     <tbody>${t.wiersze.map((w) => `<tr>${w.map((c, j) => (j ? `<td data-etykieta="${esc(t.naglowki[j] ?? '')}">${przypisy(c)}</td>` : `<th scope="row">${przypisy(c)}</th>`)).join('')}</tr>`).join('')}</tbody>
   </table></div>` : '';
-  const zrodla = (p.zrodla ?? []).length ? `
+  const zrodla = zrodlaWidoczne.length ? `
   <h3 class="poradnik-zrodla-tytul">Źródła</h3>
-  <ol class="poradnik-zrodla">${p.zrodla.map((z) => { const u = bezpiecznyUrl(z.url);
-    return `<li id="zr-${id}-${z.nr}" value="${z.nr}">${esc(z.tytul)}${z.wydawca ? `, ${esc(z.wydawca)}` : ''}.${u ? ` <a href="${esc(u)}" rel="noopener" target="_blank">${esc(new URL(u).hostname.replace(/^www\./, ''))}</a>` : ''}${z.dostep ? ` Dostęp: ${esc(dataPl(z.dostep))}.` : ''}</li>`; }).join('')}</ol>` : '';
+  <ol class="poradnik-zrodla">${zrodlaWidoczne.map((z) => { const u = bezpiecznyUrl(z.url), k = nowyNr.get(z.nr);
+    return `<li id="zr-${id}-${k}" value="${k}">${esc(z.tytul)}${z.wydawca ? `, ${esc(z.wydawca)}` : ''}.${u ? ` <a href="${esc(u)}" rel="noopener" target="_blank">${esc(new URL(u).hostname.replace(/^www\./, ''))}</a>` : ''}${z.dostep ? ` Dostęp: ${esc(dataPl(z.dostep))}.` : ''}</li>`; }).join('')}</ol>` : '';
   const ld = { '@context': 'https://schema.org', '@type': 'FAQPage', ...(p.dataAktualizacji ? { dateModified: p.dataAktualizacji } : {}),
     mainEntity: (p.pytania ?? []).map((q) => ({ '@type': 'Question', name: q.pytanie, acceptedAnswer: { '@type': 'Answer', text: bezPrzypisow(q.odpowiedz) } })) };
   return `<h2 class="h2" id="h-poradnik">${esc(p.tytul)}</h2>

@@ -34,7 +34,9 @@
                 skrot: jedna litera (działa, gdy fokus jest w scenach albo nigdzie), ikona: 'flamaster'
    pasek:       { prefiks, wszystko } – „W tej scenie: ” i „Pokaż wszystko ze sceny” pod sceną po swojemu
    wynik:       true – w opisie sceny „Odzież n : m Gadżety” (galeria bez ruchu; z ruchem pokazuje to tablica przejścia)
-   lista:       nazwy listy produktów; znak może być pusty (wtedy na przycisku stoi sama nazwa) */
+   lista:       nazwy listy produktów; znak może być pusty (wtedy na przycisku stoi sama nazwa).
+                cta: ze słowem „wycen…”, najwyżej 28 znaków (generator ostrzega); pusta: własne zdanie branży – jak dodać i że na końcu jest wycena z logo
+                (bez obietnic, których nie potwierdził Kamil, np. „bezpłatna”); „Zapytaj o wycenę …” najwyżej na jednej stronie */
 
 export const MOTYWY = {
   medycyna: {
@@ -51,9 +53,9 @@ export const MOTYWY = {
       lista: 'Biel fartucha', tekst: 'Grafit', deck: 'Biel fartucha', deckTekst: 'Grafit',
       licznikTlo: 'Grafit', licznikTekst: 'Mięta opatrunkowa', tryb: 'Głęboki morski',
     },
-    tryb: { nazwa: 'Tryb RTG', opis: 'Scena jak na prześwietleniu, a przy każdym produkcie jego nazwa.' },
-    lista: { nazwa: 'Recepta', znak: 'Rp.', dopisz: 'Dopisz do recepty', usun: 'Skreśl z recepty', cta: 'Zrealizuj receptę',
-      pusta: 'Plusik przy produkcie dopisuje go do recepty.' },
+    tryb: { nazwa: 'Tryb RTG', opis: 'Prześwietlamy scenę. Tło znika, produkty świecą z podpisami.' },
+    lista: { nazwa: 'Recepta', znak: 'Rp.', dopisz: 'Dopisz do recepty', usun: 'Skreśl z recepty', cta: 'Wyślij receptę do wyceny',
+      pusta: 'Recepta jeszcze czysta. Co dopiszesz plusikiem, na to wypiszemy wycenę z Twoim logo.' },
   },
   budownictwo: {
     przejscie: 'winda',
@@ -69,9 +71,9 @@ export const MOTYWY = {
       lista: 'Kreda', tekst: 'Asfalt', deck: 'Asfalt', deckTekst: 'Kreda',
       licznikTlo: 'Asfalt', licznikTekst: 'Pomarańcz sygnałowy', tryb: 'Niebieski kalki', drugi: 'Żółć kasku',
     },
-    tryb: { nazwa: 'Wymiarowanie', opis: 'Scena jak niebieska kalka, a przy każdym produkcie linia wymiarowa z nazwą.' },
+    tryb: { nazwa: 'Wymiarowanie', opis: 'Scena zamienia się w niebieską kalkę. Produkty dostają linie wymiarowe z nazwami.' },
     lista: { nazwa: 'Skrzynka', znak: 'Skrzynka', dopisz: 'Wrzuć do skrzynki', usun: 'Wyjmij ze skrzynki', cta: 'Zapytaj o wycenę skrzynki',
-      pusta: 'Plusik przy produkcie wrzuca go do skrzynki.' },
+      pusta: 'Pusto jak na budowie w niedzielę. Najpierw plusikiem do skrzynki, potem wycena z logo firmy.' },
   },
   urzedy: {
     przejscie: 'datownik',
@@ -91,15 +93,16 @@ export const MOTYWY = {
       deck: 'Biel tynku', deckTekst: 'Granat wieczoru', licznikTlo: 'Granat wieczoru', licznikTekst: 'Biel tynku',
       tryb: 'Granat wieczoru', drugi: 'Granat wieczoru', zajawka: 'Maślana kamienica',
     },
-    tryb: { typ: 'negatyw', nazwa: 'Same produkty', opis: 'Scena przygaszona, a przy każdym produkcie jego nazwa.' },
-    lista: { nazwa: 'Paszport', znak: '', dopisz: 'Wpisz do paszportu', usun: 'Wykreśl z paszportu', cta: 'Złóż wniosek o wycenę',
-      pusta: 'Plusik przy produkcie wpisuje go do paszportu.' },
+    tryb: { typ: 'negatyw', nazwa: 'Kserokopia', opis: 'Scena jak trzecia kserokopia z rzędu. Na wierzchu tylko produkty z nazwami.' },
+    // lista to „Wniosek”, bo „paszport gminy” to już postęp scen (odciski datownika)
+    lista: { nazwa: 'Wniosek', znak: '', dopisz: 'Dołącz do wniosku', usun: 'Wycofaj z wniosku', cta: 'Złóż wniosek o wycenę',
+      pusta: 'Wniosek bez załączników nie przejdzie. Załącznikiem jest każdy produkt dodany plusikiem, odpowiedzią wycena z herbem lub logo.' },
   },
   konferencje: {
     przejscie: 'identyfikator',
     punkt: 'oczko',
     licznik: 'godzina',
-    dla: 'konferencji i targów',
+    dla: 'organizatorów konferencji i targów',
     fonty: 'family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,600..800&family=Instrument+Sans:wght@400;600',
     krojNaglowka: '"Bricolage Grotesque", "Archivo", system-ui, sans-serif',
     krojLicznika: '"Bricolage Grotesque", "Archivo", system-ui, sans-serif',
@@ -116,9 +119,9 @@ export const MOTYWY = {
     // kolory przepustek = barwy smyczy i ubrań z katalogu w danej scenie (nie paleta strony); zapas, gdyby pole
     // „przejscie” przestało je wymieniać po kolei
     kolorySceny: ['#1F1F21', '#3E8A4A', '#D9478B', '#2F6FB5', '#1E2A4A', '#F7F7F5', '#C8262C', '#E3B341'],
-    tryb: { typ: 'skaner', nazwa: 'Skaner', opis: 'Linia czytnika przesuwa się po scenie, a przy każdym produkcie stoi jego nazwa.' },
-    lista: { nazwa: 'Pakiet powitalny', znak: '', dopisz: 'Wrzuć do pakietu', usun: 'Wyjmij z pakietu', cta: 'Zapytaj o wycenę pakietu',
-      pusta: 'Plusik przy produkcie wrzuca go do pakietu powitalnego.' },
+    tryb: { typ: 'skaner', nazwa: 'Skaner', opis: 'Czytnik z bramki jedzie po scenie i odczytuje każdy produkt po nazwie.' },
+    lista: { nazwa: 'Pakiet powitalny', znak: '', dopisz: 'Dorzuć do pakietu', usun: 'Wyjmij z pakietu', cta: 'Wyceń mi ten pakiet',
+      pusta: 'Rejestracja rusza, pakiet wciąż pusty. Dorzuć produkty plusikiem i dostaniesz wycenę z logo wydarzenia.' },
   },
   'szkoly-uczelnie': {
     przejscie: 'kartka',
@@ -136,9 +139,10 @@ export const MOTYWY = {
       lista: 'Papier zeszytu', tekst: 'Grafit ołówka', deck: 'Zieleń tablicy', deckTekst: 'Papier zeszytu',
       licznikTlo: 'Grafit ołówka', licznikTekst: 'Papier zeszytu', tryb: 'Grafit ołówka', drugi: 'Kratka', zajawka: 'Papier zeszytu',
     },
-    tryb: { typ: 'kalka', nazwa: 'Kalka', opis: 'Scena pod kalką, a przy każdym produkcie jego nazwa.' },
-    lista: { nazwa: 'Piórnik', znak: '', dopisz: 'Wrzuć do piórnika', usun: 'Wyjmij z piórnika', cta: 'Przełóż piórnik do koszyka',
-      pusta: 'Plusik przy produkcie wrzuca go do piórnika.' },
+    tryb: { typ: 'kalka', nazwa: 'Kalka', opis: 'Pod kalką widać tylko produkty, każdy podpisany jak w zeszycie.' },
+    // „Zeszyt”, nie „Piórnik”: lista musi pomieścić bluzę, a piórniki są w katalogu tej branży
+    lista: { nazwa: 'Zeszyt', znak: '', dopisz: 'Zapisz w zeszycie', usun: 'Wykreśl z zeszytu', cta: 'Podnieś rękę po wycenę',
+      pusta: 'Czysta kartka. Zapisz w zeszycie, co ma dostać logo szkoły. Wycenę odrobimy my.' },
   },
   gastronomia: {
     przejscie: 'bon',
@@ -156,15 +160,16 @@ export const MOTYWY = {
       lista: 'Papier bonu', tekst: 'Śliwka', deck: 'Śliwka', deckTekst: 'Papier bonu',
       licznikTlo: 'Śliwka', licznikTekst: 'Papier bonu', tryb: 'Śliwka', drugi: 'Oliwka', zajawka: 'Papier bonu',
     },
-    tryb: { typ: 'kalka', nazwa: 'Bon sceny', opis: 'Scena przygaszona jak kopia bonu, a przy każdym produkcie jego nazwa.' },
-    lista: { nazwa: 'Mój bon', znak: '', dopisz: 'Dopisz do bonu', usun: 'Skreśl z bonu', cta: 'Oddaj bon do wyceny',
-      pusta: 'Plusik przy produkcie dopisuje go do bonu.' },
+    tryb: { typ: 'kalka', nazwa: 'Kopia bonu', opis: 'Kuchnia dostaje przebitkę. Z sali zostaje cień, z produktów pozycje z nazwami.' },
+    // „Bon na kuchnię”, nie „Mój bon” (to brzmiało jak bon rabatowy)
+    lista: { nazwa: 'Bon na kuchnię', znak: '', dopisz: 'Dopisz do bonu', usun: 'Skreśl z bonu', cta: 'Oddaj bon do wyceny',
+      pusta: 'Bon czysty, kuchnia czeka. Każdy plusik to nowa pozycja, a z kuchni wyjdzie wycena z logo lokalu.' },
   },
   finanse: {
     przejscie: 'szyfr',
     punkt: 'pokretlo',
     licznik: 'numer', // „Skrytka 7 · Pierwsza skarbonka” → 7 na pokrętle i tabliczce drzwiczek
-    dla: 'finansów i ubezpieczeń',
+    dla: 'banków i ubezpieczycieli',
     fonty: 'family=Bodoni+Moda:opsz,wght@6..96,500..700&family=Schibsted+Grotesk:wght@400;600',
     krojNaglowka: '"Bodoni Moda", Georgia, serif',
     krojLicznika: '"Bodoni Moda", Georgia, serif',
@@ -176,9 +181,10 @@ export const MOTYWY = {
       lista: 'Papier banknotowy', tekst: 'Grafit skarbca', deck: 'Grafit skarbca', deckTekst: 'Papier banknotowy',
       licznikTlo: 'Grafit skarbca', licznikTekst: 'Mosiądz tarczy', tryb: 'Mosiądz tarczy', drugi: 'Mosiądz tarczy', zajawka: 'Papier banknotowy',
     },
-    tryb: { typ: 'negatyw', nazwa: 'Rycina', opis: 'Scena jak rycina na banknocie, a przy każdym produkcie jego nazwa.' },
-    lista: { nazwa: 'Depozyt', znak: '', dopisz: 'Odłóż do depozytu', usun: 'Wyjmij z depozytu', cta: 'Złóż depozyt',
-      pusta: 'Plusik przy produkcie odkłada go do depozytu.' },
+    tryb: { typ: 'negatyw', nazwa: 'Znak wodny', opis: 'Podnieś scenę pod światło jak banknot, a zostaną na niej tylko produkty z nazwami.' },
+    // CTA bez „Złóż depozyt” – to brzmiało jak wpłata pieniędzy
+    lista: { nazwa: 'Depozyt', znak: '', dopisz: 'Odłóż do depozytu', usun: 'Wyjmij z depozytu', cta: 'Poproś o wycenę depozytu',
+      pusta: 'Saldo: zero produktów. Odkładaj plusikiem, co ma nosić Twoje logo, a depozyt wycenimy na koniec.' },
   },
   transport: {
     // Bez własnego przejścia (przenikanie z domyślnego). Kolory według ról palety: „Karton” to tło,
@@ -193,6 +199,10 @@ export const MOTYWY = {
     },
     akcentSceny: Object.fromEntries(['nabrzeze', 'bocznica', 'rampa', 'mop', 'dyspozytornia', 'sortownia', 'ostatnia-mila', 'baza']
       .map((s) => [s, 'Turkus taśmy'])),
+    tryb: { typ: 'negatyw', nazwa: 'Spis ładunku', opis: 'Każdy produkt dostaje etykietę z nazwą, reszta sceny przygasa.' },
+    // dla firmy TSL „wycena paczki” to wycena przewozu – CTA mówi o zawartości
+    lista: { nazwa: 'Paczka', znak: '', dopisz: 'Dopakuj do paczki', usun: 'Wypakuj z paczki', cta: 'Wyceń zawartość paczki',
+      pusta: 'Paczka jeszcze pusta. Dopakuj produkty plusikiem. Wyceniamy to, co w środku, z Twoim logo.' },
   },
   sport: {
     przejscie: 'proporczyk',
@@ -212,11 +222,11 @@ export const MOTYWY = {
       licznikTlo: 'Noc pod jupiterami', licznikTekst: 'Kreda linii', tryb: 'Noc pod jupiterami', drugi: 'Błękit klubowy', zajawka: 'Kreda linii',
     },
     tryb: { typ: 'analiza', nazwa: 'Analiza', skrot: 'a', ikona: 'flamaster',
-      opis: 'Scena przygasa, a pod każdym produktem elipsa jak w analizie meczu: odzież w błękicie, gadżety w bordo.' },
-    pasek: { prefiks: 'W składzie: ', wszystko: 'Rozstaw skład' },
+      opis: 'Jak w studiu po meczu: elipsy pod produktami. Odzież w błękicie, gadżety w bordo.' },
+    pasek: { prefiks: 'W składzie: ', wszystko: 'Pokaż cały skład' },
     wynik: true, // tablica „Odzież n : m Gadżety” (liczona ze scenariusza) także w galerii bez ruchu
     lista: { nazwa: 'Kadra', znak: '', dopisz: 'Powołaj do kadry', usun: 'Skreśl z kadry', cta: 'Zgłoś kadrę do wyceny',
-      pusta: 'Plusik przy produkcie powołuje go do kadry.' },
+      pusta: 'Ławka pusta. Powołania rozdaje plusik, a wycenę z logo klubu dostaje cała kadra naraz.' },
   },
 };
 
@@ -232,8 +242,8 @@ const DOMYSLNY = {
   krojTekstu: 'var(--open)',
   tryb: { typ: 'negatyw', nazwa: 'Same produkty', opis: 'Scena przygaszona, a przy każdym produkcie jego nazwa.' },
   pasek: { prefiks: 'W tej scenie: ', wszystko: 'Pokaż wszystko ze sceny' },
-  lista: { nazwa: 'Lista', znak: 'Lista', dopisz: 'Dodaj do listy', usun: 'Usuń z listy', cta: 'Zapytaj o wycenę listy',
-    pusta: 'Plusik przy produkcie dodaje go do listy.' },
+  lista: { nazwa: 'Lista do wyceny', znak: '', dopisz: 'Dodaj do listy', usun: 'Usuń z listy', cta: 'Poproś o wycenę z logo',
+    pusta: 'Lista czeka na pierwszy plusik. Gdy coś na niej będzie, poprosisz o wycenę z logo.' },
 };
 
 /* ── Kontrast (WCAG 2.x) ─────────────────────────────────────────────── */
@@ -280,6 +290,7 @@ function kolorZ(v, paleta) {
 
 /** Motyw branży z kolorami rozwiązanymi względem palety scenariusza. `braki` – wartości, których nie było w palecie
     (generator je wypisuje; rola dostaje wtedy kolor dobrany z palety po słowach w „rola”). */
+const MAKS_CTA = 28;
 export function motywDla(id, paleta) {
   const m = { ...DOMYSLNY, ...(MOTYWY[id] ?? {}) }, zPalety = koloryZPalety(paleta), braki = [];
   m.tryb = { ...DOMYSLNY.tryb, ...m.tryb };
@@ -289,5 +300,7 @@ export function motywDla(id, paleta) {
   for (const [rola, v] of Object.entries(MOTYWY[id]?.kolory ?? {})) m.kolory[rola] = rozwiaz(rola, v, zPalety[rola] ?? zPalety.lista);
   if (m.akcentSceny) m.akcentSceny = Object.fromEntries(Object.entries(m.akcentSceny).map(([sc, v]) => [sc, rozwiaz(`akcentSceny.${sc}`, v, m.kolory.akcent)]));
   m.braki = braki;
+  // CTA listy: słowo „wycen…” (klient B2B ma wiedzieć, że to nie zakup) i najwyżej 28 znaków (jedna linia przycisku przy 320 px)
+  if (!/wyce[nń]/i.test(m.lista.cta) || m.lista.cta.length > MAKS_CTA) console.warn(`  ! ${id}: CTA listy „${m.lista.cta}” – musi mieć „wycen…” i najwyżej ${MAKS_CTA} znaków`);
   return m;
 }

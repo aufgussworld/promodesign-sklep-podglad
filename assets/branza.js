@@ -44,14 +44,15 @@ widzet.innerHTML = `<button type="button" class="lista-otworz" aria-expanded="fa
     <div class="lista-panel-glowa"><h2 id="lista-tytul">${esc(znakListy || M.lista.nazwa)}</h2><button type="button" aria-label="Zamknij">×</button></div>
     <ul class="lista-pozycje"></ul>
     <button type="button" class="przycisk lista-cta">${esc(M.lista.cta)}</button>
-    <p class="meta">Lista zostaje w tej przeglądarce. Makieta niczego nie wysyła.</p>
+    <p class="meta lista-uwaga">Wycena nie jest zamówieniem.</p>
+    <p class="meta">${esc(M.lista.nazwa)} zostaje w tej przeglądarce. Makieta niczego nie wysyła.</p>
   </section>`;
 document.body.append(widzet);
 const panelListy = widzet.querySelector('.lista-panel'), otworzListe = widzet.querySelector('.lista-otworz');
 function rysujListe() {
   widzet.hidden = !lista.length && panelListy.hidden;
   widzet.querySelector('.lista-licznik').textContent = lista.length;
-  otworzListe.setAttribute('aria-label', `${M.lista.nazwa}: ${lista.length}`);
+  otworzListe.setAttribute('aria-label', `${M.lista.nazwa}${/wycen/i.test(M.lista.nazwa) ? '' : ' do wyceny'}: ${lista.length}`);
   widzet.querySelector('.lista-pozycje').innerHTML = lista.length ? lista.map((kod) => {
     const p = produkt(...gdzieKod.get(kod));
     return `<li><img src="${esc(p.zdjecie)}" alt="" width="48" height="48" loading="lazy"><a href="${p.link}">${esc(p.nazwa)}<span class="meta">${p.cena ? `od ${p.cena}` : 'Wycena indywidualna'}</span></a><button type="button" data-usun="${p.kod}" aria-label="${esc(M.lista.usun)}: ${esc(p.nazwa)}">×</button></li>`;

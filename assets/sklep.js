@@ -44,6 +44,12 @@ const STRONY = [['index.html', 'Gadżety'], ['odziez.html', 'Odzież'], ['karta.
 // Sklepy branżowe (strony inspiracji): w pasku makiety jeden link, między branżami przełącza lista na dole każdej z nich.
 STRONY.splice(STRONY.findIndex(([h]) => h === 'odziez.html') + 1, 0, ['branza-medycyna.html', 'Branże']);
 
+/** Licznik przy koszyku: pozycje wariantu z asystenta (pamięć karty) albo przykładowego koszyka makiety (dane/koszyk.json: 4). */
+function licznikKoszyka() {
+  try { const a = JSON.parse(sessionStorage.getItem('pd-koszyk-asystent') || 'null'); if (a?.grupy) return a.grupy.reduce((t, g) => t + g.pozycje.length, 0); } catch { /* uszkodzony zapis */ }
+  return 4;
+}
+
 /** Nagłówek z przełącznikiem światów. swiat: 'gadzety' | 'odziez' | null */
 export function naglowek(swiat) {
   const tu = (location.pathname.split('/').pop() || 'index.html') + location.search;
@@ -55,7 +61,7 @@ export function naglowek(swiat) {
     <nav class="swiaty" aria-label="Dział sklepu">${s('gadzety', 'index.html', 'Gadżety')}${s('odziez', 'odziez.html', 'Odzież')}</nav>
     <label class="szukaj">${ikona('szukaj')}<span class="ukryte">Szukaj produktu</span><input type="search" placeholder="Szukaj: kubek, długopis, kod PD…"></label>
     <a class="link-wiedzy" href="wiedza.html"${tu.startsWith('wiedza') ? ' aria-current="page"' : ''}>${ikona('ksiazka')}<span>Wiedza</span></a>
-    <a class="do-koszyka" href="koszyk.html">${ikona('koszyk')}<span>Koszyk ofertowy</span><span class="licznik liczba">3</span></a>
+    <a class="do-koszyka" href="koszyk.html">${ikona('koszyk')}<span>Koszyk ofertowy</span><span class="licznik liczba">${licznikKoszyka()}</span></a>
   </div></header>`;
 }
 

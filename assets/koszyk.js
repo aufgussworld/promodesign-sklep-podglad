@@ -10,7 +10,7 @@ if (zAsystenta) koszykAsystenta(zAsystenta); else await koszykPrzykladowy();
 
 function koszykAsystenta(a) {
   const PDF = 'W sklepie dostaniesz od razu ofertę PDF z cenami ważnymi przez określony czas. W ofercie będą grupy z wywiadu, Twój opis akcji i wszystkie uwagi z wariantu. Kopia trafi do opiekuna w agencji.';
-  const doPotw = a.grupy.some((g) => g.pozycje.some((p) => p.cenaSzt == null || p.brak || p.imie));
+  const doPotw = a.grupy.some((g) => g.pozycje.some((p) => p.cenaSzt == null || p.brak || p.imie || p.od));
   document.getElementById('tresc').innerHTML = `
 <div class="kontener koszyk">
   <section aria-labelledby="t-koszyk">
@@ -23,16 +23,18 @@ function koszykAsystenta(a) {
           <div class="meta">${esc(p.znakowanie)}</div>
           <div class="meta liczba" style="margin-top:6px">${szt(p.ilosc)}</div>
           ${p.brak ? '<span class="flaga">Nie ma na stanie w całości: termin do potwierdzenia</span>' : ''}
-          ${p.imie ? '<span class="flaga">Imię na każdej sztuce: cena do potwierdzenia</span>' : ''}</div>
-        <div class="ceny"><span class="cena liczba" style="margin:0">${p.cenaSzt != null ? zl(p.cenaSzt) : 'do potwierdzenia'}</span>
+          ${p.imie ? '<span class="flaga">Imię na każdej sztuce: cena do potwierdzenia</span>' : ''}
+          ${p.od ? '<span class="flaga">Cena z progu 50 szt.: przy mniejszym nakładzie do potwierdzenia</span>' : ''}</div>
+        <div class="ceny"><span class="cena liczba" style="margin:0">${p.cenaSzt != null ? `${p.od ? 'od ' : ''}${zl(p.cenaSzt)}` : 'do potwierdzenia'}</span>
           <span class="meta">za szt.${p.wartosc != null ? `, razem ${zl(p.wartosc)}` : ''}</span></div>
       </article>`).join('')}</section>`).join('')}
   </section>
   <aside class="podsumowanie" aria-labelledby="t-suma">
     <h2 id="t-suma" class="meta" style="font-weight:600;color:var(--grafit)">Razem netto</h2>
-    <div class="suma liczba">${zl(a.suma)}</div>
+    <div class="suma liczba">${a.od ? 'od ' : ''}${zl(a.suma)}</div>
     <div class="meta">Dostawa i VAT 23% w ofercie.${doPotw ? ' Część pozycji ma flagę „do potwierdzenia”.' : ''}</div>
-    <div class="uwaga" style="margin-top:16px">Cenę za wartość całego koszyka policzy sklep. Makieta jej nie dolicza, więc w ofercie suma może wyjść niższa, nigdy wyższa.</div>
+    <div class="uwaga" style="margin-top:16px">W ofercie przeliczymy ceny dla wartości całego koszyka. Suma może wtedy tylko spaść.</div>
+    ${a.uwagi?.length ? `<h3 class="meta" style="font-weight:600;color:var(--grafit);margin:20px 0 6px">Uwagi do wariantu</h3><ul class="z-asystenta meta">${a.uwagi.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
     <h3 class="meta" style="font-weight:600;color:var(--grafit);margin:20px 0 6px">Z wywiadu</h3>
     <ul class="z-asystenta meta">${a.podsumowanie.map((x) => `<li>${esc(x)}</li>`).join('')}${a.opis ? `<li>Opis: „${esc(a.opis)}”</li>` : ''}</ul>
     <button class="przycisk" type="button" style="width:100%;margin-top:8px" data-makieta="${esc(PDF)}">Poproś o ofertę PDF</button>
@@ -41,7 +43,7 @@ function koszykAsystenta(a) {
     <div class="opiekun"><span class="awatar" aria-hidden="true" style="width:40px;height:40px"></span><span>Nietypowe zamówienie? Asystent przekaże je opiekunowi w agencji PromoDesign.</span></div>
   </aside>
 </div>
-<div class="dolny-pasek"><span class="cena liczba">${zl(a.suma)}</span><a class="przycisk" href="#t-suma" data-makieta="${esc(PDF)}">Poproś o ofertę</a></div>`;
+<div class="dolny-pasek"><span class="cena liczba">${a.od ? 'od ' : ''}${zl(a.suma)}</span><a class="przycisk" href="#t-suma" data-makieta="${esc(PDF)}">Poproś o ofertę</a></div>`;
   document.body.classList.add('z-paskiem');
   document.getElementById('przykladowy').addEventListener('click', () => { sessionStorage.removeItem('pd-koszyk-asystent'); location.reload(); });
 }

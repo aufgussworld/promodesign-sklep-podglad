@@ -1,17 +1,18 @@
 /* Asystent kampanii – wywiad na kafelkach i trzy gotowe warianty (makieta).
    Projekt: promodesign-sklep/docs/superpowers/specs/2026-12-18-asystent-wywiad-design.md (§4–§7, §9 „Rozstrzygnięcia”).
-   Makieta nie woła silnika: warianty policzył z góry narzedzia/warianty-asystenta.mjs (dane/asystent-warianty.json)
-   dla sześciu przykładowych akcji. Odpowiedzi klienta dopasowujemy do najbliższej z nich i mówimy wprost, czym się różnią.
-   Ceny przeliczamy dla nakładu klienta z cennika produktu (progi nakładu z silnika). Modelu językowego nie ma:
-   „dlaczego to” to szablony, a opis „po swojemu” czyta prosty słownik słów (w sklepie zrobi to model, §9). */
+   Makieta nie woła silnika. Warianty składa w przeglądarce assets/asystent-dobor.js z pul produktów przygotowanych
+   przez narzedzia/pule-asystenta.mjs (dane/asystent-pule.json): pod nakład, budżet, pudełko, sposób dostarczenia,
+   grawer, materiały i listę „czego unikać” z odpowiedzi. Modelu językowego nie ma: „dlaczego to” pochodzi ze słownika
+   zdań (assets/asystent-teksty.js), a opis „po swojemu” czyta prosty słownik słów (w sklepie zrobi to model, §9). */
 import { osadz, zl, esc, odmiana, notkaMakiety } from './sklep.js';
-import { WYWIAD, koloryLogo } from './asystent.js';
+import { WYWIAD, PRZYKLADY, koloryLogo } from './asystent.js';
 import { zapiszLogo, LOGO } from './logo.js';
+import { dobor, RODZAJE, MIN_NAKLAD } from './asystent-dobor.js';
 
 osadz('gadzety');
-const DANE = await fetch('dane/asystent-warianty.json').then((r) => r.json());
-const P = DANE.produkty, SC = DANE.sciezki;
-for (const p of Object.values(P)) p.nazwa = p.nazwa.charAt(0).toUpperCase() + p.nazwa.slice(1); // część nazw u dostawcy zaczyna się małą literą
+const D = await fetch('dane/asystent-pule.json').then((r) => r.json());
+const DOB = dobor(D);
+const P = D.produkty;
 const KOSZYK = 'pd-koszyk-asystent';
 const PROG_ANI = 50000; // zł netto: od tej kwoty ofertę prowadzi Ania (§6; kwota do decyzji Kamila, §9 pkt 1)
 const $ = (s, el = document) => el.querySelector(s);
@@ -24,14 +25,15 @@ const sztuk = (n) => `${liczbaTxt(n)} szt.`;
 const dzieci = () => stan.odbiorca === 'dzieci';
 const osob = (n) => `${liczbaTxt(n)} ${dzieci() ? odmiana(n, 'dziecko', 'dzieci', 'dzieci') : odmiana(n, 'osoba', 'osoby', 'osób')}`;
 const naGlowe = () => (dzieci() ? 'na dziecko' : 'na osobę');
+const wyliczenie = (l) => (l.length < 2 ? l.join('') : `${l.slice(0, -1).join(', ')} i ${l.at(-1)}`);
 
 /* ── Słowniki kafelków ─────────────────────────────────────────────────────────────────────────────── */
 const ODBIORCY = [
   ['klienci', 'Klienci firmy', 'Ci, którzy już u Ciebie kupują'],
-  ['kontrahenci', 'Kontrahenci i partnerzy', 'Firmy, z którymi robisz interesy'],
+  ['kontrahenci', 'Kontrahenci i partnerzy', 'Firmy, z którymi robisz interesy i wymieniasz życzenia na święta'],
   ['vip', 'Zarząd i VIP', 'Szuflady pełne gadżetów, cierpliwość na wyczerpaniu'],
-  ['pracownicy', 'Pracownicy', 'Twój własny zespół'],
-  ['sprzedawcy', 'Sprzedawcy i pracownicy partnerów', 'Ci, którzy sprzedają Twoje produkty'],
+  ['pracownicy', 'Pracownicy', 'Twój zespół. Znają już wszystkie firmowe kubki'],
+  ['sprzedawcy', 'Sprzedawcy i pracownicy partnerów', 'Stoją za ladą partnera i polecają klientom Twój produkt'],
   ['szkolenie', 'Uczestnicy szkolenia lub konferencji', 'Na sali od dziewiątej do siedemnastej'],
   ['targi', 'Goście targów i eventów', 'Mijają stoisko w drodze do kawy'],
   ['dzieci', 'Dzieci', 'Do 14 lat. Tu obowiązują twarde zasady'],
@@ -43,37 +45,34 @@ const AKCJE = [
   ['pakiety', 'Pakiety', 'Kilka różnych rzeczy dla każdej osoby'],
   ['jeden', 'Rozdajemy jeden gadżet', 'Jedna rzecz, dużo sztuk'],
   ['progi', 'Nagrody progowe', 'Kilka poziomów nagród, np. 100 po 1000 zł i 10 000 po 30 zł'],
-  ['vip', 'Upominek VIP', 'Mało osób, wyższa półka, porządne pudełko'],
+  ['vip', 'Upominek VIP', 'Mało osób, droższe rzeczy, porządne pudełko'],
 ];
 const CELE = [['marka', 'Żeby zapamiętali markę'], ['podziekowanie', 'Podziękowanie'], ['nagroda', 'Nagroda'], ['powitanie', 'Powitanie nowych osób'], ['integracja', 'Integracja']];
 const RODZAJE_PROGOW = [
-  ['loteria', 'Loteria', 'Nagrody losujemy'], ['konkurs', 'Konkurs', 'Wygrywa najlepszy, nie najszczęśliwszy'],
-  ['zakupy', 'Nagrody za zakupy', 'Kupujesz za tyle, dostajesz to'], ['lojalnosc', 'Program lojalnościowy', 'Punkty wymieniane na nagrody'],
-  ['motywacja', 'Program motywacyjny dla sprzedawców', 'Nagrody za wyniki sprzedaży'],
+  ['loteria', 'Loteria', 'Decyduje los'], ['konkurs', 'Konkurs', 'Wygrywa najlepszy, nie najszczęśliwszy'],
+  ['zakupy', 'Nagrody za zakupy', 'Kupujesz za tyle, dostajesz to'], ['lojalnosc', 'Program lojalnościowy', 'Zbierasz punkty, odbierasz nagrodę'],
+  ['motywacja', 'Program motywacyjny dla sprzedawców', 'Kto sprzeda więcej, wybiera z wyższego progu'],
 ];
 const DOSTAWA = [['osobiscie', 'Wręczamy osobiście'], ['stoisko', 'Rozdajemy na stoisku'], ['wysylka', 'Wysyłka pocztą lub kurierem'], ['paczka', 'W paczce z innym produktem']];
 const OPCJE = [['eko', 'Materiały z recyklingu albo naturalne'], ['imie', 'Imię na każdej sztuce'], ['grawer', 'Grawer zamiast nadruku']];
 const KROKI = ['Dla kogo?', 'Jaka akcja?', 'Liczby', 'Termin i szczegóły'];
-const WARIANTY = [
-  ['pewniak', 'Pewniak', 'Rzeczy, które firmy zamawiają najczęściej, z zapasem na magazynie. Najmniej niespodzianek.'],
-  ['wow', 'Efekt wow', 'Wyższa półka w tym samym budżecie. Tu wydajemy prawie wszystko, co dajesz.'],
-  ['najtaniej', 'Najtaniej', 'Najniższa łączna cena, która spełnia Twoje warunki. Reszta budżetu zostaje w firmie.'],
-];
-const PRZYKLAD_PROGOW = SC.progi.odpowiedzi.progi;
+const NAZWY = { pewniak: 'Pewniak', wow: 'Efekt wow', najtaniej: 'Najtaniej' };
+const PRZYKLAD_PROGOW = PRZYKLADY.find((p) => p.id === 'progi').odpowiedzi.progi;
 const malaLitera = (t) => (t ? t.charAt(0).toLowerCase() + t.slice(1) : t);
 const etykieta = (lista, v) => lista.find((x) => x[0] === v)?.[1] ?? '';
 
-/* ── Stan wywiadu: pamięć karty (Wstecz, odświeżenie), jak logo ─────────────────────────────────────── */
+/* ── Stan wywiadu: pamięć karty (Wstecz, odświeżenie, powrót z koszyka), jak logo ───────────────────── */
 let zapis = {};
 try { zapis = JSON.parse(sessionStorage.getItem(WYWIAD) || '{}'); } catch { /* uszkodzony zapis – od zera */ }
 let stan = zapis.stan ?? {};
 let komunikatOpisu = null;
 const zapisz = () => sessionStorage.setItem(WYWIAD, JSON.stringify({ stan }));
-const przyklad = new URLSearchParams(location.search).get('przyklad');
-if (przyklad && SC[przyklad]) {
-  stan = { ...structuredClone(SC[przyklad].odpowiedzi), przyklad };
-  const bd = SC[przyklad].bogatszyDomyslnie; // przykład szkolenia pokazuje też bogatszy zestaw dla najważniejszych osób
-  if (bd) Object.assign(stan, { bogatszy: true, bogatszyOsoby: bd.osoby, bogatszyBudzet: bd.budzet });
+const przyklad = PRZYKLADY.find((p) => p.id === new URLSearchParams(location.search).get('przyklad'));
+const POMOCNICZE = ['zamiany', 'zamianyDla', 'przyklad', 'opis'];
+// Powrót do zaczętego wywiadu (np. po odświeżeniu albo z innej strony sklepu): pokazujemy pasek z „Zacznij od nowa”.
+let wznowiony = !przyklad && !zapis.czytajOpis && Object.keys(stan).some((k) => !POMOCNICZE.includes(k) && stan[k] !== undefined && stan[k] !== '');
+if (przyklad) {
+  stan = { ...structuredClone(przyklad.odpowiedzi), przyklad: przyklad.id };
   zapisz();
   history.replaceState(null, '', 'asystent.html#warianty');
 } else if (zapis.czytajOpis && stan.opis) {
@@ -100,9 +99,10 @@ function czytajOpis(t) {
   else if (/upomin|prezent/.test(s) && ['vip', 'kontrahenci'].includes(z.odbiorca)) z.akcja = 'vip';
   else if (/rozda|jeden gadżet|po jednym/.test(s)) z.akcja = 'jeden';
   if (z.akcja !== 'progi') {
-    const ile = /(\d[\d ]*)\s*(?:os[óo]b|osoby|dzieci|dziecka|uczestnik|go[śs]ci|pracownik|kontrahent|pakiet|sztuk|szt\.?|przedszkolak|klient)/.exec(s);
+    // liczba osób: do dwóch słów między liczbą a rzeczownikiem („40 nowych pracowników”, „120 naszych stałych klientów”)
+    const ile = /(\d{1,3}(?:[ \u00a0]\d{3})+|\d+)\s+(?:[\p{L}-]+\s+){0,2}?(?:os[óo]b|osoby|dzieci|dziecka|uczestnik|go[śs]ci|pracownik|kontrahent|pakiet|sztuk|szt\.?|przedszkolak|klient|student|partner|handlowc|sprzedawc)/u.exec(s);
     if (ile) z[z.akcja === 'jeden' ? 'sztuki' : 'osoby'] = liczba(ile[1]);
-    const nasz = /(\d[\d ]*(?:,\d+)?)\s*zł\s*(?:netto\s*)?(?:na|za|\/)\s*(?:osob|głow|dzieck|sztuk|szt|pakiet|uczestnik|gości|pracownik)/.exec(s);
+    const nasz = /(\d[\d ]*(?:,\d+)?)\s*zł\s*(?:netto\s*)?(?:na|za|\/)\s*(?:osob|głow|dzieck|sztuk|szt|pakiet|uczestnik|gości|pracownik|klient)/.exec(s);
     const lacznie = /budżet[^\d]{0,20}(\d[\d ]*(?:,\d+)?)\s*(tys\.?|tysięcy)?\s*zł/.exec(s);
     if (nasz) { z.budzet = liczba(nasz[1]); z.budzetNa = 'sztuka'; }
     else if (lacznie) { z.budzet = liczba(lacznie[1]) * (lacznie[2] ? 1000 : 1); z.budzetNa = 'lacznie'; }
@@ -111,7 +111,8 @@ function czytajOpis(t) {
   }
   const cel = [[/podzięk/, 'podziekowanie'], [/powitan|onboard|nowych pracownik/, 'powitanie'], [/integrac/, 'integracja'], [/zapamięta|rozpozna|marki/, 'marka']].find(([re]) => re.test(s))?.[1];
   if (cel) z.cel = cel;
-  if (/wysył|kurier|poczt/.test(s)) z.dostawa = 'wysylka'; else if (/stoisk/.test(s)) z.dostawa = 'stoisko';
+  if (/wysył|kurier|poczt/.test(s)) z.dostawa = 'wysylka'; else if (/stoisk/.test(s)) z.dostawa = 'stoisko'; else if (/wręcz|osobiście/.test(s)) z.dostawa = 'osobiscie';
+  if (/pudeł|pudełk/.test(s)) z.opakowanie = true;
   if (/grawer/.test(s)) z.grawer = true;
   if (/imien|imię|imie /.test(s)) z.imie = true;
   if (/recykl|bez plastiku|ekolog|\beko\b/.test(s)) z.eko = true;
@@ -120,7 +121,7 @@ function czytajOpis(t) {
 }
 function zastosujOpis(t) {
   const z = czytajOpis(t);
-  if (!Object.keys(z).length) return 'W opisie nie znalazłem nic, co pasuje do kafelków. Nic straconego: opis trafi do oferty i przeczyta go Ania.';
+  if (!Object.keys(z).length) return 'W opisie nie znaleźliśmy nic do kafelków. Nic straconego: opis trafi do oferty i przeczyta go Ania z naszego zespołu.';
   Object.assign(stan, z);
   const co = [];
   if (z.odbiorca) co.push(etykieta(ODBIORCY, z.odbiorca).toLowerCase() + (z.wiek ? ` (${etykieta(WIEK, z.wiek).toLowerCase()})` : ''));
@@ -128,9 +129,10 @@ function zastosujOpis(t) {
   if (z.progi) co.push(`${z.progi.length} ${odmiana(z.progi.length, 'próg', 'progi', 'progów')} nagród`);
   if (z.osoby) co.push(osob(z.osoby));
   if (z.sztuki) co.push(sztuk(z.sztuki));
-  if (z.budzet) co.push(z.budzetNa === 'lacznie' ? `budżet ${kwota(z.budzet)}` : `${kwota(z.budzet)} na osobę`);
+  if (z.budzet) co.push(z.budzetNa === 'lacznie' ? `budżet ${kwota(z.budzet)}` : `${kwota(z.budzet)} ${naGlowe()}`);
+  if (z.opakowanie) co.push('pudełko');
   for (const [k, t2] of OPCJE) if (z[k]) co.push(t2.toLowerCase());
-  return `Z opisu zaznaczyłem: ${co.join(', ') || 'kilka szczegółów'}. Sprawdź kafelki i popraw, co trzeba. Liczb, których w opisie nie było, nie zgaduję.`;
+  return `Z opisu zaznaczyliśmy: ${co.join(', ') || 'kilka szczegółów'}. Sprawdź kafelki i popraw, co trzeba. Liczb, których w opisie nie było, nie zgadujemy.`;
 }
 
 /* ── Liczby z odpowiedzi ───────────────────────────────────────────────────────────────────────────── */
@@ -138,6 +140,7 @@ const akcja = () => stan.akcja ?? 'pakiety';
 const ilosc = (s = stan) => ((s.akcja ?? 'pakiety') === 'jeden' ? s.sztuki : s.osoby);
 const budzetNaSzt = (s = stan) => (!s.budzet ? null : s.budzetNa === 'lacznie' ? (ilosc(s) ? s.budzet / ilosc(s) : null) : s.budzet);
 const pulaProgow = (s = stan) => (s.progi ?? []).reduce((t, p) => t + (p.ile || 0) * (p.wartosc || 0), 0);
+const do3 = () => stan.odbiorca === 'dzieci' && stan.wiek === 'do3';
 function budzetLacznie(s = stan) {
   if ((s.akcja ?? 'pakiety') === 'progi') return pulaProgow(s) || null;
   const b = budzetNaSzt(s), n = ilosc(s);
@@ -152,7 +155,7 @@ function braki() {
     return b;
   }
   if (!ilosc()) b.push([akcja() === 'jeden' ? 'sztuki' : 'osoby', akcja() === 'jeden' ? 'Ile sztuk rozdajemy?' : 'Dla ilu osób?']);
-  if (!stan.budzet) b.push(['budzet', 'Podaj budżet – na osobę albo łącznie.']);
+  if (!stan.budzet) b.push(['budzet', 'Podaj budżet: na osobę albo łącznie.']);
   return b;
 }
 
@@ -168,9 +171,9 @@ function podsumowanie() {
   } else if (a !== 'progi' && (n || b)) {
     const cz = [];
     if (n) cz.push(a === 'jeden' ? sztuk(n) : osob(n));
-    if (a === 'pakiety' && stan.wPakiecie) cz.push(stan.wPakiecie === 'dobierz' ? 'liczbę gadżetów dobierze asystent' : `${stan.wPakiecie} ${odmiana(stan.wPakiecie, 'gadżet', 'gadżety', 'gadżetów')} w pakiecie`);
+    if (a === 'pakiety' && stan.wPakiecie) cz.push(stan.wPakiecie === 'dobierz' ? 'liczbę rzeczy w pakiecie dobierzemy sami' : `${stan.wPakiecie} ${odmiana(stan.wPakiecie, 'gadżet', 'gadżety', 'gadżetów')} w pakiecie`);
     if (b) cz.push(`do ${kwota(Math.round(b * 100) / 100)} ${a === 'jeden' ? 'za sztukę' : naGlowe()}${n ? ` (łącznie ${kwota(Math.round(b * n))})` : ''}`);
-    if (stan.opakowanie) cz.push('w pudełku');
+    if (a === 'vip' ? stan.opakowanie !== false : stan.opakowanie) cz.push('w pudełku');
     if (stan.bogatszy && stan.bogatszyOsoby) cz.push(`bogatszy zestaw dla ${osob(stan.bogatszyOsoby)}`);
     w.push(['Liczby', cz.join(', ')]);
   }
@@ -186,7 +189,7 @@ const ukryjImie = () => (akcja() === 'progi' ? (stan.progi ?? []).some((p) => p.
 function rysujPodsumowanie() {
   const el = $('#szukam'); if (!el) return;
   const w = podsumowanie();
-  el.innerHTML = `<h2 class="h3">Szukam</h2>${w.length ? `<dl>${w.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl>` : '<p class="meta">Jeszcze nic. Zaznacz pierwszy kafelek, a tu zacznie się układać obraz akcji.</p>'}
+  el.innerHTML = `<h2 class="h3">Szukam</h2>${w.length ? `<dl>${w.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl>` : '<p class="meta">Na razie pusto. Zaznacz pierwszy kafelek, a tu zobaczysz, co już wiemy o akcji.</p>'}
     ${stan.opis ? `<p class="szukam-opis"><span class="meta">Twój opis:</span> „${esc(stan.opis)}”</p>` : ''}`;
 }
 
@@ -197,59 +200,61 @@ const przelacznik = (klucz, t, opis = '') => `<button type="button" class="opcja
 const pytanie = (id, tytul, srodek, opis = '') => `<fieldset class="pytanie" id="${id}"><legend>${tytul}</legend>${opis ? `<p class="meta pytanie-opis">${opis}</p>` : ''}${srodek}</fieldset>`;
 const pole = (id, etyk, { wartosc = '', placeholder = '', typ = 'text', tryb = 'numeric', opis = '' } = {}) => `<div class="pole"><label for="p-${id}">${etyk}</label>
   <input id="p-${id}" data-pole="${id}" type="${typ}" inputmode="${tryb}" value="${esc(wartosc ?? '')}" placeholder="${esc(placeholder)}"${opis ? ` aria-describedby="o-${id}"` : ''} autocomplete="off">
-  ${opis ? `<p class="meta" id="o-${id}">${opis}</p>` : ''}<p class="blad" id="b-${id}" hidden></p></div>`;
+  ${opis ? `<p class="meta" id="o-${id}">${opis}</p>` : ''}<p class="blad" id="b-${id}" aria-live="polite"></p></div>`;
 function poleBudzetu(naCo) {
   return `<div class="pole"><label for="p-budzet">Budżet netto</label>
     <div class="pole-z-jednostka"><input id="p-budzet" data-pole="budzet" inputmode="decimal" value="${esc(stan.budzet ?? '')}" placeholder="np. ${naCo === 'za sztukę' ? '5' : '250'}" aria-describedby="o-budzet" autocomplete="off">
     <select data-pole="budzetNa" aria-label="Jak liczony jest budżet"><option value="sztuka"${stan.budzetNa !== 'lacznie' ? ' selected' : ''}>zł ${naCo}</option><option value="lacznie"${stan.budzetNa === 'lacznie' ? ' selected' : ''}>zł łącznie</option></select></div>
-    <p class="meta" id="o-budzet" aria-live="polite">${przeliczBudzet()}</p><p class="blad" id="b-budzet" hidden></p></div>`;
+    <p class="meta" id="o-budzet" aria-live="polite">${przeliczBudzet()}</p><p class="blad" id="b-budzet" aria-live="polite"></p></div>`;
 }
 function przeliczBudzet() {
   const n = ilosc(), b = stan.budzet;
-  if (!b || !n) return 'Wpisz jedną liczbę – drugą postać policzymy sami.';
+  if (!b || !n) return 'Wpisz jedną kwotę, drugą policzymy sami.';
   return stan.budzetNa === 'lacznie' ? `To ok. ${kwota(Math.round((b / n) * 100) / 100)} ${akcja() === 'jeden' ? 'za sztukę' : naGlowe()}.` : `To ${kwota(Math.round(b * n * 100) / 100)} łącznie.`;
 }
 
 /* ── Notki o formalnościach (§7: sygnalizujemy, nie doradzamy) ──────────────────────────────────────── */
-const ZASTRZEZENIE = 'To nie jest porada prawna ani podatkowa. Treść notek sprawdzi prawnik przed startem sklepu.';
+const ZASTRZEZENIE = 'To sygnał, nie porada prawna ani podatkowa. Decyzję podejmij z prawnikiem albo księgowym.';
 function notkiFormalne(s = stan) {
   const n = [];
-  const pula = pulaProgow(s);
   if ((s.akcja ?? 'pakiety') === 'progi') {
     const r = s.rodzajProgow;
-    if (r === 'loteria') n.push(['Loteria wymaga zezwolenia', `Loterię promocyjną urządza się na podstawie zezwolenia (ustawa o grach hazardowych, art. 7 ust. 1). Na decyzję urząd ma do 2 miesięcy, więc start akcji ustawiaj z zapasem. Opłata za zezwolenie to 10% wartości puli nagród (art. 69 ust. 1 pkt 5)${pula ? `: przy Twojej puli ok. ${kwota(Math.round(pula * 0.1))}` : ''}. Ten koszt wpisz do budżetu od pierwszego dnia.`]);
-    if (r === 'konkurs') n.push(['Konkurs bez zezwolenia, ale bez losowania', 'Konkurs, w którym wygrywa najlepsza odpowiedź, nie wymaga zezwolenia. Uwaga na losowanie na dowolnym etapie: może zrobić z konkursu loterię.']);
-    if (r === 'zakupy' || r === 'lojalnosc') n.push(['Nagrody za zakupy to zwykle sprzedaż premiowa', 'Sprzedaż premiowa (nagroda za zakup) nie wymaga zezwolenia. Gdy nagrody zaczyna się losować, akcja staje się loterią i zezwolenie jest potrzebne.']);
-    if (r === 'motywacja') n.push(['Nagrody dla sprzedawców partnera', 'Opodatkowanie nagród dla pracowników partnera zależy od sytuacji. Zanim ustalisz progi, zapytaj księgowego.']);
+    if (r === 'loteria') n.push(['Loteria wymaga zezwolenia', 'Loterię promocyjną urządza się na podstawie zezwolenia (ustawa o grach hazardowych). Według ustawy urząd ma na decyzję do 2 miesięcy, więc start akcji ustaw z zapasem. Według ustawy opłata wynosi 10% puli nagród. Kwotę i podstawę sprawdź z prawnikiem.']);
+    if (r === 'konkurs') n.push(['Konkurs: zwykle bez zezwolenia, jeśli nic nie losujesz', 'Konkurs, w którym wygrywa najlepsza odpowiedź, co do zasady nie wymaga zezwolenia. Uwaga na losowanie na dowolnym etapie: może zrobić z konkursu loterię.']);
+    if (r === 'zakupy' || r === 'lojalnosc') n.push(['Nagrody za zakupy to zwykle sprzedaż premiowa', 'Sprzedaż premiowa (nagroda za zakup) co do zasady nie wymaga zezwolenia. Jeśli nagrody zaczniesz losować, akcja może stać się loterią promocyjną, a wtedy zezwolenie jest potrzebne.']);
+    if (r === 'motywacja') n.push(['Nagrody dla sprzedawców partnera', 'Opodatkowanie nagród dla pracowników partnera zależy od tego, kto i na jakiej podstawie je wydaje. Zanim ustalisz progi, porozmawiaj z księgowym.']);
     const ponad = (s.progi ?? []).filter((p) => p.wartosc > 2000).length;
-    n.push(['Podatek liczy się od jednej nagrody, nie od puli', `O zwolnieniu z podatku decyduje wartość jednej nagrody. Próg 2000 zł dotyczy m.in. sprzedaży premiowej i części konkursów (art. 21 ust. 1 pkt 68 ustawy o PIT). ${ponad ? `${ponad} z Twoich progów ${odmiana(ponad, 'jest', 'są', 'jest')} powyżej 2000 zł.` : 'Wszystkie Twoje progi są poniżej 2000 zł'}${ponad ? '' : ', ale zwolnienie zależy też od formy akcji.'} Stawkę podatku i obowiązki płatnika sprawdź z księgowym.`]);
+    n.push(['Próg 2000 zł: liczy się zwykle jedna nagroda', `Zwolnienie z art. 21 ust. 1 pkt 68 ustawy o PIT dotyczy m.in. sprzedaży premiowej i części konkursów. Próg 2000 zł odnosi się do jednej nagrody. ${ponad ? `${ponad} z Twoich progów ${odmiana(ponad, 'przekracza', 'przekraczają', 'przekracza')} tę kwotę.` : 'Twoje progi są poniżej tej kwoty, ale czy zwolnienie obejmie akcję, zależy od jej formy.'} Stawkę i obowiązki płatnika sprawdź z księgowym.`]);
   }
-  if (['pracownicy', 'sprzedawcy'].includes(s.odbiorca) && (s.akcja ?? '') !== 'progi') n.push(['Upominki dla pracowników', 'Prezent od firmy bywa dla pracownika przychodem do opodatkowania. To zależy od sytuacji, więc zapytaj księgowego.']);
+  if (['pracownicy', 'sprzedawcy'].includes(s.odbiorca) && (s.akcja ?? '') !== 'progi') n.push(['Upominki dla pracowników', 'Prezent od firmy bywa dla pracownika przychodem. Czy trzeba od niego odprowadzić podatek, zależy od okazji i wartości, więc zapytaj księgowego.']);
   return n;
 }
-const rysujNotki = (n) => (n.length ? `<aside class="notki-formalne" aria-labelledby="h-formalne"><h2 class="h3" id="h-formalne">Formalności: sygnał, nie porada</h2>
+const rysujNotki = (n) => (n.length ? `<aside class="notki-formalne" aria-labelledby="h-formalne"><h2 class="h3" id="h-formalne">Formalności do sprawdzenia</h2>
   ${n.map(([t, x]) => `<div class="notka-formalna"><strong>${esc(t)}</strong><p>${esc(x)}</p></div>`).join('')}<p class="meta">${ZASTRZEZENIE}</p></aside>` : '');
 
 /* ── Kroki ─────────────────────────────────────────────────────────────────────────────────────────── */
+const pasekWznowienia = () => (wznowiony ? `<div class="wznowienie" role="status"><p>Wracasz do rozpoczętego wywiadu. Odpowiedzi zostały na swoich miejscach.</p>
+  <button type="button" class="przycisk drugi" data-akcja="od-nowa">Zacznij od nowa</button></div>` : '');
 function krok1() {
   return `${pytanie('q-opis', 'Opisz akcję po swojemu <span class="meta">(nieobowiązkowo)</span>', `
     <textarea id="p-opis" data-pole="opis" rows="3" placeholder="np. Loteria dla klientów stacji paliw: 100 nagród po 1000 zł, 500 po 500 zł, 5000 po 100 zł i 10 000 po 30 zł">${esc(stan.opis ?? '')}</textarea>
     <div class="opis-akcje"><button type="button" class="przycisk drugi" data-akcja="czytaj-opis">Zaznacz kafelki z opisu</button>
     <span class="meta">Opis i tak trafi do oferty. Kafelki wystarczą, pisać nie trzeba.</span></div>
-    <p class="komunikat-opisu" id="komunikat-opisu" role="status">${komunikatOpisu ? esc(komunikatOpisu) : ''}</p>`)}
+    <p class="komunikat-opisu" id="komunikat-opisu" role="status">${komunikatOpisu ? esc(komunikatOpisu) : ''}</p>
+    <p class="przyklady przyklady-wywiad"><span class="meta">Albo zobacz gotowy przykład:</span> ${PRZYKLADY.map((p) => `<a class="zeton" href="asystent.html?przyklad=${p.id}">${esc(p.etykieta)}</a>`).join('')}</p>`)}
   ${pytanie('q-odbiorca', 'Dla kogo jest ta akcja?', kafle('odbiorca', ODBIORCY), 'Najważniejsze pytanie. Dzieciom proponujemy co innego niż zarządowi, a gościom targów co innego niż uczestnikom szkolenia za 10 tysięcy.')}
-  ${stan.odbiorca === 'dzieci' ? pytanie('q-wiek', 'Ile lat mają dzieci?', kafle('wiek', WIEK, 'kafle-waskie'), 'Od wieku zależy, co w ogóle pokażemy. Dla młodszych dzieci odpadają drobne elementy, magnesy i elektronika.') : ''}
+  ${stan.odbiorca === 'dzieci' ? pytanie('q-wiek', 'Ile lat mają dzieci?', kafle('wiek', WIEK, 'kafle-waskie'), 'Od wieku zależy, co w ogóle pokażemy. Dla dzieci do 3 lat warianty układa Ania z naszego zespołu.') : ''}
   <details class="pytanie-dodatkowe"${stan.branza ? ' open' : ''}><summary>Branża odbiorcy <span class="meta">(nieobowiązkowo${stan.branza ? `: ${esc(stan.branza)}` : ''})</span></summary>
-    ${chipy('branza', BRANZE.map((b) => [b, b]))}<p class="meta">Podpowie kategorie. W makiecie zapisujemy ją tylko do oferty.</p></details>`;
+    ${chipy('branza', BRANZE.map((b) => [b, b]))}<p class="meta">Trafi do oferty, żeby opiekun wiedział, z kim rozmawia.</p></details>`;
 }
 function krok2() {
   return `${pytanie('q-akcja', 'Jaka to akcja?', kafle('akcja', AKCJE))}
-  ${stan.akcja === 'progi' ? pytanie('q-rodzaj', 'Jak przyznajecie nagrody?', kafle('rodzajProgow', RODZAJE_PROGOW), 'Od formy akcji zależą formalności. Po wyborze pokażemy krótką notkę.') + rysujNotki(notkiFormalne().filter(([t]) => !t.startsWith('Podatek'))) : ''}
+  ${stan.akcja === 'progi' ? pytanie('q-rodzaj', 'Jak przyznajesz nagrody?', kafle('rodzajProgow', RODZAJE_PROGOW), 'Od formy akcji zależą formalności. Po wyborze pokażemy krótką notkę.') + rysujNotki(notkiFormalne().filter(([t]) => !t.startsWith('Próg 2000'))) : ''}
   ${pytanie('q-cel', 'Po co ta akcja? <span class="meta">(nieobowiązkowo)</span>', chipy('cel', CELE))}`;
 }
 function krok3() {
   const a = akcja();
-  const uwaga = stan.akcja ? '' : '<p class="uwaga">Nie wybrałeś rodzaju akcji, więc liczymy jak pakiety. Zmienisz to w kroku 2.</p>';
+  const uwaga = stan.akcja ? '' : '<p class="uwaga">Rodzaj akcji został pusty, więc liczymy jak pakiety. Zmienisz to w kroku 2.</p>';
   if (a === 'progi') {
     const progi = stan.progi?.length ? stan.progi : [{ nazwa: '', ile: '', wartosc: '' }];
     return `${uwaga}${pytanie('q-progi', 'Progi nagród', `
@@ -264,14 +269,14 @@ function krok3() {
       </div>
       <div class="tp-akcje"><button type="button" class="przycisk drugi" data-akcja="dodaj-prog">Dodaj próg</button>
         <button type="button" class="link-przycisk" data-akcja="przyklad-progow">Wstaw przykład: 4 progi, 15 600 nagród</button></div>
-      <p class="suma-progow liczba" id="suma-progow" aria-live="polite">${sumaProgowTxt()}</p><p class="blad" id="b-progi" hidden></p>`, 'Wpisz dowolne wartości. Każdy próg dostanie nagrodę z innej kategorii.')}`;
+      <p class="suma-progow liczba" id="suma-progow" aria-live="polite">${sumaProgowTxt()}</p><p class="blad" id="b-progi" aria-live="polite"></p>`, 'Wpisz dowolne wartości. Każdy próg dostanie nagrodę z innej kategorii.')}`;
   }
   if (a === 'jeden') return `${uwaga}${pytanie('q-liczby', 'Ile sztuk i za ile?', `<div class="pola-liczb">${pole('sztuki', 'Ile sztuk', { wartosc: stan.sztuki, placeholder: 'np. 3000' })}${poleBudzetu('za sztukę')}</div>`)}`;
   if (a === 'vip') return `${uwaga}${pytanie('q-liczby', 'Dla ilu osób i za ile?', `<div class="pola-liczb">${pole('osoby', 'Ile osób', { wartosc: stan.osoby, placeholder: 'np. 50' })}${poleBudzetu('na osobę')}</div>`)}
-    ${pytanie('q-pudelko', 'Opakowanie prezentowe', chipy('opakowanie', [[true, 'Tak, w pudełku'], [false, 'Nie trzeba']]), 'Pudełko liczymy w budżecie na osobę.')}`;
+    ${pytanie('q-pudelko', 'Opakowanie prezentowe', chipy('opakowanie', [[true, 'Tak, w pudełku'], [false, 'Nie trzeba']]), 'Pudełko z nadrukiem liczymy w budżecie na osobę.')}`;
   return `${uwaga}${pytanie('q-liczby', dzieci() ? 'Ile dzieci, ile rzeczy, jaki budżet?' : 'Ile osób, ile rzeczy, jaki budżet?', `<div class="pola-liczb">${pole('osoby', dzieci() ? 'Ile dzieci' : 'Ile osób', { wartosc: stan.osoby, placeholder: 'np. 120' })}${poleBudzetu(naGlowe())}</div>
-      <div class="wybor"><span id="l-wpak">Ile gadżetów w pakiecie</span><div role="group" aria-labelledby="l-wpak">${chipy('wPakiecie', [[2, '2'], [3, '3'], [4, '4'], [5, '5'], ['dobierz', 'Dobierz za mnie']])}</div></div>
-      <div class="wybor"><span>Dodatki</span><div class="opcje">${przelacznik('opakowanie', 'W pudełku prezentowym', 'Cały pakiet w jednym opakowaniu')}${przelacznik('bogatszy', 'Bogatszy zestaw dla najważniejszych osób', 'Ten sam pakiet plus coś z wyższej półki')}</div></div>
+      <div class="wybor"><span id="l-wpak">Ile gadżetów w pakiecie</span><div role="group" aria-labelledby="l-wpak">${chipy('wPakiecie', [[2, '2'], [3, '3'], [4, '4'], [5, '5'], ['dobierz', 'Dobierzcie za mnie']])}</div></div>
+      <div class="wybor"><span>Dodatki</span><div class="opcje">${przelacznik('opakowanie', 'W pudełku prezentowym', 'Pudełko z nadrukiem, liczone w budżecie')}${przelacznik('bogatszy', 'Bogatszy zestaw dla najważniejszych osób', 'Ten sam pakiet i jedna droższa rzecz')}</div></div>
       ${stan.bogatszy ? `<div class="pola-liczb">${pole('bogatszyOsoby', 'Ile najważniejszych osób', { wartosc: stan.bogatszyOsoby, placeholder: 'np. 50', opis: 'Wliczone w liczbę osób wyżej.' })}${pole('bogatszyBudzet', 'Budżet na ich pakiet (zł netto)', { wartosc: stan.bogatszyBudzet, placeholder: 'np. 450', tryb: 'decimal' })}</div>` : ''}`)}`;
 }
 const sumaProgowTxt = () => { const p = pulaProgow(), n = (stan.progi ?? []).reduce((t, x) => t + (Number(x.ile) || 0), 0); return p ? `Pula nagród: <strong>${kwota(p)} netto</strong> · ${liczbaTxt(n)} ${odmiana(n, 'nagroda', 'nagrody', 'nagród')}` : 'Pula nagród policzy się sama, gdy wpiszesz liczby.'; };
@@ -279,12 +284,12 @@ function krok4() {
   const loteria = akcja() === 'progi' && stan.rodzajProgow === 'loteria';
   const dzis = new Date().toISOString().slice(0, 10);
   return `${pytanie('q-kiedy', 'Na kiedy?', `<div class="pole pole-data"><label for="p-kiedy">Data wręczenia</label><input id="p-kiedy" type="date" data-pole="kiedy" min="${dzis}" value="${esc(stan.kiedy ?? '')}"></div>
-      ${loteria ? '<p class="uwaga"><strong>Przy loterii termin dyktuje urząd.</strong> Decyzja o zezwoleniu może zapaść nawet 2 miesiące po złożeniu wniosku.</p>' : ''}`, 'W sklepie odpadną produkty, których nie zrobimy na ten dzień. Makieta terminów jeszcze nie zna, więc każdy potwierdzimy w ofercie.')}
-  ${pytanie('q-dostawa', 'Jak trafi do odbiorcy?', kafle('dostawa', DOSTAWA, 'kafle-waskie'), 'Od tego zależy waga, gabaryt i opakowanie.')}
+      ${loteria ? '<p class="uwaga"><strong>Przy loterii termin dyktuje urząd.</strong> Według ustawy na decyzję o zezwoleniu ma do 2 miesięcy od złożenia wniosku.</p>' : ''}`, 'Z datą sprawdzimy u producentów, czy nadruk zdąży. Odpowiedź dostaniesz razem z ofertą.')}
+  ${pytanie('q-dostawa', 'Jak trafi do odbiorcy?', kafle('dostawa', DOSTAWA, 'kafle-waskie'), 'Do paczki nie dobieramy szkła ani ceramiki, a na stoisko nic dużego.')}
   ${pytanie('q-opcje', 'Coś jeszcze? <span class="meta">(nieobowiązkowo)</span>', `<div class="opcje">${OPCJE.filter(([k]) => !(k === 'imie' && ukryjImie())).map(([k, t]) => przelacznik(k, t)).join('')}</div>
       ${ukryjImie() ? '<p class="meta">Przy ponad 1000 sztuk imion nie proponujemy: każda sztuka to osobny projekt do druku i osobna paczka do posortowania.</p>' : ''}`)}
   ${pytanie('q-logo', 'Logo', `<div id="logo-pole" class="logo-pole"></div><div id="logo-pytanie"></div>`, 'Od liczby kolorów zależy technika i cena nadruku. Plik zostaje w Twojej przeglądarce.')}
-  <div class="pole"><label for="p-unikac">Czego unikać? <span class="meta">(nieobowiązkowo)</span></label><input id="p-unikac" data-pole="unikac" value="${esc(stan.unikac ?? '')}" placeholder="np. plastik, kolor zielony, kubki" autocomplete="off"></div>`;
+  <div class="pole"><label for="p-unikac">Czego unikać? <span class="meta">(nieobowiązkowo)</span></label><input id="p-unikac" data-pole="unikac" value="${esc(stan.unikac ?? '')}" placeholder="np. plastik, kubki" autocomplete="off"></div>`;
 }
 
 /* ── Logo w kroku 4 (wspólne ze sceną i kartami: sessionStorage „pd-logo”) ──────────────────────────── */
@@ -294,8 +299,8 @@ async function rysujLogo() {
   const el = $('#logo-pole'); if (!el) return;
   const src = sessionStorage.getItem(LOGO);
   el.innerHTML = src
-    ? `<div class="logo-wgrane"><img src="${src}" alt="Wgrane logo"><span class="meta" id="logo-kolory">Sprawdzam kolory…</span><label class="link-przycisk">Zmień<input type="file" accept="image/png,image/svg+xml,image/jpeg,image/webp" class="ukryte"></label></div>`
-    : `<label class="przycisk drugi wgraj" tabindex="0">${ikonaWgraj}<span>Wgraj logo</span><input type="file" accept="image/png,image/svg+xml,image/jpeg,image/webp" class="ukryte" tabindex="-1"></label><p class="meta">Bez logo policzymy nadruk w 1 kolorze i zaznaczymy to w ofercie.</p>`;
+    ? `<div class="logo-wgrane"><img src="${src}" alt="Wgrane logo"><span class="meta" id="logo-kolory">Sprawdzamy kolory…</span><label class="link-przycisk">Zmień<input type="file" accept="image/png,image/svg+xml,image/jpeg,image/webp" class="ukryte"></label></div>`
+    : `<label class="przycisk drugi wgraj" tabindex="0">${ikonaWgraj}<span>Wgraj logo</span><input type="file" accept="image/png,image/svg+xml,image/jpeg,image/webp" class="ukryte" tabindex="-1"></label><p class="meta">Bez logo policzymy nadruk w 1 kolorze.</p>`;
   if (!src) { analiza = null; rysujPytanieLogo(); return; }
   try { analiza = await koloryLogo(src); } catch { analiza = null; }
   const k = $('#logo-kolory'); if (!k) return;
@@ -307,12 +312,12 @@ function rysujPytanieLogo() {
   const el = $('#logo-pytanie'); if (!el) return;
   const n = analiza?.kolory.length ?? 0;
   el.innerHTML = analiza && (analiza.wiele || n > 1) ? `<div class="wybor"><span id="l-kolory">Jak ma wyglądać nadruk logo?</span><div role="group" aria-labelledby="l-kolory">${chipy('kolory', [['pelne', analiza.wiele ? 'W pełnych kolorach' : `We wszystkich kolorach logo (${n})`], ['jeden', 'Wersja jednokolorowa jest OK'], ['doradzcie', 'Nie wiem, doradźcie']])}</div>
-    <p class="meta">Warianty liczymy z nadrukiem w 1 kolorze. Pełne kolory policzy sklep w koszyku – zwykle drożej.</p></div>` : '';
+    <p class="meta">Warianty liczymy z nadrukiem w 1 kolorze. Pełne kolory wycenimy w ofercie, zwykle wychodzą drożej.</p></div>` : '';
 }
 tresc.addEventListener('change', (e) => {
   if (e.target.type !== 'file') return;
   const f = e.target.files?.[0]; if (!f) return;
-  if (f.size > 2_000_000) { notkaMakiety('Plik jest większy niż 2 MB. Wgraj mniejszy albo prześlij logo razem z ofertą.'); return; }
+  if (f.size > 2_000_000) { notkaMakiety('Plik ma ponad 2 MB. Wgraj mniejszy albo dołącz logo do zapytania.'); return; }
   const r = new FileReader();
   r.onload = () => zapiszLogo(r.result);
   r.readAsDataURL(f);
@@ -320,173 +325,166 @@ tresc.addEventListener('change', (e) => {
 tresc.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('.wgraj')) { e.preventDefault(); e.target.querySelector('input').click(); } });
 addEventListener('pd-logo', () => rysujLogo());
 
-/* ── Dopasowanie do policzonej akcji ───────────────────────────────────────────────────────────────── */
-function dopasuj(s = stan) {
-  const a = s.akcja ?? 'pakiety';
-  if (s.odbiorca === 'dzieci' && s.wiek === 'do3') return null;
-  if (a === 'progi') return 'progi';
-  if (s.odbiorca === 'dzieci') return 'dzieci';
-  if (a === 'vip') return 'vip';
-  if (a === 'jeden') return 'targi';
-  const b = budzetNaSzt(s) ?? 0;
-  if (b >= 150 && ['vip', 'kontrahenci'].includes(s.odbiorca)) return 'vip';
-  return b >= 100 ? 'szkolenie' : 'konferencja';
+/* ── Warianty: składane z odpowiedzi (assets/asystent-dobor.js) ────────────────────────────────────── */
+// Zamiany z „Pokaż inne” pamiętamy w stanie, ale tylko dla tych samych odpowiedzi: zmiana odpowiedzi = nowe warianty.
+const podpis = () => JSON.stringify(Object.fromEntries(Object.entries(stan).filter(([k]) => !POMOCNICZE.includes(k)).sort()));
+function wyniki() {
+  if (stan.zamianyDla !== podpis()) { stan.zamiany = {}; stan.zamianyDla = podpis(); zapisz(); }
+  return DOB.warianty(stan, { n: ilosc(), budzetNaOsobe: budzetNaSzt() });
 }
-function roznice(id, s = stan) {
-  const w = SC[id].odpowiedzi, r = [];
-  if (s.odbiorca && s.odbiorca !== w.odbiorca) r.push(`odbiorca: u Ciebie „${etykieta(ODBIORCY, s.odbiorca)}”, w przykładzie „${etykieta(ODBIORCY, w.odbiorca)}”`);
-  if ((s.akcja ?? 'pakiety') !== w.akcja) r.push(`rodzaj akcji: u Ciebie „${etykieta(AKCJE, s.akcja ?? 'pakiety')}”, w przykładzie „${etykieta(AKCJE, w.akcja)}”`);
-  if (id === 'dzieci' && s.wiek === '8-14') r.push('wiek: przykład liczyliśmy dla dzieci 3–7 lat; starszym pasuje, ale dla nich sklep dobierze też np. zeszyty i długopisy');
-  if (w.akcja === 'pakiety' && s.wPakiecie && s.wPakiecie !== 'dobierz' && Number(s.wPakiecie) !== w.wPakiecie) r.push(`liczba gadżetów w pakiecie: u Ciebie ${s.wPakiecie}, w przykładzie ${w.wPakiecie}`);
-  const b = budzetNaSzt(s);
-  if (w.akcja !== 'progi' && b && Math.abs(b - w.budzet) / w.budzet > 0.2) r.push(`budżet: u Ciebie ${kwota(Math.round(b * 100) / 100)} ${w.akcja === 'jeden' ? 'za sztukę' : 'na osobę'}, w przykładzie ${kwota(w.budzet)}`);
-  return r;
-}
+const procent = (w) => (w.budzet ? Math.round((w.suma / w.budzet) * 100) : null);
+const pozycjeW = (w) => w.grupy.flatMap((g) => g.pozycje);
+const glowna = (w) => w.grupy[0];
+/** Ile kosztuje główna grupa na osobę (pakiet, upominek) albo sztuka (jeden gadżet). */
+const naJednostke = (w) => (glowna(w)?.pozycje ?? []).reduce((t, x) => t + x.c, 0);
+const jednostka = () => (akcja() === 'jeden' ? 'za sztukę' : naGlowe());
+const ponizejMin = (w) => pozycjeW(w).some((x) => x.ilosc < MIN_NAKLAD);
+const odTxt = (w) => (ponizejMin(w) ? 'od ' : '');
 
-/* ── Wariant dla odpowiedzi klienta: ceny przeliczone dla jego nakładu ─────────────────────────────── */
-function cenaSzt(kod, n, grawer) {
-  const p = P[kod]; if (!n) return null;
-  const tab = grawer && p.cenyGrawer ? p.cenyGrawer : p.ceny;
-  let c = null, t = null;
-  p.naklady.forEach((prog, i) => { if (prog <= n && tab[i]) { c = tab[i]; t = grawer && p.cenyGrawer ? 'grawer' : p.techniki[i]; } });
-  return c == null ? null : { g: c, technika: t };
-}
-const zamiany = {}; // `${sciezka}|${wariant}|${indeks}` → kod wybrany przez „pokaż inne”
-function policz(id, rodzaj) {
-  const sc = SC[id], s = stan, w = sc.odpowiedzi;
-  const grupy = [], pozycje = [], uwagi = [];
-  const grawerChce = !!s.grawer;
-  const dodaj = (x, i, n, grupa) => {
-    const kod = zamiany[`${id}|${rodzaj}|${i}`] ?? x.kod;
-    const grawer = grawerChce && x.slot !== 'opakowanie'; // pudełko dostaje nadruk, grawer idzie na upominek
-    const c = cenaSzt(kod, n, grawer);
-    pozycje.push({ ...x, i, kod, kodOryg: x.kod, ilosc: n, grupa, cena: c?.g ?? null, technika: c?.technika ?? null, wartosc: c ? c.g * n : null, grawerUzyty: grawer && !!P[kod].cenyGrawer, grawerBrak: grawer && !P[kod].cenyGrawer });
-  };
-  const lista = sc.warianty[rodzaj] ?? [];
-  if (id === 'progi') {
-    const mojeProgi = (s.progi ?? []).filter((p) => p.ile > 0 && p.wartosc > 0);
-    const brakDopasowania = [];
-    mojeProgi.forEach((p, ip) => {
-      const g = sc.grupy.find((x) => x.wartosc === Number(p.wartosc));
-      const gid = `moj-${ip}`;
-      grupy.push({ id: gid, nazwa: p.nazwa || `Próg ${ip + 1}`, ilosc: Number(p.ile), wartosc: Number(p.wartosc), zestaw: g && sc.uwagiProgow?.[g.id], liczony: !!g });
-      if (!g) { brakDopasowania.push(p.wartosc); return; }
-      lista.forEach((x, i) => { if (x.grupa === g.id) dodaj(x, i, Number(p.ile), gid); });
-    });
-    if (brakDopasowania.length) uwagi.push(`Progów za ${brakDopasowania.map((v) => kwota(Number(v))).join(', ')} makieta nie ma policzonych (gotowe są progi ${sc.grupy.map((g) => kwota(g.wartosc)).join(', ')}). W sklepie policzy je silnik.`);
-  } else {
-    const n = ilosc(s) ?? (w.akcja === 'jeden' ? w.sztuki : w.osoby);
-    const bog = id === 'szkolenie' && s.bogatszy && s.bogatszyOsoby > 0;
-    const innyOdbiorca = s.odbiorca && s.odbiorca !== w.odbiorca; // nazwa grupy z przykładu („Pakiet uczestnika”) pasuje tylko do jego odbiorcy
-    grupy.push({ id: 'g', nazwa: innyOdbiorca ? (w.akcja === 'jeden' ? 'Gadżet' : 'Pakiet') : sc.grupy[0].nazwa, ilosc: n, naOsobe: w.akcja !== 'jeden' });
-    // pudełko: przy upominku VIP domyślnie tak (chyba że klient powie „nie trzeba”), w pakietach tylko na życzenie
-    const pudelko = id === 'vip' ? s.opakowanie !== false : !!s.opakowanie;
-    lista.forEach((x, i) => { if (x.slot === 'opakowanie' && !pudelko) return; dodaj(x, i, n, 'g'); });
-    if (bog) {
-      const nb = Math.max(Number(s.bogatszyOsoby), 50);
-      grupy.push({ id: 'b', nazwa: sc.grupy[1].nazwa, ilosc: Number(s.bogatszyOsoby), naOsobe: true });
-      (sc.bogatszy[rodzaj] ?? []).forEach((x, i) => dodaj(x, 100 + i, nb, 'b'));
-      if (s.bogatszyOsoby < 50) uwagi.push(`Dodatek liczymy przy 50 szt., bo tyle wynosi najmniejszy nakład w cenniku. Przy ${osob(Number(s.bogatszyOsoby))} cenę podamy w ofercie.`);
-    }
-    if (s.bogatszy && id !== 'szkolenie') uwagi.push('Bogatszy zestaw makieta ma policzony tylko w przykładzie szkolenia. Tutaj dołoży go sklep.');
-    if (s.opakowanie && !lista.some((x) => x.slot === 'opakowanie')) uwagi.push('Pudełka w tym przykładzie nie liczyliśmy. Dobierze je sklep, a cena wejdzie do budżetu na osobę.');
+function opisWariantu(rd, W) {
+  const w = W.warianty[rd], p = W.warianty.pewniak, uz = procent(w), progi = akcja() === 'progi';
+  const czego = progi ? 'puli nagród' : 'budżetu';
+  const ponad = w.suma > w.budzet ? ` Przekracza ${progi ? 'pulę' : 'budżet'} o ${zl((w.suma - w.budzet) / 100)}.` : '';
+  const roznica = progi ? Math.abs(w.suma - p.suma) : Math.abs(naJednostke(w) - naJednostke(p));
+  const roznicaTxt = progi ? zl(roznica / 100) : `${zl(roznica / 100)} ${jednostka()}`;
+  const poz = pozycjeW(w), naStanie = poz.filter((x) => P[x.kod].s >= x.ilosc).length, best = poz.filter((x) => P[x.kod].bs).length;
+  const rzeczy = (n) => `${n} z ${poz.length} ${odmiana(poz.length, 'rzeczy', 'rzeczy', 'rzeczy')}`;
+  if (rd === 'pewniak') return `${uz}% ${czego}.${ponad} ${naStanie === poz.length ? 'Wszystko jest na magazynie w pełnym nakładzie' : `Na magazynie w pełnym nakładzie: ${rzeczy(naStanie)}`}${!best ? '' : poz.length === 1 ? '. To bestseller katalogu' : `. Bestsellery katalogu: ${rzeczy(best)}`}.`;
+  if (rd === 'wow') {
+    const glowne = poz.filter((x) => x.slot !== 'opakowanie'), hero = [...glowne].sort((a, b) => b.c - a.c)[0];
+    const gdzie = akcja() === 'vip' ? 'w upominku' : 'w pakiecie';
+    return `${uz >= 95 && uz <= 100 ? `Wydajemy budżet prawie do ostatniej złotówki: ${uz}%.` : `${uz}% ${czego}.`}${ponad} ${roznica > 0 && w.suma > p.suma ? `O ${roznicaTxt} więcej niż Pewniak.` : ''}${hero && !progi && glowne.length > 1 ? ` Najdroższa rzecz ${gdzie} to ${P[hero.kod].n}.` : ''}`.replace(/\s+/g, ' ').trim();
   }
-  const suma = pozycje.reduce((t, x) => t + (x.wartosc ?? 0), 0);
-  if (pozycje.some((x) => x.cena == null)) uwagi.push('Przy nakładzie poniżej 50 szt. cennik milczy. Cenę tych pozycji podamy w ofercie.');
-  if (pozycje.some((x) => x.ilosc > 5000)) uwagi.push('Powyżej 5000 szt. liczymy cenę z progu 5000 szt. Przy większym nakładzie bywa niższa – potwierdzimy w ofercie.');
-  if (pozycje.some((x) => x.grawerUzyty || /grawer/i.test(x.technika ?? ''))) uwagi.push('Grawer ma jeden kolor i ten kolor wynika z materiału, nie z księgi znaku. Za to nie schodzi.');
-  if (pozycje.some((x) => x.grawerBrak)) uwagi.push('Części pozycji nie da się grawerować. Tam liczymy najtańszy nadruk.');
-  if (pozycje.some((x) => /ceramiczne/.test(P[x.kod].kategoria) && /tampo/i.test(x.technika ?? ''))) uwagi.push('Tampodruk na ceramice nie lubi zmywarki. Jeśli kubki pójdą do zmywarki, wybierz nadruk wypalany.');
-  if (s.imie && !ukryjImie()) uwagi.push('Imię na każdej sztuce: tej wyceny sklep jeszcze nie liczy. Cenę dopisze Ania, pozycja ma flagę „do potwierdzenia”.');
-  if (s.kolory === 'pelne') uwagi.push('Ceny są dla nadruku w 1 kolorze. Logo w pełnych kolorach policzy sklep w koszyku.');
-  if (s.eko) uwagi.push('Materiał każdej pozycji podajemy za producentem. Słowa „eko” bez certyfikatu nie używamy.');
-  if (id === 'dzieci') uwagi.push('Dobraliśmy rzeczy bez elektroniki, magnesów i ostrych elementów (według opisu producenta). Wiek i zgodność z normą zabawek potwierdzimy u producenta, zanim wyślemy ofertę. Do tego czasu nie piszemy, że coś jest bezpieczne dla dzieci.');
-  return { grupy, pozycje, suma, uwagi };
+  const zostaje = w.budzet - w.suma;
+  return `${uz}% ${czego}.${ponad} ${roznica > 0 && w.suma < p.suma ? `O ${roznicaTxt} mniej niż Pewniak` : 'Tyle co Pewniak'}${zostaje > 0 ? `, w firmie zostaje ${zl(zostaje / 100)}` : ''}.`;
 }
 
-/* ── Ekran wyników ─────────────────────────────────────────────────────────────────────────────────── */
-function zdjecie(kod, w = 64) { const p = P[kod]; return `<span class="miniatura" style="--barwa:${p.barwa ?? 'transparent'}">${p.zdjecie ? `<img src="${esc(p.zdjecie)}" alt="" loading="lazy" width="${w}" height="${w}">` : ''}</span>`; }
-const jestGrawer = (x) => x.grawerUzyty || /grawer/i.test(x.technika ?? '');
-const opisZnakowania = (x) => (x.grawerUzyty ? 'grawer' : !x.technika ? 'nadruk, 1 kolor' : jestGrawer(x) ? malaLitera(x.technika) : `${malaLitera(x.technika)}, 1 kolor`);
-function pozycjaHtml(id, rodzaj, x, bezDlaczego = false) {
-  const p = P[x.kod], brak = p.stanKolor < x.ilosc;
-  const inne = [...new Set([x.kodOryg, ...(x.inne ?? [])])].filter((k) => k && k !== x.kod && P[k]); // z oryginałem: da się wrócić
-  const idInne = `inne-${rodzaj}-${x.i}`;
-  return `<li class="poz-wariantu">
-    ${zdjecie(x.kod)}
-    <div class="poz-tresc">
-      <a class="poz-nazwa" href="produkt.html?k=${esc(x.kod)}">${esc(p.nazwa)}</a>
-      <span class="poz-liczby liczba">${sztuk(x.ilosc)} × ${zlg(x.cena)} <strong>${x.wartosc != null ? zl(x.wartosc / 100) : ''}</strong></span>
-      <span class="meta">${opisZnakowania(x)}${p.material ? ` · ${esc(p.material)}` : ''}</span>
-      ${bezDlaczego ? '' : `<p class="dlaczego">${esc(x.dlaczego)}</p>`}
-      <p class="${brak ? 'stan-brak' : 'stan-ok'}">${brak ? `Na stanie ${liczbaTxt(p.stanKolor)} z ${sztuk(x.ilosc)} w jednym kolorze. Resztę domówimy, termin w ofercie.` : `Na stanie: ${sztuk(p.stanKolor)} w jednym kolorze.`}</p>
-      ${inne.length ? `<button type="button" class="link-przycisk" aria-expanded="false" aria-controls="${idInne}" data-akcja="pokaz-inne">Pokaż inne (${inne.length})</button>
-        <ul class="inne-lista" id="${idInne}" hidden>${inne.map((k) => { const c = cenaSzt(k, x.ilosc, x.grawerUzyty); return `<li>${zdjecie(k, 48)}<span><span class="inne-nazwa">${esc(P[k].nazwa)}</span><span class="meta liczba">${zlg(c?.g)} za szt.</span></span>
-          <button type="button" class="przycisk drugi maly" data-akcja="zamien" data-sciezka="${id}" data-wariant="${rodzaj}" data-i="${x.i}" data-kod="${esc(k)}" aria-label="Wybierz: ${esc(P[k].nazwa)}">Wybierz</button></li>`; }).join('')}</ul>` : ''}
-    </div></li>`;
+function zdjecie(kod, w = 88) { const p = P[kod]; return `<span class="miniatura" style="--barwa:${p.b ?? 'transparent'}">${p.z ? `<img src="${esc(p.z)}" alt="" loading="lazy" width="${w}" height="${w}">` : ''}</span>`; }
+const opisZnakowania = (x) => (x.grawerUzyty ? 'grawer' : !x.t ? 'nadruk, 1 kolor' : /grawer/i.test(x.t) ? malaLitera(x.t) : `${malaLitera(x.t)}, 1 kolor`);
+const naglowekGrupy = (g, w) => (g.wartosc ? `${sztuk(g.ilosc)} po ${kwota(g.wartosc)}` : g.naOsobe ? `${osob(g.ilosc)} · ${odTxt(w)}${zlg(g.pozycje.reduce((t, x) => t + x.c, 0))} ${naGlowe()}` : sztuk(g.ilosc));
+
+function pozycjaHtml(x, w) {
+  const p = P[x.kod];
+  return `<li class="poz-wariantu">${zdjecie(x.kod)}
+    <div class="poz-tresc"><a class="poz-nazwa" href="produkt.html?k=${esc(x.kod)}">${esc(p.n)}</a>
+      <span class="poz-liczby liczba">${sztuk(x.ilosc)} × ${odTxt(w)}${zlg(x.c)}</span></div>
+    <span class="poz-wartosc liczba">${odTxt(w)}${zl(x.wartosc / 100)}</span></li>`;
 }
-function wariantHtml(id, [rodzaj, nazwa, opis]) {
-  const w = policz(id, rodzaj);
-  if (!w.pozycje.length) return `<article class="wariant" id="w-${rodzaj}" aria-labelledby="h-${rodzaj}"><h3 class="wariant-nazwa" id="h-${rodzaj}">${nazwa}</h3><p>Tego wariantu nie dało się złożyć z katalogu przy tych warunkach.</p></article>`;
-  const budzet = budzetLacznie() ?? budzetLacznie(SC[id].odpowiedzi);
-  const uzycie = budzet ? Math.round((w.suma / 100 / budzet) * 100) : null;
-  const braki = w.pozycje.filter((x) => P[x.kod].stanKolor < x.ilosc).length;
+function szczegolHtml(rd, g, x) {
+  const p = P[x.kod], brak = p.s < x.ilosc;
+  const inne = (x.inne ?? []).filter((k) => P[k]);
+  const idInne = `inne-${rd}-${g.id}-${x.slot}`;
+  return `<li class="szczegol">
+    <strong class="szczegol-nazwa">${esc(p.n)}</strong>
+    ${x.dlaczego ? `<p class="dlaczego">${esc(x.dlaczego)}</p>` : ''}
+    <p class="meta">${opisZnakowania(x)}${p.m ? ` · ${esc(p.m)}` : ''}${x.grawerBrak ? ' · tego nie da się grawerować' : ''}</p>
+    <p class="${brak ? 'stan-brak' : 'stan-ok'}">${brak ? `Na stanie ${liczbaTxt(p.s)} z ${sztuk(x.ilosc)} w jednym kolorze.` : `Na stanie ${sztuk(p.s)} w jednym kolorze.`}</p>
+    ${inne.length ? `<button type="button" class="link-przycisk" aria-expanded="false" aria-controls="${idInne}" data-akcja="pokaz-inne">Pokaż inne (${inne.length})</button>
+      <ul class="inne-lista" id="${idInne}" hidden>${inne.map((k) => { const c = DOB.cena(k, x.ilosc, x.grawerUzyty); return `<li>${zdjecie(k, 48)}<span><span class="inne-nazwa">${esc(P[k].n)}</span><span class="meta liczba">${zlg(c?.c)} za szt.</span></span>
+        <button type="button" class="przycisk drugi maly" data-akcja="zamien" data-wariant="${rd}" data-grupa="${g.id}" data-slot="${x.slot}" data-kod="${esc(k)}" aria-label="Wybierz: ${esc(P[k].n)}">Wybierz</button></li>`; }).join('')}</ul>` : ''}
+  </li>`;
+}
+/** Jedna linia o tym, co jeszcze potwierdzimy, zamiast „potwierdzimy w ofercie” przy każdej pozycji. */
+function stopkaWariantu(w, W) {
+  const poz = pozycjeW(w), braki2 = poz.filter((x) => P[x.kod].s < x.ilosc).length;
   const kiedy = stan.kiedy ? `Na ${new Date(stan.kiedy).toLocaleDateString('pl-PL', { day: 'numeric', month: 'long' })}: ` : '';
-  const termin = braki ? `${kiedy}${braki} z ${w.pozycje.length} ${odmiana(w.pozycje.length, 'pozycji', 'pozycji', 'pozycji')} nie ma na stanie w całości. Czy producent zdąży, potwierdzimy w ofercie.`
-    : `${kiedy}${kiedy ? 'wszystko' : 'Wszystko'} leży na magazynie (stan z 17.12.2026). Termin z nadrukiem potwierdzimy w ofercie.`;
-  return `<article class="wariant wariant-${rodzaj}" id="w-${rodzaj}" aria-labelledby="h-${rodzaj}">
+  const stanTxt = braki2 ? `${kiedy}${braki2} z ${poz.length} ${odmiana(poz.length, 'pozycji', 'pozycji', 'pozycji')} nie ma na stanie w całym nakładzie.` : `${kiedy}${kiedy ? 'wszystko' : 'Wszystko'} jest na magazynie (stan z 17.12.2026).`;
+  const potw = ['termin z nadrukiem'];
+  if (braki2) potw.push('dostawę brakujących sztuk');
+  if (ponizejMin(w)) potw.push('ceny dla nakładu poniżej 50 sztuk');
+  if (stan.imie && !ukryjImie()) potw.push('cenę imion na każdej sztuce');
+  if (stan.kolory === 'pelne') potw.push('nadruk w pełnych kolorach');
+  if (W.pudelko) potw.push('czy wszystko zmieści się w pudełku');
+  return `<p class="termin">${esc(stanTxt)}</p><p class="meta">W ofercie potwierdzimy ${esc(wyliczenie(potw))}.</p>`;
+}
+function wariantHtml(rd, W) {
+  const w = W.warianty[rd], nazwa = NAZWY[rd], uz = procent(w);
+  if (!pozycjeW(w).length) return `<article class="wariant" id="w-${rd}" aria-labelledby="h-${rd}"><h3 class="wariant-nazwa" id="h-${rd}">${nazwa}</h3><p>Przy tych warunkach katalog nie ma z czego złożyć tego wariantu. Zmień budżet albo listę „czego unikać”.</p></article>`;
+  return `<article class="wariant wariant-${rd}" id="w-${rd}" aria-labelledby="h-${rd}">
     <header class="wariant-glowa">
-      <h3 class="wariant-nazwa" id="h-${rodzaj}">${nazwa}</h3>
-      <p class="meta">${opis}</p>
-      <p class="wariant-suma liczba">${zl(w.suma / 100)} <span class="meta">netto</span></p>
-      ${uzycie != null ? `<div class="budzet-pasek${uzycie > 100 ? ' ponad' : ''}" aria-hidden="true"><span style="width:${Math.min(100, uzycie)}%"></span></div>
-        <p class="meta liczba">${uzycie > 100 ? `Przekracza budżet o ${zl(w.suma / 100 - budzet)}` : `${uzycie}% ${id === 'progi' ? 'puli nagród' : 'budżetu'} · zostaje ${zl(budzet - w.suma / 100)}`}</p>` : ''}
+      <h3 class="wariant-nazwa" id="h-${rd}">${nazwa}${rd === 'pewniak' ? ' <span class="znacznik">Polecamy</span>' : ''}</h3>
+      <p class="wariant-suma liczba">${odTxt(w)}${zl(w.suma / 100)} <span class="meta">netto</span></p>
+      ${uz != null ? `<div class="budzet-pasek${uz > 100 ? ' ponad' : ''}" aria-hidden="true"><span style="width:${Math.min(100, uz)}%"></span></div>` : ''}
+      <p class="wariant-opis">${esc(opisWariantu(rd, W))}</p>
     </header>
-    ${w.grupy.map((g) => {
-      const poz = w.pozycje.filter((x) => x.grupa === g.id);
-      const naSzt = poz.reduce((t, x) => t + (x.cena ?? 0), 0);
-      const zestaw = !!g.wartosc && poz.length > 1;
-      return `<section class="wariant-grupa" aria-label="${esc(g.nazwa)}">
-        <h4 class="grupa-tytul">${esc(g.nazwa)} <span class="meta liczba">${g.wartosc ? `${sztuk(g.ilosc)} po ${kwota(g.wartosc)}` : g.naOsobe ? `${osob(g.ilosc)} · ${zlg(naSzt)} ${naGlowe()}` : sztuk(g.ilosc)}</span></h4>
-        ${zestaw ? `<p class="dlaczego"><strong>${esc(poz[0].motyw ?? 'Zestaw')}</strong>: ${poz.length} ${odmiana(poz.length, 'rzecz', 'rzeczy', 'rzeczy')}, razem ${zlg(naSzt)} za komplet. ${esc(poz[0].dlaczego)}</p>` : ''}
-        ${g.zestaw ? `<p class="uwaga-zestawu">Katalog nie ma jednej rzeczy za ${kwota(g.wartosc)}. Najdroższy produkt przy ${sztuk(g.ilosc)} kosztuje ${zlg(g.zestaw.najdrozszy)}, więc ułożyliśmy zestaw. Wolisz jedną nagrodę tej wartości? Ania poszuka jej poza katalogiem.</p>` : ''}
-        ${g.liczony === false ? '<p class="uwaga-zestawu">Ten próg policzy sklep.</p>' : ''}
-        <ul class="pozycje-wariantu">${poz.map((x) => pozycjaHtml(id, rodzaj, x, zestaw)).join('')}</ul></section>`;
-    }).join('')}
+    ${w.grupy.map((g) => `<section class="wariant-grupa" aria-label="${esc(g.nazwa)}">
+      <h4 class="grupa-tytul">${esc(g.nazwa)} <span class="meta liczba">${naglowekGrupy(g, w)}</span></h4>
+      ${g.zestaw ? `<p class="zestaw-glowa"><strong>${esc(g.zestaw.nazwa)}</strong>: ${g.pozycje.length} ${odmiana(g.pozycje.length, 'rzecz', 'rzeczy', 'rzeczy')}, ${zlg(g.pozycje.reduce((t, x) => t + x.c, 0))} za komplet. ${esc(g.zestaw.zdanie)}</p>` : ''}
+      ${g.pozycje.length ? `<ul class="pozycje-wariantu">${g.pozycje.map((x) => pozycjaHtml(x, w)).join('')}</ul>` : '<p class="meta">Na ten próg katalog nie ma nic w tych warunkach. Nagrodę dobierze Ania.</p>'}
+    </section>`).join('')}
+    <details class="szczegoly-wariantu" data-szczegoly="${rd}">
+      <summary>Dlaczego te rzeczy, znakowanie i stany</summary>
+      ${w.grupy.map((g) => `${w.grupy.length > 1 ? `<p class="szczegoly-grupa">${esc(g.nazwa)}</p>` : ''}
+        ${g.zestaw ? `<p class="uwaga-zestawu">W katalogu nie ma jednej rzeczy za ${kwota(g.wartosc)}: przy ${sztuk(g.ilosc)} najdroższa kosztuje ${zlg(g.zestaw.najdrozsza)}, więc składamy zestaw.${g.zestaw.maxZestawu && g.zestaw.maxZestawu < 0.9 * g.wartosc * 100 ? ` Najbogatszy zestaw z katalogu kosztuje ${zlg(g.zestaw.maxZestawu)}.` : ''} Wolisz jedną nagrodę tej wartości? Ania poszuka jej poza katalogiem.</p>` : ''}
+        <ul class="szczegoly-lista">${g.pozycje.map((x) => szczegolHtml(rd, g, x)).join('')}</ul>`).join('')}
+    </details>
     <div class="wariant-stopka">
-      <p class="termin">${esc(termin)}</p>
-      ${w.uwagi.length ? `<ul class="uwagi-wariantu">${w.uwagi.map((u) => `<li>${esc(u)}</li>`).join('')}</ul>` : ''}
-      <button type="button" class="przycisk" data-akcja="biore" data-wariant="${rodzaj}">Biorę ten wariant</button>
+      ${stopkaWariantu(w, W)}
+      <button type="button" class="przycisk" data-akcja="biore" data-wariant="${rd}">Biorę wariant ${nazwa} – ${odTxt(w)}${zl(w.suma / 100)}</button>
     </div>
   </article>`;
 }
+function porownanie(W) {
+  const progi = akcja() === 'progi';
+  return `<nav class="porownanie-wariantow" aria-label="Porównanie wariantów"><div class="pw-wnetrze">${RODZAJE.map((rd) => {
+    const w = W.warianty[rd], uz = procent(w);
+    return `<a class="pw-wariant" href="#w-${rd}"><span class="pw-nazwa">${NAZWY[rd]}</span><span class="pw-suma liczba">${odTxt(w)}${zl(w.suma / 100)}</span>
+      <span class="pw-meta liczba">${progi ? '' : `<span class="pw-jednostka">${zl(naJednostke(w) / 100)} ${jednostka()} · </span>`}${uz}% ${progi ? 'puli' : 'budżetu'}</span></a>`;
+  }).join('')}</div></nav>`;
+}
+/** Uwagi wspólne dla wszystkich wariantów: raz nad wariantami, a nie trzy razy w każdej karcie. */
+function uwagiWspolne(W) {
+  const u = [], poz = RODZAJE.flatMap((rd) => pozycjeW(W.warianty[rd]));
+  const b = budzetNaSzt();
+  for (const s of W.sygnaly) {
+    if (s.typ === 'zaMalo') u.push(`Za ${kwota(Math.round(b * 100) / 100)} ${jednostka()} nie złożymy ${s.k === 1 ? 'gadżetu' : `pakietu z ${s.k} rzeczy`}${s.pudelko ? ' w pudełku' : ''}: najtańszy kosztuje ${zl(s.min / 100)}. Dlatego wszystkie warianty przekraczają budżet. Zmniejsz liczbę rzeczy albo budżet w kroku 3.`);
+    if (s.typ === 'zaDuzo') u.push(`Z ${s.k} rzeczy z katalogu nie wydamy ${kwota(Math.round(b * 100) / 100)} ${jednostka()}: najbogatszy pakiet kosztuje ${zl(s.max / 100)}. Dołóż rzecz w kroku 3 albo poproś Anię z naszego zespołu o produkty spoza katalogu.`);
+  }
+  if (poz.some((x) => x.grawerUzyty)) u.push('Grawer ma jeden kolor, który wynika z materiału. Pudełko dostaje zwykły nadruk.');
+  if (poz.some((x) => x.ilosc > 5000)) u.push('Powyżej 5000 szt. liczymy cenę z progu 5000 szt. Przy większym nakładzie bywa niższa.');
+  if (poz.some((x) => x.ilosc < MIN_NAKLAD)) u.push(`Cennik zaczyna się od ${MIN_NAKLAD} szt. Przy mniejszym nakładzie pokazujemy ceny z progu ${MIN_NAKLAD} szt. z dopiskiem „od”.`);
+  if (stan.eko) u.push(W.ekoBrak ? 'Materiał podajemy za producentem. Na części miejsc w pakiecie zabrakło rzeczy z recyklingu albo naturalnych, więc są tam zwykłe.' : 'Materiał każdej rzeczy podajemy za producentem. Słowa „eko” bez certyfikatu nie używamy.');
+  if (dzieci()) u.push('Z puli dla dzieci odpadło wszystko, co według opisu producenta ma elektronikę, magnes, metal albo szkło. Wiek i normę zabawek sprawdzimy u producenta przed wysłaniem oferty.');
+  if (W.koloryUnikac.length) u.push(`Kolorów (${W.koloryUnikac.join(', ')}) nie filtrujemy po zdjęciach. Wykluczymy je przy wyborze barw w ofercie.`);
+  if (poz.some((x) => /ceramiczne/.test(P[x.kod].k) && /tampo/i.test(x.t ?? ''))) u.push('Tampodruk na ceramice nie lubi zmywarki. Jeśli kubki pójdą do zmywarki, poproś o nadruk wypalany.');
+  return u.length ? `<ul class="uwagi-wspolne">${u.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : '';
+}
 function ekranWynikow() {
-  const id = dopasuj();
-  if (!id) {
+  if (do3()) {
     return `<section class="wyniki" aria-labelledby="h-do3"><h2 class="h2" id="h-do3">Dla dzieci do 3 lat nie układamy wariantów automatycznie</h2>
       <div class="karta-ani"><span class="awatar" aria-hidden="true"></span><div><p>Dla najmłodszych proponujemy wyłącznie produkty, które producent oznacza jako przeznaczone dla tego wieku, z deklaracją zgodności dla zabawek. W danych katalogu takich oznaczeń jeszcze nie ma.</p>
       <p>Tę akcję poprowadzi Ania z naszego zespołu: sprawdzi dokumenty u producentów i odezwie się z propozycją. Twoje odpowiedzi i opis trafią do niej razem z zapytaniem.</p>
       <button type="button" class="przycisk" data-makieta="W sklepie zapytanie z odpowiedziami z wywiadu trafi do Ani. W makiecie nic nie wysyłamy.">Przekaż akcję Ani</button>
       <button type="button" class="link-przycisk" data-idz="1">Zmień wiek dzieci</button></div></div></section>`;
   }
-  const r = roznice(id);
-  const lacznie = budzetLacznie() ?? 0;
-  const najwiekszy = Math.max(...WARIANTY.map(([rodzaj]) => policz(id, rodzaj).suma / 100));
-  const ania = Math.max(lacznie, najwiekszy) > PROG_ANI;
+  const W = wyniki();
+  const najwiekszy = Math.max(...RODZAJE.map((rd) => W.warianty[rd].suma / 100));
+  const ania = Math.max(budzetLacznie() ?? 0, najwiekszy) > PROG_ANI;
   return `<section class="wyniki" aria-label="Warianty">
     <div class="wyniki-glowa">
       <p class="odpowiedzi-wyniki">${podsumowanie().map(([k, v]) => `<span><strong>${k}:</strong> ${esc(v)}</span>`).join('')}</p>
-      <p class="meta">Ceny netto za sztukę z nadrukiem w jednym miejscu (najtańsza technika przy tym nakładzie, 1 kolor). Dane katalogu z 17.12.2026.</p>
-      <nav class="skok-wariantow" aria-label="Przejdź do wariantu">${WARIANTY.map(([rodzaj, nazwa]) => `<a href="#w-${rodzaj}">${nazwa}</a>`).join('')}</nav>
+      <p class="meta">Ceny netto za sztukę z nadrukiem 1 kolor w jednym miejscu, najtańszą techniką przy tym nakładzie. Katalog z 17.12.2026.</p>
     </div>
-    ${r.length ? `<div class="notka-dopasowania"><p><strong>Najbliżej Twojej akcji jest przykład „${esc(SC[id].tytul)}”.</strong> Makieta ma policzone z góry sześć takich przykładów. Różnice: ${esc(r.join('; '))}.</p>
-      <p class="meta">Ilości i ceny przeliczyliśmy dla Twojego nakładu, a produkty dobrał przykład. W sklepie silnik dobierze je dokładnie pod Twoje odpowiedzi.</p></div>` : ''}
-    ${ania ? `<div class="karta-ani"><span class="awatar" aria-hidden="true"></span><p><strong>Akcja na ponad ${kwota(PROG_ANI)} netto.</strong> Warianty widzisz od razu, ale ofertę poprowadzi Ania z naszego zespołu. Przy takiej skali każdy grosz na sztuce to tysiące złotych na fakturze.</p></div>` : ''}
+    ${porownanie(W)}
+    ${uwagiWspolne(W)}
+    ${ania ? `<div class="karta-ani"><span class="awatar" aria-hidden="true"></span><p><strong>Akcja na ponad ${kwota(PROG_ANI)} netto.</strong> Warianty widzisz od razu, a ofertę poprowadzi Ania z naszego zespołu. Przy takiej kwocie złotówka na sztuce, pomnożona przez cały nakład, przestaje być drobnymi.</p></div>` : ''}
     ${rysujNotki(notkiFormalne())}
-    <div class="warianty">${WARIANTY.map((w) => wariantHtml(id, w)).join('')}</div>
+    <div class="warianty">${RODZAJE.map((rd) => wariantHtml(rd, W)).join('')}</div>
     <div class="wyniki-akcje"><button type="button" class="przycisk drugi" data-idz="1">Zmień odpowiedzi</button><button type="button" class="link-przycisk" data-akcja="od-nowa">Zacznij od nowa</button></div>
   </section>`;
 }
+// Szczegóły wariantów: na dużym ekranie rozwinięte, na telefonie zwinięte (lista rzeczy i suma zostają na wierzchu).
+// Pasek porównania przykleja się pod nagłówkiem sklepu, jeśli ten zostaje na ekranie (na telefonie ma dwa–trzy rzędy,
+// więc wysokość mierzymy). W makiecie nagłówek siedzi w krótkim opakowaniu i odjeżdża, wtedy pasek trzyma się samej góry.
+const wysokoscNaglowka = () => {
+  const h = $('.naglowek'); if (!h) return;
+  const zostaje = getComputedStyle(h).position === 'sticky' && h.parentElement.offsetHeight > innerHeight * 1.5;
+  document.documentElement.style.setProperty('--wys-naglowka', `${zostaje ? h.offsetHeight : 0}px`);
+};
+addEventListener('resize', wysokoscNaglowka);
+const SZEROKI = matchMedia('(min-width: 1200px)');
+const ustawSzczegoly = () => document.querySelectorAll('.szczegoly-wariantu').forEach((d) => { d.open = SZEROKI.matches; });
+SZEROKI.addEventListener('change', ustawSzczegoly);
 
 /* ── Rysowanie i nawigacja ─────────────────────────────────────────────────────────────────────────── */
 const krokTeraz = () => { const m = /^#krok-([1-4])$/.exec(location.hash); return m ? Number(m[1]) : location.hash === '#warianty' ? 5 : 1; };
@@ -498,27 +496,28 @@ function postep(k) {
   }).join('')}</ol>`;
 }
 function rysuj(przewin = true) {
-  let k = krokTeraz();
-  if (k === 5 && dopasuj() && braki().length) { pokazBledy = true; location.hash = 'krok-3'; return; }
+  const k = krokTeraz();
+  if (k === 5 && !do3() && braki().length) { pokazBledy = true; location.hash = 'krok-3'; return; }
   const tytul = KROKI[k - 1];
   tresc.innerHTML = `<div class="kontener wywiad${k === 5 ? ' wywiad-wyniki' : ''}">
     <header class="wywiad-glowa">
       <p class="nadtytul">Asystent kampanii${k < 5 ? ` · krok ${k} z 4` : ''}</p>
-      <h1 class="h1 wywiad-tytul" id="${k < 5 ? 'h-krok' : 'h-wyniki'}" tabindex="-1">${k < 5 ? tytul : dopasuj() ? 'Trzy warianty dla Twojej akcji' : 'Tę akcję poprowadzi Ania'}</h1>
+      <h1 class="h1 wywiad-tytul" id="${k < 5 ? 'h-krok' : 'h-wyniki'}" tabindex="-1">${k < 5 ? tytul : do3() ? 'Tę akcję poprowadzi Ania' : 'Trzy warianty z Twoich odpowiedzi'}</h1>
       ${postep(k)}
     </header>
     <div class="wywiad-uklad">
-      <div class="wywiad-krok krok-wejscie">${k === 1 ? krok1() : k === 2 ? krok2() : k === 3 ? krok3() : k === 4 ? krok4() : ekranWynikow()}
+      <div class="wywiad-krok krok-wejscie">${k < 5 ? pasekWznowienia() : ''}${k === 1 ? krok1() : k === 2 ? krok2() : k === 3 ? krok3() : k === 4 ? krok4() : ekranWynikow()}
         ${k < 5 ? `<div class="wywiad-nawigacja">
           ${k > 1 ? '<button type="button" class="przycisk drugi" data-nawig="-1">Wstecz</button>' : '<a class="przycisk drugi" href="index.html">Wróć do sklepu</a>'}
           <button type="button" class="przycisk" data-nawig="1">${k === 4 ? 'Pokaż 3 warianty' : 'Dalej'}</button>
-          <span class="meta">${k === 3 ? 'Liczb nie da się pominąć – bez nich nie policzymy cen.' : 'Każde pytanie poza liczbami możesz pominąć.'}</span></div>` : ''}
+          <span class="meta">${k === 3 ? 'Liczb nie da się pominąć, bez nich nie policzymy cen.' : 'Każde pytanie poza liczbami możesz pominąć.'}</span></div>` : ''}
       </div>
       ${k < 5 ? '<aside class="szukam" id="szukam" aria-label="Twoje odpowiedzi"></aside>' : ''}
     </div></div>`;
   rysujPodsumowanie();
   if (k === 4) rysujLogo();
   if (k === 3 && pokazBledy) pokazBraki();
+  if (k === 5) { ustawSzczegoly(); wysokoscNaglowka(); }
   if (przewin) {
     const h = $('#h-krok') ?? $('#h-wyniki');
     window.scrollTo({ top: 0, behavior: 'instant' });
@@ -528,21 +527,23 @@ function rysuj(przewin = true) {
 let pokazBledy = false;
 function pokazBraki() {
   const b = braki();
-  for (const [pole2, txt] of b) { const el = $(`#b-${pole2}`); if (el) { el.textContent = txt; el.hidden = false; } $(`#p-${pole2}`)?.setAttribute('aria-invalid', 'true'); }
+  for (const [pole2, txt] of b) { const el = $(`#b-${pole2}`); if (el) el.textContent = txt; $(`#p-${pole2}`)?.setAttribute('aria-invalid', 'true'); }
   return b;
 }
 function idz(k) {
   if (k === 5 || (k === 4 && krokTeraz() === 3)) {
     pokazBledy = true;
-    if (krokTeraz() === 3 && braki().length && dopasuj() !== null) { pokazBraki(); const pierwszy = braki()[0][0]; ($(`#p-${pierwszy}`) ?? $('[data-prog]'))?.focus(); return; }
+    if (krokTeraz() === 3 && braki().length && !do3()) { pokazBraki(); const pierwszy = braki()[0][0]; ($(`#p-${pierwszy}`) ?? $('[data-prog]'))?.focus(); return; }
   }
-  if (k === 5 && dopasuj() && braki().length) { location.hash = 'krok-3'; return; }
+  if (k === 5 && !do3() && braki().length) { location.hash = 'krok-3'; return; }
   location.hash = k === 5 ? 'warianty' : `krok-${k}`;
 }
 addEventListener('hashchange', () => rysuj());
 
 /* ── Zdarzenia ─────────────────────────────────────────────────────────────────────────────────────── */
 const wartoscZ = (v) => (v === 'true' ? true : v === 'false' ? false : /^\d+$/.test(v) ? Number(v) : v);
+const zmiana = () => { wznowiony = false; };
+function odNowa() { stan = {}; komunikatOpisu = null; wznowiony = false; pokazBledy = false; zapisz(); history.replaceState(null, '', 'asystent.html#krok-1'); rysuj(); }
 tresc.addEventListener('click', (e) => {
   const b = e.target.closest('button, a[data-idz]'); if (!b) return;
   const d = b.dataset;
@@ -551,7 +552,7 @@ tresc.addEventListener('click', (e) => {
     stan[d.k] = stan[d.k] === v ? undefined : v; // drugi klik zdejmuje wybór – każde pytanie można pominąć
     if (d.k === 'odbiorca' && v !== 'dzieci') delete stan.wiek;
     if (d.k === 'akcja' && v === 'progi' && !stan.progi?.length) stan.progi = [];
-    zapisz();
+    zmiana(); zapisz();
     const fokus = `[data-k="${d.k}"][data-v="${CSS.escape(d.v)}"]`;
     rysuj(false); $(fokus)?.focus();
     return;
@@ -559,7 +560,7 @@ tresc.addEventListener('click', (e) => {
   if (d.przelacz) {
     stan[d.przelacz] = !stan[d.przelacz];
     if (d.przelacz === 'bogatszy' && stan.bogatszy) { stan.bogatszyOsoby ??= ''; stan.bogatszyBudzet ??= ''; }
-    zapisz(); rysuj(false); $(`[data-przelacz="${d.przelacz}"]`)?.focus(); return;
+    zmiana(); zapisz(); rysuj(false); $(`[data-przelacz="${d.przelacz}"]`)?.focus(); return;
   }
   if (d.nawig) { idz(krokTeraz() + Number(d.nawig)); return; }
   if (d.idz) { e.preventDefault(); idz(Number(d.idz)); return; }
@@ -567,22 +568,25 @@ tresc.addEventListener('click', (e) => {
   if (a === 'czytaj-opis') {
     stan.opis = $('#p-opis').value.trim();
     komunikatOpisu = stan.opis ? zastosujOpis(stan.opis) : 'Najpierw wpisz kilka słów o akcji.';
-    zapisz(); rysuj(false); $('[data-akcja="czytaj-opis"]')?.focus(); return;
+    zmiana(); zapisz(); rysuj(false); $('[data-akcja="czytaj-opis"]')?.focus(); return;
   }
-  if (a === 'dodaj-prog') { stan.progi = [...(stan.progi?.length ? stan.progi : [{ nazwa: '', ile: '', wartosc: '' }]), { nazwa: '', ile: '', wartosc: '' }]; zapisz(); rysuj(false); $(`[data-prog="${stan.progi.length - 1}"][data-pp="nazwa"]`)?.focus(); return; }
-  if (a === 'usun-prog') { stan.progi.splice(Number(d.i), 1); zapisz(); rysuj(false); $('[data-akcja="dodaj-prog"]')?.focus(); return; }
-  if (a === 'przyklad-progow') { stan.progi = structuredClone(PRZYKLAD_PROGOW); zapisz(); rysuj(false); $('#suma-progow')?.focus(); return; }
+  if (a === 'dodaj-prog') { stan.progi = [...(stan.progi?.length ? stan.progi : [{ nazwa: '', ile: '', wartosc: '' }]), { nazwa: '', ile: '', wartosc: '' }]; zmiana(); zapisz(); rysuj(false); $(`[data-prog="${stan.progi.length - 1}"][data-pp="nazwa"]`)?.focus(); return; }
+  if (a === 'usun-prog') { stan.progi.splice(Number(d.i), 1); zmiana(); zapisz(); rysuj(false); $('[data-akcja="dodaj-prog"]')?.focus(); return; }
+  if (a === 'przyklad-progow') { stan.progi = structuredClone(PRZYKLAD_PROGOW); zmiana(); zapisz(); rysuj(false); $('#suma-progow')?.focus(); return; }
   if (a === 'pokaz-inne') { const l = document.getElementById(b.getAttribute('aria-controls')); l.hidden = !l.hidden; b.setAttribute('aria-expanded', String(!l.hidden)); return; }
   if (a === 'zamien') {
-    zamiany[`${d.sciezka}|${d.wariant}|${d.i}`] = d.kod;
-    const art = $(`#w-${d.wariant}`), id = d.sciezka;
-    art.outerHTML = wariantHtml(id, WARIANTY.find(([r]) => r === d.wariant));
-    $(`#w-${d.wariant} .poz-wariantu a[href$="${CSS.escape(d.kod)}"]`)?.focus();
-    notkaMakiety(`Podmienione na: ${P[d.kod].nazwa}. Suma wariantu przeliczona.`);
+    stan.zamiany = { ...(stan.zamiany ?? {}), [`${d.wariant}|${d.grupa}|${d.slot}`]: d.kod };
+    zapisz();
+    const y = scrollY;
+    rysuj(false);
+    scrollTo({ top: y, behavior: 'instant' });
+    const det = $(`[data-szczegoly="${d.wariant}"]`); if (det) det.open = true;
+    $(`#w-${d.wariant} .poz-wariantu a[href$="${CSS.escape(d.kod)}"]`)?.focus({ preventScroll: true });
+    notkaMakiety(`Podmienione na: ${P[d.kod].n}. Suma wariantu przeliczona.`);
     return;
   }
   if (a === 'biore') { doKoszyka(d.wariant); return; }
-  if (a === 'od-nowa') { stan = {}; komunikatOpisu = null; Object.keys(zamiany).forEach((k) => delete zamiany[k]); zapisz(); history.replaceState(null, '', 'asystent.html'); idz(1); rysuj(); }
+  if (a === 'od-nowa') odNowa();
 });
 tresc.addEventListener('input', (e) => {
   const el = e.target, d = el.dataset;
@@ -590,8 +594,8 @@ tresc.addEventListener('input', (e) => {
     const tekstowe = ['opis', 'unikac', 'kiedy', 'budzetNa'];
     const n = Number(el.value.replace(/\s|zł/g, '').replace(',', '.'));
     stan[d.pole] = tekstowe.includes(d.pole) ? el.value : Number.isFinite(n) && n > 0 ? n : '';
-    zapisz();
-    el.removeAttribute('aria-invalid'); const bl = $(`#b-${d.pole}`); if (bl) bl.hidden = true;
+    zmiana(); zapisz();
+    el.removeAttribute('aria-invalid'); const bl = $(`#b-${d.pole}`); if (bl) bl.textContent = '';
     const ob = $('#o-budzet'); if (ob) ob.textContent = przeliczBudzet();
     rysujPodsumowanie();
     return;
@@ -600,26 +604,28 @@ tresc.addEventListener('input', (e) => {
     stan.progi = stan.progi?.length ? stan.progi : [{ nazwa: '', ile: '', wartosc: '' }];
     const p = stan.progi[Number(d.prog)];
     p[d.pp] = d.pp === 'nazwa' ? el.value : Number(el.value.replace(/\s|zł/g, '').replace(',', '.')) || '';
-    zapisz();
+    zmiana(); zapisz();
     const r = $(`[data-razem="${d.prog}"]`); if (r) r.textContent = p.ile && p.wartosc ? kwota(p.ile * p.wartosc) : '–';
     $('#suma-progow').innerHTML = sumaProgowTxt();
-    const bl = $('#b-progi'); if (bl) bl.hidden = true;
+    const bl = $('#b-progi'); if (bl) bl.textContent = '';
     rysujPodsumowanie();
   }
 });
-tresc.addEventListener('change', (e) => { if (e.target.dataset.pole === 'budzetNa') { stan.budzetNa = e.target.value; zapisz(); $('#o-budzet').textContent = przeliczBudzet(); rysujPodsumowanie(); } });
+tresc.addEventListener('change', (e) => { if (e.target.dataset.pole === 'budzetNa') { stan.budzetNa = e.target.value; zmiana(); zapisz(); $('#o-budzet').textContent = przeliczBudzet(); rysujPodsumowanie(); } });
 
-/* ── „Biorę ten wariant” → koszyk z grupami (§6; w makiecie w pamięci karty) ────────────────────────── */
-function doKoszyka(rodzaj) {
-  const id = dopasuj(), w = policz(id, rodzaj), nazwa = WARIANTY.find(([r]) => r === rodzaj)[1];
+/* ── „Biorę wariant …” → koszyk z grupami (§6; w makiecie w pamięci karty) ─────────────────────────── */
+function doKoszyka(rd) {
+  const W = wyniki(), w = W.warianty[rd];
+  const uwagi = [...document.querySelectorAll('.uwagi-wspolne li')].map((li) => li.textContent);
   const koszyk = {
-    wariant: nazwa, akcja: SC[id].tytul, podsumowanie: podsumowanie().map(([k, v]) => `${k}: ${v}`), opis: stan.opis ?? '', uwagi: w.uwagi,
-    suma: (w.suma / 100).toFixed(2),
+    wariant: NAZWY[rd], akcja: [etykieta(AKCJE, akcja()), etykieta(ODBIORCY, stan.odbiorca)].filter(Boolean).join(' · '),
+    podsumowanie: podsumowanie().map(([k, v]) => `${k}: ${v}`), opis: stan.opis ?? '', uwagi,
+    suma: (w.suma / 100).toFixed(2), od: ponizejMin(w),
     grupy: w.grupy.map((g) => ({
       nazwa: g.nazwa, opis: g.wartosc ? `${sztuk(g.ilosc)} po ${kwota(g.wartosc)}` : g.naOsobe ? osob(g.ilosc) : sztuk(g.ilosc),
-      pozycje: w.pozycje.filter((x) => x.grupa === g.id).map((x) => ({ kod: x.kod, nazwa: P[x.kod].nazwa, zdjecie: P[x.kod].zdjecie, barwa: P[x.kod].barwa, ilosc: x.ilosc,
-        znakowanie: opisZnakowania(x), cenaSzt: x.cena != null ? (x.cena / 100).toFixed(2) : null, wartosc: x.wartosc != null ? (x.wartosc / 100).toFixed(2) : null,
-        brak: P[x.kod].stanKolor < x.ilosc, imie: !!stan.imie && !ukryjImie() })),
+      pozycje: g.pozycje.map((x) => ({ kod: x.kod, nazwa: P[x.kod].n, zdjecie: P[x.kod].z, barwa: P[x.kod].b, ilosc: x.ilosc,
+        znakowanie: opisZnakowania(x), cenaSzt: (x.c / 100).toFixed(2), wartosc: (x.wartosc / 100).toFixed(2), od: x.ilosc < MIN_NAKLAD,
+        brak: P[x.kod].s < x.ilosc, imie: !!stan.imie && !ukryjImie() && x.slot !== 'opakowanie' })),
     })),
   };
   sessionStorage.setItem(KOSZYK, JSON.stringify(koszyk));

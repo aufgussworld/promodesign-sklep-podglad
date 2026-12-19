@@ -1,28 +1,30 @@
-/* Pasek „Nie wiesz, od czego zacząć?” na stronie głównej: start wywiadu asystenta kampanii (asystent.html).
+/* Pasek „Wiesz, komu i za ile, ale nie wiesz co?” na stronie głównej: start wywiadu asystenta kampanii (asystent.html).
    Projekt: promodesign-sklep/docs/superpowers/specs/2026-12-18-asystent-wywiad-design.md §4 – pasek zostaje miejscem
    startu, ale zamiast sześciu pól otwiera wywiad na kafelkach. Opis „po swojemu” jedzie do wywiadu w pamięci karty. */
 import { esc } from './sklep.js';
 
 export const WYWIAD = 'pd-wywiad';
-const PRZYKLADY = [
-  ['targi', 'Targi: 3000 gości'],
-  ['konferencja', 'Konferencja: 500 pakietów'],
-  ['dzieci', 'Przedszkola: 400 dzieci'],
-  ['vip', 'Upominek dla zarządu partnera'],
-  ['progi', 'Program lojalnościowy z progami'],
-  ['szkolenie', 'Szkolenie za 10 tys. zł od osoby'],
+/** Gotowe przykłady: odpowiedzi wywiadu, z których asystent od razu składa warianty (asystent.html?przyklad=…). */
+export const PRZYKLADY = [
+  { id: 'targi', etykieta: 'Targi: 3000 gości', odpowiedzi: { odbiorca: 'targi', akcja: 'jeden', cel: 'marka', sztuki: 3000, budzet: 5, budzetNa: 'sztuka', dostawa: 'stoisko' } },
+  { id: 'konferencja', etykieta: 'Konferencja: 500 pakietów', odpowiedzi: { odbiorca: 'szkolenie', akcja: 'pakiety', cel: 'marka', osoby: 500, wPakiecie: 4, budzet: 25, budzetNa: 'sztuka', dostawa: 'osobiscie' } },
+  { id: 'dzieci', etykieta: 'Przedszkola: 400 dzieci', odpowiedzi: { odbiorca: 'dzieci', wiek: '3-7', akcja: 'pakiety', cel: 'marka', osoby: 400, wPakiecie: 3, budzet: 20, budzetNa: 'sztuka', dostawa: 'osobiscie' } },
+  { id: 'vip', etykieta: 'Upominek VIP: 50 kontrahentów', odpowiedzi: { odbiorca: 'kontrahenci', akcja: 'vip', cel: 'podziekowanie', osoby: 50, budzet: 350, budzetNa: 'sztuka', opakowanie: true, grawer: true, imie: true, dostawa: 'wysylka' } },
+  { id: 'progi', etykieta: 'Program lojalnościowy z progami', odpowiedzi: { odbiorca: 'klienci', akcja: 'progi', rodzajProgow: 'lojalnosc', cel: 'nagroda', dostawa: 'wysylka',
+    progi: [{ nazwa: 'Nagroda główna', ile: 100, wartosc: 1000 }, { nazwa: 'Nagroda II stopnia', ile: 500, wartosc: 500 }, { nazwa: 'Nagroda III stopnia', ile: 5000, wartosc: 100 }, { nazwa: 'Nagroda za udział', ile: 10000, wartosc: 30 }] } },
+  { id: 'szkolenie', etykieta: 'Szkolenie premium: 120 pakietów', odpowiedzi: { odbiorca: 'szkolenie', akcja: 'pakiety', cel: 'powitanie', osoby: 120, wPakiecie: 4, budzet: 250, budzetNa: 'sztuka', opakowanie: true, dostawa: 'osobiscie', bogatszy: true, bogatszyOsoby: 50, bogatszyBudzet: 450 } },
 ];
 
 export function pasekAsystenta() {
   return `<section class="kontener" aria-labelledby="h-asystent"><form class="pasek-asystenta" id="asystent" action="asystent.html">
-  <div class="asystent-glowa"><span class="awatar" aria-hidden="true"></span><div><strong id="h-asystent">Nie wiesz, od czego zacząć?</strong>
-    <span class="meta">Cztery pytania na kafelkach, mniej więcej minuta. Na końcu trzy gotowe warianty z cenami i jeden przycisk do koszyka.</span></div></div>
+  <div class="asystent-glowa"><span class="awatar" aria-hidden="true"></span><div><strong id="h-asystent">Wiesz, komu i za ile, ale nie wiesz co?</strong>
+    <span class="meta">Cztery kroki na kafelkach, mniej więcej minuta. Na końcu trzy gotowe warianty z cenami i jeden przycisk do koszyka.</span></div></div>
   <div class="pasek-start">
     <div class="pole"><label for="opis-akcji">Opisz akcję po swojemu <span class="meta">(nieobowiązkowo)</span></label>
       <input id="opis-akcji" name="opis" autocomplete="off" placeholder="np. 400 pakietów dla przedszkolaków"></div>
     <button class="przycisk">Zacznij wywiad</button>
   </div>
-  <p class="przyklady"><span class="meta">Albo podejrzyj gotowy przykład:</span> ${PRZYKLADY.map(([id, t]) => `<a class="zeton" href="asystent.html?przyklad=${id}">${esc(t)}</a>`).join('')}</p>
+  <p class="przyklady"><span class="meta">Albo podejrzyj gotowy przykład:</span> ${PRZYKLADY.map((p) => `<a class="zeton" href="asystent.html?przyklad=${p.id}">${esc(p.etykieta)}</a>`).join('')}</p>
 </form></section>`;
 }
 

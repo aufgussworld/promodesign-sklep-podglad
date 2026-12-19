@@ -180,6 +180,20 @@ export const MOTYWY = {
     lista: { nazwa: 'Depozyt', znak: '', dopisz: 'Odłóż do depozytu', usun: 'Wyjmij z depozytu', cta: 'Złóż depozyt',
       pusta: 'Plusik przy produkcie odkłada go do depozytu.' },
   },
+  transport: {
+    // Bez własnego przejścia (przenikanie z domyślnego). Kolory według ról palety: „Karton” to tło,
+    // tekst i przyciski w Czerni opony, pola etykiet w Bieli; Turkus taśmy tylko na punktach (akcentSceny),
+    // bo paleta zabrania go na przyciskach i tekście.
+    dla: 'transportu i logistyki',
+    kolory: {
+      tlo: 'Karton', karta: ['Karton', 'Biel etykiety', 0.35], linia: ['Karton', 'Czerń opony', 0.6],
+      akcent: 'Czerń opony', naAkcencie: 'Biel etykiety', lista: 'Biel etykiety', tekst: 'Czerń opony',
+      deck: 'Czerń opony', deckTekst: 'Biel etykiety', licznikTlo: 'Czerń opony', licznikTekst: 'Biel etykiety',
+      tryb: 'Czerń opony', drugi: 'Czerń opony', zajawka: 'Biel etykiety',
+    },
+    akcentSceny: Object.fromEntries(['nabrzeze', 'bocznica', 'rampa', 'mop', 'dyspozytornia', 'sortownia', 'ostatnia-mila', 'baza']
+      .map((s) => [s, 'Turkus taśmy'])),
+  },
   sport: {
     przejscie: 'proporczyk',
     punkt: 'proporczyk',

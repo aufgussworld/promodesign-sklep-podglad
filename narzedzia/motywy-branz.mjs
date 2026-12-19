@@ -6,10 +6,15 @@
    przejscie:   'ekg' (linia EKG + maska w kształcie załamka) | 'winda' (sceny jadą w pionie, między nimi pas stropu)
                 | 'datownik' (taśmy z datą, datownik przybija, scena wyłania się z odcisku-arkady)
                 | 'identyfikator' (karta na smyczy obraca się, jej okienko rośnie do pełnego ekranu)
+                | 'kartka' (scena odrywa się jak kartka z kołonotatnika, pod nią liniatura następnego zeszytu)
+                | 'bon' (z drukarki wysuwa się bon jak kurtyna, odrywa się i wpina na stalową szynę = postęp)
+                | 'szyfr' (pokrętło sejfu obraca się, scena chowa się do skrytki, następna wychodzi z kolejnej)
                 | 'przenikanie' (domyślne). Kod przejść: PRZEJSCIA w assets/branza.js.
    punkt:       'puls' | 'geodezja' | 'pieczatka' (czerwony okrąg ze znakiem) | 'oczko' (pierścień z otworem)
+                | 'kolko' (kółko zakreślane długopisem) | 'pierscien' (kropka w pierścieniu) | 'pokretlo' (małe pokrętło)
                 | 'kropka' (domyślne). Wygląd: [data-punkt="…"] w assets/branza.css.
-   licznik:     'godzina' („07:00”) | 'kota' („+3,20”) | 'data' („12 stycznia”, krótko „12 STY”) | null.
+   licznik:     'godzina' („07:00”) | 'kota' („+3,20”) | 'data' („12 stycznia”, krótko „12 STY”)
+                | 'numer' („Skrytka 7”, krótko „7”) | 'etykieta' (lewa część tytułu to podpis, np. „Kratka”; licznik = numer sceny) | null.
                 Tytuł sceny to „licznik · tytuł” albo „tytuł · licznik” – generator bierze tę stronę, która pasuje do typu.
    dla:         dopełniacz do nagłówka poradnika („Poradnik: gadżety i odzież reklamowa dla …”)
    fonty:       parametry family=… do Google Fonts (sprawdzić, że rodzina istnieje i ma latin-ext – inaczej pada cały arkusz)
@@ -22,7 +27,7 @@
    akcentSceny: { '<id sceny>': nazwa | '#hex' } – inny kolor hotspotów jednej sceny (np. Złoto VIP na gali)
    kolorySceny: ['#hex', …] po jednym na scenę (przepustki, smycze). Gdy pole „przejscie” scenariusza wymienia
                 dokładnie tyle kodów #hex, ile jest scen, generator bierze je stamtąd, a ta lista jest zapasem.
-   tryb:        { typ: 'negatyw' | 'skaner', nazwa, opis } – przełącznik podglądu nad sceną
+   tryb:        { typ: 'negatyw' | 'skaner' | 'kalka', nazwa, opis } – przełącznik podglądu nad sceną
    lista:       nazwy listy produktów; znak może być pusty (wtedy na przycisku stoi sama nazwa) */
 
 export const MOTYWY = {
@@ -36,9 +41,9 @@ export const MOTYWY = {
     krojLicznika: '"Onest", "Open Sans", system-ui, sans-serif',
     krojAkcentu: '"Caveat", "Onest", cursive',
     kolory: {
-      tlo: '#DCEFFA', karta: '#D6F2E7', linia: '#8FCFD6', akcent: '#0E5A66', naAkcencie: '#FFFFFF',
-      lista: '#F7FBFC', tekst: '#1F2D33', deck: '#F7FBFC', deckTekst: '#1F2D33',
-      licznikTlo: '#1F2D33', licznikTekst: '#D6F2E7', tryb: '#0E5A66',
+      tlo: 'Błękit poranka', karta: 'Mięta opatrunkowa', linia: 'Turkus pośredni', akcent: 'Głęboki morski', naAkcencie: '#FFFFFF',
+      lista: 'Biel fartucha', tekst: 'Grafit', deck: 'Biel fartucha', deckTekst: 'Grafit',
+      licznikTlo: 'Grafit', licznikTekst: 'Mięta opatrunkowa', tryb: 'Głęboki morski',
     },
     tryb: { nazwa: 'Tryb RTG', opis: 'Scena jak na prześwietleniu, a przy każdym produkcie jego nazwa.' },
     lista: { nazwa: 'Recepta', znak: 'Rp.', dopisz: 'Dopisz do recepty', usun: 'Skreśl z recepty', cta: 'Zrealizuj receptę',
@@ -54,9 +59,9 @@ export const MOTYWY = {
     krojLicznika: '"Big Shoulders Stencil Display", "Archivo", system-ui, sans-serif',
     krojAkcentu: '"Big Shoulders Stencil Display", "Archivo", system-ui, sans-serif',
     kolory: {
-      tlo: '#CBC6BC', karta: '#CBC6BC', linia: '#1C1C1A', akcent: '#FF5A1F', naAkcencie: '#1C1C1A',
-      lista: '#F3F0E8', tekst: '#1C1C1A', deck: '#1C1C1A', deckTekst: '#F3F0E8',
-      licznikTlo: '#1C1C1A', licznikTekst: '#FF5A1F', tryb: '#2346C8', drugi: '#FFC629',
+      tlo: 'Beton', karta: 'Beton', linia: 'Asfalt', akcent: 'Pomarańcz sygnałowy', naAkcencie: 'Asfalt',
+      lista: 'Kreda', tekst: 'Asfalt', deck: 'Asfalt', deckTekst: 'Kreda',
+      licznikTlo: 'Asfalt', licznikTekst: 'Pomarańcz sygnałowy', tryb: 'Niebieski kalki', drugi: 'Żółć kasku',
     },
     tryb: { nazwa: 'Wymiarowanie', opis: 'Scena jak niebieska kalka, a przy każdym produkcie linia wymiarowa z nazwą.' },
     lista: { nazwa: 'Skrzynka', znak: 'Skrzynka', dopisz: 'Wrzuć do skrzynki', usun: 'Wyjmij ze skrzynki', cta: 'Zapytaj o wycenę skrzynki',
@@ -108,6 +113,66 @@ export const MOTYWY = {
     tryb: { typ: 'skaner', nazwa: 'Skaner', opis: 'Linia czytnika przesuwa się po scenie, a przy każdym produkcie stoi jego nazwa.' },
     lista: { nazwa: 'Pakiet powitalny', znak: '', dopisz: 'Wrzuć do pakietu', usun: 'Wyjmij z pakietu', cta: 'Zapytaj o wycenę pakietu',
       pusta: 'Plusik przy produkcie wrzuca go do pakietu powitalnego.' },
+  },
+  'szkoly-uczelnie': {
+    przejscie: 'kartka',
+    punkt: 'kolko',
+    licznik: 'etykieta', // „Kratka · 14 października”: rodzaj kartki to podpis i liniatura, licznik to numer kartki
+    dla: 'szkół i uczelni',
+    fonty: 'family=Atkinson+Hyperlegible+Next:wght@400;700&family=Playwrite+PL:wght@400',
+    krojNaglowka: '"Atkinson Hyperlegible Next", "Open Sans", system-ui, sans-serif',
+    krojLicznika: '"Playwrite PL", "Atkinson Hyperlegible Next", cursive', // numery kartek
+    krojAkcentu: '"Playwrite PL", "Atkinson Hyperlegible Next", cursive', // zajawki jako uwagi na marginesie
+    krojTekstu: '"Atkinson Hyperlegible Next", "Open Sans", system-ui, sans-serif',
+    kolory: {
+      // pasek pod sceną na Zieleni tablicy z tekstem jak kreda (rola z palety); karta: Kratka rozbielona Papierem
+      tlo: 'Papier zeszytu', karta: ['Kratka', 'Papier zeszytu', 0.3], linia: 'Kratka', akcent: 'Czerwień marginesu', naAkcencie: '#FFFFFF',
+      lista: 'Papier zeszytu', tekst: 'Granat galowy', deck: 'Zieleń tablicy', deckTekst: 'Papier zeszytu',
+      licznikTlo: 'Granat galowy', licznikTekst: 'Papier zeszytu', tryb: 'Granat galowy', drugi: 'Kratka', zajawka: 'Papier zeszytu',
+    },
+    tryb: { typ: 'kalka', nazwa: 'Kalka', opis: 'Scena pod kalką, a przy każdym produkcie jego nazwa.' },
+    lista: { nazwa: 'Piórnik', znak: '', dopisz: 'Wrzuć do piórnika', usun: 'Wyjmij z piórnika', cta: 'Przełóż piórnik do koszyka',
+      pusta: 'Plusik przy produkcie wrzuca go do piórnika.' },
+  },
+  gastronomia: {
+    przejscie: 'bon',
+    punkt: 'pierscien',
+    licznik: null, // adres bonu („Stolik 7”) jest tytułem; cyfry tylko w adresach, więc bez godzin
+    dla: 'gastronomii i hoteli',
+    fonty: 'family=Sofia+Sans+Extra+Condensed:wght@700;800&family=Hanken+Grotesk:wght@400;600',
+    krojNaglowka: '"Sofia Sans Extra Condensed", "Archivo", system-ui, sans-serif',
+    krojLicznika: '"Sofia Sans Extra Condensed", "Archivo", system-ui, sans-serif',
+    krojAkcentu: '"Hanken Grotesk", "Open Sans", system-ui, sans-serif',
+    krojTekstu: '"Hanken Grotesk", "Open Sans", system-ui, sans-serif',
+    kolory: {
+      // kadr zastępczy jak blat ze stali: Nierdzewka rozbielona Papierem bonu; na Szafranie tylko śliwkowy tekst
+      tlo: ['Nierdzewka', 'Papier bonu', 0.45], karta: ['Nierdzewka', 'Papier bonu', 0.25], linia: 'Nierdzewka', akcent: 'Szafran', naAkcencie: 'Śliwka',
+      lista: 'Papier bonu', tekst: 'Śliwka', deck: 'Śliwka', deckTekst: 'Papier bonu',
+      licznikTlo: 'Śliwka', licznikTekst: 'Papier bonu', tryb: 'Śliwka', drugi: 'Oliwka', zajawka: 'Papier bonu',
+    },
+    tryb: { typ: 'kalka', nazwa: 'Bon sceny', opis: 'Scena przygaszona jak kopia bonu, a przy każdym produkcie jego nazwa.' },
+    lista: { nazwa: 'Mój bon', znak: '', dopisz: 'Dopisz do bonu', usun: 'Skreśl z bonu', cta: 'Oddaj bon do wyceny',
+      pusta: 'Plusik przy produkcie dopisuje go do bonu.' },
+  },
+  finanse: {
+    przejscie: 'szyfr',
+    punkt: 'pokretlo',
+    licznik: 'numer', // „Skrytka 7 · Pierwsza skarbonka” → 7 na pokrętle i tabliczce drzwiczek
+    dla: 'finansów i ubezpieczeń',
+    fonty: 'family=Bodoni+Moda:opsz,wght@6..96,500..700&family=Schibsted+Grotesk:wght@400;600',
+    krojNaglowka: '"Bodoni Moda", Georgia, serif',
+    krojLicznika: '"Bodoni Moda", Georgia, serif',
+    krojAkcentu: '"Bodoni Moda", Georgia, serif',
+    krojTekstu: '"Schibsted Grotesk", "Open Sans", system-ui, sans-serif',
+    kolory: {
+      // kadr zastępczy jasny (Stal rozbielona Papierem); ściana skrytek między scenami w Graficie (CSS przejścia)
+      tlo: ['Stal sejfu', 'Papier banknotowy', 0.5], karta: ['Stal sejfu', 'Papier banknotowy', 0.3], linia: 'Stal sejfu', akcent: 'Miedź grosza', naAkcencie: '#FFFFFF',
+      lista: 'Papier banknotowy', tekst: 'Grafit skarbca', deck: 'Grafit skarbca', deckTekst: 'Papier banknotowy',
+      licznikTlo: 'Grafit skarbca', licznikTekst: 'Mosiądz tarczy', tryb: 'Mosiądz tarczy', drugi: 'Mosiądz tarczy', zajawka: 'Papier banknotowy',
+    },
+    tryb: { typ: 'negatyw', nazwa: 'Rycina', opis: 'Scena jak rycina na banknocie, a przy każdym produkcie jego nazwa.' },
+    lista: { nazwa: 'Depozyt', znak: '', dopisz: 'Odłóż do depozytu', usun: 'Wyjmij z depozytu', cta: 'Złóż depozyt',
+      pusta: 'Plusik przy produkcie odkłada go do depozytu.' },
   },
 };
 

@@ -113,7 +113,7 @@
 
 .ruch .sceny { height: calc((var(--sceny) - 1) * var(--odcinek, 100svh) + 100svh); overflow-x: clip; }
 .ruch .przypiecie { position: sticky; top: 0; height: 100svh; overflow: hidden; background: var(--b-tlo); --opis-w: min(420px, 34vw); --pasek-h: 142px; --deck-h: max(var(--opis-h, 150px), var(--pasek-h)); }
-.ruch .wstep { position: absolute; z-index: 7; left: var(--margines); top: calc((100% - var(--deck-h)) / 2); translate: 0 -50%; width: min(620px, calc(100% - 2 * var(--margines))); margin: 0; padding: 8px 32px 30px; background: color-mix(in srgb, var(--b-lista) 94%, transparent); border-radius: 8px; box-shadow: var(--cien); will-change: opacity, transform; }
+.ruch .wstep { position: absolute; z-index: 7; left: var(--margines); top: calc((100% - var(--deck-h)) / 2); translate: 0 -50%; width: min(620px, calc(100% - 2 * var(--margines))); margin: 0; padding: 8px 32px 30px; background: var(--b-lista); border-radius: 8px; box-shadow: var(--cien); will-change: opacity, transform; }
 .ruch .wstep.zniknal { visibility: hidden; }
 .ruch .akcje-scen { position: absolute; z-index: 6; right: var(--margines); top: 20px; margin: 0; padding: 0; max-width: none; }
 .ruch .przelacznik-trybu, .ruch .do-sklepu { background: var(--b-deck); color: var(--b-deck-tekst); border-color: transparent; box-shadow: var(--cien); }
@@ -129,6 +129,7 @@
 .ruch .odslona.aktywna .odslona-opis, .ruch .odslona.aktywna .pasek { visibility: visible; }
 .ruch .odslona:not(.aktywna) .pasek { display: none; } /* zdjęcia z pasków innych scen nie ładują się, zanim scena przyjdzie */
 .ruch .odslona-opis { left: var(--margines); width: var(--opis-w); padding: 16px 0; }
+.ruch .opis-licznik { color: var(--b-akcent-deck, var(--b-akcent-tekst)); }
 .ruch .pasek { left: calc(var(--margines) + var(--opis-w) + 32px); right: var(--margines); padding: 12px 0 8px; }
 .ruch .przypiecie.mierz .odslona-opis { height: auto; bottom: auto; }
 .ruch .przypiecie.mierz .odslona.daleko { display: block; }
@@ -292,6 +293,160 @@
   .strop-kota { font-size: 26px; }
   .ruch .zajawka { width: calc(100% - 32px); font-size: 22px; padding: 10px 16px; }
 }
+
+/* ── Kartka (szkoły): liniatury zeszytów, czerwony margines jako postęp, karteczki w pasku ── */
+[data-przejscie="kartka"] { --lin-m: 59px; --lin-l: var(--b-linia); --lin-j: color-mix(in srgb, var(--b-linia) 50%, transparent);
+  --lin-margines: linear-gradient(90deg, transparent 0 calc(var(--lin-m) - 1px), color-mix(in srgb, var(--b-akcent) 75%, transparent) calc(var(--lin-m) - 1px) calc(var(--lin-m) + 1px), transparent 0); }
+.odslona[data-liniatura="blok-rysunkowy"] { --lin-img: radial-gradient(circle at 30% 40%, color-mix(in srgb, var(--b-tekst) 14%, transparent) 0 .7px, transparent 1.1px), radial-gradient(circle at 70% 75%, var(--lin-j) 0 .7px, transparent 1.1px); --lin-size: 9px 11px, 13px 7px; }
+.odslona[data-liniatura="trzy-linie"] { --lin-img: var(--lin-margines), repeating-linear-gradient(transparent 0 13px, var(--lin-j) 13px 14px, transparent 14px 27px, var(--lin-j) 27px 28px, transparent 28px 41px, var(--lin-l) 41px 42px, transparent 42px 54px); --lin-size: 100% 100%, 100% 100%; }
+.odslona[data-liniatura="kratka"] { --lin-img: var(--lin-margines), linear-gradient(var(--lin-l) 1px, transparent 1px), linear-gradient(90deg, var(--lin-l) 1px, transparent 1px); --lin-size: 100% 100%, 20px 20px, 20px 20px; }
+.odslona[data-liniatura="papier-milimetrowy"] { --lin-img: linear-gradient(var(--lin-l) 1.5px, transparent 1.5px), linear-gradient(90deg, var(--lin-l) 1.5px, transparent 1.5px), linear-gradient(var(--lin-j) 1px, transparent 1px), linear-gradient(90deg, var(--lin-j) 1px, transparent 1px); --lin-size: 50px 50px, 50px 50px, 5px 5px, 5px 5px; }
+.odslona[data-liniatura="linia"] { --lin-img: var(--lin-margines), linear-gradient(transparent calc(100% - 1px), var(--lin-l) 0); --lin-size: 100% 100%, 100% 30px; }
+.odslona[data-liniatura="kolonotatnik"] { --lin-img: radial-gradient(circle at 20px 50%, var(--b-tekst) 0 6px, transparent 6.5px), var(--lin-margines), linear-gradient(transparent calc(100% - 1px), var(--lin-l) 0); --lin-size: 40px 30px, 100% 100%, 100% 30px; --lin-rep: repeat-y, repeat, repeat; }
+.odslona[data-liniatura="kropki"] { --lin-img: radial-gradient(circle, var(--lin-l) 0 1.4px, transparent 1.9px); --lin-size: 20px 20px; }
+.odslona[data-liniatura="papier-logarytmiczny"] { --lin-img: linear-gradient(90deg, var(--lin-l) 0 1.5px, transparent 1.5px 72px, var(--lin-j) 72px 73px, transparent 73px 114px, var(--lin-j) 114px 115px, transparent 115px 144px, var(--lin-j) 144px 145px, transparent 145px 167px, var(--lin-j) 167px 168px, transparent 168px 186px, var(--lin-j) 186px 187px, transparent 187px 203px, var(--lin-j) 203px 204px, transparent 204px 217px, var(--lin-j) 217px 218px, transparent 218px 229px, var(--lin-j) 229px 230px, transparent 230px), linear-gradient(var(--lin-j) 1px, transparent 1px); --lin-size: 240px 100%, 100% 24px; }
+.liniatura { position: absolute; inset: 0; z-index: 3; pointer-events: none; opacity: 0; will-change: opacity; background-color: color-mix(in srgb, var(--b-tlo) 82%, transparent); background-image: var(--lin-img, none); background-size: var(--lin-size, auto); background-repeat: var(--lin-rep, repeat); }
+[data-przejscie="kartka"] .zastepczy::before { opacity: 1; background-image: var(--lin-img, none); background-size: var(--lin-size, auto); background-repeat: var(--lin-rep, repeat); }
+[data-przejscie="kartka"] .zastepczy-licznik, [data-przejscie="kartka"] .opis-licznik, [data-przejscie="kartka"] .postep-etykieta { font-weight: 400; text-transform: none; }
+[data-przejscie="kartka"] .zastepczy-licznik { color: var(--b-akcent); }
+[data-przejscie="kartka"] .zajawka { font-weight: 400; font-size: clamp(18px, 1.9vw, 26px); line-height: 1.6; color: var(--b-akcent); }
+.ruch [data-przejscie="kartka"] .zajawka { rotate: -1.5deg; }
+.ruch [data-przejscie="kartka"] .odslona.nastepna .kadr { z-index: 1; }
+.ruch [data-przejscie="kartka"] .odslona.widoczna:not(.nastepna) .kadr { z-index: 2; }
+[data-przejscie="kartka"] .mini-karty { padding-top: 6px; }
+[data-przejscie="kartka"] .mini:nth-child(odd) { rotate: -2deg; }
+[data-przejscie="kartka"] .mini:nth-child(even) { rotate: 1.6deg; }
+[data-przejscie="kartka"] .mini:nth-child(3n) { rotate: -.7deg; }
+[data-przejscie="kartka"] .mini-link { background: var(--b-lista); color: var(--b-tekst); border-radius: 2px; box-shadow: 0 3px 8px rgba(0, 0, 0, .28); }
+
+/* ── Bon (gastronomia): drukarka bonów, stalowa szyna z bonami jako postęp ── */
+.drukarka { position: absolute; z-index: 6; left: 50%; top: 66px; width: min(280px, 46vw); margin-left: calc(min(280px, 46vw) / -2); height: 16px; }
+.drukarka-obudowa { position: absolute; z-index: 1; left: -14px; right: -14px; top: 0; height: 16px; border-radius: 4px 4px 8px 8px; background: var(--b-deck); box-shadow: 0 4px 10px rgba(0, 0, 0, .35), inset 0 -4px 0 color-mix(in srgb, var(--b-deck) 60%, #000); }
+.bon { position: absolute; left: 6px; right: 6px; top: 10px; display: grid; gap: 3px; padding: 14px 16px 22px; background: var(--b-lista); color: var(--b-tekst); font: 400 14px/1.3 var(--b-kroj-tekstu); transform-origin: 50% 0; will-change: transform, clip-path;
+  -webkit-mask: linear-gradient(#000 0 0) top / 100% calc(100% - 8px) no-repeat, conic-gradient(from -45deg at 50% 100%, #000 90deg, transparent 0) bottom / 12px 8px repeat-x;
+  mask: linear-gradient(#000 0 0) top / 100% calc(100% - 8px) no-repeat, conic-gradient(from -45deg at 50% 100%, #000 90deg, transparent 0) bottom / 12px 8px repeat-x; }
+.bon-glowa { margin-bottom: 6px; padding-bottom: 8px; border-bottom: 2px dashed color-mix(in srgb, var(--b-tekst) 40%, transparent); font: 800 34px/1 var(--b-kroj-naglowka); text-transform: uppercase; letter-spacing: .01em; }
+.bon-pozycje { display: grid; gap: 4px; }
+.bon-pozycje > span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bon-wiecej { color: var(--b-drugi); font-weight: 600; }
+[data-przejscie="bon"] .opis-tytul, [data-przejscie="bon"] .zastepczy-tytul, [data-przejscie="bon"] .wstep .h1 { text-transform: uppercase; letter-spacing: .01em; }
+[data-przejscie="bon"] .opis-tytul { font-size: clamp(28px, 2.6vw, 38px); font-weight: 800; }
+[data-przejscie="bon"] .zastepczy-licznik { display: none; }
+[data-przejscie="bon"] .zastepczy-tytul { font-size: clamp(36px, 8cqw, 140px); font-weight: 800; line-height: .95; }
+[data-przejscie="bon"] .lista-licznik { background: var(--b-drugi); color: #FFFFFF; }
+[data-przejscie="bon"] .mini-link { border-radius: 2px; }
+
+/* ── Szyfr (finanse): ściana skrytek, drzwiczki, tarcza szyfru, mapa skrytek jako postęp, drzwi skarbca ── */
+.sciana-skrytek { position: absolute; z-index: 0; top: 0; bottom: var(--deck-h); left: calc(-1 * var(--skr-dx, 0px)); right: calc(-1 * var(--skr-dx, 0px)); will-change: transform;
+  background: linear-gradient(90deg, transparent var(--skr-bw, 30%), var(--b-deck) 0) var(--skr-x, 0) 0 / var(--skr-dx, 33%) 100%, linear-gradient(transparent var(--skr-bh, 30%), var(--b-deck) 0) 0 var(--skr-y, 0) / 100% var(--skr-dy, 33%), linear-gradient(160deg, color-mix(in srgb, var(--b-linia) 62%, var(--b-deck)), color-mix(in srgb, var(--b-linia) 38%, var(--b-deck))); }
+.drzwiczki { position: absolute; inset: 0; z-index: 3; visibility: hidden; display: grid; place-items: center; transform-origin: 0 50%; backface-visibility: hidden; -webkit-backface-visibility: hidden; pointer-events: none;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--b-linia) 80%, #fff), var(--b-linia) 45%, color-mix(in srgb, var(--b-linia) 82%, #000)); box-shadow: inset 0 0 0 1.2cqw color-mix(in srgb, var(--b-linia) 70%, #000), inset 0 0 0 1.6cqw color-mix(in srgb, var(--b-linia) 90%, #fff); }
+.drzwiczki-tabliczka { padding: .12em .7em .18em; border-radius: .12em; background: var(--b-drugi); color: var(--b-deck); font: 600 12cqh/1 var(--b-kroj-licznika); box-shadow: inset 0 -.06em 0 rgba(0, 0, 0, .25); }
+.drzwiczki-zamek { position: absolute; right: 7cqw; top: 50%; width: 6cqw; height: 6cqw; margin-top: -3cqw; border-radius: 50%; background: radial-gradient(circle, var(--b-deck) 0 22%, transparent 24%), linear-gradient(var(--b-deck), var(--b-deck)) 50% 62% / 10% 34% no-repeat, color-mix(in srgb, var(--b-drugi) 80%, #fff); box-shadow: 0 0 0 .5cqw color-mix(in srgb, var(--b-linia) 60%, #000); }
+.tarcza { position: absolute; z-index: 6; right: calc(var(--margines) + 56px); bottom: calc(var(--deck-h) + 20px); width: clamp(110px, 10vw, 150px); aspect-ratio: 1; border-radius: 50%; background: var(--b-deck); box-shadow: 0 10px 26px rgba(0, 0, 0, .45), 0 0 0 3px color-mix(in srgb, var(--b-drugi) 55%, #000); }
+.tarcza-pokretlo { position: absolute; inset: 6%; border-radius: 50%; will-change: transform; background: radial-gradient(circle at 38% 30%, color-mix(in srgb, var(--b-drugi) 70%, #fff), var(--b-drugi) 55%, color-mix(in srgb, var(--b-drugi) 70%, #000));
+  -webkit-mask: radial-gradient(circle, #000 0 60%, transparent 60.5% 64%, #000 64.5%); mask: radial-gradient(circle, #000 0 60%, transparent 60.5% 64%, #000 64.5%); }
+/* 60 działek bez cyfr na zewnętrznym pierścieniu, co piąta dłuższa */
+.tarcza-pokretlo::before, .tarcza-pokretlo::after { content: ""; position: absolute; inset: 0; border-radius: 50%; }
+.tarcza-pokretlo::before { background: repeating-conic-gradient(from -.6deg, var(--b-deck) 0 1.2deg, transparent 1.2deg 6deg); -webkit-mask: radial-gradient(circle, transparent 0 82%, #000 82.5%); mask: radial-gradient(circle, transparent 0 82%, #000 82.5%); }
+.tarcza-pokretlo::after { background: repeating-conic-gradient(from -1deg, var(--b-deck) 0 2deg, transparent 2deg 30deg); -webkit-mask: radial-gradient(circle, transparent 0 70%, #000 70.5%); mask: radial-gradient(circle, transparent 0 70%, #000 70.5%); }
+.tarcza-galka { position: absolute; inset: 27%; border-radius: 50%; background: repeating-conic-gradient(color-mix(in srgb, var(--b-drugi) 60%, #000) 0 5deg, var(--b-drugi) 5deg 10deg); box-shadow: 0 2px 6px rgba(0, 0, 0, .5); }
+.tarcza-znacznik { position: absolute; left: 50%; top: -9px; width: 14px; height: 12px; margin-left: -7px; background: var(--b-akcent); clip-path: polygon(0 0, 100% 0, 50% 100%); }
+.tarcza-okienko { position: absolute; left: 50%; top: 50%; translate: -50% -50%; min-width: 2.1em; padding: .1em .3em .16em; border-radius: 4px; background: var(--b-deck); color: var(--b-drugi); text-align: center; font: 600 clamp(20px, 2vw, 28px)/1 var(--b-kroj-licznika); font-variant-numeric: tabular-nums; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--b-drugi) 50%, transparent); }
+.ruch [data-przejscie="szyfr"] .opis-licznik { color: var(--b-drugi); }
+[data-przejscie="szyfr"] .opis-tytul { font-weight: 600; }
+.skarbiec { position: relative; display: grid; place-items: center; height: clamp(220px, 28vw, 360px); margin: -64px 0 56px; background: var(--b-deck); overflow: hidden; perspective: 1600px; }
+.skarbiec-wnetrze, .skarbiec-drzwi { grid-area: 1 / 1; width: clamp(170px, 22vw, 290px); aspect-ratio: 1; border-radius: 50%; }
+.skarbiec-wnetrze { display: grid; place-items: center; background: radial-gradient(circle, var(--b-lista) 0 54%, color-mix(in srgb, var(--b-drugi) 60%, var(--b-lista)) 55% 62%, color-mix(in srgb, var(--b-deck) 70%, #000) 63%); box-shadow: 0 0 0 10px color-mix(in srgb, var(--b-linia) 45%, var(--b-deck)); }
+.skarbiec-znak { width: 30px; height: 30px; border-right: 3px solid var(--b-akcent); border-bottom: 3px solid var(--b-akcent); transform: translateY(-6px) rotate(45deg); }
+.skarbiec-drzwi { position: relative; z-index: 1; transform-origin: 0 50%; transition: transform 1.1s cubic-bezier(.55, 0, .25, 1) .5s; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  background: radial-gradient(circle at 38% 32%, color-mix(in srgb, var(--b-linia) 70%, #fff), var(--b-linia) 45%, color-mix(in srgb, var(--b-linia) 65%, #000)); box-shadow: inset 0 0 0 7px color-mix(in srgb, var(--b-linia) 75%, #000), inset 0 0 0 12px var(--b-linia), inset 0 0 0 14px color-mix(in srgb, var(--b-linia) 70%, #000), 0 18px 40px rgba(0, 0, 0, .5); }
+.rygiel { position: absolute; left: 50%; top: 50%; width: 20%; height: 6%; margin-top: -3%; border-radius: 3px; background: var(--b-drugi); transform-origin: 0 50%; transform: rotate(calc(var(--r) * 45deg + 22.5deg)) translateX(190%); transition: transform .45s ease-in; box-shadow: 0 1px 2px rgba(0, 0, 0, .4); }
+.skarbiec-kolo { position: absolute; inset: 30%; border-radius: 50%; border: 5px solid var(--b-drugi); background: linear-gradient(var(--b-drugi), var(--b-drugi)) center / 100% 5px no-repeat, linear-gradient(90deg, var(--b-drugi), var(--b-drugi)) center / 5px 100% no-repeat; transition: transform .5s ease-in-out; }
+.skarbiec.otwarty .rygiel { transform: rotate(calc(var(--r) * 45deg + 22.5deg)) translateX(120%); }
+.skarbiec.otwarty .skarbiec-kolo { transform: rotate(-135deg); }
+.skarbiec.otwarty .skarbiec-drzwi { transform: rotateY(-80deg); }
+
+/* ── Kropki hotspotów i karty nowych motywów ── */
+@property --petla { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+[data-punkt="kolko"] .punkt::before { width: 24px; height: 22px; margin: -11px -12px; border-radius: 52% 48% 55% 45% / 50% 56% 44% 50%; background: rgba(255, 255, 255, .92); border: 3px solid var(--b-punkt); rotate: -10deg; }
+[data-punkt="kolko"] .punkt::after { content: ""; position: absolute; left: 50%; top: 50%; width: 40px; height: 34px; margin: -17px -20px; border-radius: 48% 52% 45% 55% / 55% 45% 55% 45%; border: 2.5px solid var(--b-punkt); rotate: 16deg; pointer-events: none; filter: drop-shadow(0 0 1px #fff);
+  --petla: 0deg; -webkit-mask: conic-gradient(#000 var(--petla), transparent 0); mask: conic-gradient(#000 var(--petla), transparent 0); transition: --petla 400ms ease-out; }
+[data-punkt="kolko"] .punkt:hover::after, [data-punkt="kolko"] .punkt[aria-expanded="true"]::after, [data-punkt="kolko"] .punkt:focus-visible::after { --petla: 360deg; }
+[data-punkt="pierscien"] .punkt::before { width: 24px; height: 24px; margin: -12px; border: 6px solid var(--b-tekst); box-shadow: 0 0 0 2px #fff, 0 1px 6px rgba(0, 0, 0, .45); }
+[data-punkt="pokretlo"] .punkt::before { width: 28px; height: 28px; margin: -14px; border: 2px solid #fff; background: radial-gradient(circle at 36% 30%, color-mix(in srgb, var(--b-punkt) 55%, #fff), var(--b-punkt) 58%, color-mix(in srgb, var(--b-punkt) 70%, #000)); }
+[data-punkt="pokretlo"] .punkt::after { content: ""; position: absolute; left: 50%; top: 50%; width: 28px; height: 28px; margin: -14px; border-radius: 50%; pointer-events: none; background: linear-gradient(#fff, #fff) 50% 5px / 3px 9px no-repeat; transition: transform 220ms cubic-bezier(.3, 1.4, .5, 1); }
+[data-punkt="pokretlo"] .punkt:hover::after, [data-punkt="pokretlo"] .punkt[aria-expanded="true"]::after { transform: rotate(90deg) scale(1.25); }
+[data-punkt="kolko"] .karta-punktu { background: var(--b-lista); border-radius: 3px; rotate: -1deg; }
+[data-punkt="kolko"] .karta-punktu::before { content: ""; position: absolute; left: 50%; top: -9px; width: 74px; height: 20px; margin-left: -37px; background: color-mix(in srgb, var(--b-linia) 60%, transparent); rotate: 2deg; }
+[data-punkt="pierscien"] .karta-punktu { background: var(--b-lista); border-radius: 2px 2px 0 0; padding-bottom: 16px; }
+[data-punkt="pierscien"] .karta-punktu::after { content: ""; position: absolute; left: 0; right: 0; bottom: -8px; height: 8px; background: conic-gradient(from 135deg at 50% 0, var(--b-lista) 90deg, transparent 0) 0 0 / 12px 8px repeat-x; }
+[data-punkt="pokretlo"] .karta-punktu { border-top: 4px solid var(--b-akcent); border-radius: 2px; background: repeating-linear-gradient(45deg, transparent 0 7px, color-mix(in srgb, var(--b-drugi) 12%, transparent) 7px 8px), var(--b-lista); }
+
+/* ── Tryb „kalka”: scena przygaszona jak przez kalkę, nazwy produktów przy punktach ── */
+[data-tryb="kalka"] .sceny.tryb .obraz > img, [data-tryb="kalka"] .sceny.tryb .zastepczy { filter: grayscale(.85) contrast(.8) brightness(1.08); }
+[data-tryb="kalka"] .sceny.tryb .obraz::after { background: var(--b-lista); mix-blend-mode: normal; opacity: .5; }
+
+@media (min-width: 768px) {
+  /* margines zeszytu: numery kartek pismem odręcznym, czerwona linia wypełnia się z kartkami */
+  [data-przejscie="kartka"] .postep-scen { right: auto; left: 0; top: 0; bottom: var(--deck-h); width: 60px; padding: 76px 0 24px; background: color-mix(in srgb, var(--b-tlo) 86%, transparent); }
+  [data-przejscie="kartka"] .postep-scen ol { width: 100%; }
+  [data-przejscie="kartka"] .postep-scen button { width: 100%; min-width: 0; padding: 0 12px 0 0; }
+  [data-przejscie="kartka"] .postep-etykieta { padding: 0; background: none; box-shadow: none; color: color-mix(in srgb, var(--b-tekst) 50%, transparent); font-size: 16px; }
+  [data-przejscie="kartka"] .postep-scen button.minieta .postep-etykieta { color: var(--b-tekst); }
+  [data-przejscie="kartka"] .postep-scen button[aria-current="step"] .postep-etykieta { background: none; color: var(--b-akcent); font-size: 24px; }
+  [data-przejscie="kartka"] .postep-tor { right: 0; top: 0; bottom: 0; width: 2px; border-radius: 0; background: color-mix(in srgb, var(--b-akcent) 28%, transparent); }
+  [data-przejscie="kartka"] .postep-tytul { right: auto; left: calc(100% + 10px); background: var(--b-lista); color: var(--b-tekst); }
+  .ruch [data-przejscie="kartka"] .wstep { left: 84px; }
+  /* szyna: stalowy pręt u góry, bony wiszą na zaczepach (obejrzane pełne, bieżący z szafranowym paskiem) */
+  [data-przejscie="bon"] .postep-scen { left: var(--margines); right: var(--margines); top: 0; bottom: auto; height: 60px; padding-top: 9px; }
+  [data-przejscie="bon"] .postep-scen ol { flex-direction: row; justify-content: space-between; width: 100%; }
+  [data-przejscie="bon"] .postep-scen button { min-height: 48px; padding: 0; align-items: flex-start; justify-content: center; transform-origin: 50% 0; rotate: var(--kolys, 0deg); }
+  [data-przejscie="bon"] .postep-etykieta { display: none; }
+  [data-przejscie="bon"] .postep-tytul { position: static; translate: none; opacity: .5; visibility: visible; min-width: 84px; max-width: 13vw; overflow: hidden; text-overflow: ellipsis; padding: 8px 10px 10px; border-radius: 0; border-top: 4px solid transparent; background: var(--b-lista); color: var(--b-tekst); font: 800 18px/1 var(--b-kroj-naglowka); text-transform: uppercase; text-align: center; box-shadow: 0 3px 8px rgba(0, 0, 0, .3); transition: opacity 160ms; }
+  [data-przejscie="bon"] .postep-scen button.minieta .postep-tytul, [data-przejscie="bon"] .postep-scen button:hover .postep-tytul, [data-przejscie="bon"] .postep-scen button:focus-visible .postep-tytul { opacity: 1; }
+  [data-przejscie="bon"] .postep-scen button[aria-current="step"] .postep-tytul { border-top-color: var(--b-akcent); }
+  [data-przejscie="bon"] .postep-tor { left: -10px; right: -10px; top: 4px; bottom: auto; width: auto; height: 7px; border-radius: 4px; background: linear-gradient(color-mix(in srgb, var(--b-linia) 70%, #fff), var(--b-linia) 50%, color-mix(in srgb, var(--b-linia) 70%, #000)); box-shadow: 0 2px 4px rgba(0, 0, 0, .35); }
+  [data-przejscie="bon"] .postep-wypelnienie { transform-origin: left; transform: scaleX(var(--p, 0)); }
+  .ruch [data-przejscie="bon"] .akcje-scen { top: 74px; }
+  /* mapa skrytek: osiem drzwiczek, obejrzane uchylone */
+  [data-przejscie="szyfr"] .postep-scen { top: 84px; bottom: auto; right: var(--margines); padding: 8px; border-radius: 6px; background: var(--b-deck); box-shadow: var(--cien); }
+  [data-przejscie="szyfr"] .postep-scen ol { display: grid; grid-template-columns: repeat(2, 44px); gap: 4px; }
+  [data-przejscie="szyfr"] .postep-scen button { width: 44px; height: 44px; padding: 0; justify-content: center; border-radius: 3px; background: color-mix(in srgb, var(--b-akcent) 45%, var(--b-deck)); perspective: 160px; }
+  [data-przejscie="szyfr"] .postep-etykieta { display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border-radius: 2px; background: var(--b-linia); color: var(--b-deck); font: 600 16px/1 var(--b-kroj-licznika); transform-origin: 0 50%; transition: transform 300ms cubic-bezier(.3, 1.3, .5, 1); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--b-linia) 70%, #000); }
+  [data-przejscie="szyfr"] .postep-scen button.minieta .postep-etykieta { transform: rotateY(-38deg); }
+  [data-przejscie="szyfr"] .postep-scen button[aria-current="step"] .postep-etykieta { background: var(--b-drugi); color: var(--b-deck); transform: none; }
+  [data-przejscie="szyfr"] .postep-tor { display: none; }
+}
+@media (max-width: 767px) {
+  [data-przejscie="kartka"] { --lin-m: 28px; }
+  .drukarka { top: 52px; left: 12px; margin-left: 0; width: min(220px, 54vw); }
+  .bon { padding: 10px 12px 18px; font-size: 12px; }
+  .bon-glowa { font-size: 26px; }
+  .tarcza { right: 12px; bottom: calc(var(--deck-h) + 12px); width: 88px; }
+  .tarcza-okienko { font-size: 17px; }
+  [data-przejscie="bon"] .postep-scen button.minieta .postep-etykieta { background: var(--b-akcent); }
+  [data-przejscie="szyfr"] .postep-scen button.minieta .postep-etykieta { background: var(--b-drugi); }
+}
+
+/* ── Spis sklepów branżowych (branze.html) ── */
+.spis-branz { padding-bottom: 72px; }
+.spis-branz .okruchy { padding: 18px 0 14px; }
+.spis-branz .okruchy a { text-decoration: underline; text-underline-offset: 3px; }
+.spis-branz .h1 { margin: 0; font-size: clamp(34px, 4vw, 56px); line-height: 1.05; }
+.spis-wstep { max-width: 44em; margin: 12px 0 28px; font-size: 18px; line-height: 1.55; }
+.spis-lista { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 16px; }
+.branza-karta { position: relative; display: grid; gap: 8px; align-content: start; padding: 0 0 18px; border: 1px solid color-mix(in srgb, var(--obrys) 45%, transparent); border-radius: 10px; overflow: hidden; background: var(--biel); transition: border-color 160ms, box-shadow 160ms; }
+.branza-karta:hover { border-color: var(--grafit); box-shadow: var(--cien); }
+.branza-karta:has(a:focus-visible) { outline: 3px solid var(--grafit); outline-offset: 2px; }
+.branza-paleta { display: flex; height: 56px; }
+.branza-paleta span { flex: 1; }
+.branza-karta .h3 { margin: 8px 18px 0; font-size: 20px; }
+.branza-karta .h3 a { color: inherit; text-decoration: none; }
+.branza-karta .h3 a:focus-visible { outline: none; }
+.branza-karta .h3 a::after { content: ""; position: absolute; inset: 0; }
+.branza-idea { margin: 0 18px; font-size: 16px; line-height: 1.45; text-wrap: pretty; }
+.branza-karta .meta { margin: 0 18px; }
 
 /* ── Karta hotspotu ──────────────────────────────────────── */
 .karta-punktu { position: fixed; z-index: 40; left: 0; top: 0; width: 320px; display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 10px 12px; align-items: start; padding: 12px; border-radius: 10px; background: var(--biel); color: var(--grafit); box-shadow: 0 14px 44px rgba(0, 0, 0, .3); outline: none; }

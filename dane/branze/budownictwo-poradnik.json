@@ -2,11 +2,11 @@
  "id": "budownictwo",
  "tytul": "Gadżety i odzież reklamowa dla budownictwa",
  "dataAktualizacji": "2026-12-19",
- "odpowiedz": "W wyborze dla budownictwa jest 810 produktów: 436 gadżetów i 374 ubrania, od ołówka stolarskiego po ocieplaną parkę ostrzegawczą. Najtańszy gadżet ze znakowaniem to krótki ołówek z grawerem za 0,86 zł netto, butelka termiczna z nadrukiem kosztuje od 16,16 zł, a kask ochronny z nadrukiem od 37,52 zł. Ceny ubrań podajemy bez znakowania: kamizelka odblaskowa od 17,33 zł, softshell od 53,73 zł, spodnie robocze od 84,26 zł (wszystko netto za sztukę przy 250 sztukach, stan z 19.12.2026).",
+ "odpowiedz": "Kamizelka odblaskowa z nadrukiem w 1 kolorze kosztuje od 11,79 zł netto za sztukę przy 250 szt., a kask ochronny z tampodrukiem od 37,52 zł. Ubrania wyceniamy bez znakowania: softshell od 53,73 zł, spodnie robocze od 84,26 zł netto za sztukę przy 250 szt. Zestawienie dla budownictwa liczy 810 produktów, w tym 436 gadżetów i 374 ubrania (ceny i stany z 18.12.2026).",
  "pytania": [
   {
-   "pytanie": "Czym różni się odzież reklamowa od roboczej i ochronnej?",
-   "odpowiedz": "Odzież reklamowa to po prostu ubranie z logo. Kodeks pracy zna dwie inne kategorie i z każdą wiąże inny obowiązek pracodawcy [1]. Odzież i obuwie robocze pracownik dostaje bezpłatnie, gdy jego własne ubranie mogłoby się zniszczyć albo mocno zabrudzić, a także wtedy, gdy wymaga tego technologia, higiena lub BHP. Muszą spełniać wymagania Polskich Norm [1]. Środki ochrony indywidualnej chronią przed niebezpiecznymi i szkodliwymi czynnikami i muszą spełniać wymagania oceny zgodności [1]. Należy do nich odzież ostrzegawcza według EN ISO 20471, środek ochrony indywidualnej II kategorii z obowiązkowym certyfikatem badania typu UE [2]. Na jej metce jest znak CE, numer normy, piktogram i klasa od 1 do 3 [3]. Jakie ubrania są potrzebne na danym stanowisku i jak długo mają służyć, ustala pracodawca [1]. Bluza z haftem może więc być jednocześnie reklamą i odzieżą roboczą, a o tym, czy chroni, powie ci metka.",
+   "pytanie": "Czy bluza z logo firmy budowlanej może być odzieżą roboczą albo ostrzegawczą?",
+   "odpowiedz": "Roboczą może być, a ostrzegawczą jest tylko ubranie certyfikowane jako środek ochrony indywidualnej, na przykład według EN ISO 20471 [2]. Kodeks pracy każe dać pracownikom odzież roboczą za darmo, gdy własne ubranie mogłoby się zniszczyć albo mocno zabrudzić. Na budowie trudno o inny scenariusz. Rodzaj tej odzieży i czas jej noszenia ustala pracodawca [1]. Bluza z haftem może więc pełnić rolę odzieży roboczej, jeśli pracodawca uzna ją za właściwą dla stanowiska i spełnia wymagania norm [1]. Czy chroni, powie metka: środek ochrony indywidualnej ma znak CE i numer normy [3].\n\nOdzież ostrzegawcza według EN ISO 20471 przechodzi badanie typu UE i ma klasę 1, 2 albo 3 [2][3]. Kamizelka „o zwiększonej widzialności” według PN-EN 17353 podlega innej normie [2]. Dlatego patrz na numer na metce.",
    "zrodla": [
     1,
     2,
@@ -15,131 +15,137 @@
   },
   {
    "pytanie": "Czy logo na kamizelce albo kurtce ostrzegawczej nie odbierze jej klasy?",
-   "odpowiedz": "Może odebrać, jeśli trafi w złe miejsce. Klasę według EN ISO 20471 wyznacza powierzchnia materiałów: klasa 2 wymaga co najmniej 0,50 m² fluorescencyjnego tła i 0,13 m² taśm odblaskowych, klasa 3 odpowiednio 0,80 i 0,20 m² [3][4]. Tła i taśm przykrytych logo nie wlicza się do tej powierzchni [5]. Niemiecki związek ubezpieczycieli wypadkowych DGUV pisze, że odzieży ostrzegawczej nie wolno przerabiać, a nadruk trzeba uzgodnić z producentem. Ten zwykle już przy certyfikacji wskazuje miejsca, które można zadrukować [4]. DGUV zwraca też uwagę, że w małych rozmiarach kurtka może nie dobić do 0,80 m², a odpięte rękawy obniżają klasę, o czym informuje metka [4]. W naszym wyborze 15 ubrań i kamizelek ma w opisie normę EN ISO 20471. Przy jednym softshellu producent podaje klasę 2 dla rozmiarów M i L, a klasę 3 dopiero od XL.",
+   "odpowiedz": "Logo może obniżyć klasę: nadruk, który zasłoni za dużo fluorescencyjnego tła, potrafi zepchnąć kamizelkę z klasy 2 do klasy 1 [4]. Klasę według EN ISO 20471 wyznacza m.in. powierzchnia materiałów. Dla klasy 2 to co najmniej 0,50 m² tła i 0,13 m² taśm odblaskowych, dla klasy 3 odpowiednio 0,80 i 0,20 m² [3]. DGUV, niemiecki związek ustawowych ubezpieczycieli wypadkowych, pisze wprost: odzieży ostrzegawczej nie wolno przerabiać, a logo uzgadnia się z producentem, który zwykle już przy certyfikacji wyznacza pola do zadruku [5]. Najciaśniej jest w małych rozmiarach [4][5], co widać w katalogu: przy jednym z ostrzegawczych softshelli klasa 2 obejmuje rozmiary M i L, klasa 3 zaczyna się od XL. Standard BHP Porozumienia dla Bezpieczeństwa w Budownictwie wymaga od pracownika m.in. kamizelki odblaskowej lub odzieży ochronnej spełniającej wymagania 2 klasy [6]. W naszym wyborze 15 ubrań i kamizelek ma w opisie normę EN ISO 20471. Pozostałe to odzież reklamowa, a nie ostrzegawcza ani ochronna.",
    "zrodla": [
     3,
     4,
-    5
+    5,
+    6
    ]
   },
   {
-   "pytanie": "Logo na kasku ochronnym: naklejka czy nadruk?",
-   "odpowiedz": "Decyduje instrukcja producenta kasku. W artykule eksperta CIOP-PIB w OSHwiki, encyklopedii BHP agencji EU-OSHA, wśród zasad używania hełmu jest i ta: żadnych naklejek na skorupie i żadnego malowania [6]. Producent kasków JSP dopuszcza naklejki i farby tylko zgodnie z własną instrukcją. Wyjaśnia, że to, czy naklejka nie szkodzi skorupie, wychodzi dopiero w testach trwających przez cały przewidywany okres używania kasku, czyli nawet kilka lat [7]. Logo zamawiaj więc razem z kaskiem, zamiast doklejać je w kontenerze socjalnym. Kask ochronny z ABS z naszego wyboru ma tampodruk z przodu na polu 40 × 40 mm i kosztuje od 37,52 zł netto przy 250 sztukach. Katalog podaje przy nim też naklejki na daszek, więc przed wyborem sprawdź w instrukcji kasku, czy producent je dopuszcza. Antystresowy kask z pianki (od 6,18 zł z nadrukiem) nikogo nie chroni, więc logo możesz na nim umieścić, gdzie chcesz.",
+   "pytanie": "Jak oznakować kask ochronny logo firmy?",
+   "odpowiedz": "Logo trafia na kask tylko w technice i miejscu, które dopuszcza instrukcja jego producenta. Tekst z CIOP-PIB o hełmach w unijnej encyklopedii BHP OSHwiki zabrania naklejek i malowania skorupy [7]. Producent kasków JSP odradza farby, kleje i naklejki poza własnymi wytycznymi. Przydatność naklejki potwierdzają dopiero testy przez przewidywany okres używania kasku, a za naklejki innych firm JSP nie ręczy [8]. Logo nie dokleja się więc w kontenerze socjalnym.\n\nKask ochronny z ABS z tego zestawienia (w opisie norma EN 397 i odpinany pasek podbródkowy) ma w katalogu tampodruk z przodu na polu 40 × 40 mm (od 37,52 zł netto za sztukę przy 250 szt.), a na daszku także naklejki. Przed zamówieniem sprawdź w instrukcji kasku, czy producent dopuszcza wybraną technikę i miejsce. Antystresowy kask z pianki (od 6,18 zł netto za sztukę przy 250 szt., z nadrukiem w 1 kolorze) nikogo nie chroni, więc logo możesz na nim umieścić, gdzie chcesz.",
+   "zrodla": [
+    7,
+    8
+   ]
+  },
+  {
+   "pytanie": "Co przygotować dla gości, którzy wchodzą na budowę?",
+   "odpowiedz": "Według standardu BHP dużych wykonawców gość potrzebuje co najmniej hełmu z paskiem podbródkowym, obuwia ochronnego, kamizelki odblaskowej i okularów ochronnych, a do tego przepustki i opiekuna z budowy [6]. Ten standard przyjęło Porozumienie dla Bezpieczeństwa w Budownictwie, partnerstwo wiodących firm budowlanych działające od 2010 r. [9]. Klasy kamizelki dla gościa standard nie podaje. Za dobrą praktykę uznaje umieszczenie na odwrocie przepustki numerów alarmowych i telefonów do osób od pierwszej pomocy oraz mapki z drogami, wyjściem, apteczkami i miejscem ewakuacji [6].\n\nZ tej listy z logo zamówisz kask (od 37,52 zł netto za sztukę przy 250 szt., z tampodrukiem) i kamizelkę (od 11,79 zł netto przy 250 szt., z nadrukiem w 1 kolorze). Uchwyt na przepustkę z nadrukiem kosztuje od 6,86 zł netto przy 250 szt. Kaski dla gości potrafią leżeć w kontenerze miesiącami, a hełm wycofuje się po upływie terminu z instrukcji producenta [7].",
    "zrodla": [
     6,
-    7
-   ]
-  },
-  {
-   "pytanie": "Co przetrwa pranie w 60 °C i pralnię przemysłową?",
-   "odpowiedz": "Pranie odzieży roboczej należy do pracodawcy. Jeśli firma nie może go zorganizować, może powierzyć to pracownikowi i płaci mu wtedy ekwiwalent w wysokości jego kosztów [1]. Haft dobrze znosi takie traktowanie. Producent nici Madeira podaje, że jego nici poliestrowe są bardzo odporne na chlor i wybielacze i znoszą częste pranie przemysłowe [8]. Folie termotransferowe trzeba dobrać do tkaniny. Karta techniczna popularnej folii flex mówi o praniu do 60 °C i wyklucza nylon oraz tkaniny z impregnacją hydrofobową [9], więc przy kurtce przeciwdeszczowej zapytaj, z czego jest wierzch. Gdy ubrania jeżdżą do pralni przemysłowej, pytaj o badania według ISO 15797, normy z procedurami prania przemysłowego odzieży roboczej [10]. Odzież ostrzegawcza ma liczbę cykli prania określoną przez producenta, a DGUV radzi je liczyć [3][4]. W naszym wyborze są dwie bluzy, które producent dopuszcza do prania w 60 °C i suszarki.",
-   "zrodla": [
-    1,
-    3,
-    4,
-    8,
-    9,
-    10
-   ]
-  },
-  {
-   "pytanie": "Miarka, multitool, termos: jaka technika zdobienia wytrzyma budowę?",
-   "odpowiedz": "Na budowie logo ociera się o beton i dno skrzynki z narzędziami. Grawer laserowy nie dokłada farby, tylko zmienia wierzchnią warstwę przedmiotu, a jeden z europejskich producentów gadżetów opisuje go jako odporny na zarysowania [11]. Dlatego sprawdza się na multitoolach, nożach, metalowych miarkach i stalowych termosach. Tampodruk radzi sobie z przedmiotami o dowolnym kształcie, więc trafia na plastikowe obudowy miarek i latarek. Każdy kolor wymaga osobnej matrycy, a odcień dobiera się według Pantone [12]. Na drewnie grawer wychodzi na każdej sztuce trochę inaczej [11], co przy ołówku stolarskim raczej nikomu nie przeszkadza. W naszym wyborze jest 45 miarek, poziomic i ołówków stolarskich oraz 48 scyzoryków i multitooli. Multitool z grawerem kosztuje od 4,32 zł netto, a 5-metrowa miarka zwijana z grawerem 15,20 zł (przy 250 sztukach).",
-   "zrodla": [
-    11,
-    12
+    7,
+    9
    ]
   },
   {
    "pytanie": "Termos i bidon na budowie: gadżet czy obowiązek?",
-   "odpowiedz": "Obowiązkiem jest napój, termos tylko pomaga donieść go na rusztowanie. Przy pracy na otwartej przestrzeni w temperaturze poniżej 10 °C albo powyżej 25 °C pracodawca daje napoje, zimne lub gorące zależnie od warunków, dostępne przez całą zmianę. Ekwiwalent pieniężny za nie nie przysługuje [13]. Od 11 stycznia 2027 r. przy pracy fizycznej na otwartej przestrzeni z dużym wydatkiem energii (ponad 1500 kcal na zmianę u mężczyzn, 1000 kcal u kobiet) granicą jest 32 °C. Gdy upał ją przekroczy, takich prac się nie wykonuje, a już powyżej 25 °C pracodawca musi wprowadzić rozwiązania organizacyjne [14]. Zimą pilnuj elektroniki. Zwykłego akumulatora litowo-jonowego nie ładuje się poniżej 0 °C, a chłód obniża jego wydajność [15], więc powerbank niech jedzie w wewnętrznej kieszeni. W naszym wyborze jest 41 termosów, butelek i kubków termicznych; butelka termiczna 500 ml z nadrukiem kosztuje od 16,16 zł netto.",
+   "odpowiedz": "Obowiązkiem jest napój, termos tylko pomaga donieść go na rusztowanie. Przy pracy na otwartej przestrzeni poniżej 10 °C i powyżej 25 °C pracodawca daje napoje, zimne albo gorące, przez całą zmianę i nie może zastąpić ich pieniędzmi [10].\n\nOd 11 stycznia 2027 r. ciężkiej pracy fizycznej na otwartej przestrzeni (ponad 1500 kcal na zmianę u mężczyzn, 1000 kcal u kobiet) co do zasady nie wykonuje się powyżej 32 °C. Rozporządzenie przewiduje wyjątki, m.in. ze względów technologicznych. Przy każdej pracy na zewnątrz powyżej 25 °C pracodawca musi wprowadzić rozwiązania organizacyjne [11].",
    "zrodla": [
-    13,
-    14,
-    15
+    10,
+    11
    ]
   },
   {
-   "pytanie": "Jak dobrać rozmiary i ile kompletów zamówić dla ekipy i podwykonawców?",
-   "odpowiedz": "Liczbę kompletów podpowiada Kodeks pracy: pracodawca ustala, jak długo ma służyć odzież robocza, i odpowiada za jej pranie [1]. Skoro jeden komplet bywa w pralni, drugi powinien czekać w szafce. Podwykonawców ubierają ich własni pracodawcy. Koordynator BHP na wspólnym placu nie zdejmuje z nikogo obowiązków wobec własnych pracowników [1], więc jeśli chcesz mieć całą budowę w jednym logo, ustal to z podwykonawcami zawczasu. Rozmiary zbieraj w centymetrach, nie w literach. W opisie jednej z naszych kamizelek M pasuje na 160–176 cm wzrostu i 84–108 cm obwodu klatki piersiowej. Kobiet nie ubieraj w mniejsze męskie rozmiary. W ankiecie opisanej przez brytyjską centralę związkową TUC tylko 29% kobiet miało środki ochrony indywidualnej zaprojektowane dla kobiet, a 41% uznało wydane spodnie za nieodpowiednie [16]. W naszym wyborze jest 75 modeli damskich.",
+   "pytanie": "Czy czapkę z logo można nosić pod kaskiem, gdy na budowie jest mróz?",
+   "odpowiedz": "Pod kaskiem nosi się tylko czapkę albo ocieplacz, które dopuszcza producent kasku. Amerykańska agencja BHP OSHA nie zakazuje ocieplaczy zaprojektowanych tak, by nie osłabiały ochrony kasku, i radzi pytać o zgodność producenta. Przytacza też producenta, który odradza wkładanie czegokolwiek do środka, bo zabiera to przestrzeń między skorupą a głową [12]. Kask do pracy w mrozie ma na skorupie oznaczenie −20 °C albo −30 °C [7].\n\nKomin noszony na szyi nie wchodzi pod kask, a z nadrukiem kosztuje od 6,99 zł netto za sztukę przy 250 szt. Powerbank (od 22,99 zł netto przy 250 szt., z nadrukiem w 1 kolorze) niech jedzie w wewnętrznej kieszeni, bo typowego akumulatora litowo-jonowego nie ładuje się poniżej 0 °C [13].",
+   "zrodla": [
+    7,
+    12,
+    13
+   ]
+  },
+  {
+   "pytanie": "Ile kompletów odzieży zamówić na ekipę i co z podwykonawcami?",
+   "odpowiedz": "Licz co najmniej dwa komplety na osobę: jeden bywa w pralni, drugi czeka w szafce. Kodeks pracy liczby kompletów nie podaje. Mówi za to, że pracodawca ustala, jak długo ma służyć odzież robocza, i odpowiada za jej pranie [1]. Podwykonawców ubierają ich własni pracodawcy, bo koordynator BHP na wspólnym placu nikogo nie zwalnia z obowiązków wobec własnych pracowników [1]. Jeśli chcesz mieć całą budowę w jednym logo, ustal to z podwykonawcami przed wejściem na plac.\n\nRozmiary zbieraj w centymetrach. W opisie jednej z kamizelek M pasuje na 160–176 cm wzrostu i 84–108 cm obwodu klatki piersiowej. Kobiet nie ubieraj w mniejsze męskie rozmiary. W brytyjskiej ankiecie z 2016 r., opisanej przez centralę związkową TUC, tylko 29% ankietowanych kobiet miało środki ochrony indywidualnej zaprojektowane dla kobiet, a 41% uznało wydane im spodnie za nieodpowiednie [14]. Damskich modeli jest w zestawieniu 75.",
    "zrodla": [
     1,
-    16
+    14
    ]
   },
   {
-   "pytanie": "Co zabrać na targi budowlane i jak zaplanować zamówienie?",
-   "odpowiedz": "BUDMA 2027 odbędzie się w Poznaniu 26–29 stycznia 2027 r. W programie są m.in. Dni Inżyniera Budownictwa (27–28 stycznia) i sesja „Marketing na budowie” w Strefie Dystrybutora (26 stycznia) [17]. Na stoisko bierz rzeczy, które ktoś wyciągnie z kieszeni jeszcze w poniedziałek na placu. Ołówek stolarski z grawerem kosztuje 2,34 zł netto przy 50 sztukach, 1,32 zł przy 250 i 0,96 zł przy 1000. Rozmowę z inżynierem lepiej zamknąć termosem albo multitoolem z grawerem. Obsługa stoiska też potrzebuje koszulek. Wielokolorowe logo albo zdjęcie odda transfer cyfrowy [19]. Przy setkach koszulek dla całej ekipy lepiej wypada sitodruk, który sprawdza się przy dużych nakładach, choć każdy kolor wymaga w nim osobnego sita [18]. Termin realizacji podamy w wycenie, a zamówienie złóż z zapasem przed montażem stoiska.",
+   "pytanie": "Co zabrać na BUDMĘ i kiedy zamówić gadżety na targi?",
+   "odpowiedz": "Na BUDMĘ zabierz drobiazgi, które inżynier wyciągnie z kieszeni jeszcze w poniedziałek na placu, na przykład ołówek stolarski z grawerem. Targi trwają w Poznaniu od 26 do 29 stycznia 2027 r., z Dniami Inżyniera Budownictwa 27 i 28 stycznia [15]. Ołówek kosztuje od 2,34 zł netto za sztukę przy 50 szt., od 1,32 zł przy 250 i od 0,96 zł przy 1000. Termin realizacji ustal przy wycenie i licz go wstecz od montażu stoiska, z przerwą świąteczną po drodze. Techniki znakowania opisujemy w dziale Wiedza.",
    "zrodla": [
-    17,
-    18,
-    19
+    15
    ]
   }
  ],
  "tabela": {
   "naglowki": [
-   "Produkt",
-   "Technika zdobienia",
-   "Dlaczego na budowie"
+   "Produkt na budowę",
+   "Na co uważać",
+   "Cena od (netto za sztukę)"
   ],
   "wiersze": [
    [
-    "Polo, bluza, softshell",
-    "haft",
-    "Znosi częste pranie; nici poliestrowe wytrzymują też wybielacze i pralnię przemysłową"
+    "Kamizelka odblaskowa z logo",
+    "Logo tylko w polu wskazanym przez producenta kamizelki; numer normy sprawdź na metce",
+    "od 11,79 zł przy 250 szt., z nadrukiem w 1 kolorze (w opisie EN 17353); z klasą 2 wg EN ISO 20471 w opisie od 15,04 zł"
    ],
    [
-    "Kurtka przeciwdeszczowa",
-    "haft albo folia przeznaczona do nylonu, po próbie na tkaninie",
-    "Zwykła folia flex nie nadaje się na nylon ani na tkaniny z impregnacją hydrofobową"
+    "Kask ochronny z ABS (EN 397 w opisie)",
+    "Technika i miejsce logo według instrukcji producenta kasku; na mróz oznaczenie −20 °C lub −30 °C",
+    "od 37,52 zł przy 250 szt., z tampodrukiem w 1 kolorze"
    ],
    [
-    "Kamizelka i kurtka ostrzegawcza",
-    "nadruk lub haft w miejscu wskazanym przez producenta",
-    "Logo na tle albo taśmie nie wlicza się do powierzchni, od której zależy klasa EN ISO 20471"
+    "Kask antystresowy z pianki",
+    "Nie jest środkiem ochrony, logo w dowolnym miejscu",
+    "od 6,18 zł przy 250 szt., z nadrukiem w 1 kolorze"
    ],
    [
-    "Kask ochronny",
-    "tampodruk zamawiany razem z kaskiem",
-    "Instrukcje kasków ograniczają naklejki i farby nakładane przez użytkownika"
+    "Uchwyt na przepustkę",
+    "Na odwrocie przepustki telefony alarmowe i mapka budowy",
+    "od 6,86 zł przy 250 szt., z nadrukiem w 1 kolorze"
    ],
    [
-    "Multitool, nóż, metalowa miarka",
-    "grawer laserowy",
-    "Bez farby, więc nie ma czego zetrzeć o beton i skrzynkę z narzędziami"
+    "Butelka termiczna 500 ml",
+    "Napoje należą się przy pracy na zewnątrz poniżej 10 °C i powyżej 25 °C",
+    "od 16,16 zł przy 250 szt., z nadrukiem w 1 kolorze"
    ],
    [
-    "Termos, butelka i kubek termiczny ze stali",
-    "grawer laserowy",
-    "Znak odporny na zarysowania, bez warstwy farby, która mogłaby się wytrzeć"
+    "Komin na szyję",
+    "Nie wchodzi pod skorupę kasku",
+    "od 6,99 zł przy 250 szt., z nadrukiem"
    ],
    [
-    "Plastikowa miarka, latarka",
-    "tampodruk",
-    "Nadaje się do obudów o nietypowym kształcie; kolor według Pantone"
+    "Powerbank",
+    "Nie ładować w mrozie poniżej 0 °C",
+    "od 22,99 zł przy 250 szt., z nadrukiem w 1 kolorze"
    ],
    [
     "Ołówek stolarski",
-    "grawer",
-    "Na drewnie każda sztuka wychodzi trochę inaczej, co przy ołówku nikomu nie przeszkadza"
+    "Na stoisko targowe i do kieszeni na placu",
+    "od 1,32 zł przy 250 szt., od 0,96 zł przy 1000 szt., z grawerem"
    ],
    [
-    "Koszulki dla całej ekipy",
-    "sitodruk",
-    "Sprawdza się przy dużych nakładach; każdy kolor to osobne sito"
+    "Multitool",
+    "Na stoisko targowe i do skrzynki z narzędziami",
+    "od 4,32 zł przy 250 szt., z grawerem"
    ],
    [
-    "Koszulki z wielokolorowym logo na stoisko targowe",
-    "transfer cyfrowy",
-    "Pełny kolor, także zdjęcia"
+    "Miarka zwijana 5 m",
+    "Do kieszeni na placu",
+    "od 9,12 zł przy 250 szt., z nadrukiem w 1 kolorze"
+   ],
+   [
+    "Softshell",
+    "Odzież reklamowa, chyba że metka podaje normę EN ISO 20471",
+    "od 53,73 zł przy 250 szt., bez znakowania"
+   ],
+   [
+    "Spodnie robocze",
+    "Licz co najmniej dwa komplety na osobę",
+    "od 84,26 zł przy 250 szt., bez znakowania"
    ]
   ]
  },
  "zrodla": [
   {
    "nr": 1,
-   "tytul": "Ustawa z dnia 26 czerwca 1974 r. – Kodeks pracy, tekst jednolity (art. 208, 237⁶–237¹⁰)",
+   "tytul": "Ustawa z dnia 26 czerwca 1974 r. – Kodeks pracy, tekst jednolity (art. 208, 237⁶–237⁹)",
    "wydawca": "Sejm RP, Dz.U. 2026 poz. 1245 (ISAP)",
    "url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20260001245",
    "dostep": "2026-12-19"
@@ -160,114 +166,86 @@
   },
   {
    "nr": 4,
+   "tytul": "Sind Applikationen auf Warnschutzkleidung zulässig? (dialog 6713, stan 07.01.2021)",
+   "wydawca": "KomNet – baza wiedzy BHP Landesamt für Gesundheit und Arbeitsschutz NRW",
+   "url": "https://www.komnet.nrw.de/_sitetools/dialog/6713",
+   "dostep": "2026-12-19"
+  },
+  {
+   "nr": 5,
    "tytul": "Überarbeitung der DGUV Information 212-016 „Warnkleidung” (sicher ist sicher 7/8.2022)",
    "wydawca": "DGUV, Fachbereich PSA, Sachgebiet Schutzkleidung (C. Waldinger)",
    "url": "https://www.dguv.de/medien/fb-psa/de/sis-artikel/sis_2022_0708_psa_personalisiert.pdf",
    "dostep": "2026-12-19"
   },
   {
-   "nr": 5,
-   "tytul": "EN ISO 20471 – High-visibility clothing explained",
-   "wydawca": "SKANWEAR Ltd (producent odzieży ochronnej)",
-   "url": "https://skanwear.com/blogs/ppe-standards/en-iso-20471",
-   "dostep": "2026-12-19"
-  },
-  {
    "nr": 6,
-   "tytul": "Protective helmets – requirements and selection",
-   "wydawca": "EU-OSHA, OSHwiki (autor: M. Jachowicz, CIOP-PIB)",
-   "url": "https://oshwiki.osha.europa.eu/en/themes/protective-helmets-requirements-and-selection",
+   "tytul": "Standard BHP 9.2 „Dostęp i zabezpieczenie budów” (S/9.2/2025/ver.2)",
+   "wydawca": "Porozumienie dla Bezpieczeństwa w Budownictwie",
+   "url": "https://www.porozumieniedlabezpieczenstwa.pl/standardy-bhp/09/9-2-dostep-i-zabezpieczenie-budow.html",
    "dostep": "2026-12-19"
   },
   {
    "nr": 7,
-   "tytul": "Applying labels to JSP products (09.02.2022)",
-   "wydawca": "JSP Ltd (producent hełmów ochronnych)",
-   "url": "https://startsafety.uk/cdn/shop/files/Applying_Labels_to_Helmets.pdf",
+   "tytul": "Protective helmets – requirements and selection",
+   "wydawca": "EU-OSHA, OSHwiki (M. Jachowicz, CIOP-PIB)",
+   "url": "https://oshwiki.osha.europa.eu/en/themes/protective-helmets-requirements-and-selection",
    "dostep": "2026-12-19"
   },
   {
    "nr": 8,
-   "tytul": "Polyneon – polyester embroidery thread",
-   "wydawca": "Madeira UK (producent nici hafciarskich)",
-   "url": "https://www.madeira.co.uk/embroidery-threads/polyneon",
+   "tytul": "Can I apply any stickers, labels or paint to my helmet?",
+   "wydawca": "JSP Ltd (producent hełmów ochronnych), centrum pomocy",
+   "url": "https://support.jspsafety.com/en_GB/can-i-apply-any-stickers-labels-or-paint-to-my-helmet",
    "dostep": "2026-12-19"
   },
   {
    "nr": 9,
-   "tytul": "POLI-FLEX® PERFORM – karta techniczna (25.05.2018)",
-   "wydawca": "POLI-TAPE Klebefolien GmbH (producent folii termotransferowych)",
-   "url": "https://cdn.shopify.com/s/files/1/0601/5087/4329/files/PERFORM.pdf",
+   "tytul": "Polish „Agreement for Safety in Construction”: supporting occupational safety and health compliance (Case PL4)",
+   "wydawca": "EU-OSHA, 2025 (A. Chowaniec, E. Wołosik)",
+   "url": "https://osha.europa.eu/sites/default/files/documents/Polish-Agreement-safety-construction-Case-PL4_EN.pdf",
    "dostep": "2026-12-19"
   },
   {
    "nr": 10,
-   "tytul": "ISO 15797:2017 Textiles – Industrial washing and finishing procedures for testing of workwear",
-   "wydawca": "EVS (Estoński Instytut Normalizacyjny), opis normy ISO",
-   "url": "https://evs.ee/en/iso-15797-2017",
-   "dostep": "2026-12-19"
-  },
-  {
-   "nr": 11,
-   "tytul": "Laser engraving",
-   "wydawca": "Toppoint (producent gadżetów reklamowych, Holandia)",
-   "url": "https://new.toppoint.com/en/printingtechniques/laserengraving",
-   "dostep": "2026-12-19"
-  },
-  {
-   "nr": 12,
-   "tytul": "Pad printing",
-   "wydawca": "Toppoint (producent gadżetów reklamowych, Holandia)",
-   "url": "https://new.toppoint.com/en/printingtechniques/pad-printing",
-   "dostep": "2026-12-19"
-  },
-  {
-   "nr": 13,
    "tytul": "Rozporządzenie Rady Ministrów z dnia 28 maja 1996 r. w sprawie profilaktycznych posiłków i napojów (§ 4, § 6, § 8)",
    "wydawca": "Dz.U. 1996 nr 60 poz. 279 (ISAP)",
    "url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU19960600279",
    "dostep": "2026-12-19"
   },
   {
-   "nr": 14,
+   "nr": 11,
    "tytul": "Rozporządzenie Ministra Rodziny, Pracy i Polityki Społecznej z dnia 9 lipca 2026 r. zmieniające rozporządzenie w sprawie ogólnych przepisów bezpieczeństwa i higieny pracy (§ 30a)",
    "wydawca": "Dz.U. 2026 poz. 927 (ISAP)",
    "url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20260000927",
    "dostep": "2026-12-19"
   },
   {
-   "nr": 15,
+   "nr": 12,
+   "tytul": "Standard interpretation: wearing caps or other apparel under a hard hat for cold weather protection (17.04.2006)",
+   "wydawca": "OSHA, U.S. Department of Labor",
+   "url": "https://www.osha.gov/laws-regs/standardinterpretations/2006-04-17-0",
+   "dostep": "2026-12-19"
+  },
+  {
+   "nr": 13,
    "tytul": "BU-410: Charging at High and Low Temperatures",
    "wydawca": "Battery University (Cadex Electronics)",
    "url": "https://batteryuniversity.com/article/bu-410-charging-at-high-and-low-temperatures",
    "dostep": "2026-12-19"
   },
   {
-   "nr": 16,
+   "nr": 14,
    "tytul": "Personal protective equipment and women. Guidance for workplace representatives on ensuring it is a safe fit (04.2017)",
    "wydawca": "TUC (Trades Union Congress, Wielka Brytania)",
    "url": "https://www.tuc.org.uk/sites/default/files/PPEandwomenguidance.pdf",
    "dostep": "2026-12-19"
   },
   {
-   "nr": 17,
+   "nr": 15,
    "tytul": "BUDMA 2027 – strona targów",
    "wydawca": "Grupa MTP (organizator)",
    "url": "https://www.budma.pl/",
-   "dostep": "2026-12-19"
-  },
-  {
-   "nr": 18,
-   "tytul": "Screen print",
-   "wydawca": "Toppoint (producent gadżetów reklamowych, Holandia)",
-   "url": "https://new.toppoint.com/en/printingtechniques/screenprint",
-   "dostep": "2026-12-19"
-  },
-  {
-   "nr": 19,
-   "tytul": "Transfer print",
-   "wydawca": "Toppoint (producent gadżetów reklamowych, Holandia)",
-   "url": "https://new.toppoint.com/en/printingtechniques/transferprint",
    "dostep": "2026-12-19"
   }
  ]

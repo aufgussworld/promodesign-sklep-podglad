@@ -112,7 +112,7 @@ function wczytajScenariusz(id) {
       // (zmianaKoloru), więc przy przebarwieniu nazwa nie pasuje do zdjęcia z katalogu i jej nie pokazujemy
       const kolor = 'wariant' in p || 'refLekki' in p ? p.kolor ?? null : p.zmianaKoloru ? null : p.kolor ?? p.barwaNazwa ?? null;
       return { kod: p.kod, x: u?.x ?? g.x, y: u?.y ?? g.y, ustawiony: !!u, typ, nazwa: p.nazwa, rola: p.rola, gdzie: p.gdzie, karta: linkDo(p.kod), zdjecie: p.zdjecie,
-        ...(kolor ? { kolor } : {}), ...(p.barwa ? { barwa: p.barwa } : {}), staly: !!u };
+        ...(kolor ? { kolor } : {}), ...(p.barwa ? { barwa: p.barwa } : {}), ...(u?.ukryty ? { ukryty: true } : {}), staly: !!u };
     });
     rozsun(produkty);
     produkty.forEach((p) => delete p.staly);
@@ -128,7 +128,7 @@ function wczytajScenariusz(id) {
   // kolory scen (przepustki, smycze): gdy pole „przejscie” wymienia dokładnie tyle kodów #hex, ile jest scen
   const hexy = (s.przejscie ?? '').match(/#[0-9A-Fa-f]{6}\b/g) ?? [];
   const d = {
-    id: s.id, nazwa: s.nazwa, wersja: s.wersja, schemat: s.sceny.some((sc) => sc.produkty?.some((p) => 'wariant' in p || 'refLekki' in p)) ? 2 : 1, data: s.data,
+    id: s.id, nazwa: s.nazwa, idea: s.idea, wersja: s.wersja, schemat: s.sceny.some((sc) => sc.produkty?.some((p) => 'wariant' in p || 'refLekki' in p)) ? 2 : 1, data: s.data,
     naglowek: s.naglowek, podtytul: s.podtytul, wstepListy: s.wstepListy, zajawki: s.zajawki ?? [],
     paleta: s.paleta, ...(hexy.length === sceny.length ? { kolorySceny: hexy.map((h) => h.toUpperCase()) } : {}), sceny,
     sklep: { gadzety: lista(s.sklep?.gadzety ?? [], 'gadzety'), odziez: lista(s.sklep?.odziez ?? [], 'odziez') },
@@ -178,9 +178,13 @@ function wklejPunkty(plik) {
     let n = 0;
     for (const [sid, kody] of Object.entries(sceny)) {
       const sc = d.sceny.find((s) => s.id === sid);
-      for (const [kod, [x, y]] of Object.entries(kody)) {
+      for (const [kod, xy] of Object.entries(kody)) {
         const pr = sc?.produkty.find((q) => q.kod === kod);
         if (!pr) { uwaga(`--punkty: ${id}/${sid}/${kod} nie istnieje`); continue; }
+        // null = produktu nie widać na zdjęciu (np. zasłonięty): bez hotspotu, ale zostaje w pasku i oknie sceny
+        if (xy === null) { Object.assign(pr, { ukryty: true, ustawiony: true }); n++; continue; }
+        const [x, y] = xy;
+        delete pr.ukryty;
         Object.assign(pr, { x: Math.round(x * 10) / 10, y: Math.round(y * 10) / 10, ustawiony: true }); n++;
       }
     }
@@ -200,7 +204,7 @@ function wymiaryWebp(plik) {
   if (t === 'VP8L') { const x = b.readUInt32LE(21); return { w: (x & 0x3fff) + 1, h: ((x >> 14) & 0x3fff) + 1 }; }
   return null;
 }
-const WZOR_LICZNIKA = { godzina: /^\d{1,2}:\d{2}$/, kota: /^[±+−-]?\d+,\d{2}$/, data: /^\d{1,2}\s+\p{L}+$/u };
+const WZOR_LICZNIKA = { godzina: /^\d{1,2}:\d{2}$/, kota: /^[±+−-]?\d+,\d{2}$/, data: /^\d{1,2}\s+\p{L}+$/u, numer: /^\p{L}+\s+\d+$/u };
 /** Tytuł sceny: „licznik · tytuł” albo „tytuł · licznik” – licznikiem jest ta strona, która pasuje do typu licznika motywu. */
 function podziel(tytul, typ) {
   const i = tytul.indexOf(' · ');
@@ -221,6 +225,7 @@ function podzielWszystkie(sceny, typ) {
 const MIESIACE = { stycznia: 'STY', lutego: 'LUT', marca: 'MAR', kwietnia: 'KWI', maja: 'MAJ', czerwca: 'CZE', lipca: 'LIP', sierpnia: 'SIE', września: 'WRZ', października: 'PAŹ', listopada: 'LIS', grudnia: 'GRU' };
 /** Krótka postać licznika na taśmy datownika i pola paszportu: „12 stycznia” → „12 STY”; inne typy bez zmian. */
 function krotko(licznik, typ) {
+  if (licznik && typ === 'numer') return /\d+$/.exec(licznik)?.[0] ?? licznik; // „Skrytka 7” → „7”
   if (!licznik || typ !== 'data') return licznik;
   const m = /^(\d{1,2})\s+(\p{L}+)$/u.exec(licznik), mc = m && MIESIACE[m[2].toLowerCase()];
   return mc ? `${m[1].padStart(2, '0')} ${mc}` : licznik;
@@ -231,7 +236,7 @@ const PLUS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12
 function kartaSceny(p) {
   const k = zKatalogu(p.kod);
   return { kod: p.kod, nazwa: k.nazwa, rola: p.rola, typ: p.typ, zdjecie: p.zdjecie || k.warianty.find((w) => w.zdjecie)?.zdjecie || '',
-    link: linkDo(p.kod), cena: k.cenaOd ? zl(k.cenaOd.cenaSzt) : null, warunek: warunek(k.cenaOd), x: p.x, y: p.y, ...(p.kolor ? { kolor: p.kolor } : {}) };
+    link: linkDo(p.kod), cena: k.cenaOd ? zl(k.cenaOd.cenaSzt) : null, warunek: warunek(k.cenaOd), x: p.x, y: p.y, ...(p.kolor ? { kolor: p.kolor } : {}), ...(p.ukryty ? { ukryty: true } : {}) };
 }
 
 const MIESIACE_DOP = ['stycznia', 'lutego', 'marca', 'kwietnia', 'maja', 'czerwca', 'lipca', 'sierpnia', 'września', 'października', 'listopada', 'grudnia'];
@@ -259,12 +264,36 @@ function wczytajPoradnik(id) {
   return existsSync(kopia) ? czytaj(kopia) : null;
 }
 
+/** Linki w tekście poradnika, zapis jak w Markdownie: [tekst linku](wiedza-znakowanie.html) albo [tekst](https://…).
+    Cel: względna strona .html tego sklepu (z ?parametrami i #kotwicą) albo adres http(s); inny cel → sam tekst i uwaga. */
+const LINK_MD = /\[([^\]\n]+)\]\(([^)\s]+)\)/g;
+const STRONA_SKLEPU = /^[a-z0-9][a-z0-9-]*\.html(\?[a-z0-9=&%_.-]*)?(#[a-z0-9_-]*)?$/i;
+function celLinku(cel, gdzie) {
+  if (STRONA_SKLEPU.test(cel)) {
+    if (!existsSync(join(KORZEN, cel.replace(/[?#].*$/, '')))) uwaga(`${gdzie}: link do ${cel} – takiej strony nie ma w podglądzie`);
+    return { href: cel, zewn: false };
+  }
+  if (bezpiecznyUrl(cel)) return { href: cel, zewn: true };
+  uwaga(`${gdzie}: link „${cel}” pominięty (dozwolone: strona .html sklepu albo adres http/https)`);
+  return null;
+}
+
 /** Poradnik jako statyczny HTML (czytają go też roboty AI): odpowiedź, pytania w <details>, tabela, źródła, FAQPage. */
 function poradnikHtml(p, id) {
   const nry = new Set((p.zrodla ?? []).map((z) => z.nr));
-  const przypisy = (t) => esc(t).replace(/\[(\d+)\]/g, (w, n) => (nry.has(+n) ? `<a class="przypis" href="#zr-${id}-${n}" aria-label="Źródło ${n}">[${n}]</a>` : w));
+  const przypisyTylko = (t) => esc(t).replace(/\[(\d+)\]/g, (w, n) => (nry.has(+n) ? `<a class="przypis" href="#zr-${id}-${n}" aria-label="Źródło ${n}">[${n}]</a>` : w));
+  // tekst → HTML: najpierw wycinamy linki [tekst](cel), resztę escapujemy i zamieniamy przypisy [n] na odnośniki do źródeł
+  const przypisy = (t) => {
+    const s = String(t ?? ''); let html = '', od = 0;
+    for (const m of s.matchAll(LINK_MD)) {
+      const c = celLinku(m[2], `poradnik-${id}`);
+      html += przypisyTylko(s.slice(od, m.index)) + (c ? `<a href="${esc(c.href)}"${c.zewn ? ' rel="noopener" target="_blank"' : ''}>${esc(m[1])}</a>` : esc(m[1]));
+      od = m.index + m[0].length;
+    }
+    return html + przypisyTylko(s.slice(od));
+  };
   const akapity = (t) => String(t ?? '').split(/\n\s*\n/).filter((x) => x.trim()).map((x) => `<p>${przypisy(x.trim())}</p>`).join('');
-  const bezPrzypisow = (t) => String(t ?? '').replace(/\s?\[\d+\]/g, '').replace(/\s+/g, ' ').trim();
+  const bezPrzypisow = (t) => String(t ?? '').replace(LINK_MD, '$1').replace(/\s?\[\d+\]/g, '').replace(/\s+/g, ' ').trim();
   const pytania = (p.pytania ?? []).map((q, n) => `
   <details class="poradnik-pytanie" id="pyt-${id}-${n + 1}"><summary><h3>${esc(q.pytanie)}</h3></summary><div class="poradnik-tresc">${akapity(q.odpowiedz)}</div></details>`).join('');
   const t = p.tabela;
@@ -323,8 +352,12 @@ function strona(d, wszystkie) {
   });
 
   const pary = podzielWszystkie(d.sceny, m.licznik);
+  // skrót licznika (kadr zastępczy, postęp, pokrętło): przy etykiecie („Kratka”) to numer sceny
+  const skrotSceny = (i) => (m.licznik === 'etykieta' ? String(i + 1) : krotko(pary[i][0], m.licznik));
   const sceny = d.sceny.map((s, i) => {
-    const [licznik, tytul] = pary[i], skrot = krotko(licznik, m.licznik);
+    const [licznik, tytul] = pary[i], skrot = skrotSceny(i);
+    // etykieta (rodzaj kartki) → data-liniatura: wzór papieru w kadrze zastępczym i w przejściu „kartka”
+    const liniatura = m.licznik === 'etykieta' && licznik ? licznik.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ł/g, 'l').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') : null;
     const kolor = kolorySceny[i], kolorTekst = kolor ? (kontrast(kolor, '#FFFFFF') >= kontrast(kolor, k.tekst) ? '#FFFFFF' : k.tekst) : null;
     const styl = [kolor && `--s-kolor:${kolor};--s-kolor-tekst:${kolorTekst}`, m.akcentSceny?.[s.id] && `--b-punkt:${m.akcentSceny[s.id]}`].filter(Boolean).join(';');
     const plik = `assets/branze/${d.id}/${s.id}.webp`, jest = existsSync(join(KORZEN, plik));
@@ -335,10 +368,10 @@ function strona(d, wszystkie) {
     const obraz = jest
       ? `<img src="${plik}" alt="${esc(s.opis)}" width="${wym?.w ?? 1920}" height="${wym?.h ?? 1080}"${i === 0 ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async">`
       : `<div class="zastepczy" style="--z:${i}" aria-hidden="true"><span class="zastepczy-licznik" style="--zl:${(skrot ?? String(i + 1)).length}">${esc(skrot ?? String(i + 1))}</span><span class="zastepczy-tytul">${esc(tytul)}</span><span class="zastepczy-notka">Zdjęcie sceny w przygotowaniu</span></div>`;
-    const punkty = karty.map((p, j) => `<button type="button" class="punkt${p.x > 66 ? ' punkt-l' : ''}" style="--x:${p.x}%;--y:${p.y}%" data-p="${j}" aria-haspopup="dialog" aria-expanded="false" aria-label="${esc(p.nazwa)} – pokaż produkt"><span class="punkt-podpis" aria-hidden="true">${esc(p.nazwa)}</span></button>`).join('\n          ');
+    const punkty = karty.map((p, j) => p.ukryty ? '' : `<button type="button" class="punkt${p.x > 66 ? ' punkt-l' : ''}" style="--x:${p.x}%;--y:${p.y}%" data-p="${j}" aria-haspopup="dialog" aria-expanded="false" aria-label="${esc(p.nazwa)} – pokaż produkt"><span class="punkt-podpis" aria-hidden="true">${esc(p.nazwa)}</span></button>`).filter(Boolean).join('\n          ');
     const mini = karty.map((p, j) => `<li class="mini" style="--n:${j}"><a class="mini-link" href="${p.link}"><span class="mini-foto"><img src="${esc(p.zdjecie)}" alt="" loading="lazy" width="700" height="700"></span><span class="mini-tekst"><span class="mini-nazwa">${esc(p.nazwa)}</span><span class="mini-cena liczba">${p.cena ? `od ${p.cena}` : 'Wycena indywidualna'}</span></span></a><button type="button" class="dopisz" data-p="${j}" aria-pressed="false" aria-label="${esc(m.lista.dopisz)}: ${esc(p.nazwa)}">${PLUS}</button></li>`).join('\n          ');
     return { html: `
-    <li class="odslona" id="scena-${s.id}" data-i="${i}"${styl ? ` style="${styl}"` : ''}>
+    <li class="odslona" id="scena-${s.id}" data-i="${i}"${liniatura ? ` data-liniatura="${liniatura}"` : ''}${styl ? ` style="${styl}"` : ''}>
       <figure class="kadr" style="--p:${prop}">
         <div class="obraz">
           ${obraz}
@@ -374,8 +407,8 @@ function strona(d, wszystkie) {
   };
 
   const postep = d.sceny.map((s, i) => {
-    const [l, t] = pary[i];
-    return `<li${kolorySceny[i] ? ` style="--s-kolor:${kolorySceny[i]}"` : ''}><button type="button" data-do="${i}" aria-label="Scena ${i + 1}: ${esc(s.tytul)}"><span class="postep-etykieta liczba">${esc(krotko(l, m.licznik) ?? String(i + 1))}</span><span class="postep-tytul">${esc(t)}</span></button></li>`;
+    const [, t] = pary[i];
+    return `<li${kolorySceny[i] ? ` style="--s-kolor:${kolorySceny[i]}"` : ''}><button type="button" data-do="${i}" aria-label="Scena ${i + 1}: ${esc(s.tytul)}"><span class="postep-etykieta liczba">${esc(skrotSceny(i) ?? String(i + 1))}</span><span class="postep-tytul">${esc(t)}</span></button></li>`;
   }).join('');
   const daneStrony = {
     id: d.id, nazwa: d.nazwa,
@@ -386,6 +419,7 @@ function strona(d, wszystkie) {
   const zmienne = Object.entries({ tlo: k.tlo, karta: k.karta, linia: k.linia, akcent: k.akcent, 'na-akcencie': k.naAkcencie, lista: k.lista, tekst: k.tekst,
     deck: k.deck, 'deck-tekst': k.deckTekst, 'licznik-tlo': k.licznikTlo, 'licznik-tekst': k.licznikTekst, tryb: k.tryb, drugi: k.drugi ?? k.linia,
     'akcent-tekst': kontrast(k.akcent, k.lista) >= 4.5 && kontrast(k.akcent, k.tlo) >= 4.5 ? k.akcent : k.tekst, punkt: k.akcent,
+    'akcent-deck': kontrast(k.akcent, k.deck) >= 4.5 ? k.akcent : k.deckTekst, // licznik w opisie na pasie pod sceną
     zajawka: k.zajawka ?? k.lista,
     mini: kontrast(k.deck, '#FFFFFF') >= 4.5 ? `color-mix(in srgb, ${k.deckTekst} 9%, transparent)` : `color-mix(in srgb, ${k.karta} 50%, transparent)`,
     'kroj-naglowka': m.krojNaglowka, 'kroj-licznika': m.krojLicznika, 'kroj-akcentu': m.krojAkcentu, 'kroj-tekstu': m.krojTekstu })
@@ -416,7 +450,7 @@ function strona(d, wszystkie) {
 <section class="sceny" id="sceny" aria-labelledby="h-branza" style="--sceny:${N}">
   <div class="przypiecie">
     <header class="wstep">
-      <nav class="okruchy" aria-label="Ścieżka"><a href="index.html">Gadżety</a> / <span>Sklepy branżowe</span> / <span>${esc(d.nazwa)}</span></nav>
+      <nav class="okruchy" aria-label="Ścieżka"><a href="index.html">Gadżety</a> / <a href="branze.html">Sklepy branżowe</a> / <span>${esc(d.nazwa)}</span></nav>
       <h1 class="h1" id="h-branza">${esc(d.naglowek)}</h1>
       <p class="wstep-lead">${esc(d.podtytul)}</p>
     </header>
@@ -449,10 +483,68 @@ ${poradnikTeraz(d.id, nazwaDla, d.nazwa)}
 <!-- PORADNIK:KONIEC -->
 </section>
 
-<nav class="kontener inne-branze" aria-labelledby="h-inne-branze"><h2 class="h3" id="h-inne-branze">Sklepy branżowe</h2><ul>${inne}</ul></nav>
+<nav class="kontener inne-branze" aria-labelledby="h-inne-branze"><h2 class="h3" id="h-inne-branze"><a href="branze.html">Sklepy branżowe</a></h2><ul>${inne}</ul></nav>
 </main>
 <div id="stopka"></div>
 <script type="application/json" id="dane-branzy">${JSON.stringify(daneStrony).replace(/</g, '\\u003c')}</script>
+</body>
+</html>
+`;
+}
+
+/* ── Spis branż (branze.html) ─────────────────────────────────────────── */
+/** Idea w jednej linii: pierwsze zdanie pola „idea” do dwukropka (dalej idą wyliczenia), a gdy idea zaczyna się
+    od własnej nazwy („Kartka po kartce.”, „„Szyfr do skarbca”.”) – sama nazwa. Dalsze zdania to notatki kreatywnego
+    dla wykonawców („slider”, „scroll”), więc ich tu nie pokazujemy. */
+function ideaKrotko(idea = '') {
+  const pierwsze = idea.split(/(?<=[.!?…”])\s+(?=[„\p{Lu}])/u)[0] ?? '';
+  if (pierwsze.length < 40) return pierwsze.replace(/[„”"]/g, '').replace(/\.$/, '');
+  const i = pierwsze.indexOf(':');
+  return i > 0 && i < pierwsze.length - 1 ? pierwsze.slice(0, i) + '.' : pierwsze;
+}
+/** Pole „idea” z danych strony, a w danych sprzed tej wersji generatora – ze scenariusza w folderze źródłowym. */
+function ideaBranzy(d) {
+  if (d.idea) return d.idea;
+  const plik = join(ZRODLO, `${d.id}.json`);
+  try { return existsSync(plik) ? czytaj(plik).idea ?? '' : ''; } catch { return ''; }
+}
+const modeli = (n) => (n === 1 ? 'model' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 'modele' : 'modeli');
+function spisBranz(wszystkie) {
+  const karty = wszystkie.map((d) => {
+    const idea = ideaKrotko(ideaBranzy(d)), zdjec = d.sceny.filter((s) => existsSync(join(KORZEN, `assets/branze/${d.id}/${s.id}.webp`))).length;
+    const paski = (d.paleta ?? []).map((p) => `<span style="background:${p.hex}" title="${esc(p.nazwa)} ${p.hex}"></span>`).join('');
+    return `
+    <li class="branza-karta">
+      <span class="branza-paleta" aria-hidden="true">${paski}</span>
+      <h2 class="h3"><a href="branza-${d.id}.html">${esc(d.nazwa)}</a></h2>
+      ${idea ? `<p class="branza-idea">${esc(idea)}</p>` : ''}
+      <p class="meta">${d.sceny.length} scen · ${produktow(d.sklep.gadzety.length)} i ${d.sklep.odziez.length} ${modeli(d.sklep.odziez.length)} odzieży · ${zdjec === d.sceny.length ? 'zdjęcia scen gotowe' : zdjec ? `zdjęcia scen: ${zdjec} z ${d.sceny.length}` : 'zdjęcia scen w przygotowaniu'}</p>
+    </li>`;
+  }).join('');
+  return `<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<!-- Wygenerowane przez narzedzia/buduj-branze.mjs ze wszystkich dane/branze/<id>.json – nie edytować ręcznie. -->
+<title>Sklepy branżowe: gadżety i odzież reklamowa z logo dla branż (makieta)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,600..800&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/branza.css">
+<script type="module">import { osadz } from './assets/sklep.js'; osadz(null);</script>
+</head>
+<body class="spis-branz-strona">
+<div id="naglowek"></div>
+<main id="tresc" class="kontener spis-branz">
+  <nav class="okruchy" aria-label="Ścieżka"><a href="index.html">Gadżety</a> / <span>Sklepy branżowe</span></nav>
+  <h1 class="h1">Sklepy branżowe</h1>
+  <p class="spis-wstep">Każda branża ma swój sklep w sklepie: osiem scen z ludźmi tej branży, produkty ze scen, a pod nimi gadżety i odzież dobrane pod tę pracę.</p>
+  <ul class="spis-lista">${karty}
+  </ul>
+</main>
+<div id="stopka"></div>
 </body>
 </html>
 `;
@@ -472,4 +564,5 @@ for (const d of wszystkie) {
   const brak = d.sceny.filter((s) => !existsSync(join(KORZEN, `assets/branze/${d.id}/${s.id}.webp`))).length;
   console.log(`branza-${d.id}.html: ${d.sceny.length} scen (${brak ? `${brak} bez zdjęcia – kadr zastępczy` : 'wszystkie ze zdjęciami'}), sklep ${migawki.gadzety.length} + ${migawki.odziez.length}`);
 }
+if (wszystkie.length) { writeFileSync(join(KORZEN, 'branze.html'), spisBranz(wszystkie)); console.log(`branze.html: spis ${wszystkie.length} branż`); }
 if (ostrzezenia.length) console.log(`Uwagi: ${ostrzezenia.length}`);

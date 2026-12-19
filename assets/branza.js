@@ -416,6 +416,177 @@ const PRZEJSCIA = {
     rozsyp: ({ n, ile, doDolu }) => [[{ transform: `translateY(${doDolu}px) scale(.4) rotate(${(n - ile / 2) * 4}deg)`, opacity: 0 }, { transform: 'none', opacity: 1 }],
       { duration: 600, delay: n * 30, easing: 'cubic-bezier(.2, .9, .25, 1)', fill: 'backwards' }],
   },
+  /* Szkoły: kartka odrywa się od perforacji po lewej i odlatuje w górę w prawo (telefon: w górę); pod nią następna
+     scena przykryta liniaturą swojego zeszytu, która blednie. Postęp = czerwony margines z numerami kartek (CSS). */
+  kartka: {
+    wlasnyLicznik: true,
+    init() {
+      warstwy.forEach((w) => {
+        const l = document.createElement('span');
+        l.className = 'liniatura'; l.setAttribute('aria-hidden', 'true');
+        w.kadr.append(l); w.lin = l;
+      });
+      // poszarpana lewa krawędź: ząbki co 2,5% wysokości, głębokość 3–11 px (stałe, bez losowania w każdej klatce)
+      const p = ['100% 0', '100% 100%'];
+      for (let k = 40; k >= 0; k--) p.push(`${3 + ((k * 7) % 9)}px ${(k * 2.5).toFixed(1)}%`);
+      this.brzeg = `polygon(${p.join(', ')})`;
+    },
+    mierz() { this.tel = telefon.matches; },
+    para(baza, nast) {
+      warstwy.forEach((w) => { w.lin.style.opacity = ''; w.kadr.style.transformOrigin = ''; });
+      if (nast >= 0) { warstwy[nast].lin.style.opacity = '1'; warstwy[baza].kadr.style.transformOrigin = this.tel ? '50% 0' : '100% 0'; }
+    },
+    klatka(A, B, e) {
+      if (!B) return;
+      const u = gladko(ogranicz(e / 0.8)), { vw, vh } = geo;
+      A.kadr.style.clipPath = this.brzeg;
+      A.kadr.style.transform = this.tel
+        ? `translate3d(${(u * 0.08 * vw).toFixed(1)}px, ${(-u * 1.05 * vh).toFixed(1)}px, 0) rotate(${(u * 7).toFixed(2)}deg)`
+        : `perspective(1600px) translate3d(${(u * 0.5 * vw).toFixed(1)}px, ${(-u * 0.95 * vh).toFixed(1)}px, 0) rotateZ(${(-u * 12).toFixed(2)}deg) rotateY(${(-u * 32).toFixed(2)}deg)`;
+      A.kadr.style.opacity = (1 - ogranicz((e - 0.62) / 0.2)).toFixed(3);
+      B.lin.style.opacity = (1 - ogranicz((e - 0.5) / 0.3)).toFixed(3); // liniatura blednie, gdy kartka już zeszła
+    },
+    /** karty paska przyklejają się jak karteczki: spadają z góry z lekkim odbiciem (kąt ±3° daje CSS) */
+    wlot: (n) => [[{ transform: 'translateY(-26px) scale(1.06)', opacity: 0 }, { transform: 'translateY(3px)', opacity: 1, offset: 0.7 }, { transform: 'none', opacity: 1 }],
+      { duration: 460, delay: 60 + n * 50, easing: 'cubic-bezier(.3, .8, .3, 1)', fill: 'backwards' }],
+  },
+
+  /* Gastronomia: z drukarki u góry drukuje się bon następnej sceny (adres + pozycje), a scena odsłania się od góry
+     razem z nim; potem bon się odrywa i leci na swój zaczep na stalowej szynie (postęp scen, CSS). */
+  bon: {
+    wlasnyLicznik: true,
+    init() {
+      const d = document.createElement('div');
+      d.className = 'drukarka'; d.setAttribute('aria-hidden', 'true');
+      d.innerHTML = '<span class="drukarka-obudowa"></span><span class="bon"><span class="bon-glowa"></span><span class="bon-pozycje"></span></span>';
+      ui.append(d);
+      Object.assign(this, { bon: d.querySelector('.bon'), glowa: d.querySelector('.bon-glowa'), poz: d.querySelector('.bon-pozycje'), zaczepy: [...postep.querySelectorAll('[data-do]')] });
+    },
+    mierz() { this.h = this.bon.offsetHeight; },
+    para(baza, nast) {
+      this.zaczepy.forEach((x) => { x.style.opacity = ''; });
+      Object.assign(this.bon.style, { transform: '', clipPath: 'inset(0 0 100% 0)', opacity: '' });
+      if (nast < 0) return;
+      const sc = D.sceny[nast];
+      this.glowa.textContent = sc.tytul;
+      this.poz.innerHTML = sc.produkty.slice(0, 6).map((p) => `<span>1 × ${esc(p.nazwa)}</span>`).join('') + (sc.produkty.length > 6 ? `<span class="bon-wiecej">i jeszcze ${sc.produkty.length - 6}</span>` : '');
+      this.h = this.bon.offsetHeight;
+      warstwy[nast].kadr.style.clipPath = 'inset(0 0 100% 0)';
+      // cel lotu: zaczep tej sceny na szynie; bon zawieszony za górną krawędź (transform-origin 50% 0)
+      const t = this.zaczepy[nast], rb = this.bon.getBoundingClientRect(), rt = t?.getBoundingClientRect();
+      this.cel = rt?.width ? { x: rt.left + rt.width / 2 - (rb.left + rb.width / 2), y: rt.top - rb.top, s: Math.min(1, rt.width / rb.width) } : null;
+      if (this.cel) t.style.opacity = '0';
+    },
+    klatka(A, B, e) {
+      if (!B) return;
+      // druk: bon wysuwa się wiersz po wierszu, scena odsłania się od góry w tym samym tempie
+      const druk = gladko(ogranicz(e / 0.62)), lot = gladko(ogranicz((e - 0.7) / 0.3)), h = this.h;
+      B.kadr.style.clipPath = druk >= 1 ? '' : `inset(0 0 ${((1 - druk) * 100).toFixed(2)}% 0)`;
+      if (!lot) {
+        this.bon.style.clipPath = `inset(0 0 ${((1 - druk) * h).toFixed(1)}px 0)`;
+        this.bon.style.transform = '';
+        this.bon.style.opacity = '';
+        this.bon.style.zIndex = ''; // drukuje się spod obudowy drukarki
+        return;
+      }
+      // oderwany: podskok i lot na zaczep szyny; na końcu bon gaśnie, a zaczep pokazuje jego miniaturę
+      const c = this.cel ?? { x: 0, y: -h, s: 0.3 }, luk = Math.sin(Math.PI * lot);
+      this.bon.style.clipPath = '';
+      this.bon.style.zIndex = '2'; // oderwany leci nad drukarką
+      this.bon.style.transform = `translate3d(${(c.x * lot).toFixed(1)}px, ${(c.y * lot - 36 * luk).toFixed(1)}px, 0) scale(${(1 + (c.s - 1) * lot).toFixed(3)}) rotate(${(-7 * luk).toFixed(2)}deg)`;
+      this.bon.style.opacity = (1 - ogranicz((lot - 0.85) / 0.15)).toFixed(3);
+      const t = this.cel && this.zaczepy[warstwy.indexOf(B)]; if (t) t.style.opacity = ogranicz((lot - 0.85) / 0.15).toFixed(3);
+    },
+    ruch(kat) { postep.style.setProperty('--kolys', `${(-kat * 0.8).toFixed(2)}deg`); },
+    /** karty paska dopisują się jak pozycje bonu: wiersz po wierszu, skokami drukarki */
+    wlot: (n) => [[{ clipPath: 'inset(0 0 100% 0)', opacity: 0 }, { clipPath: 'inset(0 0 0 0)', opacity: 1 }],
+      { duration: 360, delay: 80 + n * 70, easing: 'steps(5, end)', fill: 'backwards' }],
+  },
+
+  /* Finanse: pokrętło szyfru obraca się z rolką i z „kliknięciem” staje na numerze skrytki; scena cofa się do skrytki
+     w ścianie depozytowej, drzwiczki się zamykają, kamera jedzie wzdłuż ściany, drzwiczki następnej skrytki się
+     otwierają i scena rośnie do pełnego kadru. Pod sceną, nad sklepem: okrągłe drzwi skarbca otwierają się raz. */
+  szyfr: {
+    wlasnyLicznik: true,
+    S: 0.3, // skrytka = 30% kadru
+    init() {
+      const t = document.createElement('div');
+      t.className = 'tarcza'; t.setAttribute('aria-hidden', 'true');
+      t.innerHTML = '<span class="tarcza-pokretlo"><span class="tarcza-galka"></span></span><span class="tarcza-znacznik"></span><span class="tarcza-okienko liczba"></span>';
+      ui.append(t);
+      const s = document.createElement('div');
+      s.className = 'sciana-skrytek'; s.setAttribute('aria-hidden', 'true');
+      przyp.prepend(s);
+      Object.assign(this, { pok: t.querySelector('.tarcza-pokretlo'), okn: t.querySelector('.tarcza-okienko'), sciana: s });
+      warstwy.forEach((w, k) => {
+        const d = document.createElement('span');
+        d.className = 'drzwiczki'; d.setAttribute('aria-hidden', 'true');
+        d.innerHTML = `<span class="drzwiczki-tabliczka liczba">${esc(D.sceny[k].krotko ?? D.sceny[k].licznik ?? String(k + 1))}</span><span class="drzwiczki-zamek"></span>`;
+        w.kadr.append(d); w.drz = d;
+      });
+      // kąty pokrętła na postojach: numer skrytki pod znacznikiem (60 działek), kierunek na zmianę jak przy szyfrze
+      const nr = D.sceny.map((sc, k) => Number(/\d+/.exec(sc.krotko ?? sc.licznik ?? '')?.[0] ?? k * 7) % 60);
+      this.kat = [-nr[0] * 6];
+      for (let k = 1; k < N; k++) {
+        const kier = k % 2 ? 1 : -1, prev = this.kat[k - 1];
+        const krok = (((((-nr[k] * 6) - prev) * kier) % 360) + 360) % 360 || 360;
+        this.kat.push(prev + kier * krok);
+      }
+      const sklep = document.querySelector('.sklep-branzy');
+      if (sklep) {
+        const sk = document.createElement('div');
+        sk.className = 'skarbiec'; sk.setAttribute('aria-hidden', 'true');
+        sk.innerHTML = '<span class="skarbiec-wnetrze"><span class="skarbiec-znak"></span></span><span class="skarbiec-drzwi">'
+          + Array.from({ length: 8 }, (_, k) => `<span class="rygiel" style="--r:${k}"></span>`).join('') + '<span class="skarbiec-kolo"></span></span>';
+        sklep.prepend(sk);
+        new IntersectionObserver(([w], o) => { if (w.isIntersecting) { sk.classList.add('otwarty'); o.disconnect(); } }, { threshold: 0.55 }).observe(sk);
+      }
+    },
+    mierz() {
+      const kd = przyp.querySelector('.odslona.widoczna .kadr') ?? warstwy[0].kadr;
+      const kw = kd.offsetWidth, kh = kd.offsetHeight, S = this.S, bw = kw * S, bh = kh * S, przerwa = Math.max(14, kw * 0.025);
+      this.dx = bw + przerwa;
+      const dy = bh + przerwa, st = this.sciana.style;
+      // ściana skrytek: skrytka na środku kadru wypada dokładnie w siatce (ściana jest szersza o jedną skrytkę z każdej strony)
+      st.setProperty('--skr-dx', `${this.dx.toFixed(1)}px`); st.setProperty('--skr-dy', `${dy.toFixed(1)}px`);
+      st.setProperty('--skr-bw', `${bw.toFixed(1)}px`); st.setProperty('--skr-bh', `${bh.toFixed(1)}px`);
+      st.setProperty('--skr-x', `${((this.dx + kw / 2 - bw / 2) % this.dx).toFixed(1)}px`);
+      st.setProperty('--skr-y', `${((kh / 2 - bh / 2) % dy).toFixed(1)}px`);
+    },
+    para(baza, nast) {
+      warstwy.forEach((w) => { w.drz.style.transform = ''; w.drz.style.visibility = ''; w.kadr.style.transformOrigin = ''; });
+      this.sciana.style.transform = '';
+      if (nast < 0) return;
+      for (const k of [baza, nast]) { warstwy[k].kadr.style.transformOrigin = '50% 50%'; warstwy[k].drz.style.visibility = 'visible'; }
+    },
+    klatka(A, B, e) {
+      const b = warstwy.indexOf(A), S = this.S;
+      // pokrętło: obrót do 0,8 przejścia, potem odbicie o 3° i powrót („kliknięcie” zapadki)
+      let kat = this.kat[b];
+      if (B) {
+        const k1 = this.kat[b + 1], kier = Math.sign(k1 - kat) || 1;
+        kat += (k1 - kat) * gladko(ogranicz(e / 0.8)) + kier * 3 * Math.sin(Math.PI * ogranicz((e - 0.8) / 0.2));
+      }
+      this.pok.style.transform = `rotate(${kat.toFixed(2)}deg)`;
+      const pod = String((((Math.round(-kat / 6) % 60) + 60) % 60));
+      if (this.okn.textContent !== pod) this.okn.textContent = pod;
+      if (!B) return;
+      const out = gladko(ogranicz(e / 0.28)), jazda = gladko(ogranicz((e - 0.3) / 0.3)), wejscie = gladko(ogranicz((e - 0.7) / 0.3));
+      A.kadr.style.transform = `translate3d(${(-this.dx * jazda).toFixed(1)}px, 0, 0) scale(${(1 + (S - 1) * out).toFixed(4)})`;
+      B.kadr.style.transform = `translate3d(${(this.dx * (1 - jazda)).toFixed(1)}px, 0, 0) scale(${(S + (1 - S) * wejscie).toFixed(4)})`;
+      B.kadr.style.opacity = ogranicz((e - 0.2) / 0.08).toFixed(3); // następna skrytka pojawia się, gdy bieżąca już się cofnęła
+      this.sciana.style.transform = `translate3d(${(-this.dx * jazda).toFixed(1)}px, 0, 0)`;
+      // drzwiczki: bieżąca skrytka zamyka się, gdy już jest w ścianie; następna otwiera się przed wyjściem sceny
+      const zamkniecie = gladko(ogranicz((e - 0.16) / 0.14)), otwarcie = gladko(ogranicz((e - 0.6) / 0.12));
+      A.drz.style.transform = `perspective(1800px) rotateY(${(-100 * (1 - zamkniecie)).toFixed(1)}deg)`;
+      B.drz.style.transform = `perspective(1800px) rotateY(${(-100 * otwarcie).toFixed(1)}deg)`;
+    },
+    /** karty paska wysuwają się z boku jak szuflady skrytek; w oknie „Pokaż wszystko” idą z dołu jak wyciąg z drukarki */
+    wlot: (n) => [[{ transform: 'translateX(28px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 420, delay: 60 + n * 45, easing: 'cubic-bezier(.2, .9, .25, 1)', fill: 'backwards' }],
+    rozsyp: ({ n, doDolu }) => [[{ transform: `translateY(${doDolu}px)`, opacity: 0 }, { transform: 'none', opacity: 1 }],
+      { duration: 520, delay: n * 26, easing: 'cubic-bezier(.2, .9, .25, 1)', fill: 'backwards' }],
+  },
+
   przenikanie: {
     init() {}, mierz() {},
     klatka(A, B, e) {

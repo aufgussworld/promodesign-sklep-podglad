@@ -1,0 +1,259 @@
+{
+  "id": "finanse",
+  "nazwa": "Finanse i ubezpieczenia",
+  "idea": "„Szyfr do skarbca”. Slider jest tarczą szyfrowego zamka: przewijanie obraca pokrętło, a każde zatrzymanie otwiera jedną skrytkę depozytową z jednym kawałkiem świata pieniędzy. Pierwsza skrywa szkolną lekcję oszczędzania, kolejne oddział banku przy otwarciu, leasing busa dla kwiaciarni, parking po gradobiciu, biuro rachunkowe w kwietniu, zespół fintechu przed wdrożeniem, wyjazd najlepszych agentów i gabinet doradcy osobistego. Ostatni numer szyfru otwiera okrągłe drzwi skarbca, a za nimi zaczyna się sklep. Bank i ubezpieczyciel sprzedają to samo, czyli poczucie, że coś jest bezpieczne, więc oba światy mieszkają w jednym sejfie. Znak branży to tarcza szyfru, a każdy hotspot jest małym pokrętłem.",
+  "wersja": 1,
+  "schemat": 2,
+  "data": "2026-12-19",
+  "naglowek": "Skarbiec jest piętro niżej",
+  "podtytul": "Po drodze mijamy skrytki depozytowe. Bank z zasady do nich nie zagląda, więc otworzyliśmy je sami.",
+  "wstepListy": "W oddziale szufladę z upominkami dla klientów otwiera się zwykle w grudniu. Do skarbca można zejść w dowolnym miesiącu, także w kwietniu, kiedy księgowym nikt niczego nie daje.",
+  "zajawki": [
+    "Pierwsze konto zakłada się w śwince. Pierwszą wypłatę robi się nożem do masła.",
+    "Kwiaciarnia bierze busa w leasing w styczniu. Czternasty lutego nie będzie czekał na rejestrację.",
+    "Ogólne warunki ubezpieczenia czyta się w całości dopiero po pierwszej szkodzie.",
+    "Kasjerka z kantoru pozna fałszywy banknot palcami, zanim zdąży mu się przyjrzeć.",
+    "Doradca od dużych pieniędzy pamięta imiona wnuków klientki. Saldo sprawdza w systemie."
+  ],
+  "paleta": [
+    {
+      "hex": "#A0532D",
+      "nazwa": "Miedź grosza",
+      "rola": "główny akcent: znak, hotspoty, przyciski (biały tekst na miedzi 5,6:1), na papierze także krótkie wyróżnienia w tekście (4,8:1); nie na grafitowym tle"
+    },
+    {
+      "hex": "#B08D57",
+      "nazwa": "Mosiądz tarczy",
+      "rola": "pokrętło szyfru, tabliczki z numerami skrytek, cienkie linie gilosza; jako tekst tylko na grafitowym tle (5,5:1), nigdy na papierze"
+    },
+    {
+      "hex": "#1B1D21",
+      "nazwa": "Grafit skarbca",
+      "rola": "tekst, ciemne tło między scenami i w finale przy drzwiach skarbca"
+    },
+    {
+      "hex": "#C4C9CF",
+      "nazwa": "Stal sejfu",
+      "rola": "ramy drzwiczek skrytek, linie podziału, podkład tarczy; jasny tekst pomocniczy na graficie (10:1)"
+    },
+    {
+      "hex": "#EDEFEA",
+      "nazwa": "Papier banknotowy",
+      "rola": "tło listy produktów i kart produktu, chłodna biel z lekką zielenią jak papier zabezpieczony"
+    }
+  ],
+  "sceny": [
+    {
+      "id": "skarbonka",
+      "kolejnosc": 1,
+      "tytul": "Skrytka 7 · Pierwsza skarbonka",
+      "podpis": "Dyrektor oddziału po raz pierwszy od lat siedzi niżej od klienta. Klient ma osiem lat i właśnie wpłaca cały majątek w żetonach.",
+      "bohater": "mix",
+      "opis": "Lekcja oszczędzania. Dyrektor siedzi na krzesełku z pierwszej klasy, kolana ma prawie pod brodą i trzyma na nich przezroczystą skarbonkę-domek. Dziewczynka w żółtej koszulce wsypuje do niej garść kolorowych plastikowych żetonów; żetony wiszą w powietrzu nad dachem domku. Chłopiec liczy na kalkulatorze, doradczyni klęczy obok i pokazuje różową świnkę. Na ławkach stoją jeszcze dwie takie same świnki.",
+      "produkty": [
+        {"kod":"PDDU9QC3","x":49.2,"y":52.5,"ustawiony":false,"typ":"odziez","nazwa":"Męski kardigan w serek Golden","rola":"Granatowy sweter w serek na wizytę w szkole, w którym da się usiąść na krzesełku pierwszaka.","gdzie":"x≈50%, y≈40–70% · tułów dyrektora, oś kadru","karta":"karta-odziez.html?k=PDDU9QC3","zdjecie":"https://cdn1.midocean.com/image/700X700/s90011-ny.jpg","kolor":"Granatowy","barwa":"#1E2A4A"},
+        {"kod":"PDK2753G","x":50,"y":38.5,"ustawiony":false,"typ":"odziez","nazwa":"Męska koszula popelinowa Baltimore","rola":"Popelinowa koszula spod swetra, kołnierzyk na wierzchu.","gdzie":"x≈50%, y≈35–42% · kołnierz i mankiety dyrektora","karta":"karta-odziez.html?k=PDK2753G","zdjecie":"https://cdn1.midocean.com/image/700X700/s16040-mb.jpg","kolor":"Średni Niebieski","barwa":"#2F6FB5"},
+        {"kod":"PDGTE7ZE","x":51,"y":77.5,"ustawiony":false,"typ":"odziez","nazwa":"Spodnie męskie Chinos","rola":"Chinosy z elastanem, w których kolana mogą być na wysokości brody.","gdzie":"x≈47–55%, y≈65–90% · nogi dyrektora","karta":"karta-odziez.html?k=PDGTE7ZE","zdjecie":"https://api.malfini.com/image/product/616/616_02_a~w800.jpg","kolor":"granatowy","barwa":"#1E2A4A"},
+        {"kod":"PDNSGQ2C","x":51.8,"y":60.5,"ustawiony":false,"typ":"gadzet","nazwa":"Skarbonka DOM","rola":"Skarbonka-domek z półprzezroczystego tworzywa, widać w niej każdy wpłacony żeton.","gdzie":"x≈51%, y≈58% · na kolanach dyrektora, dokładnie w osi","karta":"produkt.html?k=PDNSGQ2C","zdjecie":"https://bluecollection.eu/assets/img/20099-19.jpg","kolor":"przezroczysty","barwa":"#D8DEE2"},
+        {"kod":"PDE2FAPM","x":40,"y":62.5,"ustawiony":false,"typ":"odziez","nazwa":"Koszulka dziecięca Basic","rola":"Dziecięca koszulka na szkolną akcję banku.","gdzie":"x≈40%, y≈50–75% · dziewczynka z żetonami, środek-lewo","karta":"karta-odziez.html?k=PDE2FAPM","zdjecie":"https://api.malfini.com/image/product/138/138_04_a~w800.jpg","kolor":"żółty","barwa":"#E8C21E"},
+        {"kod":"PDU6RYEB","x":72,"y":60,"ustawiony":false,"typ":"odziez","nazwa":"Koszulka polo damska Cotton","rola":"Damskie polo doradczyni, która na lekcji klęczy na wysokości uczniów.","gdzie":"x≈72%, y≈45–75% · doradczyni, prawa tercja","karta":"karta-odziez.html?k=PDU6RYEB","zdjecie":"https://api.malfini.com/image/product/213/213_05_a~w800.jpg","kolor":"chabrowy","barwa":"#D4D4D6"},
+        {"kod":"PDET8WSK","x":68,"y":42,"ustawiony":false,"typ":"gadzet","nazwa":"Świnka skarbonka","rola":"Świnka skarbonka z korkiem od spodu, po jednej dla każdego ucznia.","gdzie":"x≈68%, y≈42% · w dłoni doradczyni; dwie kolejne na ławkach","karta":"produkt.html?k=PDET8WSK","zdjecie":"https://cdn1.midocean.com/image/700X700/mo8132-38.jpg","kolor":"Fuksja","barwa":"#D9478B"},
+        {"kod":"PDKS6NYW","x":80,"y":68.1,"ustawiony":false,"typ":"odziez","nazwa":"Bluza dziecięca Chill","rola":"Dziecięca bluza z kapturem bez sznurka ściągającego, w rozmiarach od 6 do 12 lat.","gdzie":"x≈80%, y≈50–80% · chłopiec, prawa tercja","karta":"karta-odziez.html?k=PDKS6NYW","zdjecie":"https://api.malfini.com/image/product/423/423_15_a~w800.jpg","kolor":"błękitny","barwa":"#2F6FB5"},
+        {"kod":"PD59QWB2","x":80,"y":58.9,"ustawiony":false,"typ":"gadzet","nazwa":"Kalkulator 8 pozycji","rola":"Kalkulator z akrylu i aluminium, pierwszy, na którym liczy się odsetki.","gdzie":"x≈80%, y≈62% · w dłoniach chłopca","karta":"produkt.html?k=PD59QWB2","zdjecie":"https://cdn1.midocean.com/image/700X700/kc2656-23.jpg","kolor":"Przezroczysty Niebieski","barwa":"#2F6FB5"},
+        {"kod":"PD33U8QU","x":22,"y":70,"ustawiony":false,"typ":"gadzet","nazwa":"Zestaw do rysowania dla dzieci z 60 arkuszami papieru","rola":"Zestaw do rysowania z kredkami, gumką i temperówką na lekcję o tym, na co się oszczędza.","gdzie":"x≈22%, y≈70% · ławka w lewej tercji","karta":"produkt.html?k=PD33U8QU","zdjecie":"https://cdn1.midocean.com/image/700X700/mo6769-13.jpg","kolor":"Bezowy","barwa":"#9A6B43"},
+        {"kod":"PDWESTSQ","x":14,"y":58,"ustawiony":false,"typ":"gadzet","nazwa":"Zawieszka REF-TEDDY","rola":"Odblaskowa zawieszka w kształcie misia na zamek plecaka.","gdzie":"x≈14%, y≈58% · plecak na oparciu, lewa tercja","karta":"produkt.html?k=PDWESTSQ","zdjecie":"https://bluecollection.eu/assets/img/20349-00.jpg","kolor":"srebrny","barwa":"#B9BBBE"},
+        {"kod":"PD7VBYNP","x":30,"y":55,"ustawiony":false,"typ":"gadzet","nazwa":"Worek ze sznurkiem wykonany z przetworzonej bawełny","rola":"Worek ze sznurkiem na strój na WF, z bawełny z odzysku.","gdzie":"x≈30%, y≈55% · oparcie krzesła, lewa tercja","karta":"produkt.html?k=PD7VBYNP","zdjecie":"https://cdn1.midocean.com/image/700X700/mo2402-05.jpg","kolor":"Czerwony","barwa":"#C8262C"}
+      ]
+    },
+    {
+      "id": "oddzial",
+      "kolejnosc": 2,
+      "tytul": "Skrytka 23 · Otwarcie oddziału",
+      "podpis": "Poranna odprawa trwa tyle, ile jedzie roleta.",
+      "bohater": "odziez",
+      "opis": "Oddział się otwiera. Kierowniczka przekręca zamek drzwi pękiem kluczy na karabińczyku, w drugiej ręce ma kubek z kawą. Doradca wynosi do progu stojak z niebieskimi parasolami dla klientów. Kasjerka poprawia kołnierz swetra, stażysta zakłada smycz z pustym identyfikatorem. Z dolnej krawędzi rolety spada frędzel kropli deszczówki, zatrzymany w powietrzu w niskim słońcu.",
+      "produkty": [
+        {"kod":"PDYWYZBT","x":50,"y":65,"ustawiony":false,"typ":"gadzet","nazwa":"Parasol z drewnianą rączką","rola":"Parasol automatyczny z drewnianą rączką, stojak takich czeka przy drzwiach oddziału na klientów bez parasola.","gdzie":"x≈50%, y≈45–85% · stojak w rękach doradcy, oś kadru","karta":"produkt.html?k=PDYWYZBT","zdjecie":"https://cdn1.midocean.com/image/700X700/kc5131-04.jpg","kolor":"Niebieski","barwa":"#2F6FB5"},
+        {"kod":"PD7V76MA","x":50,"y":47.5,"ustawiony":false,"typ":"odziez","nazwa":"Męski sweter Stuart","rola":"Sweter z wełny merynosowej z okrągłym dekoltem, spod którego wystaje kołnierzyk koszuli.","gdzie":"x≈50%, y≈35–60% · tułów doradcy","karta":"karta-odziez.html?k=PD7V76MA","zdjecie":"https://cdn1.midocean.com/image/700X700/n04037-nh.jpg","kolor":"Night","barwa":"#1E2A4A"},
+        {"kod":"PDNFGM25","x":50,"y":34,"ustawiony":false,"typ":"odziez","nazwa":"Męska koszula oxford Boston, dopasowana","rola":"Dopasowana koszula oxford pod sweter doradcy.","gdzie":"x≈50%, y≈32–36% · kołnierz doradcy","karta":"karta-odziez.html?k=PDNFGM25","zdjecie":"https://cdn1.midocean.com/image/700X700/s02920-wh.jpg","kolor":"Bialy","barwa":"#F7F7F5"},
+        {"kod":"PDDA9YG7","x":36.2,"y":48.9,"ustawiony":false,"typ":"gadzet","nazwa":"Aluminiowy karabińczyk","rola":"Aluminiowy karabińczyk na pęk kluczy do oddziału.","gdzie":"x≈37%, y≈50% · prawa dłoń kierowniczki przy zamku","karta":"produkt.html?k=PDDA9YG7","zdjecie":"https://cdn1.midocean.com/image/700X700/mo2259-16.jpg","kolor":"Srebrny Mat","barwa":"#B9BBBE"},
+        {"kod":"PDGSR2MF","x":35.1,"y":61.2,"ustawiony":false,"typ":"gadzet","nazwa":"Kubek Handy","rola":"Ceramiczny kubek z pierwszą kawą przed otwarciem sali.","gdzie":"x≈36%, y≈60% · lewa dłoń kierowniczki","karta":"produkt.html?k=PDGSR2MF","zdjecie":"https://api.maxim.com.pl/uploads/1790750207_9652_20_6978.png","kolor":"midnight blue","barwa":"#2F6FB5"},
+        {"kod":"PDEYZSQZ","x":39.5,"y":56.1,"ustawiony":false,"typ":"odziez","nazwa":"Damski żakiet Marcel","rola":"Damski żakiet garniturowy kierowniczki oddziału.","gdzie":"x≈38%, y≈40–70% · kierowniczka, środek-lewo","karta":"karta-odziez.html?k=PDEYZSQZ","zdjecie":"https://cdn1.midocean.com/image/700X700/n03170-nh.jpg","kolor":"Night","barwa":"#1E2A4A"},
+        {"kod":"PDB8ERH9","x":38.2,"y":40.4,"ustawiony":false,"typ":"odziez","nazwa":"Koszula damska Journey","rola":"Damska koszula pod żakiet, na cały dzień przy biurku i przy kasie.","gdzie":"x≈38%, y≈38–45% · kołnierz i dekolt kierowniczki","karta":"karta-odziez.html?k=PDB8ERH9","zdjecie":"https://api.malfini.com/image/product/265/265_c6_a~w800.jpg","kolor":"slant blue/white","barwa":"#F7F7F5"},
+        {"kod":"PDK8ZW4W","x":76,"y":57.5,"ustawiony":false,"typ":"odziez","nazwa":"Damski kardigan rozpinany Gordon","rola":"Rozpinany sweter ze stójką, na salę operacyjną, w której klimatyzacja działa od rana.","gdzie":"x≈76%, y≈40–75% · kasjerka, prawa tercja","karta":"karta-odziez.html?k=PDK8ZW4W","zdjecie":"https://cdn1.midocean.com/image/700X700/s00550-ny.jpg","kolor":"Granatowy","barwa":"#1E2A4A"},
+        {"kod":"PDSAW22D","x":22,"y":55,"ustawiony":false,"typ":"odziez","nazwa":"Koszulka polo męska Cotton Heavy","rola":"Polo z grubej bawełny dla stażysty, haft na piersi.","gdzie":"x≈22%, y≈40–70% · stażysta, lewa tercja","karta":"karta-odziez.html?k=PDSAW22D","zdjecie":"https://api.malfini.com/image/product/215/215_05_a~w800.jpg","kolor":"chabrowy","barwa":"#D4D4D6"},
+        {"kod":"PDCF7KKS","x":22,"y":37.5,"ustawiony":false,"typ":"gadzet","nazwa":"Smycz 20mm","rola":"Smycz z karabińczykiem na identyfikator, biała pod nadruk sublimacyjny.","gdzie":"x≈22%, y≈30–45% · szyja stażysty","karta":"produkt.html?k=PDCF7KKS","zdjecie":"https://cdn1.midocean.com/image/700X700/mo9058-06.jpg","kolor":"Bialy","barwa":"#F7F7F5"}
+      ]
+    },
+    {
+      "id": "leasing",
+      "kolejnosc": 3,
+      "tytul": "Skrytka 41 · Leasing",
+      "podpis": "Doradca leasingowy oddaje kluczyki i ostatni raz widzi ten samochód czysty w środku.",
+      "bohater": "gadzety",
+      "opis": "Przekazanie busa w leasing. Doradca podaje właścicielce kluczyki na skórzanej zawieszce, w drugiej ręce trzyma etui na dokumenty auta. Ona pod pachą ma złożoną osłonę przeciwsłoneczną na szybę. Pomocnik od razu wnosi do busa jutową torbę pełną tulipanów; podmuch wiatru wyrywa płatki, które wiszą w powietrzu nad progiem drzwi.",
+      "produkty": [
+        {"kod":"PDPWPC65","x":40,"y":50,"ustawiony":false,"typ":"odziez","nazwa":"Kamizelka męska Everest","rola":"Pikowana kamizelka na styczniowy plac przed salonem.","gdzie":"x≈40%, y≈35–65% · doradca, środek-lewo","karta":"karta-odziez.html?k=PDPWPC65","zdjecie":"https://api.malfini.com/image/product/553/553_02_a~w800.jpg","kolor":"granatowy","barwa":"#1E2A4A"},
+        {"kod":"PD2QNVA2","x":39.9,"y":32,"ustawiony":false,"typ":"odziez","nazwa":"Męska koszula oxford Brisbane","rola":"Koszula oxford pod kamizelką doradcy.","gdzie":"x≈40%, y≈30–36% i rękawy · kołnierz doradcy","karta":"karta-odziez.html?k=PD2QNVA2","zdjecie":"https://cdn1.midocean.com/image/700X700/s16010-sk.jpg","kolor":"Blekitny","barwa":"#1E2A4A"},
+        {"kod":"PDJ4KQ59","x":41.1,"y":41,"ustawiony":false,"typ":"gadzet","nazwa":"Długopis SOLID MAT","rola":"Metalowy długopis w gumowanej oprawie, którym właśnie podpisano protokół odbioru.","gdzie":"x≈41%, y≈40% · przypięty do kamizelki doradcy","karta":"produkt.html?k=PDJ4KQ59","zdjecie":"https://bluecollection.eu/assets/img/19597-02.jpg","kolor":"czarny","barwa":"#1F1F21"},
+        {"kod":"PD6B93J8","x":50,"y":46,"ustawiony":false,"typ":"gadzet","nazwa":"Breloczek z zawieszką PU","rola":"Brelok z pętlą z PU, na którym kluczyki do busa przechodzą do nowej właścicielki.","gdzie":"x≈50%, y≈46% · kluczyk między dłońmi, dokładnie w osi","karta":"produkt.html?k=PD6B93J8","zdjecie":"https://cdn1.midocean.com/image/700X700/mo2460-01.jpg","kolor":"Brazowy","barwa":"#9A6B43"},
+        {"kod":"PD9C6D8Y","x":36,"y":60,"ustawiony":false,"typ":"gadzet","nazwa":"Etui na dokumenty Classic","rola":"Etui na dowód rejestracyjny, prawo jazdy i dowód, wręczane razem z autem.","gdzie":"x≈36%, y≈60% · lewa dłoń doradcy","karta":"produkt.html?k=PD9C6D8Y","zdjecie":"https://www.par.com.pl/shared/zdjecia_katalog/full/R01043_02.png","kolor":"czarny","barwa":"#1F1F21"},
+        {"kod":"PDUYJ9KK","x":60,"y":60,"ustawiony":false,"typ":"odziez","nazwa":"Fartuch GAMMA z kieszeniami 240 g","rola":"Fartuch z dużą przednią kieszenią, w której sekator leży obok telefonu.","gdzie":"x≈60%, y≈40–80% · kwiaciarka, środek-prawo","karta":"karta-odziez.html?k=PDUYJ9KK","zdjecie":"https://cdn1.midocean.com/image/700X700/s03569-bo.jpg","kolor":"Ciemno-Zielony","barwa":"#3E8A4A"},
+        {"kod":"PDRZ74NQ","x":60,"y":41,"ustawiony":false,"typ":"odziez","nazwa":"Damska koszula jeansowa Barry","rola":"Damska koszula dżinsowa z podwiniętymi rękawami.","gdzie":"x≈60%, y≈32–50% · ramiona i kołnierz kwiaciarki","karta":"karta-odziez.html?k=PDRZ74NQ","zdjecie":"https://cdn1.midocean.com/image/700X700/s02101-ev.jpg","kolor":"Brut Denim","barwa":"#1E2A4A"},
+        {"kod":"PDV4BVGV","x":66,"y":55,"ustawiony":false,"typ":"gadzet","nazwa":"Osłona przeciwsłoneczna","rola":"Składana osłona na przednią szybę, przyda się w maju, kiedy kwiaciarnia jeździ z bukietami na komunie.","gdzie":"x≈66%, y≈55% · pod lewym ramieniem kwiaciarki","karta":"produkt.html?k=PDV4BVGV","zdjecie":"https://cdn1.midocean.com/image/700X700/mo2233-16.jpg","kolor":"Srebrny Mat","barwa":"#B9BBBE"},
+        {"kod":"PD5BKWMS","x":21.5,"y":52.2,"ustawiony":false,"typ":"odziez","nazwa":"Bluza męska/dziecięca Essential","rola":"Bluza bez kaptura dla pomocnika, który pierwszy wnosi towar do nowego auta.","gdzie":"x≈22%, y≈35–70% · pomocnik, lewa tercja","karta":"karta-odziez.html?k=PD5BKWMS","zdjecie":"https://api.malfini.com/image/product/406/406_12_a~w800.jpg","kolor":"ciemnoszary melanż","barwa":"#7A7A7E"},
+        {"kod":"PDW656DE","x":26.5,"y":55.3,"ustawiony":false,"typ":"gadzet","nazwa":"Torba na zakupy z juty","rola":"Torba z juty, w której mieści się kilka pęczków tulipanów naraz.","gdzie":"x≈26%, y≈55% · w rękach pomocnika przy drzwiach busa","karta":"produkt.html?k=PDW656DE","zdjecie":"https://cdn1.midocean.com/image/700X700/mo9518-13.jpg","kolor":"Bezowy","barwa":"#9A6B43"},
+        {"kod":"PDSPYMRM","x":17,"y":72,"ustawiony":false,"typ":"gadzet","nazwa":"Składany organizer samochodowy z poliestru 600D","rola":"Składany organizer do bagażnika, żeby wiadra z kwiatami nie jeździły po podłodze.","gdzie":"x≈17%, y≈72% · podłoga przestrzeni ładunkowej","karta":"produkt.html?k=PDSPYMRM","zdjecie":"https://cdn1.midocean.com/image/700X700/mo8880-03.jpg","kolor":"Czarny","barwa":"#1F1F21"}
+      ]
+    },
+    {
+      "id": "grad",
+      "kolejnosc": 4,
+      "tytul": "Skrytka 15 · Po gradzie",
+      "podpis": "Właściciel przykrył auto kocem, kiedy chmura była już nad sąsiednią gminą. Likwidatorka trzyma latarkę tuż nad maską, bo w świetle pod kątem każde wgniecenie rzuca cień.",
+      "bohater": "mix",
+      "opis": "Oględziny szkody. Likwidatorka kuca przy srebrnym hatchbacku i świeci płasko po masce, żeby wgniecenia rzuciły cień; pod pachą ma podkładkę z klipsem. Stażysta trzyma nad nią duży parasol i wodoodporny notatnik. Właściciel zdejmuje z dachu bordowy koc, pod którym widać, że przykrył auto za późno. Ostatnie kulki gradu odbijają się od czaszy parasola i od asfaltu.",
+      "produkty": [
+        {"kod":"PDXZSVV9","x":47.5,"y":59.3,"ustawiony":false,"typ":"odziez","nazwa":"Softshell kurtka damska Cool","rola":"Damski softshell z membraną na pracę w terenie zaraz po burzy.","gdzie":"x≈49%, y≈45–75% · likwidatorka, oś kadru","karta":"karta-odziez.html?k=PDXZSVV9","zdjecie":"https://api.malfini.com/image/product/514/514_02_a~w800.jpg","kolor":"granatowy","barwa":"#1E2A4A"},
+        {"kod":"PD6SBU89","x":52.6,"y":60.1,"ustawiony":false,"typ":"gadzet","nazwa":"Latarka COB","rola":"Aluminiowa latarka COB z zoomem, ładowana kablem; przy oględzinach świeci się nią płasko po karoserii.","gdzie":"x≈50%, y≈60% · prawa dłoń likwidatorki nad maską, oś kadru","karta":"produkt.html?k=PD6SBU89","zdjecie":"https://cdn1.midocean.com/image/700X700/mo2724-04.jpg","kolor":"Niebieski","barwa":"#2F6FB5"},
+        {"kod":"PDMQAMPH","x":43.1,"y":64.4,"ustawiony":false,"typ":"gadzet","nazwa":"Podkładka z klipem CLIPAD","rola":"Podkładka z klipsem na protokół szkody, który trzeba spisać na miejscu.","gdzie":"x≈44%, y≈62% · pod lewym ramieniem likwidatorki","karta":"produkt.html?k=PDMQAMPH","zdjecie":"https://bluecollection.eu/assets/img/17907-14.jpg","kolor":"szary","barwa":"#7A7A7E"},
+        {"kod":"PDPRZSVZ","x":42.8,"y":55.1,"ustawiony":false,"typ":"gadzet","nazwa":"Długopis GOLDEN","rola":"Długopis przypięty do podkładki, zawsze pod ręką przy protokole.","gdzie":"x≈43%, y≈57% · przy klipsie podkładki","karta":"produkt.html?k=PDPRZSVZ","zdjecie":"https://bluecollection.eu/assets/img/19683-06.jpg","kolor":"granatowy","barwa":"#1E2A4A"},
+        {"kod":"PD7WWJ44","x":36,"y":52.5,"ustawiony":false,"typ":"odziez","nazwa":"Kurtka męska Rainbow","rola":"Kurtka przeciwdeszczowa stażysty, widoczna na całym parkingu.","gdzie":"x≈36%, y≈35–70% · stażysta, środek-lewo","karta":"karta-odziez.html?k=PD7WWJ44","zdjecie":"https://api.malfini.com/image/product/538/538_07_a~w800.jpg","kolor":"czerwony","barwa":"#C8262C"},
+        {"kod":"PD3BHNU4","x":36,"y":25,"ustawiony":false,"typ":"odziez","nazwa":"Czapka unisex 5P","rola":"Czapka z daszkiem, haft z przodu.","gdzie":"x≈36%, y≈25% · głowa stażysty","karta":"karta-odziez.html?k=PD3BHNU4","zdjecie":"https://api.malfini.com/image/product/307/307_02_a~w800.jpg","kolor":"granatowy","barwa":"#1E2A4A"},
+        {"kod":"PD8KPFXT","x":47.5,"y":19,"ustawiony":false,"typ":"gadzet","nazwa":"Parasol 27 cali","rola":"Parasol 27 cali otwierany automatycznie, pod którym mieści się likwidatorka razem z dokumentami.","gdzie":"x≈35–60%, y≈8–30% · czasza nad likwidatorką","karta":"produkt.html?k=PD8KPFXT","zdjecie":"https://cdn1.midocean.com/image/700X700/mo8581-36.jpg","kolor":"Bialy/Niebieski","barwa":"#2F6FB5"},
+        {"kod":"PDF78RVE","x":30,"y":58,"ustawiony":false,"typ":"gadzet","nazwa":"Wodoodporny notatnik","rola":"Wodoodporny notatnik z długopisem; na papierze mineralnym da się pisać zaraz po deszczu.","gdzie":"x≈30%, y≈58% · lewa dłoń stażysty","karta":"produkt.html?k=PDF78RVE","zdjecie":"https://cdn1.midocean.com/image/700X700/mo2889-03.jpg","kolor":"Czarny","barwa":"#1F1F21"},
+        {"kod":"PDEEQ69A","x":78,"y":52.5,"ustawiony":false,"typ":"odziez","nazwa":"Sweter KOMET 280 g","rola":"Gruby sweter, w którym właściciel wybiegł z domu ratować auto.","gdzie":"x≈78%, y≈35–70% · właściciel, prawa tercja","karta":"karta-odziez.html?k=PDEEQ69A","zdjecie":"https://cdn1.midocean.com/image/700X700/s03574-bo.jpg","kolor":"Ciemno-Zielony","barwa":"#3E8A4A"},
+        {"kod":"PDEZDG23","x":77.5,"y":40,"ustawiony":false,"typ":"gadzet","nazwa":"Koc","rola":"Polarowy koc z podszewką sherpa; do klienta jedzie zwinięty i przewiązany wstążką z bilecikiem.","gdzie":"x≈70–85%, y≈30–50% · koc zdejmowany z dachu auta","karta":"produkt.html?k=PDEZDG23","zdjecie":"https://cdn1.midocean.com/image/700X700/mo9089-02.jpg","kolor":"Burgund","barwa":"#6B2E6E"}
+      ]
+    },
+    {
+      "id": "kwiecien",
+      "kolejnosc": 5,
+      "tytul": "Skrytka 38 · Kwiecień",
+      "podpis": "Rozliczenie roczne przyjechało w pudełku po zimowych butach. Księgowa poznaje to pudełko od progu: klient przynosi je co kwiecień, odkąd założył firmę.",
+      "bohater": "gadzety",
+      "opis": "Klient przewraca nad biurkiem pudełko po butach do góry dnem i kaskada pustych paragonów zawisa w powietrzu nad blatem. Księgowa jedną ręką trzyma lupę z lampką, drugą odsuwa kubek stojący na podgrzewaczu. Na blacie kalkulator, zakreślacze w kubeczku, karteczki z zakładkami i zestaw biurowy w etui.",
+      "produkty": [
+        {"kod":"PDAVHE3X","x":50,"y":12.5,"ustawiony":false,"typ":"odziez","nazwa":"Damski sweter w serek Glory","rola":"Damski sweter w serek na długie popołudnia przy biurku.","gdzie":"x≈50%, y≈5–20% · księgowa u górnej krawędzi","karta":"karta-odziez.html?k=PDAVHE3X","zdjecie":"https://cdn1.midocean.com/image/700X700/s01711-fn.jpg","kolor":"French Navy","barwa":"#1E2A4A"},
+        {"kod":"PD4PZCNA","x":58,"y":22,"ustawiony":false,"typ":"gadzet","nazwa":"Lupa Magnilight","rola":"Lupa z lampką LED i pięciokrotnym powiększeniem na wyblakłe paragony z termodruku.","gdzie":"x≈58%, y≈22% · prawa dłoń księgowej","karta":"produkt.html?k=PD4PZCNA","zdjecie":"https://www.par.com.pl/shared/zdjecia_katalog/full/R64024_02_b.png","kolor":"czarny","barwa":"#1F1F21"},
+        {"kod":"PD4JJJX2","x":40,"y":17.4,"ustawiony":false,"typ":"gadzet","nazwa":"Kubek Mini Specta","rola":"Ceramiczny kubek, który w kwietniu stoi na biurku do zamknięcia biura.","gdzie":"x≈40%, y≈20% · lewa dłoń księgowej","karta":"produkt.html?k=PD4JJJX2","zdjecie":"https://api.maxim.com.pl/uploads/1683200913_3683_20_1633.jpg","kolor":"żółty","barwa":"#E8C21E"},
+        {"kod":"PDYHS8D2","x":40,"y":26.6,"ustawiony":false,"typ":"gadzet","nazwa":"Podgrzewacz do kubka z ABS","rola":"Podgrzewacz na USB, bo w sezonie kawa stygnie między jednym klientem a drugim.","gdzie":"x≈40%, y≈24% · pod kubkiem","karta":"produkt.html?k=PDYHS8D2","zdjecie":"https://cdn1.midocean.com/image/700X700/mo2066-03.jpg","kolor":"Czarny","barwa":"#1F1F21"},
+        {"kod":"PDUMBJB3","x":50,"y":92.6,"ustawiony":false,"typ":"odziez","nazwa":"Bluza męska Cape","rola":"Bluza z kapturem klienta, który rozlicza się sam do ostatniej chwili.","gdzie":"x≈50%, y≈85–95% · kaptur i rękawy klienta u dołu kadru","karta":"karta-odziez.html?k=PDUMBJB3","zdjecie":"https://api.malfini.com/image/product/413/413_36_a~w800.jpg","kolor":"stalowy","barwa":"#D4D4D6"},
+        {"kod":"PD7DC4QF","x":50,"y":83.4,"ustawiony":false,"typ":"odziez","nazwa":"Bezrękawnik STREAM MEN","rola":"Lekki pikowany bezrękawnik na kwietniowe poranki.","gdzie":"x≈50%, y≈80–92% · ramiona klienta","karta":"karta-odziez.html?k=PD7DC4QF","zdjecie":"https://cdn1.midocean.com/image/700X700/s04020-ro.jpg","kolor":"Rope","barwa":"#9A6B43"},
+        {"kod":"PDBRNA8T","x":32,"y":45,"ustawiony":false,"typ":"gadzet","nazwa":"12-to cyfrowy kalkulator","rola":"Kalkulator na baterię słoneczną z dwunastoma cyframi, na kwotę z całego roku wystarczy.","gdzie":"x≈32%, y≈45% · blat, lewa część środka","karta":"produkt.html?k=PDBRNA8T","zdjecie":"https://cdn1.midocean.com/image/700X700/ar1253-16.jpg","kolor":"Srebrny Mat","barwa":"#B9BBBE"},
+        {"kod":"PDCG4SAD","x":68,"y":42,"ustawiony":false,"typ":"gadzet","nazwa":"5 zakreślaczy z klipsem","rola":"Pięć zakreślaczy w przezroczystym kubeczku, każdy kolor na inną kategorię kosztów.","gdzie":"x≈68%, y≈42% · blat, prawa część środka","karta":"produkt.html?k=PDCG4SAD","zdjecie":"https://cdn1.midocean.com/image/700X700/kc2520-99.jpg","kolor":"Wielokolorowy","barwa":"#D4D4D6"},
+        {"kod":"PDZVCB46","x":66,"y":62,"ustawiony":false,"typ":"gadzet","nazwa":"Karteczki samoprzylepne z 5 kolorowymi zakładkami","rola":"Karteczki z pięcioma kolorowymi zakładkami; okładkę można zasadzić, wyrosną z niej maki.","gdzie":"x≈66%, y≈62% · blat, prawa część środka","karta":"produkt.html?k=PDZVCB46","zdjecie":"https://cdn1.midocean.com/image/700X700/mo6511-06.jpg","kolor":"Bialy","barwa":"#F7F7F5"},
+        {"kod":"PDFN3JPD","x":30,"y":66,"ustawiony":false,"typ":"gadzet","nazwa":"Zestaw przyborów biurowych DOCSY","rola":"Zestaw w etui ze zszywaczem, dziurkaczem i taśmą na sezon, w którym wszystko się spina.","gdzie":"x≈30%, y≈66% · blat, lewa część środka","karta":"produkt.html?k=PDFN3JPD","zdjecie":"https://bluecollection.eu/assets/img/17931-02.jpg","kolor":"czarny","barwa":"#1F1F21"}
+      ]
+    },
+    {
+      "id": "wdrozenie",
+      "kolejnosc": 6,
+      "tytul": "Skrytka 2 · Wdrożenie",
+      "podpis": "Rozsądne zespoły w piątek po południu niczego nie ruszają. Ten właśnie naciska Enter.",
+      "bohater": "odziez",
+      "opis": "Piątek po południu, wdrożenie na produkcję. Liderka trzyma palec nad klawiszem laptopa na kolanach, wszyscy wstrzymują oddech i pochylają się w stronę ekranu. Gumowa kaczka siedzi na stopniu na pierwszym planie i patrzy w obiektyw.",
+      "produkty": [
+        {"kod":"PD6VTWWX","x":50,"y":60,"ustawiony":false,"typ":"odziez","nazwa":"Bluza unisex Vibe Crew","rola":"Bluza bez kaptura i bez metki z tyłu, gotowa pod własny haft.","gdzie":"x≈50%, y≈45–75% · liderka, oś kadru","karta":"karta-odziez.html?k=PD6VTWWX","zdjecie":"https://api.malfini.com/image/product/430/430_21_a~w800.jpg","kolor":"migdałowy","barwa":"#D4D4D6"},
+        {"kod":"PDHEYCEZ","x":50,"y":42,"ustawiony":false,"typ":"gadzet","nazwa":"Słuchawki bezprzewodowe ANC/ENC Fusion","rola":"Słuchawki z aktywną redukcją szumów na szyi, do zespołowych rozmów i skupienia.","gdzie":"x≈50%, y≈42% · szyja liderki","karta":"produkt.html?k=PDHEYCEZ","zdjecie":"https://www.par.com.pl/shared/zdjecia_katalog/full/R50201_02.png","kolor":"czarny","barwa":"#1F1F21"},
+        {"kod":"PDFQMZSZ","x":43,"y":37.5,"ustawiony":false,"typ":"odziez","nazwa":"STELLAR Bluza z kapturem","rola":"Bluza z kapturem z bawełny organicznej dla całego zespołu IT.","gdzie":"x≈43%, y≈25–50% · programista, stopień wyżej","karta":"karta-odziez.html?k=PDFQMZSZ","zdjecie":"https://cdn1.midocean.com/image/700X700/s03568-bl.jpg","kolor":"Blue","barwa":"#2F6FB5"},
+        {"kod":"PDATKN37","x":58,"y":37.5,"ustawiony":false,"typ":"odziez","nazwa":"NEW SUPREME Bluza 280g","rola":"Klasyczna bluza college w kolorze musztardy.","gdzie":"x≈58%, y≈25–50% · programistka, stopień wyżej","karta":"karta-odziez.html?k=PDATKN37","zdjecie":"https://cdn1.midocean.com/image/700X700/s13250-go.jpg","kolor":"Dorado","barwa":"#E8C21E"},
+        {"kod":"PDNQ6E6J","x":58,"y":15,"ustawiony":false,"typ":"odziez","nazwa":"Czapka unisex Beanie","rola":"Czapka beanie, w której programistka siedzi także w biurze.","gdzie":"x≈58%, y≈15% · głowa programistki","karta":"karta-odziez.html?k=PDNQ6E6J","zdjecie":"https://api.malfini.com/image/product/315/315_05_a~w800.jpg","kolor":"chabrowy","barwa":"#D4D4D6"},
+        {"kod":"PDS3X5BE","x":22,"y":55,"ustawiony":false,"typ":"odziez","nazwa":"Bluza z kołnierzem CONRAD","rola":"Bluza ze stójką na ćwierć zamka, na spotkanie z zarządem i na wdrożenie.","gdzie":"x≈22%, y≈40–70% · starszy programista, lewa tercja","karta":"karta-odziez.html?k=PDS3X5BE","zdjecie":"https://cdn1.midocean.com/image/700X700/s04234-fn.jpg","kolor":"French Navy","barwa":"#1E2A4A"},
+        {"kod":"PDCUK7C3","x":30,"y":70,"ustawiony":false,"typ":"gadzet","nazwa":"Plecak na laptopa 15 cali z zamknięciem typu rolltop","rola":"Plecak na laptopa 15 cali z zamknięciem rolltop.","gdzie":"x≈30%, y≈70% · stopień obok starszego programisty","karta":"produkt.html?k=PDCUK7C3","zdjecie":"https://cdn1.midocean.com/image/700X700/mo2051-03.jpg","kolor":"Czarny","barwa":"#1F1F21"},
+        {"kod":"PDYAXRSB","x":78,"y":55,"ustawiony":false,"typ":"odziez","nazwa":"Męska koszulka oversize Boxy","rola":"Koszulka oversize z bawełny organicznej, piątkowy dress code zespołu.","gdzie":"x≈78%, y≈40–70% · tester, prawa tercja","karta":"karta-odziez.html?k=PDYAXRSB","zdjecie":"https://cdn1.midocean.com/image/700X700/s03806-ww.jpg","kolor":"Off-White","barwa":"#F7F7F5"},
+        {"kod":"PDWN62UC","x":74,"y":38,"ustawiony":false,"typ":"gadzet","nazwa":"Dwuścienna, izolacyjna butelka próżniowa","rola":"Butelka próżniowa ze stali w kolorze miedzi, pół litra na całe wdrożenie.","gdzie":"x≈74%, y≈38% · dłoń testera","karta":"produkt.html?k=PDWN62UC","zdjecie":"https://cdn1.midocean.com/image/700X700/mo6750-90.jpg","kolor":"Miedziany","barwa":"#9A6B43"},
+        {"kod":"PDAE6M6T","x":60,"y":72,"ustawiony":false,"typ":"gadzet","nazwa":"5.1 Głośnik bezprzewodowy","rola":"Głośnik bezprzewodowy wielkości dłoni, w metalowej obudowie.","gdzie":"x≈60%, y≈72% · stopień obok liderki","karta":"produkt.html?k=PDAE6M6T","zdjecie":"https://cdn1.midocean.com/image/700X700/mo2800-06.jpg","kolor":"Bialy","barwa":"#F7F7F5"},
+        {"kod":"PDVCFE9D","x":50,"y":85,"ustawiony":false,"typ":"gadzet","nazwa":"Kaczka PVC","rola":"Pływająca kaczka z PVC, której programiści tłumaczą swój kod, zanim zapytają kolegę.","gdzie":"x≈50%, y≈85% · najniższy stopień, pierwszy plan, oś kadru","karta":"produkt.html?k=PDVCFE9D","zdjecie":"https://cdn1.midocean.com/image/700X700/mo9279-08.jpg","kolor":"Zólty","barwa":"#E8C21E"}
+      ]
+    },
+    {
+      "id": "mazury",
+      "kolejnosc": 7,
+      "tytul": "Skrytka 29 · Mazury",
+      "podpis": "Najlepsi agenci roku dostali tydzień pod żaglami. Polisę na jacht porównali jeszcze w autokarze.",
+      "bohater": "odziez",
+      "opis": "Wyjazd motywacyjny dla najlepszych agentów. Jacht dobija do pomostu, skiper w kamizelce asekuracyjnej rzuca cumę, a zwycięzca łapie ją oburącz; mokra lina sypie kroplami zatrzymanymi w powietrzu. Agentka trzyma worek wodoszczelny, dyrektorka butelkę wody i okulary na głowie, agent kuca, żeby odepchnąć burtę dłonią.",
+      "produkty": [
+        {"kod":"PD9RB7VU","x":50,"y":50,"ustawiony":false,"typ":"odziez","nazwa":"REPLAY męski softshell 340","rola":"Męski softshell z kapturem i membraną na wiatr znad jeziora.","gdzie":"x≈50%, y≈30–70% · zwycięzca z cumą, oś kadru","karta":"karta-odziez.html?k=PD9RB7VU","zdjecie":"https://cdn1.midocean.com/image/700X700/s46602-rb.jpg","kolor":"Niebieski","barwa":"#2F6FB5"},
+        {"kod":"PDRFA59V","x":38,"y":52.5,"ustawiony":false,"typ":"odziez","nazwa":"Softshell kurtka damska Nano","rola":"Damski softshell z membraną, w czerwieni widocznej z drugiego brzegu.","gdzie":"x≈38%, y≈35–70% · agentka, środek-lewo","karta":"karta-odziez.html?k=PDRFA59V","zdjecie":"https://api.malfini.com/image/product/532/532_07_a~w800.jpg","kolor":"czerwony","barwa":"#C8262C"},
+        {"kod":"PDWXRV72","x":36,"y":70,"ustawiony":false,"typ":"gadzet","nazwa":"Wodoszczelna torba PVC 10L","rola":"Wodoszczelny worek na 10 litrów, w którym portfel wraca z rejsu suchy.","gdzie":"x≈36%, y≈70% · dłoń agentki","karta":"produkt.html?k=PDWXRV72","zdjecie":"https://cdn1.midocean.com/image/700X700/mo8787-37.jpg","kolor":"Niebieski","barwa":"#2F6FB5"},
+        {"kod":"PD7G496S","x":69.9,"y":49.8,"ustawiony":false,"typ":"odziez","nazwa":"Polar damski Frosty","rola":"Damski polar na wrzesień nad wodą.","gdzie":"x≈70%, y≈35–65% · dyrektorka, prawa tercja","karta":"karta-odziez.html?k=PD7G496S","zdjecie":"https://api.malfini.com/image/product/528/528_44_a~w800.jpg","kolor":"turkus","barwa":"#2F6FB5"},
+        {"kod":"PDP2KNWF","x":70,"y":20,"ustawiony":false,"typ":"gadzet","nazwa":"Klasyczne i stylowe okulary przeciwsłoneczne w oprawce","rola":"Okulary przeciwsłoneczne z filtrem UV400 w oprawce z plastiku z recyklingu.","gdzie":"x≈70%, y≈20% · na głowie dyrektorki","karta":"produkt.html?k=PDP2KNWF","zdjecie":"https://cdn1.midocean.com/image/700X700/mo6531-03.jpg","kolor":"Czarny","barwa":"#1F1F21"},
+        {"kod":"PDAQDBD7","x":74.1,"y":55.2,"ustawiony":false,"typ":"gadzet","nazwa":"Dwuścienna butelka 500 ml","rola":"Dwuścienna butelka z korkową podstawą, woda długo zostaje chłodna.","gdzie":"x≈74%, y≈55% · dłoń dyrektorki","karta":"produkt.html?k=PDAQDBD7","zdjecie":"https://cdn1.midocean.com/image/700X700/mo6313-85.jpg","kolor":"Francuski Granat","barwa":"#1E2A4A"},
+        {"kod":"PD65VXXN","x":84,"y":74.4,"ustawiony":false,"typ":"odziez","nazwa":"Koszulka polo męska Pique Polo LS","rola":"Polo z długim rękawem na słońce odbite od wody.","gdzie":"x≈84%, y≈55–80% · agent w kucki, prawa tercja","karta":"karta-odziez.html?k=PD65VXXN","zdjecie":"https://api.malfini.com/image/product/221/221_00_a~w800.jpg","kolor":"biały","barwa":"#F7F7F5"},
+        {"kod":"PDDZW8VM","x":84.1,"y":55.9,"ustawiony":false,"typ":"odziez","nazwa":"NORWAY UNI CARDIGAN 320g","rola":"Polarowy bezrękawnik z wysokim kołnierzem na wieczór w porcie.","gdzie":"x≈84%, y≈55–75% · agent w kucki","karta":"karta-odziez.html?k=PDDZW8VM","zdjecie":"https://cdn1.midocean.com/image/700X700/s51000-ny.jpg","kolor":"Granatowy","barwa":"#1E2A4A"},
+        {"kod":"PDDZWD32","x":82.9,"y":47,"ustawiony":false,"typ":"odziez","nazwa":"Czapka unisex 6P","rola":"Sześciopanelowa czapka z daszkiem, haft z przodu.","gdzie":"x≈83%, y≈48% · głowa agenta","karta":"karta-odziez.html?k=PDDZWD32","zdjecie":"https://api.malfini.com/image/product/305/305_00_a~w800.jpg","kolor":"biały","barwa":"#F7F7F5"},
+        {"kod":"PDZMUY7U","x":84,"y":65.2,"ustawiony":false,"typ":"gadzet","nazwa":"Wodoodporne etui na telefon z regulowaną","rola":"Wodoodporne etui na telefon na smyczy, przez które działa ekran dotykowy.","gdzie":"x≈84%, y≈62% · na szyi agenta","karta":"produkt.html?k=PDZMUY7U","zdjecie":"https://cdn1.midocean.com/image/700X700/mo2183-03.jpg","kolor":"Czarny","barwa":"#1F1F21"}
+      ]
+    },
+    {
+      "id": "umowa",
+      "kolejnosc": 8,
+      "tytul": "Skrytka 50 · Umowa",
+      "podpis": "Stół w tym gabinecie zrobiła fabryka klientki. Doradca przypomina o tym na każdym spotkaniu.",
+      "bohater": "mix",
+      "opis": "Podpisanie umowy. Klientka trzyma nad pustym dokumentem pióro wieczne z otwartego etui, a drugą ręką wrzuca kostkę cukru do filiżanki; kawa wyskakuje koroną zatrzymaną w powietrzu. Doradca podaje jej matowy wizytownik. Na stole otwarte czarne pudełko z zestawem upominkowym, portfel i karta RFID w bambusowym etui; w stojaku przy drzwiach parasol, na oparciu krzesła klientki czerwona kurtka.",
+      "produkty": [
+        {"kod":"PDEEQ69A","x":36,"y":42.5,"ustawiony":false,"typ":"odziez","nazwa":"Sweter KOMET 280 g","rola":"Gruby sweter klientki, która na spotkanie przyszła prosto z hali produkcyjnej.","gdzie":"x≈36%, y≈25–60% · klientka, środek-lewo","karta":"karta-odziez.html?k=PDEEQ69A","zdjecie":"https://cdn1.midocean.com/image/700X700/s03574-wh.jpg","kolor":"Bialy","barwa":"#F7F7F5"},
+        {"kod":"PD9TU5RU","x":45.4,"y":62.6,"ustawiony":false,"typ":"gadzet","nazwa":"Zestaw piśmienniczy GEORGIA","rola":"Zestaw z piórem wiecznym i długopisem w etui, wręczany przy podpisaniu umowy.","gdzie":"x≈46%, y≈55–70% · pióro w dłoni klientki, etui na stole","karta":"produkt.html?k=PD9TU5RU","zdjecie":"https://bluecollection.eu/assets/img/19622.jpg","kolor":"czarny","barwa":"#1F1F21"},
+        {"kod":"PDWWKTJC","x":50.6,"y":61.9,"ustawiony":false,"typ":"gadzet","nazwa":"Porcelanowa filiżanka capuccino ze spodkiem","rola":"Porcelanowa filiżanka do cappuccino ze spodkiem, na spotkanie, przy którym nikt nie patrzy na zegarek.","gdzie":"x≈50%, y≈62% · oś kadru, korona kawy nad filiżanką","karta":"produkt.html?k=PDWWKTJC","zdjecie":"https://cdn1.midocean.com/image/700X700/mo9080-06.jpg","kolor":"Bialy","barwa":"#F7F7F5"},
+        {"kod":"PDG7Z9DE","x":18,"y":62.5,"ustawiony":false,"typ":"odziez","nazwa":"Kurtka damska Everest","rola":"Pikowana kurtka damska na oparciu krzesła.","gdzie":"x≈18%, y≈45–80% · oparcie krzesła, lewa tercja","karta":"karta-odziez.html?k=PDG7Z9DE","zdjecie":"https://api.malfini.com/image/product/551/551_71_a~w800.jpg","kolor":"formula red","barwa":"#C8262C"},
+        {"kod":"PD8YNRDT","x":64,"y":42.5,"ustawiony":false,"typ":"odziez","nazwa":"Męski żakiet Marcel","rola":"Męski żakiet garniturowy doradcy osobistego.","gdzie":"x≈64%, y≈25–60% · doradca, środek-prawo","karta":"karta-odziez.html?k=PD8YNRDT","zdjecie":"https://cdn1.midocean.com/image/700X700/n03169-nh.jpg","kolor":"Night","barwa":"#1E2A4A"},
+        {"kod":"PDYFATTE","x":64,"y":32.5,"ustawiony":false,"typ":"odziez","nazwa":"Koszula męska Journey","rola":"Koszula w biało-niebieski deseń pod żakiet doradcy.","gdzie":"x≈64%, y≈25–40% · kołnierz i mankiety doradcy","karta":"karta-odziez.html?k=PDYFATTE","zdjecie":"https://api.malfini.com/image/product/264/264_c6_a~w800.jpg","kolor":"slant blue/white","barwa":"#F7F7F5"},
+        {"kod":"PDTK9X72","x":58,"y":58,"ustawiony":false,"typ":"gadzet","nazwa":"Wizytownik, imitacja chromu","rola":"Matowy wizytownik, z którego klientka dostaje numer bezpośredni do doradcy.","gdzie":"x≈58%, y≈58% · prawa dłoń doradcy","karta":"produkt.html?k=PDTK9X72","zdjecie":"https://cdn1.midocean.com/image/700X700/kc2206-16.jpg","kolor":"Srebrny Mat","barwa":"#B9BBBE"},
+        {"kod":"PD27E2R6","x":78,"y":67.5,"ustawiony":false,"typ":"gadzet","nazwa":"Zestaw upominkowy Rockefeller","rola":"Zestaw w czarnym pudełku: kubek próżniowy, parasol, notes A5 i długopis.","gdzie":"x≈78%, y≈60–75% · stół, prawa tercja","karta":"produkt.html?k=PD27E2R6","zdjecie":"https://www.par.com.pl/shared/zdjecia_katalog/full/R17013_02.png","kolor":"czarny","barwa":"#1F1F21"},
+        {"kod":"PDMW4D6M","x":70,"y":80,"ustawiony":false,"typ":"gadzet","nazwa":"Portfel LEON","rola":"Portfel z miejscem na bilon, sześć kart i folią blokującą RFID.","gdzie":"x≈70%, y≈80% · stół przed pudełkiem","karta":"produkt.html?k=PDMW4D6M","zdjecie":"https://bluecollection.eu/assets/img/07030-09.jpg","kolor":"brązowy","barwa":"#9A6B43"},
+        {"kod":"PDRT4N26","x":62,"y":82,"ustawiony":false,"typ":"gadzet","nazwa":"Karta blokująca RFID w bambusowym etui","rola":"Karta blokująca RFID w bambusowym etui, do portfela obok kart płatniczych.","gdzie":"x≈62%, y≈82% · stół, środek-prawo","karta":"produkt.html?k=PDRT4N26","zdjecie":"https://cdn1.midocean.com/image/700X700/mo6200-40.jpg","kolor":"Drewna","barwa":"#9A6B43"},
+        {"kod":"PD9VJG7D","x":86,"y":42.5,"ustawiony":false,"typ":"gadzet","nazwa":"Elegancki parasol Lausanne","rola":"Duży automatyczny parasol z rączką z ekoskóry, mieści dwie osoby.","gdzie":"x≈86%, y≈25–60% · stojak przy drzwiach, prawa tercja","karta":"produkt.html?k=PD9VJG7D","zdjecie":"https://www.par.com.pl/shared/zdjecia_katalog/full/R07937_02.png","kolor":"czarny","barwa":"#1F1F21"}
+      ]
+    }
+  ],
+  "sklep": {
+    "gadzety": [
+      "PDNSGQ2C", "PDET8WSK", "PD59QWB2", "PD33U8QU", "PDWESTSQ", "PD7VBYNP", "PDYWYZBT", "PDDA9YG7", "PDGSR2MF", "PDCF7KKS",
+      "PDJ4KQ59", "PD6B93J8", "PD9C6D8Y", "PDV4BVGV", "PDW656DE", "PDSPYMRM", "PD6SBU89", "PDMQAMPH", "PDPRZSVZ", "PD8KPFXT",
+      "PDF78RVE", "PDEZDG23", "PD4PZCNA", "PD4JJJX2", "PDYHS8D2", "PDBRNA8T", "PDCG4SAD", "PDZVCB46", "PDFN3JPD", "PDHEYCEZ",
+      "PDCUK7C3", "PDWN62UC", "PDAE6M6T", "PDVCFE9D", "PDWXRV72", "PDP2KNWF", "PDAQDBD7", "PDZMUY7U", "PD9TU5RU", "PDWWKTJC",
+      "PDTK9X72", "PD27E2R6", "PDMW4D6M", "PDRT4N26", "PD9VJG7D", "PDUHVMNH", "PDBB58FH", "PDNP6CNU", "PDEQKGYB", "PD4HH2FZ",
+      "PDC3R8VR", "PDS9CW36", "PD3ZZSD3", "PDWBZ49Y", "PDJFTWNX", "PDF6XEVN", "PDMY2VRH", "PDH5SWHW", "PDNK42WR", "PD3G7DJN",
+      "PDG28KTU", "PDPGVGP9", "PDSZEDCF", "PDKSSVMM", "PDZ9YCJH", "PD7E9CJH", "PD6CTK4F", "PDNWPE72", "PDD26P5M", "PD7QC78V",
+      "PDNZV9G7", "PDZFGBVS", "PDP2XUV9", "PDGT77H6", "PDYUTM3P", "PDPKSHTN", "PDE9HHTY", "PDBQAM4C", "PDP6G9T2", "PDCQSGV4",
+      "PDSDZFC9", "PDQM5ZQU", "PDGQ7GK3", "PDP9Z375", "PDSDA3CZ", "PD7EKHR9", "PDGNFHFH", "PD8S3NZH", "PDVT9R9N", "PDATSXM4",
+      "PDA4BQNR", "PDCB2KUR", "PDVQEYQ8", "PDZTNT49", "PDBKE5PN", "PDX677UE", "PDNUP7SW", "PDH9HCJ9", "PDX24KA9", "PDSZR9HY",
+      "PDUJYUEP", "PD9RZD74", "PDBKJTXB", "PD9KVBCC", "PDPBUXN2", "PDDB7A8U", "PDN6QBKR", "PDCXTN2B", "PDF2D8QK", "PD89P6BH",
+      "PDE3WPF3", "PDBV5M7A", "PDPMB3QB", "PDN33H4E", "PDFX6TDK", "PDA3T28Y", "PDKQMANZ", "PD6QSQHE", "PDDPG9V4", "PDABKT8X",
+      "PD4HACRY", "PDHWJVS3", "PDCPFXDE", "PDB8466V", "PDBRTXE8", "PDA3ASPS", "PD8ZQM25", "PDT2X6FH", "PDDE6C92", "PD9FS9MW",
+      "PDZSQDUG", "PDVQSYFM", "PDWXWGKA", "PD5C2SHZ", "PDDCAWZ3", "PDGK84JC", "PDXPWXPX", "PDJW392Y", "PDQNYNUA", "PD4NSZKA",
+      "PDJMNKR3", "PDGAGKWS", "PDTYJPWA", "PD2VM8TJ", "PDVWR6EF", "PD9ZXDTG", "PDQMV545", "PDFUJZEQ", "PDAATMSX", "PDYUGKCA",
+      "PDPC9DUH", "PDAWT93Q", "PDUVQ8QZ", "PD9KETNF", "PD9U34KY", "PDGDD6H8", "PDRKHKTC", "PDZ5Q4WY", "PD68X2XD", "PD73U93B",
+      "PDCEYUWU", "PDSJZTF4", "PDXERC4Q", "PD2M4T9G", "PDGCCSPT", "PDHJVPTZ", "PDS2C7BP", "PDX9N6ZP", "PD9SEDYY", "PDMC27KQ",
+      "PD57FSZW", "PDMZNCBE", "PDZU9Z8R", "PDTE7X52", "PD7U698Q", "PDGKW2SD", "PDHDBV2Y", "PD7QXB2D", "PDT77UD7", "PDRAT88G",
+      "PDJ79ZUU", "PDNYGDEY", "PDVNXT83", "PDUKNACW", "PDWJYM6R", "PDQ5KPZH", "PD9DNBX8", "PD8ZSFMV", "PDGHT9S3", "PDENAD6C",
+      "PDAH2JSZ", "PDKJJEZS", "PDQYRQXY", "PDR4HJF5", "PDQ3GN5G", "PDEV7NQA", "PDXBTJY6", "PDVDB9YX", "PDQE4MCG", "PDHXBVH4",
+      "PDN8N398", "PDNFYFWN", "PDDEEGW7", "PDFMZRZK", "PD85ZWSH", "PDD2CE4Q", "PD8JTGXK", "PDWCKZYJ", "PDXQ4PNW", "PD8PX5VB",
+      "PDQK6VQZ", "PDGC4U6V", "PDCZV3TD", "PD53Q8KP", "PD4HMHSN", "PDYHVCQJ", "PDRVJZJJ", "PDJ36HZF", "PDQQW47W", "PDDXVHV6",
+      "PDVWQMGD", "PDS9C6MA", "PDMGWMM3", "PDUW8PQG", "PDE5CUH6", "PDG75XXA", "PDB2G3B6", "PDUGN82N", "PDDNMFE2", "PDP9Q88D",
+      "PDYSBZDW", "PDBU2CB8", "PD95UMBC", "PDMEQDFY", "PDAVTUDP", "PDCKDXDU", "PD6YKS7H", "PDH6Q9KG", "PDDTU6GG"
+    ],
+    "odziez": [
+      "PDDU9QC3", "PDK2753G", "PDGTE7ZE", "PDE2FAPM", "PDU6RYEB", "PDKS6NYW", "PD7V76MA", "PDNFGM25", "PDEYZSQZ", "PDB8ERH9",
+      "PDK8ZW4W", "PDSAW22D", "PDPWPC65", "PD2QNVA2", "PDUYJ9KK", "PDRZ74NQ", "PD5BKWMS", "PDXZSVV9", "PD7WWJ44", "PD3BHNU4",
+      "PDEEQ69A", "PDAVHE3X", "PDUMBJB3", "PD7DC4QF", "PD6VTWWX", "PDFQMZSZ", "PDATKN37", "PDNQ6E6J", "PDS3X5BE", "PDYAXRSB",
+      "PD9RB7VU", "PDRFA59V", "PD7G496S", "PD65VXXN", "PDDZW8VM", "PDDZWD32", "PDG7Z9DE", "PD8YNRDT", "PDYFATTE", "PDWYFSWS",
+      "PDQFXQ46", "PDNB2KPT", "PDXXHSBC", "PDXNV985", "PDJPJ2VU", "PDCBH7G8", "PDM56K76", "PDZJUQ83", "PDU354HD", "PDNUQD89",
+      "PD2ZU9VG", "PDDK5CHM", "PDYYPF42", "PDER7DJD", "PDEZ4QSV", "PD5KE5T7", "PDGXMJCQ", "PDPCKX7U", "PDTZA4PG", "PDJ7Z6BE",
+      "PDAEJ2YJ", "PD2VRXFW", "PDJK3VUJ", "PD5A5Z4U", "PD7NKHBB", "PDN39PKM", "PD8H8NVB", "PD6XE376", "PD8Y8XSE", "PDSHBDKR",
+      "PDTTA4E8", "PD63S6X6", "PDMA8GEU", "PDQZA79W", "PDBUEGG7", "PD33TFEY", "PDUMSGBD", "PD8WUCGY", "PDQURWAR", "PDXC539F",
+      "PDTVV76T", "PDZD6E44", "PDHYBSVK", "PD6X8Z29", "PDED6KAY", "PDQSAX6K", "PD5H2TFP", "PDYVWY6T", "PD5XW2GW", "PDA5MW2M",
+      "PD9K3S9V", "PDSVQP8J", "PD4379K4", "PD9HKMDX", "PDV32M6U", "PDV44SGV", "PDYVR3RT", "PDHK3TDY", "PDTQ9ZEM", "PDJNTXRU",
+      "PDJZZ85J", "PDGZNTDQ", "PDA7TQCC", "PDSQ363J", "PD6N542R", "PDYHKK4V", "PDR2TF7V", "PDD2MJHF", "PDEG2F6E", "PDKEDA2Y",
+      "PDSV2V3A", "PDTEF58A", "PD29SSXP", "PDZY6WKE", "PDS72549", "PDHZ8PJ2", "PDS5HMEB", "PDEMQ8V3", "PD2DJBTY", "PDZNGPZP",
+      "PDSQCJ6A", "PDXA8KME", "PDR38FK9", "PDHAAG63", "PDA7HKT2", "PDA93K2R", "PDCNCKTJ", "PD3H9YT5", "PDPKFPTD", "PDHJ4JTP",
+      "PDQ98J4X", "PDJ6557Q", "PDSX5KHD", "PD4EQP8B", "PDK9476D", "PDR38EMW", "PD86MXAN", "PDU2KGXV", "PDJMAUC9", "PDBY8FK7",
+      "PDTH8WGF", "PDYXS6ZQ", "PDFT5AGH", "PDMHSSZE", "PD5GKUZC", "PD66Z22P", "PD8YCJK8", "PDXWM476", "PDN5SG9R", "PD6BQTDC",
+      "PDHTRHEW", "PDHAPPRJ", "PDPE65JT", "PDP2EVXA", "PDJWWW3H", "PDURKCUV", "PDH8486J", "PD8FRYSZ", "PDJGYJZ4", "PD2YT52A",
+      "PDVQK3PS", "PDPPQGW9", "PDY5S9N5", "PD6KVWN4", "PDKAQ498"
+    ]
+  }
+}

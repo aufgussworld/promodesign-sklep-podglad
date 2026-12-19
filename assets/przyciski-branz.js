@@ -4,7 +4,8 @@
    ołówek olowek.webp. Na telefonie nie ma kursora: przyciski ożywają falą, gdy wjadą na ekran. */
 
 const KATALOG = 'assets/przyciski-branz/';
-/** [id strony branży, nazwa na tabliczce, pełna nazwa branży] – kolejność alfabetyczna, jak w filtrze „Branża”. */
+/** [id strony branży, nazwa na tabliczce, pełna nazwa branży] – alfabetycznie po nazwie na tabliczce (sortuje niżej,
+    więc zmiana nazwy sama przestawia przycisk; tak trafił na koniec „Wolontariat” po zmianie z „NGO” 19.12). */
 export const BRANZE = [
   ['biuro', 'Biuro', 'Biuro i usługi dla firm'],
   ['budownictwo', 'Budownictwo', 'Budownictwo'],
@@ -14,14 +15,14 @@ export const BRANZE = [
   ['konferencje', 'Konferencje', 'Konferencje i targi'],
   ['medycyna', 'Medycyna', 'Medycyna i zdrowie'],
   ['motoryzacja', 'Motoryzacja', 'Motoryzacja'],
-  ['ngo', 'Wolontariat', 'Fundacje i wolontariat'],
   ['przemysl', 'Przemysł', 'Przemysł i produkcja'],
   ['rolnictwo', 'Rolnictwo', 'Rolnictwo'],
   ['sport', 'Sport', 'Sport i kluby'],
   ['szkoly-uczelnie', 'Szkoły', 'Szkoły i uczelnie'],
   ['transport', 'Transport', 'Transport i logistyka'],
   ['urzedy', 'Urzędy', 'Urzędy i samorządy'],
-];
+  ['ngo', 'Wolontariat', 'Fundacje i wolontariat'],
+].sort((a, b) => a[1].localeCompare(b[1], 'pl'));
 
 const STRZALKA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 

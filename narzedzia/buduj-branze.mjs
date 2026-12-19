@@ -271,7 +271,7 @@ function poradnikHtml(p, id) {
   const tabela = t?.naglowki?.length ? `
   <div class="poradnik-tabela"><table>
     <thead><tr>${t.naglowki.map((h) => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead>
-    <tbody>${t.wiersze.map((w) => `<tr>${w.map((c, j) => (j ? `<td>${przypisy(c)}</td>` : `<th scope="row">${przypisy(c)}</th>`)).join('')}</tr>`).join('')}</tbody>
+    <tbody>${t.wiersze.map((w) => `<tr>${w.map((c, j) => (j ? `<td data-etykieta="${esc(t.naglowki[j] ?? '')}">${przypisy(c)}</td>` : `<th scope="row">${przypisy(c)}</th>`)).join('')}</tr>`).join('')}</tbody>
   </table></div>` : '';
   const zrodla = (p.zrodla ?? []).length ? `
   <h3 class="poradnik-zrodla-tytul">Źródła</h3>
@@ -307,6 +307,7 @@ function poradnikTeraz(id, nazwaDla) {
 
 function strona(d, wszystkie) {
   const m = motywDla(d.id, d.paleta), k = m.kolory, N = d.sceny.length;
+  for (const b of m.braki) uwaga(`${d.id}: motyw – koloru ${b} nie ma w palecie scenariusza, biorę kolor dobrany po roli`);
   const kolorySceny = d.kolorySceny?.length === N ? d.kolorySceny : m.kolorySceny?.length === N ? m.kolorySceny : [];
   const nazwaDla = m.dla ? `dla ${m.dla}` : `dla branży „${d.nazwa}”`;
   for (const [a, b, min, co] of [[k.tekst, k.lista, 4.5, 'tekst / tło listy'], [k.tekst, k.tlo, 4.5, 'tekst / tło'], [k.naAkcencie, k.akcent, 4.5, 'przycisk'],
@@ -385,6 +386,7 @@ function strona(d, wszystkie) {
   const zmienne = Object.entries({ tlo: k.tlo, karta: k.karta, linia: k.linia, akcent: k.akcent, 'na-akcencie': k.naAkcencie, lista: k.lista, tekst: k.tekst,
     deck: k.deck, 'deck-tekst': k.deckTekst, 'licznik-tlo': k.licznikTlo, 'licznik-tekst': k.licznikTekst, tryb: k.tryb, drugi: k.drugi ?? k.linia,
     'akcent-tekst': kontrast(k.akcent, k.lista) >= 4.5 && kontrast(k.akcent, k.tlo) >= 4.5 ? k.akcent : k.tekst, punkt: k.akcent,
+    zajawka: k.zajawka ?? k.lista,
     mini: kontrast(k.deck, '#FFFFFF') >= 4.5 ? `color-mix(in srgb, ${k.deckTekst} 9%, transparent)` : `color-mix(in srgb, ${k.karta} 50%, transparent)`,
     'kroj-naglowka': m.krojNaglowka, 'kroj-licznika': m.krojLicznika, 'kroj-akcentu': m.krojAkcentu, 'kroj-tekstu': m.krojTekstu })
     .map(([a, b]) => `--b-${a}:${b}`).join(';');

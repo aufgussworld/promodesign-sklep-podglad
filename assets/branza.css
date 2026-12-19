@@ -132,7 +132,7 @@
 .ruch .pasek { left: calc(var(--margines) + var(--opis-w) + 32px); right: var(--margines); padding: 12px 0 8px; }
 .ruch .przypiecie.mierz .odslona-opis { height: auto; bottom: auto; }
 .ruch .przypiecie.mierz .odslona.daleko { display: block; }
-.ruch .zajawka { position: absolute; z-index: 6; left: 50%; top: calc((100% - var(--deck-h)) * .4); translate: -50% -50%; width: min(760px, 86vw); margin: 0; padding: 14px 24px; border-radius: 8px; background: color-mix(in srgb, var(--b-lista) 94%, transparent); box-shadow: var(--cien); opacity: 0; visibility: hidden; pointer-events: none; }
+.ruch .zajawka { position: absolute; z-index: 6; left: 50%; top: calc((100% - var(--deck-h)) * .4); translate: -50% -50%; width: min(760px, 86vw); margin: 0; padding: 14px 24px; border-radius: 8px; background: color-mix(in srgb, var(--b-zajawka, var(--b-lista)) 94%, transparent); box-shadow: var(--cien); opacity: 0; visibility: hidden; pointer-events: none; }
 .ruch .odslona.widoczna .zajawka { visibility: visible; }
 /* winda: strop przejeżdża przez środek kadru, więc zajawka stoi wyżej, nad nim */
 .ruch [data-przejscie="winda"] .zajawka { top: calc((100% - var(--deck-h)) * .17); }
@@ -181,7 +181,7 @@
 
 /* Datownik (urzędy): taśmy z datą, datownik opada na środek kadru i przybija; odcisk-arkada z postrzępionym tuszem */
 [data-przejscie="datownik"] .efekt { z-index: 3; top: 0; height: calc(100% - var(--deck-h)); overflow: hidden; }
-.ugniecie { position: absolute; inset: 0; background: #0B1220; opacity: 0; }
+.ugniecie { position: absolute; inset: 0; background: color-mix(in srgb, var(--b-tekst) 60%, #000); opacity: 0; }
 .tusz { position: absolute; left: 50%; top: 50%; width: 240px; height: 180px; opacity: 0; overflow: visible; will-change: transform, opacity; }
 .tusz path { fill: none; stroke: var(--b-akcent); stroke-width: 2.4; stroke-linejoin: round; }
 .odcisk-lot { position: absolute; z-index: 7; left: 50%; top: calc((100% - var(--deck-h)) / 2); pointer-events: none; width: 84px; height: 84px; display: grid; place-content: center; justify-items: center; gap: 2px; border: 3px solid var(--b-akcent); border-radius: 50%; color: var(--b-akcent); opacity: 0; will-change: transform, opacity; }
@@ -193,8 +193,8 @@
 .datownik-raczka { position: relative; width: 40px; height: 58px; }
 .datownik-raczka::before { content: ""; position: absolute; left: 0; top: 0; width: 40px; height: 40px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #D9A46A, #8A5529 72%); }
 .datownik-raczka::after { content: ""; position: absolute; left: 12px; top: 34px; width: 16px; height: 24px; background: linear-gradient(90deg, #6E4322, #A86E3B 50%, #6E4322); }
-.datownik-korpus { display: flex; justify-content: center; gap: 6px; width: 100%; padding: 8px 10px; border-radius: 8px 8px 3px 3px; background: linear-gradient(#46506A, var(--b-tekst)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .25); }
-.tasma { height: 38px; overflow: hidden; border-radius: 3px; background: #0E1524; box-shadow: inset 0 4px 5px rgba(0, 0, 0, .65), inset 0 -4px 5px rgba(0, 0, 0, .65); }
+.datownik-korpus { display: flex; justify-content: center; gap: 6px; width: 100%; padding: 8px 10px; border-radius: 8px 8px 3px 3px; background: linear-gradient(color-mix(in srgb, var(--b-tekst) 78%, #fff), var(--b-tekst)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .25); }
+.tasma { height: 38px; overflow: hidden; border-radius: 3px; background: color-mix(in srgb, var(--b-tekst) 55%, #000); box-shadow: inset 0 4px 5px rgba(0, 0, 0, .65), inset 0 -4px 5px rgba(0, 0, 0, .65); }
 .tasma-rolka { display: block; will-change: transform; }
 .tasma-rolka > span { display: block; height: 38px; padding: 0 7px; font: 600 30px/38px var(--b-kroj-licznika); letter-spacing: .06em; text-transform: uppercase; text-align: center; color: #F8F6F1; }
 .datownik-guma { width: 108%; height: 12px; border-radius: 2px 2px 4px 4px; background: linear-gradient(#2A2A2A, #111 55%, var(--b-akcent) 55%); }
@@ -202,14 +202,14 @@
 
 /* Identyfikator (konferencje): karta na smyczy w lewym górnym rogu, przód i odwrót; pęk smyczy jako postęp */
 .smycz { position: absolute; z-index: 6; left: var(--margines); top: 0; width: 116px; display: flex; flex-direction: column; align-items: center; transform-origin: 50% 0; perspective: 800px; will-change: transform; }
-.smycz-tasma { position: absolute; left: 50%; top: 0; width: 16px; height: 64px; margin-left: -8px; background: repeating-linear-gradient(transparent 0 5px, rgba(255, 255, 255, .12) 5px 6px), var(--s-kolor); box-shadow: inset 0 0 0 1px #C9CED6; }
+.smycz-tasma { position: absolute; left: 50%; top: 0; width: 16px; height: 64px; margin-left: -8px; background: repeating-linear-gradient(transparent 0 5px, rgba(255, 255, 255, .12) 5px 6px), var(--s-kolor); box-shadow: inset 0 0 0 1px var(--b-linia); }
 .smycz-nast { opacity: 0; will-change: opacity; }
 .smycz-zaczep { position: relative; margin-top: 58px; width: 22px; height: 16px; border: 3px solid #9AA1AC; border-radius: 4px 4px 9px 9px; }
 .id-obrot { position: relative; display: block; width: 116px; height: 156px; margin-top: -3px; transform-style: preserve-3d; will-change: transform; }
-.id-strona { position: absolute; inset: 0; display: flex; flex-direction: column; border-radius: 10px; overflow: hidden; background: #F4F5F7; color: #15172B; box-shadow: 0 10px 22px rgba(0, 0, 0, .32), inset 0 0 0 1px #C9CED6; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.id-strona { position: absolute; inset: 0; display: flex; flex-direction: column; border-radius: 10px; overflow: hidden; background: var(--b-lista); color: var(--b-tekst); box-shadow: 0 10px 22px rgba(0, 0, 0, .32), inset 0 0 0 1px var(--b-linia); backface-visibility: hidden; -webkit-backface-visibility: hidden; }
 .id-tyl { transform: rotateY(180deg); }
-.id-pasek { flex: none; height: 34px; display: grid; place-items: center; background: var(--s-kolor); box-shadow: inset 0 -1px 0 #C9CED6; }
-.id-otwor { width: 32px; height: 8px; border-radius: 4px; background: #15172B; box-shadow: 0 0 0 2px #F4F5F7; }
+.id-pasek { flex: none; height: 34px; display: grid; place-items: center; background: var(--s-kolor); box-shadow: inset 0 -1px 0 var(--b-linia); }
+.id-otwor { width: 32px; height: 8px; border-radius: 4px; background: var(--b-tekst); box-shadow: 0 0 0 2px var(--b-lista); }
 .id-znak { flex: none; width: 16px; height: 16px; margin: 10px 0 0 10px; background: linear-gradient(var(--b-akcent), var(--b-akcent)) 0 100% / 100% 4px no-repeat, linear-gradient(var(--b-akcent), var(--b-akcent)) 0 0 / 4px 100% no-repeat, radial-gradient(circle at 68% 32%, var(--b-akcent) 0 2.6px, transparent 3px); }
 .id-rola { margin: auto 10px 0; font: 800 18px/1.05 var(--b-kroj-licznika); font-stretch: 75%; font-variation-settings: "wdth" 75; text-transform: uppercase; overflow-wrap: anywhere; }
 .id-godzina { margin: 4px 10px 12px; font: 700 18px/1 var(--b-kroj-licznika); font-variant-numeric: tabular-nums; color: var(--b-akcent-tekst); }
@@ -229,7 +229,7 @@
   [data-przejscie="identyfikator"] .postep-scen::before { content: ""; position: absolute; left: -6px; right: -6px; top: 0; height: 4px; border-radius: 2px; background: #9AA1AC; }
   [data-przejscie="identyfikator"] .postep-scen ol { flex-direction: row; gap: 4px; }
   [data-przejscie="identyfikator"] .postep-scen button { width: 24px; min-width: 24px; height: 118px; padding: 0; align-items: flex-start; justify-content: center; }
-  [data-przejscie="identyfikator"] .postep-etykieta { display: block; width: 12px; height: 112px; padding: 0; font-size: 0; border-radius: 0 0 4px 4px; background: var(--s-kolor); box-shadow: inset 0 0 0 1px #C9CED6, 0 2px 4px rgba(0, 0, 0, .25); transform: scaleY(.6); transform-origin: top; transition: transform 220ms; }
+  [data-przejscie="identyfikator"] .postep-etykieta { display: block; width: 12px; height: 112px; padding: 0; font-size: 0; border-radius: 0 0 4px 4px; background: var(--s-kolor); box-shadow: inset 0 0 0 1px var(--b-linia), 0 2px 4px rgba(0, 0, 0, .25); transform: scaleY(.6); transform-origin: top; transition: transform 220ms; }
   [data-przejscie="identyfikator"] .postep-scen button[aria-current="step"] .postep-etykieta { background: var(--s-kolor); transform: none; }
   [data-przejscie="identyfikator"] .postep-tor { display: none; }
 }
@@ -287,7 +287,7 @@
   .id-znak { width: 12px; height: 12px; margin: 7px 0 0 7px; }
   .id-rola { margin: auto 7px 0; font-size: 13px; }
   .id-godzina { margin: 3px 7px 8px; font-size: 13px; }
-  [data-przejscie="identyfikator"] .postep-scen button.minieta .postep-etykieta { background: var(--s-kolor); box-shadow: inset 0 0 0 1px #C9CED6; }
+  [data-przejscie="identyfikator"] .postep-scen button.minieta .postep-etykieta { background: var(--s-kolor); box-shadow: inset 0 0 0 1px var(--b-linia); }
   .strop { height: 64px; }
   .strop-kota { font-size: 26px; }
   .ruch .zajawka { width: calc(100% - 32px); font-size: 22px; padding: 10px 16px; }
@@ -296,7 +296,7 @@
 /* ── Karta hotspotu ──────────────────────────────────────── */
 .karta-punktu { position: fixed; z-index: 40; left: 0; top: 0; width: 320px; display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 10px 12px; align-items: start; padding: 12px; border-radius: 10px; background: var(--biel); color: var(--grafit); box-shadow: 0 14px 44px rgba(0, 0, 0, .3); outline: none; }
 .karta-punktu[hidden] { display: none; }
-[data-punkt="pieczatka"] .karta-punktu { padding-top: 22px; }
+[data-punkt="pieczatka"] .karta-punktu { padding-top: 22px; background: var(--b-tlo); }
 [data-punkt="pieczatka"] .karta-punktu::before { content: ""; position: absolute; left: 10px; right: 10px; top: 10px; border-top: 2px dashed color-mix(in srgb, var(--grafit) 35%, transparent); }
 [data-punkt="oczko"] .karta-punktu::before { content: ""; position: absolute; left: 50%; top: -30px; width: 14px; height: 32px; margin-left: -7px; border-radius: 2px 2px 0 0; background: var(--b-akcent); }
 [data-punkt="oczko"] .karta-punktu::after { content: ""; position: absolute; left: 50%; top: 8px; width: 34px; height: 7px; margin-left: -17px; border-radius: 4px; background: var(--b-tekst); opacity: .8; }
@@ -388,6 +388,16 @@
 .poradnik-tabela th, .poradnik-tabela td { padding: 10px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--obrys); }
 .poradnik-tabela thead th { background: var(--b-karta); font-weight: 700; }
 .poradnik-tabela tbody th { font-weight: 600; }
+/* Telefon: trzy kolumny się nie mieszczą – każdy wiersz jako karta, nagłówek kolumny nad komórką */
+@media (max-width: 600px) {
+  .poradnik-tabela { overflow: visible; }
+  .poradnik-tabela thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .poradnik-tabela table, .poradnik-tabela tbody, .poradnik-tabela tr, .poradnik-tabela th, .poradnik-tabela td { display: block; }
+  .poradnik-tabela tr { padding: 12px 0; border-bottom: 1px solid var(--obrys); }
+  .poradnik-tabela th, .poradnik-tabela td { padding: 4px 0; border: 0; }
+  .poradnik-tabela tbody th { font-size: 16px; }
+  .poradnik-tabela td::before { content: attr(data-etykieta); display: block; font: 600 12px/1.4 var(--open); color: var(--olowek); }
+}
 .poradnik-zrodla-tytul { margin: 28px 0 8px; font: 700 16px/1.3 var(--b-kroj-naglowka); }
 .poradnik-zrodla { max-width: 60em; margin: 0; padding-left: 1.8em; font-size: 14px; line-height: 1.5; }
 .poradnik-zrodla li { margin: 0 0 6px; scroll-margin-top: 24px; }

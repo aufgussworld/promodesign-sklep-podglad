@@ -2,7 +2,7 @@
  "id": "konferencje",
  "tytul": "Gadżety i odzież reklamowa dla konferencji, targów i eventów firmowych",
  "dataAktualizacji": "2026-12-19",
- "odpowiedz": "Klient z targów dostanie termos z grawerem od 20,22 zł bez PIT, bo gadżety reklamowe do 200 zł są zwolnione, ale dla własnego pracownika ten sam termos to przychód ze stosunku pracy. Zamówienie i tak zaczyna się od smyczy, bo nosi ją każdy na sali.\n\nCeny podajemy netto za sztukę przy 250 szt., z nadrukiem w 1 kolorze, o ile nie napisano inaczej, według katalogu z 18.12.2026. Stan prawny na 19.12.2026.",
+ "odpowiedz": "Pracownik innej firmy weźmie ze stoiska termos z grawerem od 20,22 zł bez PIT, bo gadżety reklamowe do 200 zł są zwolnione. Własny pracownik nie skorzysta z tego zwolnienia, a klient z jednoosobową firmą, który dostanie termos w związku z nią, wliczy go do przychodu z działalności. Zamówienie i tak zaczyna się od smyczy, bo nosi ją każdy na sali.\n\nCeny podajemy netto za sztukę przy 250 szt., z nadrukiem w 1 kolorze, o ile nie napisano inaczej, według katalogu z 18.12.2026. Stan prawny na 19.12.2026.",
  "pytania": [
   {
    "pytanie": "Ile pakietów i smyczy zamówić, skoro część zapisanych nie przyjdzie?",
@@ -59,10 +59,12 @@
   },
   {
    "pytanie": "Co dać pracownikom na jubileusz firmy albo dzień integracyjny?",
-   "odpowiedz": "Zwolnienie z PIT do 200 zł dla gadżetów reklamowych nie obejmuje pracowników firmy, która je rozdaje [13]. Dla nich upominek to przychód ze stosunku pracy: ustawa o PIT wlicza do niego wartość świadczeń w naturze [13]. Bez podatku pracownik dostanie upominek z działalności socjalnej, sfinansowany w całości z zakładowego funduszu świadczeń socjalnych, łącznie do 1000 zł w roku [13]. Świadczenia z funduszu zależą jednak od sytuacji życiowej, rodzinnej i materialnej pracownika [14]. Na jubileusz pasuje rzecz z wygrawerowaną datą, choćby stalowy termos.",
+   "odpowiedz": "Zwolnienie z PIT do 200 zł dla gadżetów reklamowych nie obejmuje pracowników firmy, która je rozdaje [13]. Przychód powstaje, gdy pracownik dobrowolnie przyjmie jubileuszowy termos i wymiernie zyska [14]. Obowiązkowy zestaw z logo dla nowych pracowników nie był przychodem w interpretacji KIS z 2026 r., chroniącej tylko wnioskodawcę [15]. Bez podatku pracownik dostanie upominek z działalności socjalnej, sfinansowany w całości z zakładowego funduszu świadczeń socjalnych, łącznie do 1000 zł w roku [13]. Świadczenia z funduszu zależą jednak od sytuacji życiowej, rodzinnej i materialnej pracownika [16].",
    "zrodla": [
     13,
-    14
+    14,
+    15,
+    16
    ]
   }
  ],
@@ -96,7 +98,7 @@
    [
     "Torba z bawełny z recyklingu i RPET, 140 g/m², sitodruk",
     "7,58",
-    "Podręcznik Funduszy Europejskich zaleca na targach m.in. produkty z recyklingu [15]."
+    "Podręcznik Funduszy Europejskich zaleca na targach m.in. produkty z recyklingu [17]."
    ],
    [
     "Notes A6 z papieru z recyklingu z długopisem, tampodruk",
@@ -222,20 +224,34 @@
   },
   {
    "nr": 13,
-   "tytul": "Ustawa z dnia 26 lipca 1991 r. o podatku dochodowym od osób fizycznych, tekst jednolity Dz.U. 2026 poz. 592 z późn. zm., art. 12 ust. 1 i art. 21 ust. 1 pkt 67 i 68a",
+   "tytul": "Ustawa z dnia 26 lipca 1991 r. o podatku dochodowym od osób fizycznych, tekst jednolity Dz.U. 2026 poz. 592 z późn. zm., art. 12 ust. 1, art. 14 ust. 2 pkt 8 i art. 21 ust. 1 pkt 67 i 68a",
    "wydawca": "Sejm RP, Dziennik Ustaw (ELI/ISAP)",
    "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/592/text/T/D20260592L.pdf",
    "dostep": "2026-12-19"
   },
   {
    "nr": 14,
+   "tytul": "Wyrok Trybunału Konstytucyjnego z 8 lipca 2014 r., sygn. akt K 7/13",
+   "wydawca": "Trybunał Konstytucyjny, serwis Orzecznictwo Trybunału Konstytucyjnego – Zbiór Urzędowy",
+   "url": "https://otkzu.trybunal.gov.pl/downloadOrzeczenieDoc?dok=44635",
+   "dostep": "2026-12-19"
+  },
+  {
+   "nr": 15,
+   "tytul": "Interpretacja indywidualna Dyrektora Krajowej Informacji Skarbowej z 23 września 2026 r., sygn. 0114-KDIP3-2.4011.754.2026.2.JM (zestaw powitalny z przedmiotami z logo dla nowych pracowników)",
+   "wydawca": "Krajowa Informacja Skarbowa, baza EUREKA Ministerstwa Finansów",
+   "url": "https://eureka.mf.gov.pl/informacje/podglad/711652",
+   "dostep": "2026-12-19"
+  },
+  {
+   "nr": 16,
    "tytul": "Ustawa z dnia 4 marca 1994 r. o zakładowym funduszu świadczeń socjalnych, tekst jednolity Dz.U. 2024 poz. 288 z późn. zm., art. 8 ust. 1",
    "wydawca": "Sejm RP, Dziennik Ustaw (ELI/ISAP)",
    "url": "https://api.sejm.gov.pl/eli/acts/DU/2024/288/text/T/D20240288L.pdf",
    "dostep": "2026-12-19"
   },
   {
-   "nr": 15,
+   "nr": 17,
    "tytul": "Podręcznik wnioskodawcy i beneficjenta Funduszy Europejskich na lata 2021–2027 w zakresie informacji i promocji, aktualizacja maj 2026",
    "wydawca": "Ministerstwo Funduszy i Polityki Regionalnej, Departament Promocji Funduszy Europejskich (Portal Funduszy Europejskich)",
    "url": "https://funduszeeuropejskie.gov.pl/wp-content/uploads/2026/05/Podrecznik_FE_maj-v-dostepna.pdf",

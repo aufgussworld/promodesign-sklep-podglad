@@ -278,7 +278,10 @@ function celLinku(cel, gdzie) {
   return null;
 }
 
-/** Poradnik jako statyczny HTML (czytają go też roboty AI): odpowiedź, pytania w <details>, tabela, źródła, FAQPage. */
+/** Wspólne zastrzeżenie pod źródłami każdego poradnika (z szablonu, nie z JSON) – autorzy nie powtarzają go w odpowiedziach. */
+const ZASTRZEZENIE_PORADNIKA = 'Poradnik ma charakter informacyjny i nie jest poradą prawną ani podatkową. Stan prawny i ceny – na dzień podany wyżej.';
+
+/** Poradnik jako statyczny HTML (czytają go też roboty AI): odpowiedź, pytania w <details>, tabela, źródła, zastrzeżenie, FAQPage. */
 function poradnikHtml(p, id) {
   const nry = new Set((p.zrodla ?? []).map((z) => z.nr));
   const przypisyTylko = (t) => esc(t).replace(/\[(\d+)\]/g, (w, n) => (nry.has(+n) ? `<a class="przypis" href="#zr-${id}-${n}" aria-label="Źródło ${n}">[${n}]</a>` : w));
@@ -313,6 +316,7 @@ ${p.dataAktualizacji ? `<p class="meta poradnik-data">Aktualizacja: <time dateti
 <div class="poradnik-odpowiedz">${akapity(p.odpowiedz)}</div>
 <div class="poradnik-pytania">${pytania}
 </div>${tabela}${zrodla}
+<p class="meta poradnik-zastrzezenie">${esc(ZASTRZEZENIE_PORADNIKA)}</p>
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>`;
 }
 

@@ -1,0 +1,272 @@
+{
+  "id": "sport",
+  "nazwa": "Sport i kluby",
+  "idea": "Skrót sezonu. Jeden amatorski klub z sześcioma sekcjami pokazany jak telewizyjny skrót meczu: każda scena to kolejna akcja sezonu, od obozu żeglarskiego w lipcu po zakończenie sezonu w hali w czerwcu. Między scenami przelatuje proporczyk klubu jak wstawka realizatora, a tablica wyników w rogu pokazuje skład kadru: ile w nim gra ubrań, a ile gadżetów. Dwie barwy klubu, bordo i błękit, to dwa filary sklepu i dwie drużyny na tablicy. Na koniec sezonu wynik jest prawie remisowy, bo odzież i gadżety grają tu po równo.",
+  "wersja": 2,
+  "schemat": 2,
+  "data": "2026-12-19",
+  "naglowek": "Barw się nie zmienia. Rozmiary tak.",
+  "podtytul": "Amatorski klub z sześcioma sekcjami i sponsorem z osiedlowej piekarni. Telewizja o nim jeszcze nie słyszała, a skrót sezonu i tak mu się należy.",
+  "wstepListy": "Medal dostaje każdy żak, także ten, który przez cały mecz zbierał stokrotki przy chorągiewce. Koszulki dla żaków zamawia się o rozmiar za duże. Do wiosny dzieci do nich dorosną.",
+  "zajawki": [
+    "Żaki grają bez tabeli. Rodzice i tak ją prowadzą.",
+    "Najdłuższy odcinek pierwszego triathlonu to szukanie własnego roweru w strefie zmian.",
+    "Na lipcowym turnieju e-sportowym gracze siedzą w bluzach z kapturem, bo klimatyzację w hali ustawia się pod komputery.",
+    "Instruktorów narciarstwa zdradzają w kwietniu jasne obwódki wokół oczu."
+  ],
+  "paleta": [
+    {
+      "hex": "#6E1A37",
+      "nazwa": "Bordo klubowe",
+      "rola": "pierwsza barwa klubu: nagłówki, znak, przyciski, płaszczyzna proporczyka w przejściu, drużyna „Gadżety” na tablicy wyników; na nim wyłącznie biały tekst"
+    },
+    {
+      "hex": "#79C3E8",
+      "nazwa": "Błękit klubowy",
+      "rola": "druga barwa klubu: pas w znaku, pierścienie i proporczyki hotspotów odzieży, fokus i hover, drużyna „Odzież” na tablicy; nie do tekstu na jasnym tle (za mały kontrast)"
+    },
+    {
+      "hex": "#F4F1EA",
+      "nazwa": "Kreda linii",
+      "rola": "tło strony i kart produktów, linie boiska w grafikach trybu Analiza i planszy „Skład”"
+    },
+    {
+      "hex": "#D9B98C",
+      "nazwa": "Parkiet hali",
+      "rola": "ciepłe tło sekcji sklepu pod sliderem i pasa kart „Skład”; tylko płaszczyzny, nie tekst"
+    },
+    {
+      "hex": "#14171F",
+      "nazwa": "Noc pod jupiterami",
+      "rola": "tekst, tło tablicy wyników i trybu Analiza, ciemne klatki przejścia"
+    }
+  ],
+  "sceny": [
+    {
+      "id": "zgrupowanie",
+      "kolejnosc": 1,
+      "tytul": "Żeglarze · Zgrupowanie",
+      "podpis": "Na zgrupowaniu nie ma lewej i prawej strony, jest bakburta i sterburta. Kto się pomyli, klaruje po zajęciach liny. Pierwszego dnia liny klaruje prawie cały obóz, z wnukiem bosmana włącznie.",
+      "bohater": "gadzety",
+      "opis": "Chłopak w zapiętej kamizelce siedzi już w łódce na płyciźnie u końca slipu. Dziewczyna stoi po kostki w wodzie, w rozpiętej kamizelce, i podaje mu wodoszczelny worek; instruktorka z notatnikiem w dłoni pokazuje im jezioro, bosman zwija linę przy pustym wózku. Bryzg z fali, która uderzyła w dziób łódki, wisi w powietrzu.",
+      "godzina": "10:00",
+      "produkty": [
+        {"kod":"PDDZWD32","x":39,"y":15.5,"ustawiony":true,"typ":"odziez","nazwa":"Czapka unisex 6P","rola":"Bawełniana czapka z daszkiem w bordo, z haftem z przodu.","gdzie":"x≈44%, y≈17% · głowa instruktorki","karta":"karta-odziez.html?k=PDDZWD32","zdjecie":"https://api.malfini.com/image/product/305/305_86_a~w800.jpg","kolor":"garnet","barwa":"#D4D4D6"},
+        {"kod":"PD6Q7PTA","x":43.5,"y":21.7,"ustawiony":true,"typ":"gadzet","nazwa":"Sportowe okulary przeciwsłoneczne","rola":"Sportowe okulary z lustrzanymi szkłami na odblask wody.","gdzie":"x≈44%, y≈24% · twarz instruktorki","karta":"produkt.html?k=PD6Q7PTA","zdjecie":"https://cdn1.midocean.com/image/700X700/mo2545-12.jpg","kolor":"Turkusowy","barwa":"#2F6FB5"},
+        {"kod":"PDYYPF42","x":35.9,"y":40,"ustawiony":true,"typ":"odziez","nazwa":"SHIFT UNI wiatrówka 210g","rola":"Lekka wiatrówka na poranny wiatr od jeziora.","gdzie":"x≈44%, y≈35–70% · instruktorka, środek-lewo","karta":"karta-odziez.html?k=PDYYPF42","zdjecie":"https://cdn1.midocean.com/image/700X700/s01618-aq.jpg","kolor":"Aqua","barwa":"#2F6FB5"},
+        {"kod":"PDZMUY7U","x":41.8,"y":57.8,"ustawiony":true,"typ":"gadzet","nazwa":"Wodoodporne etui na telefon z regulowaną","rola":"Wodoodporne etui na telefon, na odpinanej smyczy.","gdzie":"x≈45%, y≈47% · pierś instruktorki","karta":"produkt.html?k=PDZMUY7U","zdjecie":"https://cdn1.midocean.com/image/700X700/mo2183-03.jpg","kolor":"Czarny","barwa":"#1F1F21"},
+        {"kod":"PDF78RVE","x":43.4,"y":47.2,"ustawiony":true,"typ":"gadzet","nazwa":"Wodoodporny notatnik","rola":"Notatnik z papieru mineralnego z długopisem, do pisania mokrą ręką.","gdzie":"x≈39%, y≈60% · lewa dłoń instruktorki","karta":"produkt.html?k=PDF78RVE","zdjecie":"https://cdn1.midocean.com/image/700X700/mo2889-03.jpg","kolor":"Czarny","barwa":"#1F1F21"},
+        {"kod":"PDGZNTDQ","x":54.7,"y":57.2,"ustawiony":true,"typ":"odziez","nazwa":"Koszulka damska Basic","rola":"Bawełniana koszulka obozowa w błękicie klubu.","gdzie":"x≈53%, y≈45–70% · dziewczyna stojąca po kostki w wodzie","karta":"karta-odziez.html?k=PDGZNTDQ","zdjecie":"https://api.malfini.com/image/product/134/134_15_a~w800.jpg","kolor":"błękitny","barwa":"#2F6FB5"},
+        {"kod":"PDBCB7MH","x":63.8,"y":66,"ustawiony":true,"typ":"gadzet","nazwa":"Worek XL Dry Inside","rola":"Wodoszczelny worek na 10 litrów, z rolowanym zamknięciem i paskiem na ramię.","gdzie":"x≈50%, y≈60% · między dłońmi dziewczyny i chłopaka, w osi kadru","karta":"produkt.html?k=PDBCB7MH","zdjecie":"https://www.par.com.pl/shared/zdjecia_katalog/full/R08699_04.png","kolor":"niebieski","barwa":"#2F6FB5"},
+        {"kod":"PDA2P3T5","x":66.1,"y":55,"ustawiony":true,"typ":"gadzet","nazwa":"Krem do opalania","rola":"Krem z filtrem SPF 25 w białej buteleczce z niebieską klapką i karabińczykiem, przypięty do paska worka.","gdzie":"x≈54%, y≈66% · pasek worka","karta":"produkt.html?k=PDA2P3T5","zdjecie":"https://cdn1.midocean.com/image/700X700/mo8512-04.jpg","kolor":"Niebieski","barwa":"#2F6FB5"},
+        {"kod":"PDWKV2RD","x":80.6,"y":84.4,"ustawiony":true,"typ":"odziez","nazwa":"Szorty męskie Miles","rola":"Szybkoschnące szorty sportowe do kolan.","gdzie":"x≈63%, y≈80% · chłopak w łódce, środek-prawo","karta":"karta-odziez.html?k=PDWKV2RD","zdjecie":"https://api.malfini.com/image/product/612/612_02_a~w800.jpg","kolor":"granatowy","barwa":"#1E2A4A"},
+        {"kod":"PDXXHSBC","x":15.6,"y":40,"ustawiony":true,"typ":"odziez","nazwa":"NORTH Bluza polarowa","rola":"Polar bosmana w bordo, z wysokim kołnierzem, na wiatr od wody.","gdzie":"x≈18%, y≈38–70% · bosman, lewa tercja","karta":"karta-odziez.html?k=PDXXHSBC","zdjecie":"https://cdn1.midocean.com/image/700X700/s55000-bg.jpg","kolor":"Burgundy","barwa":"#6B2E6E"},
+        {"kod":"PDV59JH3","x":21.9,"y":67.8,"ustawiony":true,"typ":"gadzet","nazwa":"Worek żeglarski","rola":"Lekki worek ze sznurkiem na rzeczy na zmianę.","gdzie":"x≈27%, y≈58% · rączka wózka slipowego obok bosmana","karta":"produkt.html?k=PDV59JH3","zdjecie":"https://cdn1.midocean.com/image/700X700/mo8031-12.jpg","kolor":"Turkusowy","barwa":"#2F6FB5"}
+      ]
+    },
+    {
+      "id": "punkt-odzywczy",
+      "kolejnosc": 2,
+      "tytul": "Triathlon · Punkt odżywczy",
+      "podpis": "Pod koniec trasy rowerowej nikt już nie mówi pełnymi zdaniami. Wolontariuszka podaje bidony i od każdego zawodnika słyszy pół słowa „dziękuję”.",
+      "bohater": "gadzety",
+      "opis": "Zawodnik zwalnia w strefie bidonów i jedną ręką bierze bidon z wyciągniętej dłoni wolontariuszki, która stoi na skraju jezdni. Senior napełnia kolejne bidony przy stole, młody wolontariusz trzyma w pogotowiu następny, a z tyłu nadjeżdża zawodniczka. Spod kół unosi się kurz i plewy ze ścierniska.",
+      "godzina": "13:00",
+      "produkty": [
+        {"kod":"PD6Q7PTA","x":37.2,"y":29.1,"ustawiony":true,"typ":"gadzet","nazwa":"Sportowe okulary przeciwsłoneczne","rola":"Te same sportowe okulary z lustrzanymi szkłami, tym razem w czerni, na słońce nad szosą.","gdzie":"x≈43%, y≈23% · twarz zawodnika na rowerze","karta":"produkt.html?k=PD6Q7PTA","zdjecie":"https://cdn1.midocean.com/image/700X700/mo2545-03.jpg","kolor":"Czarny","barwa":"#1F1F21"},
+        {"kod":"PDVRM99K","x":46.1,"y":41.7,"ustawiony":true,"typ":"gadzet","nazwa":"Plastikowy bidon 700ml","rola":"Bidon na 700 ml z grubego PE, który da się chwycić jedną ręką z roweru.","gdzie":"x≈50%, y≈42% · przekazanie w osi kadru; kolejne w rzędach na stole","karta":"produkt.html?k=PDVRM99K","zdjecie":"https://cdn1.midocean.com/image/700X700/mo8933-04.jpg","kolor":"Niebieski","barwa":"#2F6FB5"},
+        {"kod":"PDJPJ2VU","x":64.4,"y":52.2,"ustawiony":true,"typ":"odziez","nazwa":"Koszulka REGENT unisex 150 g","rola":"Bawełniana koszulka w bordo klubu dla całej obsługi punktu.","gdzie":"x≈57%, y≈36–66% · wolontariuszka, środek-prawo; ta sama koszulka na dwóch pozostałych wolontariuszach","karta":"karta-odziez.html?k=PDJPJ2VU","zdjecie":"https://cdn1.midocean.com/image/700X700/s11380-bg.jpg","kolor":"Burgundy","barwa":"#6B2E6E"},
+        {"kod":"PD4EC3ZE","x":64.1,"y":30,"ustawiony":true,"typ":"odziez","nazwa":"Kapelusik unisex Classic","rola":"Bawełniany kapelusik na cały dzień w słońcu przy szosie.","gdzie":"x≈57%, y≈20% · głowa wolontariuszki","karta":"karta-odziez.html?k=PD4EC3ZE","zdjecie":"https://api.malfini.com/image/product/304/304_15_a~w800.jpg","kolor":"błękitny","barwa":"#2F6FB5"},
+        {"kod":"PDNB2KPT","x":80.6,"y":45.6,"ustawiony":true,"typ":"odziez","nazwa":"Męska koszulka polo PERFECT 180 g","rola":"Polo z bawełnianej piki na upalne południe przy stole z bidonami.","gdzie":"x≈72%, y≈36–62% · wolontariusz senior, prawa tercja","karta":"karta-odziez.html?k=PDNB2KPT","zdjecie":"https://cdn1.midocean.com/image/700X700/s11346-bg.jpg","kolor":"Burgundy","barwa":"#6B2E6E"},
+        {"kod":"PDUB5P5F","x":81.9,"y":58.3,"ustawiony":true,"typ":"gadzet","nazwa":"Saszetka biodrowa 210D RPET","rola":"Saszetka na biodra na klucze i telefon wolontariusza.","gdzie":"x≈72%, y≈64% · biodra seniora","karta":"produkt.html?k=PDUB5P5F","zdjecie":"https://cdn1.midocean.com/image/700X700/mo6213-85.jpg","kolor":"Francuski Granat","barwa":"#1E2A4A"},
+        {"kod":"PD7HF5M6","x":87.8,"y":70.6,"ustawiony":true,"typ":"gadzet","nazwa":"Apteczka turystyczna Vital","rola":"Podręczna apteczka z plastrami i bandażami na otarcia z trasy.","gdzie":"x≈66%, y≈70% · koniec stołu","karta":"produkt.html?k=PD7HF5M6","zdjecie":"https://www.par.com.pl/shared/zdjecia_katalog/full/R17736_08.png","kolor":"czerwony","barwa":"#C8262C"},
+        {"kod":"PD6CWYMM","x":94.7,"y":25.8,"ustawiony":true,"typ":"odziez","nazwa":"Czapka poliestrowa Bubble","rola":"Lekka czapka z siateczką i piankowym panelem z przodu.","gdzie":"x≈84%, y≈20% · głowa młodego wolontariusza","karta":"karta-odziez.html?k=PD6CWYMM","zdjecie":"https://cdn1.midocean.com/image/700X700/s01668-wh.jpg","kolor":"Bialy","barwa":"#F7F7F5"},
+        {"kod":"PDXP6SGX","x":95.6,"y":46.7,"ustawiony":true,"typ":"gadzet","nazwa":"Ręcznik sportowy Sparky","rola":"Ręcznik z mikrofibry 80 × 140 cm do wycierania mokrych bidonów i rąk.","gdzie":"x≈83%, y≈36% · ramię młodego wolontariusza","karta":"produkt.html?k=PDXP6SGX","zdjecie":"https://www.par.com.pl/shared/zdjecia_katalog/full/R07979_04_b.png","kolor":"niebieski","barwa":"#2F6FB5"},
+        {"kod":"PD9TV379","x":11.9,"y":46.7,"ustawiony":true,"typ":"odziez","nazwa":"Damski top na ramiączkach Sporty","rola":"Damski top z oddychającej siateczki, z wycięciem racerback na plecach.","gdzie":"x≈26%, y≈36–56% · zawodniczka w tle, lewa tercja","karta":"karta-odziez.html?k=PD9TV379","zdjecie":"https://cdn1.midocean.com/image/700X700/s02117-bk.jpg","kolor":"Czarny","barwa":"#1F1F21"},
+        {"kod":"PDYDYE4G","x":51.3,"y":63.3,"ustawiony":true,"typ":"gadzet","nazwa":"Worek ze sznurkiem powlekany PU, poliester 600D RPET","rola":"Worki ze sznurkiem z kieszenią na zamek; wolontariusze trzymają w nich swoje rzeczy.","gdzie":"x≈13%, y≈45–60% · słupek płotu na skraju pola","karta":"produkt.html?k=PDYDYE4G","zdjecie":"https://cdn1.midocean.com/image/700X700/mo2639-02.jpg","kolor":"Burgund","barwa":"#6B2E6E"}
+      ]
+    },
+    {
+      "id": "rozgrzewka",
+      "kolejnosc": 3,
+      "tytul": "Żaki · Rozgrzewka",
+      "podpis": "Na hasło „w parach” żaki dobierają się w trójki, a Antek do piłki.",
+      "bohater": "odziez",
+      "opis": "Trener z gwizdkiem w ustach unosi ręce i pokazuje „pary”. Żaki rozbiegają się w trójki, dziewczynka w bordowej bluzie ciągnie koleżankę za rękę, asystentka liczy dzieci na palcach, a Antek biegnie prosto na obiektyw za toczącą się piłką.",
+      "godzina": "9:30",
+      "produkty": [
+        {"kod":"PDE2FAPM","x":50,"y":46.7,"ustawiony":true,"typ":"odziez","nazwa":"Koszulka dziecięca Basic","rola":"Bawełniana koszulka dla żaków w błękicie klubu, w rozmiarach dziecięcych.","gdzie":"x≈50%, y≈42–64% · Antek, w osi kadru; te same koszulki na żakach w tle","karta":"karta-odziez.html?k=PDE2FAPM","zdjecie":"https://api.malfini.com/image/product/138/138_15_a~w800.jpg","kolor":"błękitny","barwa":"#2F6FB5"},
+        {"kod":"PDZVZWBT","x":50.3,"y":62.2,"ustawiony":true,"typ":"odziez","nazwa":"Szorty dziecięce Miles","rola":"Szybkoschnące szorty dziecięce z gumką i sznurkiem w pasie.","gdzie":"x≈50%, y≈64–74% · Antek","karta":"karta-odziez.html?k=PDZVZWBT","zdjecie":"https://api.malfini.com/image/product/613/613_02_a~w800.jpg","kolor":"granatowy","barwa":"#1E2A4A"},
+        {"kod":"PDNZEUSG","x":57.6,"y":86.7,"ustawiony":true,"typ":"gadzet","nazwa":"Piłka nożna, PVC 21.5cm","rola":"Klasyczna biało-czarna piłka z PVC o średnicy 21,5 cm.","gdzie":"x≈50%, y≈86% · piłka przy obiektywie, w osi kadru","karta":"produkt.html?k=PDNZEUSG","zdjecie":"https://cdn1.midocean.com/image/700X700/mo7933-33.jpg","kolor":"Bialy/Czarny","barwa":"#1F1F21"},
+        {"kod":"PDKS6NYW","x":33.1,"y":46.7,"ustawiony":true,"typ":"odziez","nazwa":"Bluza dziecięca Chill","rola":"Dziecięca bluza z kapturem na chłodny wrześniowy poranek.","gdzie":"x≈37%, y≈45–68% · dziewczynka, środek-lewo","karta":"karta-odziez.html?k=PDKS6NYW","zdjecie":"https://api.malfini.com/image/product/423/423_86_a~w800.jpg","kolor":"garnet","barwa":"#D4D4D6"},
+        {"kod":"PD6XE376","x":63.8,"y":30,"ustawiony":true,"typ":"odziez","nazwa":"Polar męski Jacket","rola":"Polar trenera zapinany na całej długości, z kieszeniami na zamek.","gdzie":"x≈60%, y≈22–48% · trener, środek-prawo","karta":"karta-odziez.html?k=PD6XE376","zdjecie":"https://api.malfini.com/image/product/501/501_14_a~w800.jpg","kolor":"lazurowy","barwa":"#D4D4D6"},
+        {"kod":"PDMKJSEQ","x":64.4,"y":52.2,"ustawiony":true,"typ":"odziez","nazwa":"Spodnie dresowe męskie Rest","rola":"Męskie spodnie dresowe z lekko zwężaną nogawką.","gdzie":"x≈60%, y≈48–78% · trener","karta":"karta-odziez.html?k=PDMKJSEQ","zdjecie":"https://api.malfini.com/image/product/614/614_02_a~w800.jpg","kolor":"granatowy","barwa":"#1E2A4A"},
+        {"kod":"PDH9DTV2","x":62.8,"y":15.6,"ustawiony":true,"typ":"gadzet","nazwa":"Metalowy gwizdek","rola":"Metalowy gwizdek na sznurku, słychać go na drugim końcu boiska.","gdzie":"x≈60%, y≈17% · usta trenera","karta":"produkt.html?k=PDH9DTV2","zdjecie":"https://cdn1.midocean.com/image/700X700/mo2268-14.jpg","kolor":"Srebrny","barwa":"#B9BBBE"},
+        {"kod":"PDER7DJD","x":81.9,"y":33.3,"ustawiony":true,"typ":"odziez","nazwa":"CONDOR Uni Bluza z kapturem","rola":"Bluza z kapturem i kieszenią kangurką dla asystentki trenera.","gdzie":"x≈76%, y≈30–60% · asystentka, prawa tercja","karta":"karta-odziez.html?k=PDER7DJD","zdjecie":"https://cdn1.midocean.com/image/700X700/s03815-bg.jpg","kolor":"Burgundy","barwa":"#6B2E6E"},
+        {"kod":"PDAENQVE","x":11.9,"y":68.3,"ustawiony":true,"typ":"gadzet","nazwa":"Butelka PE 500ml","rola":"Butelki 500 ml z uchwytem, ustawione w rzędzie przy linii bocznej.","gdzie":"x≈20–32%, y≈66% · linia boczna, lewa tercja","karta":"produkt.html?k=PDAENQVE","zdjecie":"https://cdn1.midocean.com/image/700X700/mo9538-04.jpg","kolor":"Niebieski","barwa":"#2F6FB5"},
+        {"kod":"PDUEMR9Q","x":6.9,"y":45.6,"ustawiony":true,"typ":"gadzet","nazwa":"Dziecięcy worek 190T RPET","rola":"Dziecięce worki ze sznurkiem na buty i bluzę na zmianę.","gdzie":"x≈16%, y≈50% · siatka ogrodzenia","karta":"produkt.html?k=PDUEMR9Q","zdjecie":"https://cdn1.midocean.com/image/700X700/mo2811-12.jpg","kolor":"Turkusowy","barwa":"#2F6FB5"},
+        {"kod":"PD8Y66JA","x":92.3,"y":26.7,"ustawiony":true,"typ":"gadzet","nazwa":"Kubek termiczny Winnipeg 350 ml","rola":"Szczelny kubek termiczny 350 ml dla rodzica za barierką.","gdzie":"x≈87%, y≈42% · dłoń mamy za barierką","karta":"produkt.html?k=PD8Y66JA","zdjecie":"https://www.par.com.pl/shared/zdjecia_katalog/full/R08394_82.png","kolor":"bordowy","barwa":"#6B2E6E"}
+      ]
+    },
+    {
+      "id": "doliczony-czas",
+      "kolejnosc": 4,
+      "tytul": "Seniorzy · Doliczony czas",
+      "podpis": "Najgłośniejszego kibica nazywa się w klubie „panem od koca”. Przy golu koc ląduje pod krzesełkiem.",
+      "bohater": "odziez",
+      "opis": "Gol w doliczonym czasie: cała trybuna zrywa się w tej samej chwili, każdy reaguje inaczej. Kibic senior krzyczy z dłońmi przy ustach, a koc, który miał na kolanach, rozwinięty leci w powietrzu w stronę podłogi; chłopiec na ramionach taty zasłania oczy, ale zerka przez palce; kobieta pod bordowym parasolem trzyma kubek, nastolatka krzyczy w kapturze, chłopak łapie się za głowę.",
+      "godzina": "20:50",
+      "produkty": [
+        {"kod":"PDQNHXMC","x":43.1,"y":48.9,"ustawiony":true,"typ":"odziez","nazwa":"Kurtka męska Everest","rola":"Pikowana kurtka z kapturem na październikowe wieczory na trybunie.","gdzie":"x≈42%, y≈30–62% · kibic senior, środek-lewo","karta":"karta-odziez.html?k=PDQNHXMC","zdjecie":"https://api.malfini.com/image/product/552/552_02_a~w800.jpg","kolor":"granatowy","barwa":"#1E2A4A"},
+        {"kod":"PDCQY6SM","x":41.6,"y":23.3,"ustawiony":true,"typ":"odziez","nazwa":"Czapka 6-panelowa Buffalo","rola":"Bawełniana czapka z daszkiem w barwach klubu.","gdzie":"x≈42%, y≈16% · głowa kibica seniora","karta":"karta-odziez.html?k=PDCQY6SM","zdjecie":"https://cdn1.midocean.com/image/700X700/s88100-bg.jpg","kolor":"Burgundy","barwa":"#6B2E6E"},
+        {"kod":"PDEZDG23","x":39.4,"y":75.6,"ustawiony":true,"typ":"gadzet","nazwa":"Koc","rola":"Polarowy koc 120 × 150 cm z podszewką sherpa, na kolana na wieczornym meczu.","gdzie":"x≈42%, y≈66–88% · w locie przed kibicem seniorem","karta":"produkt.html?k=PDEZDG23","zdjecie":"https://cdn1.midocean.com/image/700X700/mo9089-02.jpg","kolor":"Burgund","barwa":"#6B2E6E"},
+        {"kod":"PD2VRXFW","x":58.1,"y":53.3,"ustawiony":true,"typ":"odziez","nazwa":"Softshell kurtka męska Performance","rola":"Trzywarstwowy softshell z membraną i mikropolarem od środka, na mżawkę i wiatr.","gdzie":"x≈57%, y≈50–85% · tata, środek-prawo","karta":"karta-odziez.html?k=PD2VRXFW","zdjecie":"https://api.malfini.com/image/product/522/522_01_a~w800.jpg","kolor":"czarny","barwa":"#1F1F21"},
+        {"kod":"PDKS6NYW","x":57.8,"y":21.7,"ustawiony":true,"typ":"odziez","nazwa":"Bluza dziecięca Chill","rola":"Dziecięca bluza z kapturem, tym razem w błękicie.","gdzie":"x≈57%, y≈18–42% · chłopiec na ramionach taty","karta":"karta-odziez.html?k=PDKS6NYW","zdjecie":"https://api.malfini.com/image/product/423/423_15_a~w800.jpg","kolor":"błękitny","barwa":"#2F6FB5"},
+        {"kod":"PDA5MW2M","x":23.1,"y":57.8,"ustawiony":true,"typ":"odziez","nazwa":"NORTH Damski polar 300g","rola":"Damski polar z wysokim kołnierzem, krótki i dopasowany.","gdzie":"x≈27%, y≈42–75% · kobieta, lewa tercja","karta":"karta-odziez.html?k=PDA5MW2M","zdjecie":"https://cdn1.midocean.com/image/700X700/s54500-bg.jpg","kolor":"Burgundy","barwa":"#6B2E6E"},
+        {"kod":"PDQEJ68M","x":18.8,"y":21.1,"ustawiony":true,"typ":"gadzet","nazwa":"Parasol z drewnianą rączką","rola":"Parasol z drewnianą rączką i drewnianym trzonem, otwierany ręcznie.","gdzie":"x≈24%, y≈8–35% · nad kobietą w lewej tercji","karta":"produkt.html?k=PDQEJ68M","zdjecie":"https://cdn1.midocean.com/image/700X700/kc5132-02.jpg","kolor":"Burgund","barwa":"#6B2E6E"},
+        {"kod":"PDFZHP5D","x":27.9,"y":50,"ustawiony":true,"typ":"gadzet","nazwa":"Kubek termiczny LOCK MAT 440 ml","rola":"Kubek termiczny 440 ml z podwójną ścianką.","gdzie":"x≈33%, y≈60% · dłoń kobiety","karta":"produkt.html?k=PDFZHP5D","zdjecie":"https://bluecollection.eu/assets/img/16062-11.jpg","kolor":"bordowy","barwa":"#6B2E6E"},
+        {"kod":"PDXNV985","x":69.4,"y":52.2,"ustawiony":true,"typ":"odziez","nazwa":"Bluza z kapturem SNAKE","rola":"Bluza z kapturem i kieszenią kangurką w odcieniu aqua.","gdzie":"x≈69%, y≈35–68% · nastolatka, prawa strona","karta":"karta-odziez.html?k=PDXNV985","zdjecie":"https://cdn1.midocean.com/image/700X700/s47101-aq.jpg","kolor":"Aqua","barwa":"#2F6FB5"},
+        {"kod":"PDATKN37","x":82.5,"y":46.7,"ustawiony":true,"typ":"odziez","nazwa":"NEW SUPREME Bluza 280g","rola":"Klasyczna bluza bez kaptura w bordo.","gdzie":"x≈82%, y≈38–70% · chłopak, prawa tercja","karta":"karta-odziez.html?k=PDATKN37","zdjecie":"https://cdn1.midocean.com/image/700X700/s13250-bg.jpg","kolor":"Burgundy","barwa":"#6B2E6E"},
+        {"kod":"PDTAFAEP","x":57.2,"y":95.5,"ustawiony":true,"typ":"gadzet","nazwa":"Składana mata do siedzenia","rola":"Składana mata z izolującej pianki, na zimne krzesełko.","gdzie":"x≈52%, y≈90% · krzesełko w pierwszym rzędzie","karta":"produkt.html?k=PDTAFAEP","zdjecie":"https://cdn1.midocean.com/image/700X700/mo2355-03.jpg","kolor":"Czarny","barwa":"#1F1F21"}
+      ]
+    },
+    {
+      "id": "wyjazd",
+      "kolejnosc": 5,
+      "tytul": "Siatkarki · Wyjazd",
+      "podpis": "Drużyna prześpi pierwsze dwie godziny drogi.",
+      "bohater": "mix",
+      "opis": "Siatkarki w jednakowych bordowych bluzach podają sobie czarne torby do luku. Zaspana libero stoi z kocem rozłożonym z saszetki i owiniętym wokół ramion, w jednej ręce trzyma butelkę, a drugą sięga spod koca po poduszkę podróżną, którą koleżanka właśnie jej rzuciła. Fizjoterapeutka niesie torbę chłodzącą, trener odhacza nazwiska w notatniku.",
+      "godzina": "5:40",
+      "produkty": [
+        {"kod":"PDVJ6CFR","x":36.9,"y":44.4,"ustawiony":true,"typ":"odziez","nazwa":"Bluza damska Cape","rola":"Damska bluza z kapturem i kangurką, jednakowa dla całej drużyny na wyjazd.","gdzie":"x≈49%, y≈30–62% · zawodniczka podająca torbę, w osi kadru","karta":"karta-odziez.html?k=PDVJ6CFR","zdjecie":"https://api.malfini.com/image/product/414/414_86_a~w800.jpg","kolor":"garnet","barwa":"#D4D4D6"},
+        {"kod":"PDZXUEB3","x":36.3,"y":80,"ustawiony":true,"typ":"odziez","nazwa":"Legginsy damskie Balance","rola":"Bawełniane legginsy z elastanem na długą drogę.","gdzie":"x≈49%, y≈62–92% · ta sama zawodniczka","karta":"karta-odziez.html?k=PDZXUEB3","zdjecie":"https://api.malfini.com/image/product/610/610_01_a~w800.jpg","kolor":"czarny","barwa":"#1F1F21"},
+        {"kod":"PDKDHBPU","x":49.4,"y":62.2,"ustawiony":true,"typ":"gadzet","nazwa":"Torba sportowa 600D RPET","rola":"Torba sportowa 50 × 23 × 28 cm z dużą kieszenią z przodu i odpinanym paskiem.","gdzie":"x≈53%, y≈50% · torba między dłońmi, w osi kadru","karta":"produkt.html?k=PDKDHBPU","zdjecie":"https://cdn1.midocean.com/image/700X700/mo6209-03.jpg","kolor":"Czarny","barwa":"#1F1F21"},
+        {"kod":"PD2483HP","x":11.9,"y":66.7,"ustawiony":true,"typ":"gadzet","nazwa":"Flanelowy koc podróżny lub poduszka 2 w 1","rola":"Flanelowy koc podróżny, który składa się w poduszkę-saszetkę; tu rozłożony na ramionach libero.","gdzie":"x≈29%, y≈32–72% · ramiona libero, granica lewej tercji","karta":"produkt.html?k=PD2483HP","zdjecie":"https://cdn1.midocean.com/image/700X700/mo2568-04.jpg","kolor":"Niebieski","barwa":"#2F6FB5"},
+        {"kod":"PDJGEXSQ","x":21.3,"y":65,"ustawiony":true,"typ":"gadzet","nazwa":"Składana butelka 500 ml","rola":"Składana silikonowa butelka 500 ml z karabińczykiem.","gdzie":"x≈25%, y≈56% · dłoń libero","karta":"produkt.html?k=PDJGEXSQ","zdjecie":"https://cdn1.midocean.com/image/700X700/mo2548-66.jpg","kolor":"Baby Blue","barwa":"#2F6FB5"},
+        {"kod":"PDVVZJ6B","x":26.9,"y":41.1,"ustawiony":true,"typ":"gadzet","nazwa":"Poduszka podróżna z pianki","rola":"Piankowa poduszka podróżna pod szyję, w etui ze sznurkiem.","gdzie":"x≈37%, y≈38% · w locie między koleżanką a libero","karta":"produkt.html?k=PDVVZJ6B","zdjecie":"https://cdn1.midocean.com/image/700X700/mo2479-04.jpg","kolor":"Niebieski","barwa":"#2F6FB5"},
+        {"kod":"PDZ8VYDZ","x":67.5,"y":50,"ustawiony":true,"typ":"odziez","nazwa":"Bluza damska Trendy Zipper","rola":"Damska bluza rozpinana na całej długości, z kapturem.","gdzie":"x≈64%, y≈32–68% · fizjoterapeutka, środek-prawo","karta":"karta-odziez.html?k=PDZ8VYDZ","zdjecie":"https://api.malfini.com/image/product/411/411_02_a~w800.jpg","kolor":"granatowy","barwa":"#1E2A4A"},
+        {"kod":"PDBHSJTT","x":75,"y":73.3,"ustawiony":true,"typ":"gadzet","nazwa":"Składana torba chłodząca","rola":"Składana torba chłodząca na 13 litrów, na lód i okłady.","gdzie":"x≈66%, y≈48% · ramię fizjoterapeutki","karta":"produkt.html?k=PDBHSJTT","zdjecie":"https://cdn1.midocean.com/image/700X700/mo7214-66.jpg","kolor":"Baby Blue","barwa":"#2F6FB5"},
+        {"kod":"PDSQCJ6A","x":84.7,"y":36.7,"ustawiony":true,"typ":"odziez","nazwa":"PRIME Męskie polo 200g","rola":"Męskie polo z piki w jasnym błękicie.","gdzie":"x≈79%, y≈32–50% · kołnierz i rękawy trenera, prawa tercja","karta":"karta-odziez.html?k=PDSQCJ6A","zdjecie":"https://cdn1.midocean.com/image/700X700/s00571-sp.jpg","kolor":"Sky Blue Pique","barwa":"#2F6FB5"},
+        {"kod":"PD8WUCGY","x":87.5,"y":62.2,"ustawiony":true,"typ":"odziez","nazwa":"Kamizelka polarowa unisex Next","rola":"Polarowa kamizelka zapinana na zamek, z kieszeniami.","gdzie":"x≈79%, y≈38–68% · trener","karta":"karta-odziez.html?k=PD8WUCGY","zdjecie":"https://api.malfini.com/image/product/518/518_14_a~w800.jpg","kolor":"lazurowy","barwa":"#D4D4D6"},
+        {"kod":"PDF78RVE","x":77.2,"y":57.2,"ustawiony":true,"typ":"gadzet","nazwa":"Wodoodporny notatnik","rola":"Wodoodporny notatnik z długopisem, w nim lista na wyjazd.","gdzie":"x≈76%, y≈60% · dłoń trenera","karta":"produkt.html?k=PDF78RVE","zdjecie":"https://cdn1.midocean.com/image/700X700/mo2889-03.jpg","kolor":"Czarny","barwa":"#1F1F21"}
+      ]
+    },
+    {
+      "id": "dogrywka",
+      "kolejnosc": 6,
+      "tytul": "E-sport · Dogrywka",
+      "podpis": "Mama w pierwszym rzędzie przez tyle wieczorów wołała go od komputera na kolację. Dziś woła jego nick.",
+      "bohater": "mix",
+      "opis": "Drużyna właśnie wygrała rundę w dogrywce. Gracz w osi kadru zrywa się z krzesła z pięściami w górze i trąca kolanem blat, więc mysz, powerbank i butelka podskakują i wiszą nad nim w powietrzu; słuchawki zsuwają mu się na szyję. Graczka w czapce tyłem do przodu śmieje się, jeszcze siedząc; trenerka łapie się za głowę, admin turnieju klaszcze, a mama w pierwszym rzędzie z uniesionymi rękami woła syna.",
+      "produkty": [
+        {"kod":"PDXNV985","x":51.9,"y":46.7,"ustawiony":true,"typ":"odziez","nazwa":"Bluza z kapturem SNAKE","rola":"Bluza z kapturem i kangurką, jednakowa dla całej drużyny.","gdzie":"x≈50%, y≈25–60% · gracz w osi kadru; ta sama bluza na reszcie drużyny","karta":"karta-odziez.html?k=PDXNV985","zdjecie":"https://cdn1.midocean.com/image/700X700/s47101-bg.jpg","kolor":"Burgundy","barwa":"#6B2E6E"},
+        {"kod":"PDWNHVPE","x":51.3,"y":29.8,"ustawiony":true,"typ":"gadzet","nazwa":"Słuchawki bezprzewodowe 5.3","rola":"Bezprzewodowe słuchawki nauszne z mikrofonem.","gdzie":"x≈50%, y≈30% · szyja gracza","karta":"produkt.html?k=PDWNHVPE","zdjecie":"https://cdn1.midocean.com/image/700X700/mo3153-03.jpg","kolor":"Czarny","barwa":"#1F1F21"},
+        {"kod":"PD724S2S","x":26.9,"y":38.3,"ustawiony":true,"typ":"odziez","nazwa":"Czapka unisex Rap 5P","rola":"Czapka z płaskim daszkiem i zapięciem snapback.","gdzie":"x≈38%, y≈30% · graczka po lewej","karta":"karta-odziez.html?k=PD724S2S","zdjecie":"https://api.malfini.com/image/product/301/301_01_a~w800.jpg","kolor":"czarny","barwa":"#1F1F21"},
+        {"kod":"PDPMB3QB","x":43.8,"y":92.8,"ustawiony":true,"typ":"gadzet","nazwa":"Podkładka pod mysz z rec.PU","rola":"Płaska podkładka pod mysz 22 × 18 cm z PU z recyklingu.","gdzie":"x≈46%, y≈86% · blat na pierwszym planie","karta":"produkt.html?k=PDPMB3QB","zdjecie":"https://cdn1.midocean.com/image/700X700/mo2174-03.jpg","kolor":"Czarny","barwa":"#1F1F21"},
+        {"kod":"PDATSXM4","x":51.8,"y":86.1,"ustawiony":true,"typ":"gadzet","nazwa":"Myszka bezprzewodowa","rola":"Bezprzewodowa mysz z tworzywa z recyklingu.","gdzie":"x≈46%, y≈74% · w powietrzu nad podkładką","karta":"produkt.html?k=PDATSXM4","zdjecie":"https://cdn1.midocean.com/image/700X700/mo8117-03.jpg","kolor":"Czarny","barwa":"#1F1F21"},
+        {"kod":"PDF6XEVN","x":58.4,"y":82.4,"ustawiony":true,"typ":"gadzet","nazwa":"Power Bank 4000 mAh typ C","rola":"Cienki powerbank 4000 mAh z aluminium z recyklingu, z kablem USB-C.","gdzie":"x≈55%, y≈76% · w powietrzu nad blatem","karta":"produkt.html?k=PDF6XEVN","zdjecie":"https://cdn1.midocean.com/image/700X700/mo6825-02.jpg","kolor":"Burgund","barwa":"#6B2E6E"},
+        {"kod":"PDGTU6US","x":66.8,"y":82.8,"ustawiony":true,"typ":"gadzet","nazwa":"Butelka RPET 600 ml","rola":"Butelka 600 ml z RPET ze stalową zakrętką.","gdzie":"x≈61%, y≈70% · w powietrzu nad blatem","karta":"produkt.html?k=PDGTU6US","zdjecie":"https://cdn1.midocean.com/image/700X700/mo6237-52.jpg","kolor":"Przezroczysty Blekitny","barwa":"#D8DEE2"},
+        {"kod":"PDXPWXPX","x":7.8,"y":83.9,"ustawiony":true,"typ":"gadzet","nazwa":"15-calowy plecak na laptopa z miękkiego PU","rola":"Plecak na laptopa 15 cali z miękkiego PU, z wodoodporną kieszenią z przodu.","gdzie":"x≈28%, y≈78% · noga krzesła","karta":"produkt.html?k=PDXPWXPX","zdjecie":"https://cdn1.midocean.com/image/700X700/mo2581-02.jpg","kolor":"Burgund","barwa":"#6B2E6E"},
+        {"kod":"PDJ8RPGT","x":71.9,"y":31.1,"ustawiony":true,"typ":"odziez","nazwa":"Bluza damska Bomber","rola":"Damska bluza bomber z metalowym zamkiem.","gdzie":"x≈62%, y≈24–55% · trenerka za graczami","karta":"karta-odziez.html?k=PDJ8RPGT","zdjecie":"https://api.malfini.com/image/product/454/454_02_a~w800.jpg","kolor":"granatowy","barwa":"#1E2A4A"},
+        {"kod":"PDSQ363J","x":91.3,"y":35.6,"ustawiony":true,"typ":"odziez","nazwa":"Koszulka polo Pulse unisex","rola":"Bawełniane polo dla obsługi turnieju.","gdzie":"x≈80%, y≈32–62% · admin turnieju, prawa tercja","karta":"karta-odziez.html?k=PDSQ363J","zdjecie":"https://cdn1.midocean.com/image/700X700/s04502-aq.jpg","kolor":"Aqua","barwa":"#2F6FB5"},
+        {"kod":"PDQ5NY4N","x":12.5,"y":44.4,"ustawiony":true,"typ":"odziez","nazwa":"Koszulka unisex Stage","rola":"Bawełniana koszulka oversize dla kibiców z pierwszego rzędu.","gdzie":"x≈18%, y≈32–55% · mama w pierwszym rzędzie, lewa tercja","karta":"karta-odziez.html?k=PDQ5NY4N","zdjecie":"https://api.malfini.com/image/product/812/812_86_1~w800.jpg","kolor":"garnet","barwa":"#D4D4D6"}
+      ]
+    },
+    {
+      "id": "pierwsze-krzeselko",
+      "kolejnosc": 7,
+      "tytul": "Instruktorzy · Pierwsze krzesełko",
+      "podpis": "Zanim przyjadą kursanci, na trasie nie ma ani jednego śladu. Instruktorzy zjeżdżają przed nimi i zostawiają trzy.",
+      "bohater": "odziez",
+      "opis": "Instruktorzy jadą pierwszym krzesełkiem, zanim stok się otworzy. Instruktorka zatrzymała się już na szczycie trasy obok rampy, wbiła kijki w śnieg i smaruje usta balsamem; instruktor odpycha się kijkami i rusza w dół, asystent z plecakiem na jednym ramieniu zjeżdża z rampy tuż za nim. Operator stoi w drzwiach budki z parującym kubkiem. Spod nart mężczyzn wzbija się wachlarz puchu.",
+      "produkty": [
+        {"kod":"PDVHEPA5","x":51.8,"y":22,"ustawiony":true,"typ":"gadzet","nazwa":"Gogle narciarskie UV400","rola":"Gogle narciarskie z lustrzaną szybą kategorii 3 i ochroną UV400.","gdzie":"x≈50%, y≈14% · kask instruktorki","karta":"produkt.html?k=PDVHEPA5","zdjecie":"https://cdn1.midocean.com/image/700X700/mo3194-04.jpg","kolor":"Niebieski","barwa":"#2F6FB5"},
+        {"kod":"PDXZSVV9","x":50.9,"y":43.3,"ustawiony":true,"typ":"odziez","nazwa":"Softshell kurtka damska Cool","rola":"Damski softshell z membraną i regulowanym kapturem.","gdzie":"x≈50%, y≈28–60% · instruktorka, w osi kadru","karta":"karta-odziez.html?k=PDXZSVV9","zdjecie":"https://api.malfini.com/image/product/514/514_44_a~w800.jpg","kolor":"turkus","barwa":"#2F6FB5"},
+        {"kod":"PDTYWRNF","x":49.1,"y":30.2,"ustawiony":true,"typ":"gadzet","nazwa":"Naturalny balsam do ust","rola":"Balsam do ust z filtrem SPF 10, na mróz i słońce na stoku.","gdzie":"x≈54%, y≈26% · prawa dłoń instruktorki","karta":"produkt.html?k=PDTYWRNF","zdjecie":"https://cdn1.midocean.com/image/700X700/it2698-05.jpg","kolor":"Czerwony","barwa":"#C8262C"},
+        {"kod":"PD2VRXFW","x":35,"y":43.3,"ustawiony":true,"typ":"odziez","nazwa":"Softshell kurtka męska Performance","rola":"Męski softshell z membraną, wodoodporny i oddychający, na cały dzień na stoku.","gdzie":"x≈38%, y≈30–62% · instruktor, środek-lewo","karta":"karta-odziez.html?k=PD2VRXFW","zdjecie":"https://api.malfini.com/image/product/522/522_05_a~w800.jpg","kolor":"chabrowy","barwa":"#D4D4D6"},
+        {"kod":"PD757H5X","x":35.9,"y":32.2,"ustawiony":true,"typ":"gadzet","nazwa":"Komin Gaitero","rola":"Komin z dzianiny, osłania szyję, usta i nos.","gdzie":"x≈38%, y≈27% · szyja instruktora","karta":"produkt.html?k=PD757H5X","zdjecie":"https://www.par.com.pl/shared/zdjecia_katalog/full/R73627_04.png","kolor":"niebieski","barwa":"#2F6FB5"},
+        {"kod":"PDDEGKKF","x":66.9,"y":42.2,"ustawiony":true,"typ":"odziez","nazwa":"Stretch polar męski Vertex","rola":"Elastyczny mikropolar z recyklingu, na słoneczny poranek jako wierzchnia warstwa.","gdzie":"x≈63%, y≈30–60% · asystent, środek-prawo","karta":"karta-odziez.html?k=PDDEGKKF","zdjecie":"https://api.malfini.com/image/product/w41/w41_93_a~w800.jpg","kolor":"petrol blue","barwa":"#2F6FB5"},
+        {"kod":"PDU2FF9B","x":60.3,"y":39.4,"ustawiony":true,"typ":"gadzet","nazwa":"Wodoodporny plecak RPET typu rolltop z 210D z poliestru","rola":"Wodoodporny plecak rolltop na 25 litrów.","gdzie":"x≈68%, y≈38% · ramię asystenta","karta":"produkt.html?k=PDU2FF9B","zdjecie":"https://cdn1.midocean.com/image/700X700/mo2181-37.jpg","kolor":"Niebieski","barwa":"#2F6FB5"},
+        {"kod":"PDNQ6E6J","x":83.6,"y":28.7,"ustawiony":true,"typ":"odziez","nazwa":"Czapka unisex Beanie","rola":"Akrylowa czapka beanie z wywijanym brzegiem.","gdzie":"x≈84%, y≈24% · głowa operatora","karta":"karta-odziez.html?k=PDNQ6E6J","zdjecie":"https://api.malfini.com/image/product/315/315_12_a~w800.jpg","kolor":"ciemnoszary melanż","barwa":"#7A7A7E"},
+        {"kod":"PDS72549","x":85.8,"y":46.7,"ustawiony":true,"typ":"odziez","nazwa":"Kamizelka unisex Body Warmer","rola":"Kamizelka z rip-stopu na polarowej podszewce.","gdzie":"x≈84%, y≈38–65% · operator w drzwiach budki, prawa tercja","karta":"karta-odziez.html?k=PDS72549","zdjecie":"https://api.malfini.com/image/product/509/509_02_a~w800.jpg","kolor":"granatowy","barwa":"#1E2A4A"},
+        {"kod":"PD8Y66JA","x":82,"y":39.3,"ustawiony":true,"typ":"gadzet","nazwa":"Kubek termiczny Winnipeg 350 ml","rola":"Kubek termiczny z rozkręcaną pokrywką; operator pije z niego herbatę od piątej.","gdzie":"x≈80%, y≈50% · dłoń operatora","karta":"produkt.html?k=PD8Y66JA","zdjecie":"https://www.par.com.pl/shared/zdjecia_katalog/full/R08394_82.png","kolor":"bordowy","barwa":"#6B2E6E"},
+        {"kod":"PDAQDBD7","x":14.7,"y":62.8,"ustawiony":true,"typ":"gadzet","nazwa":"Dwuścienna butelka 500 ml","rola":"Dwuścienna butelka 500 ml z korkową podstawą.","gdzie":"x≈22%, y≈62% · barierka rampy, lewa tercja","karta":"produkt.html?k=PDAQDBD7","zdjecie":"https://cdn1.midocean.com/image/700X700/mo6313-02.jpg","kolor":"Burgund","barwa":"#6B2E6E"}
+      ]
+    },
+    {
+      "id": "zakonczenie-sezonu",
+      "kolejnosc": 8,
+      "tytul": "Cały klub · Zakończenie sezonu",
+      "podpis": "Piekarz, który sponsoruje klub, dostaje od zarządu pamiątkową tabliczkę, od żaków laurkę. Nad ladą zawiśnie laurka.",
+      "bohater": "mix",
+      "opis": "Prezeska wręcza piekarzowi szklaną tabliczkę na bukowej podstawie, ale piekarz patrzy w dół, na żaka, który wyciąga do niego laurkę narysowaną kredkami. Siatkarka obok przyciska do siebie ośmiokątną kryształową nagrodę sezonu, przy skrzyni gimnastycznej stoi DJ z małym głośnikiem.",
+      "produkty": [
+        {"kod":"PDNUQD89","x":48.8,"y":42.2,"ustawiony":true,"typ":"odziez","nazwa":"Męska koszula oxford Boston","rola":"Koszula oxford z kołnierzykiem zapinanym na guziki.","gdzie":"x≈52%, y≈32–70% · piekarz, środek","karta":"karta-odziez.html?k=PDNUQD89","zdjecie":"https://cdn1.midocean.com/image/700X700/s16000-sk.jpg","kolor":"Blekitny","barwa":"#1E2A4A"},
+        {"kod":"PDREEGTU","x":41.3,"y":57.8,"ustawiony":true,"typ":"gadzet","nazwa":"Tabliczka na nagrodę","rola":"Tabliczka ze szkła na podstawie z drewna bukowego, 20 × 12 cm, w pudełku upominkowym.","gdzie":"x≈47%, y≈46% · w połowie przekazania, w osi kadru","karta":"produkt.html?k=PDREEGTU","zdjecie":"https://cdn1.midocean.com/image/700X700/mo6585-40.jpg","kolor":"Drewna","barwa":"#9A6B43"},
+        {"kod":"PDWYFSWS","x":27.8,"y":71.1,"ustawiony":true,"typ":"odziez","nazwa":"EDEN damska koszula 140g","rola":"Damska koszula z elastycznej popeliny, dopasowana.","gdzie":"x≈38%, y≈35–70% · prezeska, środek-lewo","karta":"karta-odziez.html?k=PDWYFSWS","zdjecie":"https://cdn1.midocean.com/image/700X700/s17015-bf.jpg","kolor":"Bright Sky","barwa":"#1E2A4A"},
+        {"kod":"PDK8ZW4W","x":19.4,"y":53.3,"ustawiony":true,"typ":"odziez","nazwa":"Damski kardigan rozpinany Gordon","rola":"Damski kardigan na zamek, ze stójką.","gdzie":"x≈38%, y≈35–72% · prezeska","karta":"karta-odziez.html?k=PDK8ZW4W","zdjecie":"https://cdn1.midocean.com/image/700X700/s00550-ny.jpg","kolor":"Granatowy","barwa":"#1E2A4A"},
+        {"kod":"PDE2FAPM","x":63.1,"y":76.7,"ustawiony":true,"typ":"odziez","nazwa":"Koszulka dziecięca Basic","rola":"Ta sama koszulka żaka co na wrześniowej rozgrzewce.","gdzie":"x≈60%, y≈60–85% · żak z laurką, środek-prawo","karta":"karta-odziez.html?k=PDE2FAPM","zdjecie":"https://api.malfini.com/image/product/138/138_15_a~w800.jpg","kolor":"błękitny","barwa":"#2F6FB5"},
+        {"kod":"PDD8KUHE","x":56.3,"y":88,"ustawiony":true,"typ":"gadzet","nazwa":"Drewniany medal","rola":"Drewniany medal na bawełnianej tasiemce, dla każdego żaka.","gdzie":"x≈60%, y≈68% · szyja żaka; te same medale na dzieciach w tle","karta":"produkt.html?k=PDD8KUHE","zdjecie":"https://cdn1.midocean.com/image/700X700/mo2817-40.jpg","kolor":"Drewna","barwa":"#9A6B43"},
+        {"kod":"PD4EQP8B","x":73.1,"y":44.4,"ustawiony":true,"typ":"odziez","nazwa":"Damska koszulka polo PRIME 200 g","rola":"Damskie polo w bordo na wieczór w klubie.","gdzie":"x≈72%, y≈35–70% · siatkarka, prawa tercja","karta":"karta-odziez.html?k=PD4EQP8B","zdjecie":"https://cdn1.midocean.com/image/700X700/s00573-bg.jpg","kolor":"Burgundy","barwa":"#6B2E6E"},
+        {"kod":"PDAXJUBA","x":69.7,"y":56.1,"ustawiony":true,"typ":"gadzet","nazwa":"Kryształowa nagroda","rola":"Kryształowa nagroda o wysokości ok. 15 cm na szklanej podstawie, w pudełku.","gdzie":"x≈72%, y≈50% · w dłoniach siatkarki","karta":"produkt.html?k=PDAXJUBA","zdjecie":"https://cdn1.midocean.com/image/700X700/mo2135-22.jpg","kolor":"Przezroczysty","barwa":"#D8DEE2"},
+        {"kod":"PDFQMZSZ","x":88.8,"y":46.7,"ustawiony":true,"typ":"odziez","nazwa":"STELLAR Bluza z kapturem","rola":"Bluza z kapturem z bawełny organicznej w bordo klubu.","gdzie":"x≈85%, y≈35–68% · DJ przy skrzyni gimnastycznej","karta":"karta-odziez.html?k=PDFQMZSZ","zdjecie":"https://cdn1.midocean.com/image/700X700/s03568-bg.jpg","kolor":"Burgundy","barwa":"#6B2E6E"},
+        {"kod":"PDAE6M6T","x":82.4,"y":59.1,"ustawiony":true,"typ":"gadzet","nazwa":"5.1 Głośnik bezprzewodowy","rola":"Mały głośnik bezprzewodowy 3 W w metalowej obudowie.","gdzie":"x≈83%, y≈55% · dłoń DJ-a","karta":"produkt.html?k=PDAE6M6T","zdjecie":"https://cdn1.midocean.com/image/700X700/mo2800-66.jpg","kolor":"Baby Blue","barwa":"#2F6FB5"}
+      ]
+    }
+  ],
+  "sklep": {
+    "gadzety": [
+      "PD6Q7PTA", "PDZMUY7U", "PDF78RVE", "PDBCB7MH", "PDA2P3T5", "PDV59JH3", "PDVRM99K", "PDUB5P5F", "PD7HF5M6", "PDXP6SGX",
+      "PDYDYE4G", "PDNZEUSG", "PDH9DTV2", "PDAENQVE", "PDUEMR9Q", "PD8Y66JA", "PDEZDG23", "PDQEJ68M", "PDFZHP5D", "PDTAFAEP",
+      "PDKDHBPU", "PD2483HP", "PDJGEXSQ", "PDVVZJ6B", "PDBHSJTT", "PDWNHVPE", "PDPMB3QB", "PDATSXM4", "PDF6XEVN", "PDGTU6US",
+      "PDXPWXPX", "PDVHEPA5", "PDTYWRNF", "PD757H5X", "PDU2FF9B", "PDAQDBD7", "PDREEGTU", "PDD8KUHE", "PDAXJUBA", "PDAE6M6T",
+      "PDSA8X6N", "PDVBT38H", "PD7NQNZ8", "PD6CWJ3T", "PD3CN377", "PDCTXQGR", "PD9CT3DG", "PDJFTWNX", "PDD26P5M", "PD9YQNFP",
+      "PDRYHAQ7", "PDJ4UQ79", "PDFXXTQA", "PDGT4TVN", "PDRFDGCM", "PDCF7KKS", "PD88VC7F", "PDPGVGP9", "PDKSSVMM", "PDSZEDCF",
+      "PDS9CW36", "PDQEGNWA", "PD8RG4A5", "PDG7JHJZ", "PDWYNREQ", "PDE96ZNP", "PD8UW556", "PDUC3DFC", "PDR5P7T4", "PDPMGDH3",
+      "PDSDZFC9", "PDWN62UC", "PDZ9M6CW", "PDQ6GD88", "PDVFY392", "PD5K3QU2", "PDR6FBZ3", "PDHMJVEJ", "PD5JPTWY", "PD8S3NZH",
+      "PDQM5ZQU", "PDVT9R9N", "PDBQAM4C", "PDQXZNSB", "PDN6YK35", "PD3RQV95", "PDFRCAAA", "PDBSC4YZ", "PDNDC7C2", "PDCK4XPN",
+      "PDKZRNB6", "PD74NDYN", "PDP2KNWF", "PD9KVBCC", "PDKQMANZ", "PDDJ4VBU", "PDPD92DX", "PDT5A83J", "PDP6STCP", "PD6SBQWQ",
+      "PDSSVZU4", "PD9N4TUE", "PDA5KGQ8", "PD4JW7PR", "PDE3WPF3", "PDPBUXN2", "PDBV5M7A", "PDUJYUEP", "PD7E9CJH", "PD2DJQF6",
+      "PD3ZCYVG", "PDQ7W7TS", "PD83YUGP", "PDJYSSK2", "PD8JEB6Q", "PDQSNHGY", "PDD6V5VV", "PDA3ASPS", "PD8Z6U5Z", "PDZGBFCE",
+      "PD86KY5A", "PD7XQJ99", "PDKYFN5A", "PD38MACA", "PDEZRBU8", "PD4RE7QR", "PDWXWGKA", "PDD9KF6U", "PD8ZQM25", "PD5C2SHZ",
+      "PDKWSDUR", "PDSYTT7K", "PDPC5QKD", "PDUHT6C6", "PDDPT8AQ", "PD9FGZTU", "PD9G8PEQ", "PDY38K77", "PDPBCH9E", "PDXNF85R",
+      "PDT2FGS6", "PDJF4FV8", "PDAATMSX", "PDP7AK2G", "PDVVRK75", "PDJHSZP3", "PDTTJUP5", "PD4BTN7T", "PDEY2FNZ", "PD33MSPE",
+      "PDBA7KY8", "PDH3Q985", "PDYUGKCA", "PD9ZXDTG", "PD5N4QNF", "PDS5E44N", "PDHPKC46", "PD9MQFXU", "PDHYMWGQ", "PD8TNQG9",
+      "PDMMXXUV", "PDKNTUWR", "PDCEYUWU", "PDWQVTGD", "PDHTBGGJ", "PDG9RQG4", "PDNC47YV", "PDPU8UXX", "PDFD7U2D", "PDV9HX32",
+      "PDD7SPXT", "PDR9XP9Z", "PDSJZTF4", "PD7YYY6Y", "PDDBHX9Q", "PDJV9PKS", "PDRSZGRA", "PD8AYAS4", "PDR7XQEU", "PD8AZREB",
+      "PD49XU98", "PDBCWMWY", "PD6VHMPJ", "PDB4VEU7", "PDSH6S5K", "PDKQWWD7", "PDA3RHGD", "PD7X7PER", "PDCB2KUR", "PDXZ5GQY",
+      "PD2CE2H3", "PDXPCTT2", "PDWXRV72", "PDDPGHYJ", "PDP86V9M", "PDJFEQRV", "PDTAN3CW", "PDJQEWFP", "PDWJT9YK", "PD4ZGUQ5",
+      "PD396EJV", "PDU28V6U", "PDK7VSMD", "PDFX6TDK", "PDEDM7H9", "PDQK7HKS", "PD7JV2R2", "PDDBZ3QE", "PDPJ9JBX", "PD8TKJFT",
+      "PDQTU563", "PDYXNNW4", "PDVZUJM5", "PDDCUTNK", "PDYHHN9S", "PDD6FKD3", "PD4Q44ZQ", "PDVZP3FH", "PDAH3XDK", "PDE394WF",
+      "PD9RYZ9T", "PDDXRNKU", "PDPCGX8Z", "PDJ58P36", "PDV2BXA6", "PD5C6ZXC", "PDUHSPSA", "PD5D84NT", "PDV465N3", "PDTHUMGD",
+      "PDWGKUP5", "PD3A8K77", "PDRFJH2S", "PDM4KRG3", "PD5P5CQ7", "PD9UX27X", "PDZ4VUER", "PDVD3DCP", "PDK47BJP", "PDNHD4NU",
+      "PDEHHRZQ", "PD8QQRNP", "PDH2AQT8", "PDR7JTEG", "PDH5TPPG", "PDJP8749", "PDFYGC88", "PDU4S29V", "PDZHTNF6", "PDMEJCGR",
+      "PDVE5KSN", "PDYZQZV8", "PDDTVMCP", "PDGNRT24", "PDQ5WP7Y", "PDMS3E5V", "PDJX9YH7", "PDVR767J", "PDV3EZBJ", "PD3TD4J8",
+      "PD6XYXUR"
+    ],
+    "odziez": [
+      "PDDZWD32", "PDYYPF42", "PDGZNTDQ", "PDWKV2RD", "PDXXHSBC", "PDJPJ2VU", "PD4EC3ZE", "PDNB2KPT", "PD6CWYMM", "PD9TV379",
+      "PDE2FAPM", "PDZVZWBT", "PDKS6NYW", "PD6XE376", "PDMKJSEQ", "PDER7DJD", "PDQNHXMC", "PDCQY6SM", "PD2VRXFW", "PDA5MW2M",
+      "PDXNV985", "PDATKN37", "PDVJ6CFR", "PDZXUEB3", "PDZ8VYDZ", "PDSQCJ6A", "PD8WUCGY", "PD724S2S", "PDJ8RPGT", "PDSQ363J",
+      "PDQ5NY4N", "PDXZSVV9", "PDDEGKKF", "PDNQ6E6J", "PDS72549", "PDNUQD89", "PDWYFSWS", "PDK8ZW4W", "PD4EQP8B", "PDFQMZSZ",
+      "PDJK3VUJ", "PDZFJBZN", "PDZJUQ83", "PDU354HD", "PDQFXQ46", "PDNP6XJ5", "PDCWR6SE", "PD2ZU9VG", "PDDK5CHM", "PD7DC4QF",
+      "PDGXMJCQ", "PDEZ4QSV", "PDZ6CGPX", "PDEEQ69A", "PD2K89HU", "PDYWGRTB", "PDJ7Z6BE", "PDAEJ2YJ", "PDU45ERU", "PDPCKX7U",
+      "PDTZA4PG", "PDDZW8VM", "PD5H4XZK", "PDSHBDKR", "PDPR632M", "PD8H8NVB", "PD83Q63A", "PDTTA4E8", "PD5A5Z4U", "PD7NKHBB",
+      "PDN39PKM", "PDC6SGMP", "PDUMBJB3", "PDCKD83N", "PDUMSGBD", "PD8Y8XSE", "PDMA8GEU", "PDNA3PDQ", "PDXC539F", "PDQZA79W",
+      "PDBUEGG7", "PDWEB9US", "PDHHP8C7", "PDHYBSVK", "PD6X8Z29", "PDQURWAR", "PD3BHNU4", "PD5YBM4W", "PDQSAX6K", "PDTVV76T",
+      "PDZD6E44", "PDSAH3S6", "PDSVQP8J", "PD2MVANS", "PD5XW2GW", "PDED6KAY", "PDEYPB86", "PD4379K4", "PD5H2TFP", "PDK2753G",
+      "PD7EMHR9", "PDHK3TDY", "PDV32M6U", "PDV44SGV", "PD9K3S9V", "PDKBBP36", "PDYJR85M", "PDTQ9ZEM", "PDNFGM25", "PD726F8T",
+      "PDJZZ85J", "PDQUBF4S", "PD65VXXN", "PDJNTXRU", "PDYVR3RT", "PD876Z67", "PDT6GTMD", "PD6VTWWX", "PD6N542R", "PDPWPC65",
+      "PDCMFW53", "PDUBBS3X", "PDR2TF7V", "PDSVR8QC", "PD5BKWMS", "PDGDFPQN", "PDKEDA2Y", "PDSV2V3A", "PDYHKK4V", "PD9DFUA9",
+      "PDWQX292", "PDSC4BWU", "PDKPR88U", "PDSAW22D", "PDZY6WKE", "PDG7Z9DE", "PD6EE6YB", "PD8J74R6", "PDS69AR8", "PDTEF58A",
+      "PDFN5ZPZ", "PDU6RYEB", "PD7G496S", "PDRZK4ZP", "PDGJHQXD", "PDNWM5JM", "PD352T4J", "PDHZ8PJ2", "PDU3TVXV", "PDXA8KME",
+      "PD2DJBTY", "PDJU6UTH", "PDSENUHQ", "PDBJ5X4X", "PDS3X5BE", "PDA7HKT2", "PDA93K2R", "PDR38FK9", "PDHCRZDG", "PDQTZBU3",
+      "PDCNCKTJ", "PDJBQR52", "PD7WWJ44", "PDTRBH3U", "PDPAF3U5", "PDYAXRSB", "PDCFUY3S", "PDRW9DB7", "PD3H9YT5", "PDEUSWK8",
+      "PDRNS6JC", "PDD74FTU", "PD9Z8WAS", "PD8AEAFC", "PDEU9SAQ", "PDVFTAPQ", "PDHJ4JTP", "PD9RB7VU", "PDG5ECEF", "PDBVF643",
+      "PDDQSSMW", "PDYXZNYW", "PDBAUMZ4", "PDNPRUMY", "PDK6RFWS", "PDD2EP35", "PDCX4R8J", "PDE9CA25", "PD475FTU", "PDTA5N5Q",
+      "PD8HT7NC", "PD9RC4FW", "PDPG49NQ", "PD422XUN", "PDWDM8K3", "PDR4FUYQ", "PDJSHUA3", "PDJCGDS8", "PD765EJK", "PDM84CR5",
+      "PDHBVEW7", "PD99T5UB"
+    ]
+  }
+}

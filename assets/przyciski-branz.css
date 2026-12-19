@@ -1,0 +1,33 @@
+/* Przyciski 15 branż (assets/przyciski-branz.js): 5 na wiersz, 16:9, nazwa na tabliczce w lewym dolnym rogu.
+   Trzy rzędy na komputerze to ok. 450 px, więc do gadżetów dojeżdża się szybko. */
+.siatka-branz { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
+/* Tablet i małe okna: 3 kolumny (15 branż = 5 równych rzędów), żeby nazwy mieściły się na tabliczkach. */
+@media (min-width: 721px) and (max-width: 1000px) { .siatka-branz { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 720px) {
+  .siatka-branz { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  /* 15 branż w 2 kolumnach: ostatni przycisk staje na środku, a nie przy lewej krawędzi. */
+  .siatka-branz > :last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 5px); }
+}
+
+.przycisk-branzy { position: relative; display: block; text-decoration: none; color: var(--grafit); border-radius: 6px; outline-offset: 4px; -webkit-tap-highlight-color: transparent; }
+.przycisk-branzy .okno { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 6px; background: #F7F6F2; }
+.przycisk-branzy .rysunek { display: block; width: 100%; height: 100%; }
+.przycisk-branzy .tabliczka { position: absolute; left: 8px; bottom: 8px; display: flex; align-items: center; gap: 6px; max-width: calc(100% - 16px);
+  padding: 5px 9px 5px 10px; border-radius: 4px; background: #fff; box-shadow: 0 1px 3px rgba(60, 60, 62, .18);
+  font: 700 15px/1.15 var(--archivo); font-stretch: 112%; color: var(--grafit); }
+.przycisk-branzy .tabliczka svg { flex: none; width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2.2;
+  transition: transform .25s cubic-bezier(.34, 1.56, .64, 1); }
+/* Aktywny przycisk: strzałka przesuwa się w prawo (bez czerwieni – ta zostaje dla głównej akcji i błędów). */
+.przycisk-branzy:is(:hover, :focus-visible) .tabliczka svg { transform: translateX(3px); }
+@media (max-width: 720px) {
+  .przycisk-branzy .tabliczka { font-size: 13px; font-stretch: 100%; left: 5px; bottom: 5px; padding: 4px 6px; gap: 4px; }
+  .przycisk-branzy .tabliczka svg { width: 11px; height: 11px; }
+}
+
+/* Stany animacji: rysuje (ołówek w ruchu) → gotowe (pełny kolor) → gasnie (powrót do szkicu po zjechaniu kursorem). */
+.przycisk-branzy .kolor-pelny { opacity: 0; transition: opacity .35s ease-out; }
+.przycisk-branzy .kolor-maska { transition: opacity .35s ease-out; }
+.przycisk-branzy .olowek-g { opacity: 0; transition: opacity .2s; }
+.przycisk-branzy.rysuje .olowek-g { opacity: 1; }
+.przycisk-branzy.gotowe .kolor-pelny { opacity: 1; }
+.przycisk-branzy.gasnie .kolor-maska, .przycisk-branzy.gasnie .kolor-pelny { opacity: 0; transition-duration: .3s; }

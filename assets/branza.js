@@ -3,10 +3,12 @@
    - przypięta scena sterowana rolką (html.ruch; przy prefers-reduced-motion zostaje pionowa galeria scen),
    - hotspoty z kartą produktu, pasek produktów sceny i „Pokaż wszystko ze sceny”,
    - tryb podglądu (RTG / Wymiarowanie), lista (recepta / skrzynka) zapisana w tej przeglądarce,
-   - „Pokaż więcej” w sekcjach sklepu, tryb ?punkty=1 do ustawiania hotspotów na gotowych zdjęciach.
+   - filtry i „Pokaż więcej” w sekcjach sklepu (silnik filtrów wspólny z katalogiem: assets/filtry.js),
+   - tryb ?punkty=1 do ustawiania hotspotów na gotowych zdjęciach.
    Animacje tylko przez transform i opacity (poza maskami odsłaniającymi kolejną scenę, które z definicji są clip-path).
    Przejście branży to obiekt w PRZEJSCIA (klucz = motyw.przejscie); haki opisane nad PRZEJSCIA. */
 import { osadz, probka, esc, notkaMakiety, kolor } from './sklep.js';
+import { uruchomFiltry, napisWyniku, pustyWynik, grupyZBarw } from './filtry.js';
 
 osadz(null);
 const D = JSON.parse(document.getElementById('dane-branzy').textContent);
@@ -814,18 +816,60 @@ if (RUCH && N > 1) {
 }
 rysujListe();
 
-/* ── Sekcje sklepu: „Pokaż więcej” ───────────────────────────────────── */
+/* ── Sekcje sklepu: filtry i „Pokaż więcej” ──────────────────────────────
+   Pierwsze karty stoją w HTML (treść dla wyszukiwarek). Pełna lista bloku z polami filtrów przychodzi
+   z dane/branze/<id>-produkty.json; filtry to ten sam silnik i te same klasy co w katalogu (assets/filtry.js),
+   bez „Branża” i „Oznaczenie produktu”. Filtry liczą na wszystkich produktach bloku, wynik zastępuje ścianę,
+   „Pokaż więcej” dokłada kolejne z wyniku. Gadżety i odzież mają niezależne filtry. */
+const KROK = 24;
 let migawki = null;
+/** Plik migawek jest odchudzony (generator): ceny przy progach jako lista, grupy kolorów z barw wariantów – tu wracają do postaci z katalogu. */
+function rozwin(j) {
+  for (const k of ['gadzety', 'odziez']) for (const p of j[k] ?? []) {
+    if (Array.isArray(p.ceny)) p.ceny = Object.fromEntries(j.progi.map((n, i) => [n, p.ceny[i]]));
+    p.grupy ??= grupyZBarw(p.warianty);
+  }
+  return j;
+}
+const wczytajMigawki = () => (migawki ??= fetch(`dane/branze/${D.id}-produkty.json`).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(rozwin)
+  .catch((e) => { migawki = null; throw e; }));
+const bloki = {};
+const kafel = (b) => (p) => probka(p, undefined, true, b.F.cenaPrzy(p));
+const pustyBlok = (k) => pustyWynik(`Usuń jeden z nich albo poszukaj w <a href="${k === 'odziez' ? 'odziez.html' : 'index.html'}#katalog">${k === 'odziez' ? 'całej odzieży' : 'całym katalogu gadżetów'}</a>.`);
+/** Ściana bloku od nowa po zmianie filtrów: pierwsza strona wyniku, licznik nad ścianą, „Pokazano” i „Pokaż więcej”. */
+function rysujBlok(b) {
+  const filtrowane = b.F.filtrowane(), strona = D.sklep[b.k].statycznie;
+  b.widac = Math.min(strona, b.wynik.length);
+  b.sciana.innerHTML = b.wynik.slice(0, b.widac).map(kafel(b)).join('') || pustyBlok(b.k);
+  b.meta.textContent = filtrowane ? napisWyniku(b.wynik.length, b.produkty.length) : b.napis;
+  b.stron.innerHTML = b.wynik.length > strona ? `<span class="meta" role="status">Pokazano ${b.widac} z ${b.wynik.length}</span><button type="button" class="przycisk drugi" data-wiecej="${b.k}">Pokaż więcej</button>` : '';
+}
+function filtryBloku(k, produkty) {
+  const sekcja = document.getElementById(k);
+  if (bloki[k] || !sekcja?.classList.contains('sekcja-sklepu') || !produkty?.length) return;
+  const glowa = sekcja.querySelector('.blok-glowa'), meta = glowa.querySelector('.meta');
+  glowa.insertAdjacentHTML('afterend', `<div class="filtry" id="${k}-filtry"></div><div class="filtr-panel" id="${k}-filtr-panel" hidden></div><div class="wybrane-filtry" id="${k}-wybrane"></div>`);
+  meta.setAttribute('role', 'status');
+  const b = bloki[k] = { k, produkty, wynik: produkty, meta, napis: meta.textContent, sciana: sekcja.querySelector('.sciana'), stron: sekcja.querySelector('.stronicowanie') };
+  b.widac = b.sciana.children.length;
+  b.F = uruchomFiltry({ swiat: k, produkty, korzen: sekcja, pasek: document.getElementById(`${k}-filtry`), panel: document.getElementById(`${k}-filtr-panel`),
+    zetony: document.getElementById(`${k}-wybrane`), bez: ['branze', 'oznaczenia'], naZmiane: () => { b.wynik = produkty.filter((p) => b.F.pasuje(p)); rysujBlok(b); } });
+}
+const startFiltrow = () => wczytajMigawki().then((m) => ['gadzety', 'odziez'].forEach((k) => filtryBloku(k, m[k]))).catch(() => { /* filtry dojdą przy „Pokaż więcej” albo po odświeżeniu */ });
+// plik bloków wczytujemy, gdy sceny już stoją: po załadowaniu strony albo wcześniej, gdy sklep zbliża się do ekranu
+addEventListener('load', () => (window.requestIdleCallback ?? setTimeout)(startFiltrow), { once: true });
+new IntersectionObserver(([w], o) => { if (w.isIntersecting) { o.disconnect(); startFiltrow(); } }, { rootMargin: '1500px 0px' }).observe(document.getElementById('sklep'));
+
 document.getElementById('sklep').addEventListener('click', async (e) => {
-  const b = e.target.closest('[data-wiecej]'); if (!b) return;
-  const k = b.dataset.wiecej; b.disabled = true;
-  try { migawki ??= await fetch(`dane/branze/${D.id}-produkty.json`).then((r) => r.json()); } catch { b.disabled = false; return notkaMakiety('Nie udało się wczytać listy produktów. Spróbuj jeszcze raz.'); }
-  const sciana = document.querySelector(`.sciana[data-sekcja="${k}"]`), ile = sciana.children.length, wszystkie = migawki[k], nowe = wszystkie.slice(ile, ile + 24);
-  sciana.insertAdjacentHTML('beforeend', nowe.map((p) => probka(p)).join(''));
-  const widac = ile + nowe.length;
-  b.parentElement.querySelector('[role="status"]').textContent = `Pokazano ${widac} z ${wszystkie.length}`;
-  sciana.children[ile]?.focus({ preventScroll: true });
-  if (widac >= wszystkie.length) b.remove(); else b.disabled = false;
+  const btn = e.target.closest('[data-wiecej]'); if (!btn) return;
+  const k = btn.dataset.wiecej; btn.disabled = true;
+  try { filtryBloku(k, (await wczytajMigawki())[k]); } catch { btn.disabled = false; return notkaMakiety('Nie udało się wczytać listy produktów. Spróbuj jeszcze raz.'); }
+  const b = bloki[k], ile = b.widac, nowe = b.wynik.slice(ile, ile + KROK);
+  b.sciana.insertAdjacentHTML('beforeend', nowe.map(kafel(b)).join(''));
+  b.widac += nowe.length;
+  btn.parentElement.querySelector('[role="status"]').textContent = `Pokazano ${b.widac} z ${b.wynik.length}`;
+  b.sciana.children[ile]?.focus({ preventScroll: true });
+  if (b.widac >= b.wynik.length) btn.remove(); else btn.disabled = false;
 });
 
 /* ── Ustawianie hotspotów na gotowych zdjęciach: branza-<id>.html?punkty=1 ── */

@@ -8,7 +8,7 @@
 
    Co powstaje:
    - dane/branze/<id>.json           dane strony bez promptów i wzorców (tu poprawia się hotspoty: x, y, "ustawiony": true)
-   - dane/branze/<id>-produkty.json  migawka kart produktów z dane/katalog-*.json (dla „Pokaż więcej”; nie edytować)
+   - dane/branze/<id>-produkty.json  migawka kart produktów z dane/katalog-*.json (filtry bloków i „Pokaż więcej”; nie edytować)
    - branza-<id>.html                strona z całą treścią w HTML (roboty AI nie wykonują JS)
    Zdjęcia scen: assets/branze/<id>/<scena>.webp – gdy pliku nie ma, strona pokazuje zastępczy kadr z palety.
    Scenariusze w schemacie 1 i 2 (v2: kolor = nazwa wariantu z katalogu; prompty i wzorce nigdy nie trafiają na stronę).
@@ -19,11 +19,14 @@ import { readFileSync, writeFileSync, existsSync, readdirSync, mkdirSync } from 
 import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { motywDla, kontrast } from './motywy-branz.mjs';
+import { siatkaBranz, BRANZE } from '../assets/przyciski-branz.js';
+const BRANZE_SIATKI = new Set(BRANZE.map(([id]) => id));
 
 // assets/sklep.js to moduł przeglądarki bez package.json – Node ostrzega przy imporcie; to ostrzeżenie wyciszamy
 const ostrzez = process.emitWarning;
 process.emitWarning = (w, ...r) => (String(w).includes('Module type of') || r.some((x) => x?.code === 'MODULE_TYPELESS_PACKAGE_JSON') ? undefined : ostrzez.call(process, w, ...r));
 const { esc, zl, probka, odmiana, kolor: nazwaKoloru } = await import('../assets/sklep.js');
+const { grupyZBarw } = await import('../assets/filtry.js');
 
 const KORZEN = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const DANE = join(KORZEN, 'dane', 'branze');
@@ -46,14 +49,34 @@ const zKatalogu = (kod) => odziez.get(kod) ?? gadzety.get(kod);
 /** Karta produktu jak w probka(): odzież → karta-odziez.html, gadżet → produkt.html. */
 const linkDo = (kod) => (odziez.has(kod) ? `karta-odziez.html?k=${kod}` : `produkt.html?k=${kod}`);
 
-/** Migawka karty dla probka(): tylko pola potrzebne do kafla. Bez oznaczeń (Nowość, Promocja…) i bez ceny przed obniżką –
-    na stronach inspiracji nie ma żadnych akcji. */
+/** Migawka karty: pola kafla (probka()) i filtrów bloku (assets/filtry.js – te same filtry co w katalogu, bez „Branża”
+    i „Oznaczenie produktu”). Bez oznaczeń (Nowość, Promocja…) i bez ceny przed obniżką – na stronach inspiracji nie ma
+    żadnych akcji. Oszczędnie, bo strona branży wczytuje cały plik: puste listy i stan w kolorze równy stanowi pomijamy
+    (filtry czytają je jako „brak”); grupy kolorów tylko wtedy, gdy nie wynikają z barw wariantów (grupyZBarw); ceny przy
+    nakładach z PROGI jako sama lista liczb (assets/branza.js rozwija ją z powrotem do { nakład: cena }); link karty składa
+    probka() z kodu (odzież – po polu rozmiary, dlatego odzież ma je zawsze). */
+const PROGI = [50, 100, 250, 500, 1000, 2500, 5000];
 function migawka(kod) {
   const p = zKatalogu(kod);
   if (!p) return null;
-  const k = { kod: p.kod, nazwa: p.nazwa, karta: `produkt.html?k=${p.kod}`, cenaOd: p.cenaOd, stan: p.stan,
+  const k = { kod: p.kod, nazwa: p.nazwa, cenaOd: p.cenaOd, stan: p.stan,
     warianty: p.warianty.map((w, i) => (i === 0 && w.zdjecie ? { barwa: w.barwa, zdjecie: w.zdjecie } : { barwa: w.barwa })) };
-  if (odziez.has(kod)) { k.rozmiary = []; if (p.marka) k.marka = p.marka; }
+  const lista = (pole) => { if (p[pole]?.length) k[pole] = p[pole]; };
+  if (odziez.has(kod)) {
+    k.rozmiary = p.rozmiary ?? [];
+    if (p.marka) { k.marka = p.marka; if (p.klasa) k.klasa = p.klasa; }
+    k.dzial = p.dzial;
+    ['dlaKogo', 'sklad', 'eko'].forEach(lista);
+    if (Object.keys(p.cechy ?? {}).length) k.cechy = p.cechy;
+  } else {
+    k.kategoria = p.kategoria; k.dzial = p.dzial;
+    lista('kolekcje');
+  }
+  const posortowane = (l) => [...(l ?? [])].sort().join('|');
+  if (posortowane(p.grupy) !== posortowane(grupyZBarw(p.warianty))) k.grupy = p.grupy ?? [];
+  const progi = Object.keys(p.ceny ?? {});
+  if (progi.length) k.ceny = progi.join() === PROGI.join() ? PROGI.map((n) => Number(p.ceny[n])) : Object.fromEntries(progi.map((n) => [n, Number(p.ceny[n])]));
+  if (p.stanKolor != null && p.stanKolor !== p.stan) k.stanKolor = p.stanKolor;
   if (p.wycenaIndywidualna) { k.wycenaIndywidualna = true; k.minNaklad = p.minNaklad ?? null; }
   return k;
 }
@@ -507,34 +530,11 @@ ${poradnikTeraz(d.id, nazwaDla, d.nazwa)}
 }
 
 /* ── Spis branż (branze.html) ─────────────────────────────────────────── */
-/** Idea w jednej linii: pierwsze zdanie pola „idea” do dwukropka (dalej idą wyliczenia), a gdy idea zaczyna się
-    od własnej nazwy („Kartka po kartce.”, „„Szyfr do skarbca”.”) – sama nazwa. Dalsze zdania to notatki kreatywnego
-    dla wykonawców („slider”, „scroll”), więc ich tu nie pokazujemy. */
-function ideaKrotko(idea = '') {
-  const pierwsze = idea.split(/(?<=[.!?…”])\s+(?=[„\p{Lu}])/u)[0] ?? '';
-  if (pierwsze.length < 40) return pierwsze.replace(/[„”"]/g, '').replace(/\.$/, '');
-  const i = pierwsze.indexOf(':');
-  return i > 0 && i < pierwsze.length - 1 ? pierwsze.slice(0, i) + '.' : pierwsze;
-}
-/** Pole „idea” z danych strony, a w danych sprzed tej wersji generatora – ze scenariusza w folderze źródłowym. */
-function ideaBranzy(d) {
-  if (d.idea) return d.idea;
-  const plik = join(ZRODLO, `${d.id}.json`);
-  try { return existsSync(plik) ? czytaj(plik).idea ?? '' : ''; } catch { return ''; }
-}
-const modeli = (n) => (n === 1 ? 'model' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 'modele' : 'modeli');
+/** Spis branż: ta sama siatka przycisków „zaczarowany ołówek” co na stronie głównej (assets/przyciski-branz.js),
+    wstawiona statycznie, żeby linki do 15 branż były w HTML także bez JavaScriptu. */
 function spisBranz(wszystkie) {
-  const karty = wszystkie.map((d) => {
-    const idea = ideaKrotko(ideaBranzy(d)), zdjec = d.sceny.filter((s) => existsSync(join(KORZEN, `assets/branze/${d.id}/${s.id}.webp`))).length;
-    const paski = (d.paleta ?? []).map((p) => `<span style="background:${p.hex}" title="${esc(p.nazwa)} ${p.hex}"></span>`).join('');
-    return `
-    <li class="branza-karta">
-      <span class="branza-paleta" aria-hidden="true">${paski}</span>
-      <h2 class="h3"><a href="branza-${d.id}.html">${esc(d.nazwa)}</a></h2>
-      ${idea ? `<p class="branza-idea">${esc(idea)}</p>` : ''}
-      <p class="meta">${d.sceny.length} scen · ${produktow(d.sklep.gadzety.length)} i ${d.sklep.odziez.length} ${modeli(d.sklep.odziez.length)} odzieży · ${zdjec === d.sceny.length ? 'zdjęcia scen gotowe' : zdjec ? `zdjęcia scen: ${zdjec} z ${d.sceny.length}` : 'zdjęcia scen w przygotowaniu'}</p>
-    </li>`;
-  }).join('');
+  const brakujace = wszystkie.filter((d) => !BRANZE_SIATKI.has(d.id)).map((d) => d.id);
+  if (brakujace.length) console.warn(`Uwaga: branże bez przycisku w assets/przyciski-branz.js: ${brakujace.join(', ')}`);
   return `<!doctype html>
 <html lang="pl">
 <head>
@@ -547,16 +547,16 @@ function spisBranz(wszystkie) {
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,600..800&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="stylesheet" href="assets/branza.css">
-<script type="module">import { osadz } from './assets/sklep.js'; osadz(null);</script>
+<link rel="stylesheet" href="assets/przyciski-branz.css">
+<script type="module">import { osadz } from './assets/sklep.js'; import { ozywPrzyciski } from './assets/przyciski-branz.js'; osadz(null); ozywPrzyciski();</script>
 </head>
 <body class="spis-branz-strona">
 <div id="naglowek"></div>
 <main id="tresc" class="kontener spis-branz">
   <nav class="okruchy" aria-label="Ścieżka"><a href="index.html">Gadżety</a> / <span>Branżowe inspiracje i porady</span></nav>
   <h1 class="h1">Branżowe inspiracje i porady</h1>
-  <p class="spis-wstep">Każda branża dostaje osiem scen z ludźmi przy ich pracy i produktami z logo, które w tych scenach naprawdę się przydają. Pod scenami gadżety i odzież dla tej branży, a na samym dole porady: co się sprawdza, na co uważać i co mówią przepisy.</p>
-  <ul class="spis-lista">${karty}
-  </ul>
+  <p class="spis-wstep">Do każdej branży pokazujemy ludzi przy pracy i gadżety z logo, których w tej pracy używają. Niżej produkty dla tej branży, a na końcu porady: co się sprawdza, na co uważać i co mówią przepisy.</p>
+  ${siatkaBranz({ naglowek: false, wKontenerze: false })}
 </main>
 <div id="stopka"></div>
 </body>
@@ -573,7 +573,7 @@ const wszystkie = readdirSync(DANE).filter((f) => /^[a-z0-9-]+\.json$/.test(f) &
 if (!wszystkie.length) console.log('Brak danych w dane/branze – podaj id branży, np. node narzedzia/buduj-branze.mjs medycyna');
 for (const d of wszystkie) {
   const migawki = Object.fromEntries(['gadzety', 'odziez'].map((x) => [x, d.sklep[x].map(migawka).filter(Boolean)]));
-  writeFileSync(join(DANE, `${d.id}-produkty.json`), JSON.stringify(migawki));
+  writeFileSync(join(DANE, `${d.id}-produkty.json`), JSON.stringify({ progi: PROGI, ...migawki }));
   writeFileSync(join(KORZEN, `branza-${d.id}.html`), strona(d, wszystkie));
   const brak = d.sceny.filter((s) => !existsSync(join(KORZEN, `assets/branze/${d.id}/${s.id}.webp`))).length;
   console.log(`branza-${d.id}.html: ${d.sceny.length} scen (${brak ? `${brak} bez zdjęcia – kadr zastępczy` : 'wszystkie ze zdjęciami'}), sklep ${migawki.gadzety.length} + ${migawki.odziez.length}`);

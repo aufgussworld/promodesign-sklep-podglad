@@ -2,55 +2,51 @@
  "id": "urzedy",
  "tytul": "Gadżety i odzież reklamowa dla urzędów i samorządów",
  "dataAktualizacji": "2026-12-19",
- "odpowiedz": "Gmina kupuje gadżety bez stosowania Pzp, dopóki wartość zamówienia liczona bez VAT, razem z podobnymi dostawami, jest mniejsza niż 170 000 zł; ten próg obowiązuje od 1 stycznia 2026 r. [1][3]. Do wyboru są 822 produkty dla urzędów i samorządów: 510 gadżetów i 312 ubrań. Długopis kosztuje od 1,64 zł, opaska odblaskowa z deklarowaną normą EN 17353 od 5,98 zł, a kamizelka ostrzegawcza bez znakowania od 17,33 zł (ceny netto za sztukę przy 250 szt., z nadrukiem w 1 kolorze, o ile nie napisano inaczej; stan prawny na 19.12.2026).",
+ "odpowiedz": "Herb na kubku dla delegacji ma wyglądać tak, jak pozwala uchwała, a kamizelka z akcji w szkole ma chronić dziecko po zmroku. W kontroli Inspekcji Handlowej z 2025 r. eksperci zakwestionowali 6 z 10 zbadanych modeli kamizelek i kurtek ostrzegawczych, a wśród badanych były też kamizelki dla dzieci [13]. Tabela niżej podaje ceny netto za sztukę dla 250 sztuk z logo w jednym kolorze i przy cenie zaznacza odstępstwa, jak grawer na kubku (katalog z 18.12.2026, stan prawny na 19.12.2026).",
  "pytania": [
   {
-   "pytanie": "Urząd miasta zamawia długopisy z herbem do sali obsługi: czy musi ogłaszać przetarg?",
-   "odpowiedz": "Urząd gminy lub miasta nie stosuje Pzp do zakupu gadżetów, jeśli wartość zamówienia, liczona razem z podobnymi dostawami, jest mniejsza niż 170 000 zł (art. 2 ust. 1 pkt 1) [1]. Próg wzrósł ze 130 000 zł 1 stycznia 2026 r., a postępowania wszczęte wcześniej prowadzi się do końca według dotychczasowych przepisów [3]. Wartość liczy się bez VAT (art. 28) [1], więc ceny netto z tej strony porównujesz z progiem wprost. Dla skali: 1000 długopisów to wydatek od 980 zł (0,98 zł za sztukę przy 1000 szt.). Poniżej progu obowiązuje regulamin wewnętrzny jednostki [4] i zasada wydatków celowych i oszczędnych z art. 44 ust. 3 ustawy o finansach publicznych [5]. Taki zakup i tak trafi do rocznego sprawozdania dla Prezesa UZP, składanego do 1 marca (art. 82) [1].",
+   "pytanie": "Czy urząd musi ogłosić przetarg na długopisy z herbem?",
+   "odpowiedz": "Przetargu nie trzeba ogłaszać, dopóki wartość zamówienia razem z podobnymi dostawami nie sięga 170 000 zł netto, czyli progu Prawa zamówień publicznych [1]. Od 1 stycznia 2026 r. próg wzrósł ze 130 000 zł [3]. Do cen netto doliczasz projekt i dostawę, bo art. 28 każe liczyć całkowite wynagrodzenie wykonawcy bez VAT. Poniżej progu tryb zakupu opisuje zwykle regulamin jednostki [4]. Taki zakup też trafi do rocznego sprawozdania dla Prezesa UZP, składanego do 1 marca [1].",
    "zrodla": [
     1,
     3,
-    4,
-    5
+    4
    ]
   },
   {
-   "pytanie": "Odblaski w listopadzie, koszulki na gminny bieg w maju, upominki dla delegacji w grudniu: liczyć je razem?",
-   "odpowiedz": "Wartość podobnych dostaw, które urząd planuje w tym samym roku, sumuje się, nawet gdy kupuje je w różnych miesiącach i osobnymi zamówieniami (art. 30 ust. 2 Pzp) [1]. Art. 29 zabrania dzielenia zamówienia, jeśli prowadzi to do niestosowania ustawy [1]. UZP w publikacji dla kontrolerów z 2022 r. opisuje podobne dostawy jako produkty o tym samym lub podobnym przeznaczeniu, które jeden wykonawca zwykle ma w normalnym asortymencie; sam kod CPV niczego nie przesądza [2]. Okres to najczęściej rok budżetowy, a dla dostaw powtarzających się art. 35 wskazuje 12 miesięcy [1][2]. Jedna z gmin zamawiała odbiór odpadów kawałkami po kilka miesięcy, choć od początku wiedziała, że usługa potrwa dłużej. Kontrola UZP zakwestionowała osobne szacowanie każdego kawałka [2]. Czy koszulka i odblask to podobne dostawy, ocenia zamawiający. Najłatwiej zrobić to w styczniu, z listą wszystkiego, co wydziały kupią w roku z logo gminy.",
+   "pytanie": "Koszulki na powiatowy bieg w maju, odblaski w listopadzie, upominki w grudniu: czy urząd liczy je razem?",
+   "odpowiedz": "Podobne dostawy z tego samego okresu sumuje się, nawet gdy urząd zamawia je osobno, w różnych miesiącach (art. 30 ust. 2 Pzp) [1]. UZP wiąże ten okres na ogół z rokiem budżetowym [2]. Nie wolno bez obiektywnych przyczyn dzielić zamówienia tak, że wypada spod ustawy (art. 29 ust. 2) [1]. Podobne są dostawy o tym samym lub zbliżonym przeznaczeniu, ocenianym po naturze i typowym zastosowaniu rzeczy, które jeden wykonawca ma w normalnej ofercie [2].\n\nCzy koszulki, odblaski i upominki dostarczyłby jeden wykonawca? Raczej tak, bo sklep z gadżetami reklamowymi, także nasz, ma w ofercie wszystkie trzy. Jeśli kontrolujący uzna też ich przeznaczenie za podobne, policzy je razem. Jedna z gmin zamawiała odbiór odpadów kawałkami po kilka miesięcy, choć od początku wiedziała, że usługa potrwa dłużej. Kontrola UZP to zakwestionowała [2]. Najłatwiej policzyć wszystko łącznie w styczniu, z listą tego, co wydziały kupią w roku z logo urzędu.",
    "zrodla": [
     1,
     2
    ]
   },
   {
-   "pytanie": "Jak opisać torbę albo długopis w zapytaniu ofertowym urzędu, skoro nie wolno podać marki?",
-   "odpowiedz": "Gadżet w zapytaniu ofertowym urzędu opisuje się parametrami, które da się sprawdzić: wymiarem, materiałem, polem i techniką znakowania, liczbą kolorów, nakładem i terminem. W postępowaniu według Pzp znak towarowy wolno wskazać tylko wtedy, gdy inaczej się nie da, z wyrazami „lub równoważny” i kryteriami równoważności (art. 99 ust. 4, 5 i 6) [1]. Do opisu dochodzi kod ze Wspólnego Słownika Zamówień (art. 99 ust. 3) [1]. GUS w ogłoszeniu ze stycznia 2026 r. o materiałach promocyjnych wpisał kod 39294100, „Artykuły informacyjne i promocyjne” [14]. Gadżety dla mieszkańców służą osobom fizycznym, więc art. 100 ust. 1 każe uwzględnić w opisie dostępność dla osób z niepełnosprawnościami, chyba że charakter przedmiotu tego nie uzasadnia [1]. Poniżej progu te reguły wiążą urząd tylko wtedy, gdy przejmie je regulamin wewnętrzny. Wymiary pola nadruku w milimetrach podaje karta produktu.",
+   "pytanie": "Grudzień, w budżecie zostały pieniądze na upominki: czy urząd wyda je w styczniu?",
+   "odpowiedz": "Pieniądze na wydatki zaplanowane w budżecie samorządu, a niewydane do 31 grudnia, wygasają razem z rokiem budżetowym (art. 263 ust. 1 ustawy o finansach publicznych) [5]. Rada albo sejmik może uchwalić wyjątek dla wydatków związanych z umowami w sprawie zamówienia publicznego, z terminem do 30 czerwca następnego roku. W budżecie państwa Rada Ministrów może do 15 grudnia wydać rozporządzenie z wykazem takich wydatków, z terminem najpóźniej do 31 marca [5]. Upominki bezpieczniej odebrać i opłacić przed końcem roku.",
    "zrodla": [
-    1,
-    14
+    5
    ]
   },
   {
-   "pytanie": "Herb gminy na długopisie i kubku dla delegacji: co wolno i jak go zmieścić?",
-   "odpowiedz": "Herb na gadżetach gmina stosuje na zasadach z uchwały rady, bo sprawy herbu należą do rady gminy (art. 18 ust. 2 pkt 13 ustawy o samorządzie gminnym, art. 3 ustawy o odznakach i mundurach) [6][7]. W Górnie uchwała z 2024 r. wpuszcza herb na materiały promocyjne zatwierdzone przez radę i dopuszcza jego wersję niebarwną [9]. MSWiA w zasadach z 2018 r. przypomina, że do dyspozycji są dwa metale i cztery barwy heraldyczne, a cieniowania nie ma [8]. Długopis to próba charakteru dla tarczy: w 110 z 202 pól nadruku na długopisach z tej strony wysokość wynosi 6 mm lub mniej. Kubek ceramiczny z grawerem kosztuje od 9,70 zł, tyle że grawer nie odda barw. Którą technikę wybrać do herbu, piszemy [w dziale Wiedza](wiedza-znakowanie.html).",
+   "pytanie": "Czy herb gminy albo powiatu można drukować na gadżetach i jak go zmieścić?",
+   "odpowiedz": "Rada albo sejmik ustanawia herb uchwałą [7]. Zasady jego używania często zapisuje ta sama uchwała albo osobny regulamin. W Górnie rada w 2024 r. wpuściła herb na materiały promocyjne, które sama zatwierdza, i dopuściła go „w formie niebarwnej grafiki i rozjaśnionej używanej jako tło” [9].\n\nNa długopisie jest ciasno, bo w 110 z 202 pól nadruku wysokość nie przekracza 6 mm. Lew z herbu jeszcze się tam zmieści, gorzej z jego pazurami. Daj sam herb, a nazwę urzędu przenieś na drugie miejsce nadruku, jeśli długopis je ma. Herb nie ma cieniowania [8], tylko płaskie pola barw. Takie pola odda tampodruk w kilku kolorach albo nadruk UV. Nadruk w 1 kolorze i grawer dają jeden odcień i wystarczą, jeśli uchwała dopuszcza herb niebarwny. Na kubku jest luźniej: pola mają zwykle co najmniej 40 mm wysokości i obok herbu zmieści się nazwa urzędu. Techniki porównasz [w dziale Wiedza](wiedza-znakowanie.html).",
    "zrodla": [
-    6,
     7,
     8,
     9
    ]
   },
   {
-   "pytanie": "Gmina realizuje projekt z Funduszy Europejskich: co musi się znaleźć na gadżetach?",
-   "odpowiedz": "Podręcznik beneficjenta FE z maja 2026 r. wymaga, by gadżet z projektu nosił zestawienie znaków Funduszy Europejskich, barw RP i Unii Europejskiej, naniesione trwale i widocznie na sam przedmiot [10]. Znaki na samym opakowaniu nie wystarczą [10]. Znak barw RP występuje tylko w pełnym kolorze, więc przy nadruku jednobarwnym zostaje zestaw FE i UE, który na małych przedmiotach podręcznik dopuszcza w uzasadnionych przypadkach [10]. Znak gminy jako beneficjenta może stanąć w linii czwarty, w układzie poziomym nie wyższy od flagi UE [10]. Przedmiotu, na którym znaki nie będą czytelne, nie użyjesz do celów promocyjnych projektu [10]. Wartość zakupów, które da się przewidzieć z góry, UZP każe liczyć za cały okres projektu [2]. Torba bawełniana ma pole nadruku 300 × 300 mm i kosztuje od 6,00 zł.",
+   "pytanie": "Jakie znaki musi mieć gadżet z projektu z Funduszy Europejskich?",
+   "odpowiedz": "Gadżet kupiony w projekcie z Funduszy Europejskich nosi zestawienie znaków Funduszy Europejskich, barw RP i Unii Europejskiej, naniesione trwale na sam przedmiot [10]. Znak barw RP występuje tylko w pełnym kolorze, a w wersji achromatycznej, np. czarnej, zestaw kurczy się do znaków FE i UE. Na małym gadżecie podręcznik beneficjenta z maja 2026 r. pozwala też w uzasadnionych przypadkach pominąć znak barw RP. W programie regionalnym herb albo logo województwa na małym gadżecie jest nieobowiązkowe. Gdy obowiązkowych znaków są najwyżej trzy, logo starostwa jako beneficjenta może dołączyć jako czwarty, nie większy od flagi UE ani wysokością, ani szerokością.\n\nGadżetu ze znakami zbyt małymi, by je przeczytać, nie można używać do promowania projektu [10]. Gdy beneficjent nie spełni podstawowych obowiązków informacyjnych i nie naprawi tego po wezwaniu, dofinansowanie może zostać pomniejszone najwyżej o 3% [10]. Przed zamówieniem przymierz zestaw znaków do pola nadruku podanego przy produkcie.",
    "zrodla": [
-    2,
     10
    ]
   },
   {
-   "pytanie": "Gminna akcja „Bądź widoczny”: jakie odblaski rozdać dzieciom i seniorom?",
-   "odpowiedz": "Odblaski na gminną akcję wybieraj spośród tych z deklarowaną normą: wśród 28 odblasków i kamizelek dla urzędów jest ich 9 (EN 17353: 5, EN ISO 20471: 3, EN 1150: 1). Jako przeznaczone tylko do celów promocyjnych opisano 2, a pozostałych 17 nie podaje normy. Pieszy po zmierzchu poza obszarem zabudowanym musi używać odblasków, chyba że idzie drogą dla pieszych, drogą dla pieszych i rowerów albo drogą dla rowerów (art. 11 ust. 4a Prawa o ruchu drogowym) [11]. Policja w Częstochowie w 2022 r. podawała, że pieszego w ciemnym ubraniu kierowca widzi z około 25 m, a z odblaskami ze 150 m [12]. W 2025 r. laboratorium Inspekcji Handlowej zakwestionowało 6 z 10 skontrolowanych kamizelek i kurtek ostrzegawczych. UOKiK radzi sprawdzać oznakowanie CE i instrukcję po polsku [13]. Opaska z deklarowaną EN 17353 kosztuje od 5,98 zł, dziecięca kamizelka z tą normą od 11,73 zł.",
+   "pytanie": "Jakie odblaski rozdać dzieciom i seniorom w akcji „Bądź widoczny”?",
+   "odpowiedz": "Dzieciom w szkołach najlepiej dać dziecięce kamizelki albo opaski z normą EN 17353 w opisie produktu. UOKiK radzi sprawdzić przy zakupie znak CE na wyrobie i instrukcję po polsku [13]. Norma wpisana w opis produktu to jeszcze nie znak CE na wyrobie. O zdjęcie znaku i instrukcję poproś, zanim złożysz zamówienie. Normę EN 17353 albo EN ISO 20471 podaje 8 z 28 gadżetów odblaskowych z tej strony. Pozostałe 20 zostaw raczej na festyn.\n\nSeniorowi, który wraca po zmierzchu poboczem drogi poza obszarem zabudowanym, odblask nakazuje art. 11 ust. 4a Prawa o ruchu drogowym [11]. Do sklepu czy na przystanek kamizelki raczej nie włoży, więc lepsza będzie opaska na rękaw z tą samą normą w opisie. Policja w Częstochowie podawała w 2022 r., że pieszego w ciemnym ubraniu kierowca widzi z około 25 m, a z odblaskiem ze 150 m [12]. Radziła nosić odblaski na każdej drodze, również w mieście.",
    "zrodla": [
     11,
     12,
@@ -58,16 +54,17 @@
    ]
   },
   {
-   "pytanie": "Dzień Ziemi w gminie albo kampania o segregacji odpadów: jak zamówić gadżety z wymaganiami środowiskowymi?",
-   "odpowiedz": "Wymagania środowiskowe urząd wpisuje do opisu przedmiotu zamówienia jako cechy, które da się sprawdzić, na przykład materiał z recyklingu. Art. 99 ust. 2 Pzp dopuszcza cechy dotyczące procesu lub metody produkcji, jeśli są związane z przedmiotem i proporcjonalne do jego wartości [1]. Zamawiający może żądać etykiety, ale musi przyjąć też równoważną; gdy wykonawca bez swojej winy nie może jej zdobyć, wystarczą inne dowody, np. dokumentacja techniczna (art. 104 ust. 4 i 5) [1]. Kampania o segregacji ma oparcie w ustawie, bo gminy prowadzą edukację o selektywnym zbieraniu odpadów (art. 3 ust. 2 pkt 8 ustawy o utrzymaniu czystości) [16]. Gadżetów z materiałem z recyklingu w karcie jest tu 77, z deklaracją FSC 33. Ubrań z recyklingu jest 34, z bawełny organicznej 12, z oznaczeniem OEKO-TEX 8. Worek ze sznurkiem z RPET kosztuje od 5,65 zł, wizytówka z nasionami kwiatów od 3,80 zł.",
+   "pytanie": "Jak opisać worki z recyklingu w zapytaniu ofertowym urzędu?",
+   "odpowiedz": "Przy odbiorze urząd sprawdzi tylko to, co zapisał, więc worek opisuje się w zapytaniu wymiarem, materiałem i liczbami. Przykładowy opis może brzmieć tak: „worek ze sznurkiem z włókniny RPET, czyli poliestru z recyklingu, 80 g/m², co najmniej 33 × 42 cm, nadruk w 1 kolorze na jednej stronie, 1000 szt.”. Jeśli liczy się udział recyklatu, wpisz go w procentach i wskaż dokument, którym wykonawca ma go potwierdzić.\n\nW postępowaniu na podstawie Pzp urząd, który żąda etykiety, przyjmie też etykietę równoważną, a czasem dokumentację techniczną producenta (art. 104) [1]. Pasuje tu kod CPV 39294100-0, „Artykuły informacyjne i promocyjne”, którego użył Główny Urząd Statystyczny w ogłoszeniu ze stycznia 2026 r. [14]. Polityka zakupowa państwa na lata 2026–2029, pisana głównie dla administracji rządowej, ma być punktem odniesienia także poniżej progu Pzp [4]. Zapowiada promowanie wymogów środowiskowych, wśród nich materiałów z recyklingu.",
    "zrodla": [
     1,
-    16
+    4,
+    14
    ]
   },
   {
-   "pytanie": "Wolontariusze na dniach miasta i gminnym półmaratonie: co urząd musi im dać?",
-   "odpowiedz": "Gmina, która korzysta z wolontariuszy, informuje ich o ryzyku i daje im bezpieczne i higieniczne warunki, a zależnie od zadań i zagrożeń także środki ochrony indywidualnej (art. 45 ust. 1 ustawy o wolontariacie) [15]. Koszulka z herbem pokaże, kto pomaga, ale nikogo nie ochroni. Kamizelka z deklarowaną normą EN ISO 20471 kosztuje od 17,33 zł, koszulka bawełniana od 7,58 zł, obie bez znakowania. Rozmiary bierz z zapasem: 24 z 55 modeli koszulek szyje się od XS do co najmniej 3XL.",
+   "pytanie": "Co urząd musi zapewnić wolontariuszom na dniach miasta albo półmaratonie?",
+   "odpowiedz": "Wolontariuszom trzeba dać bezpieczne i higieniczne warunki oraz poinformować ich o ryzyku dla zdrowia, prawach i obowiązkach [15]. Gdy wymagają tego zadania i zagrożenia, dochodzą środki ochrony indywidualnej. Formalnie obowiązki spoczywają na burmistrzu jako organie albo na podległym mu ośrodku sportu, jeśli to on przyjmuje wolontariuszy.\n\nWolontariusza, który pomaga najwyżej 30 dni, urząd musi ubezpieczyć od następstw nieszczęśliwych wypadków (art. 46 ust. 3) [15]. Liczy się czas jego pomocy, choć nawet najdłuższe dni miasta w 30 dniach się mieszczą. Koszulka z herbem pokaże, kto pomaga, ale nikogo nie ochroni. Tym, którzy stoją przy trasie biegu albo na parkingu, zamów kamizelki z deklarowaną normą EN ISO 20471 i sprawdź, czy mają znak CE.",
    "zrodla": [
     15
    ]
@@ -75,7 +72,7 @@
  ],
  "tabela": {
   "naglowki": [
-   "Produkt i okazja w gminie",
+   "Produkt i okazja",
    "Cena od (netto za sztukę przy 250 szt., z nadrukiem w 1 kolorze, o ile nie napisano inaczej)",
    "Na co patrzeć w urzędzie"
   ],
@@ -83,42 +80,42 @@
    [
     "Długopis z tworzywa: sala obsługi, sesja rady",
     "1,64 zł; przy 1000 szt. 0,98 zł",
-    "W 110 z 202 pól nadruku na długopisach wysokość wynosi 6 mm lub mniej; sprawdź, czy uchwała dopuszcza herb niebarwny [9]"
+    "Nadruk w 1 kolorze wymaga jednobarwnej wersji herbu; sprawdź, czy dopuszcza ją uchwała, jak w Górnie [9]"
    ],
    [
-    "Opaska odblaskowa z deklarowaną EN 17353: akcja dla pieszych",
+    "Opaska odblaskowa z EN 17353 w opisie: seniorzy, akcja dla pieszych",
     "5,98 zł",
-    "Obowiązek z art. 11 ust. 4a Prawa o ruchu drogowym dotyczy pieszych po zmierzchu poza obszarem zabudowanym [11]"
+    "Pieszy idący po zmierzchu poza obszarem zabudowanym musi używać odblasków [11]"
    ],
    [
-    "Dziecięca kamizelka z deklarowaną EN 17353",
+    "Dziecięca kamizelka z EN 17353 w opisie: akcja w szkole",
     "11,73 zł",
-    "W kontroli z 2025 r. laboratorium zakwestionowało 6 z 10 kamizelek i kurtek ostrzegawczych [13]"
+    "Przed zamówieniem poproś o zdjęcie znaku CE i instrukcję po polsku [13]"
    ],
    [
-    "Kamizelka ostrzegawcza z deklarowaną EN ISO 20471 dla wolontariuszy",
-    "17,33 zł bez znakowania",
-    "Środki ochrony indywidualnej zależnie od zadań i zagrożeń (art. 45 ustawy o wolontariacie) [15]"
+    "Kamizelka ostrzegawcza z deklarowaną EN ISO 20471, rozmiar uniwersalny: wolontariusze",
+    "14,87 zł",
+    "Czy jest potrzebna, zależy od zadań i zagrożeń wolontariusza [15]"
    ],
    [
-    "Torba bawełniana: Dzień Ziemi, projekt unijny",
+    "Torba bawełniana: starostwo, Dzień Ziemi, projekt unijny",
     "6,00 zł; przy 1000 szt. 4,52 zł",
-    "Pole nadruku 300 × 300 mm; znaki FE trwale na samej torbie [10]"
+    "Zestaw znaków FE nanosi się trwale na samą torbę [10]; pole nadruku ma 300 × 300 mm"
    ],
    [
     "Worek ze sznurkiem z RPET: kampania o segregacji",
     "5,65 zł",
-    "Gmina prowadzi edukację o selektywnym zbieraniu odpadów [16]; żądając etykiety, przyjmij też równoważną (art. 104 ust. 4 Pzp) [1]"
+    "Edukacja o selektywnym zbieraniu odpadów to ustawowe zadanie gminy [16]"
    ],
    [
     "Wizytówka z nasionami kwiatów: budżet obywatelski, Dzień Ziemi",
     "3,80 zł",
-    "Podręcznik FE traktuje gadżety jako dodatek do większej kampanii [10]"
+    "Wymogi środowiskowe zapowiedziane w Polityce zakupowej państwa mogą być wskazówką także przy zakupie poniżej progu Pzp [4]"
    ],
    [
     "Kubek ceramiczny: upominek dla delegacji",
     "9,70 zł z grawerem",
-    "Grawer jest jednobarwny, a barwy herbu określa uchwała rady [6][8]"
+    "Grawer odda herb w jednym odcieniu, o ile uchwała rady dopuszcza taką wersję [6]"
    ],
    [
     "Koszulka bawełniana: dni miasta, półmaraton",
@@ -130,7 +127,7 @@
  "zrodla": [
   {
    "nr": 1,
-   "tytul": "Ustawa z dnia 11 września 2019 r. – Prawo zamówień publicznych, tekst jednolity Dz.U. 2026 poz. 793 (art. 2, 28–30, 35, 82, 99, 100, 104)",
+   "tytul": "Ustawa z dnia 11 września 2019 r. – Prawo zamówień publicznych, tekst jednolity Dz.U. 2026 poz. 793 z późn. zm. (art. 2, 28–30, 82, 104)",
    "wydawca": "Sejm RP, Dziennik Ustaw (ELI/ISAP)",
    "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/793/text/T/D20260793L.pdf",
    "dostep": "2026-12-19"
@@ -158,14 +155,14 @@
   },
   {
    "nr": 5,
-   "tytul": "Ustawa z dnia 27 sierpnia 2009 r. o finansach publicznych, tekst jednolity Dz.U. 2026 poz. 1447 (art. 44)",
+   "tytul": "Ustawa z dnia 27 sierpnia 2009 r. o finansach publicznych, tekst jednolity Dz.U. 2026 poz. 1447 z późn. zm. (art. 181, 263)",
    "wydawca": "Sejm RP, Dziennik Ustaw (ELI/ISAP)",
    "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/1447/text/T/D20261447L.pdf",
    "dostep": "2026-12-19"
   },
   {
    "nr": 6,
-   "tytul": "Ustawa z dnia 8 marca 1990 r. o samorządzie gminnym, tekst jednolity Dz.U. 2026 poz. 662 (art. 18 ust. 2 pkt 13)",
+   "tytul": "Ustawa z dnia 8 marca 1990 r. o samorządzie gminnym, tekst jednolity Dz.U. 2026 poz. 662 z późn. zm. (art. 18 ust. 2 pkt 13)",
    "wydawca": "Sejm RP, Dziennik Ustaw (ELI/ISAP)",
    "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/662/text/T/D20260662L.pdf",
    "dostep": "2026-12-19"
@@ -186,7 +183,7 @@
   },
   {
    "nr": 9,
-   "tytul": "Uchwała nr XVI/93/2024 Rady Gminy Górno z dnia 12 grudnia 2024 r. w sprawie regulaminu używania herbu Gminy Górno (Dz. Urz. Woj. Świętokrzyskiego 2024 poz. 4907)",
+   "tytul": "Uchwała nr XVI/93/2024 Rady Gminy Górno z dnia 12 grudnia 2024 r. w sprawie ustanowienia przyjęcia regulaminu używania herbu Gminy Górno (Dz. Urz. Woj. Świętokrzyskiego 2024 poz. 4907)",
    "wydawca": "Wojewoda Świętokrzyski, Dziennik Urzędowy Województwa Świętokrzyskiego",
    "url": "https://edziennik.kielce.uw.gov.pl/WDU_T/2024/4907/akt.pdf",
    "dostep": "2026-12-19"
@@ -200,7 +197,7 @@
   },
   {
    "nr": 11,
-   "tytul": "Ustawa z dnia 20 czerwca 1997 r. – Prawo o ruchu drogowym, tekst jednolity Dz.U. 2024 poz. 1251 (art. 11 ust. 4a)",
+   "tytul": "Ustawa z dnia 20 czerwca 1997 r. – Prawo o ruchu drogowym, tekst jednolity Dz.U. 2024 poz. 1251 z późn. zm. (art. 11 ust. 4a)",
    "wydawca": "Sejm RP, Dziennik Ustaw (ELI/ISAP)",
    "url": "https://api.sejm.gov.pl/eli/acts/DU/2024/1251/text/T/D20241251L.pdf",
    "dostep": "2026-12-19"
@@ -228,14 +225,14 @@
   },
   {
    "nr": 15,
-   "tytul": "Ustawa z dnia 24 kwietnia 2003 r. o działalności pożytku publicznego i o wolontariacie, tekst jednolity Dz.U. 2025 poz. 1338 (art. 42, 45)",
+   "tytul": "Ustawa z dnia 24 kwietnia 2003 r. o działalności pożytku publicznego i o wolontariacie, tekst jednolity Dz.U. 2025 poz. 1338 z późn. zm. (art. 42, 45–47)",
    "wydawca": "Sejm RP, Dziennik Ustaw (ELI/ISAP)",
    "url": "https://api.sejm.gov.pl/eli/acts/DU/2025/1338/text/T/D20251338L.pdf",
    "dostep": "2026-12-19"
   },
   {
    "nr": 16,
-   "tytul": "Ustawa z dnia 13 września 1996 r. o utrzymaniu czystości i porządku w gminach, tekst jednolity Dz.U. 2025 poz. 733 (art. 3)",
+   "tytul": "Ustawa z dnia 13 września 1996 r. o utrzymaniu czystości i porządku w gminach, tekst jednolity Dz.U. 2025 poz. 733 z późn. zm. (art. 3)",
    "wydawca": "Sejm RP, Dziennik Ustaw (ELI/ISAP)",
    "url": "https://api.sejm.gov.pl/eli/acts/DU/2025/733/text/T/D20250733L.pdf",
    "dostep": "2026-12-19"

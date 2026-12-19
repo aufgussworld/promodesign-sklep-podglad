@@ -9,6 +9,7 @@
      nie      – nigdy w tej sytuacji (np. „rozpakowuje się jak prezent” przy upominku, który jest prezentem)
      pakiet   – tylko gdy rzecz jest częścią pakietu albo upominku (nie przy jednym gadżecie ani nagrodzie)
      najtansza – tylko gdy rzecz naprawdę jest najtańsza w pakiecie
+     idea     – ten sam pomysł w różnych słowach (np. „zakupy”): na ekranie najwyżej raz
      warunek  – sprawdzenie produktu (p: n nazwa, m materiał, w wymiary) – np. rodzaj gramatyczny nazwy */
 
 const ml = (p) => Number(/(\d[\d ]*)\s*ml/i.exec(p.n)?.[1]?.replace(/\s/g, '') ?? 0);
@@ -57,9 +58,9 @@ const Z = {
   karteczki: [{ t: 'Karteczka na monitorze wisi tam, dopóki sprawa nie zostanie załatwiona. Czasem miesiącami.' }],
   torba: [
     { gdy: 'targi', t: 'Do torby goście wrzucają ulotki z całej hali. Twoje logo nosi je potem po wszystkich stoiskach.' },
-    { gdy: 'szkolenie', t: 'Najpierw zbiera materiały ze szkolenia, potem jeździ na zakupy.' },
+    { gdy: 'szkolenie', idea: 'zakupy', t: 'Najpierw zbiera materiały ze szkolenia, potem jeździ na zakupy.' },
     { t: 'Pole nadruku jak mały billboard, tyle że ten billboard sam chodzi po mieście.' },
-    { t: 'Torba wisi w przedpokoju na haczyku i wychodzi przy każdych zakupach. Kolejka do kasy ogląda ją co tydzień.' },
+    { idea: 'zakupy', t: 'Torba wisi w przedpokoju na haczyku i wychodzi przy każdych zakupach. Kolejka do kasy ogląda ją co tydzień.' },
   ],
   worek: [
     { gdy: 'przedszkole', t: 'Kapcie i zapasowe skarpetki do przedszkola mieszczą się w sam raz.' },
@@ -71,7 +72,7 @@ const Z = {
   laptop: [{ t: 'Jeździ do biura pięć dni w tygodniu. Logo ma więcej dojazdów niż niejeden handlowiec.' }],
   plecak: [{ t: 'Plecak wychodzi z domu w każdy weekend, na szlak albo na działkę.' }],
   podroz: [{ t: 'Taśma bagażowa na lotnisku to najdłuższy wybieg dla logo, jaki znamy.' }],
-  termotorba: [{ t: 'Latem wozi napoje na działkę, zimą zakupy z mrożonkami.' }],
+  termotorba: [{ idea: 'zakupy', t: 'Latem wozi napoje na działkę, zimą zakupy z mrożonkami.' }],
   kosmetyczka: [{ t: 'Kosmetyczka jedzie w każdą podróż, w walizce obok szczoteczki.' }],
   bidon: [
     { gdy: 'targi', t: 'Po godzinie w hali wszyscy szukają wody. Kto ma własną z logo, szukać nie musi.' },
@@ -185,10 +186,10 @@ export function dlaczego(p, sytuacje, uzyte, { tryb = 'pakiety', najtansza = fal
     if (z.najtansza && !najtansza) return false;
     return !z.warunek || z.warunek(p);
   };
-  const wolne = (t) => !uzyte.has(t) && !uzyte.has(pierwsze(t));
-  const z = (Z[p.r] ?? []).filter(pasuje).sort((a, b) => !!b.gdy - !!a.gdy).find((x) => wolne(x.t));
+  const wolne = (t, idea) => !uzyte.has(t) && !uzyte.has(pierwsze(t)) && !(idea && uzyte.has(`#${idea}`));
+  const z = (Z[p.r] ?? []).filter(pasuje).sort((a, b) => !!b.gdy - !!a.gdy).find((x) => wolne(x.t, x.idea));
   const t = z?.t ?? (nagroda && wolne(ZAPAS_NAGRODA) ? ZAPAS_NAGRODA : '');
-  if (t) { uzyte.add(t); uzyte.add(pierwsze(t)); }
+  if (t) { uzyte.add(t); uzyte.add(pierwsze(t)); if (z?.idea) uzyte.add(`#${z.idea}`); }
   return t;
 }
 

@@ -1,0 +1,245 @@
+{
+ "id": "przemysl",
+ "tytul": "Gadżety i odzież reklamowa dla przemysłu i produkcji",
+ "dataAktualizacji": "2026-12-19",
+ "odpowiedz": "Kto wyda pracownikom na hali zatyczki do uszu z logo jako ochronę słuchu bez wymaganej oceny zgodności, podlega grzywnie od 2000 do 60 000 zł [1]. Z wyglądu to sprzęt BHP, a w praktyce upominek na delegację, na noc obok chrapiącego kolegi. Stan prawny na 19.12.2026.",
+ "pytania": [
+  {
+   "pytanie": "Kto daje odzież roboczą praktykantom z technikum i czy mogą przyjść we własnych spodniach?",
+   "odpowiedz": "Praktykantowi z technikum zakład daje ubranie, buty i środki ochrony, które przysługują pracownikom na jego stanowisku [2]. Zakład może za zgodą pracownika dopuścić jego własne ubranie robocze spełniające wymagania BHP, ale nie przy bezpośredniej obsłudze maszyn i innych urządzeń ani tam, gdzie praca mocno brudzi lub skaża odzież [1]. Przy maszynie własne spodnie dojadą więc najwyżej do szatni.\n\nTam, gdzie maszyna ma ruchome elementy, nie pracuje się w ubraniu z luźnymi częściami, takimi jak krawat czy szalik, ani z odkrytymi włosami [3]. Identyfikator lepiej wtedy nosić na zawieszce z klipsem przy pasku. Smycz zwisa z szyi dokładnie jak krawat, choć w przepisie jej nie ma.",
+   "zrodla": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "pytanie": "Czy zatyczki do uszu z logo chronią słuch na hałaśliwej hali?",
+   "odpowiedz": "Zatyczki z logo nie zastąpią ochronników słuchu na hali, na której hałas przekracza 80 dB w przeliczeniu na ośmiogodzinną zmianę [4]. Od tego progu zakład musi udostępnić ochronniki dobrane do hałasu, jeśli ochroną zbiorową ani organizacją pracy nie zdoła usunąć ryzyka [4]. W opisie zatyczek nie ma normy ani tłumienia w decybelach. Ochronniki należą do tej samej III kategorii sprzętu ochronnego co szelki chroniące przed upadkiem z wysokości [5]. Każdy ich wzór przechodzi badanie typu UE, a jednostka notyfikowana kontroluje ich produkcję seryjną [5].",
+   "zrodla": [
+    4,
+    5
+   ]
+  },
+  {
+   "pytanie": "Czy kłódka szyfrowa z logo może wisieć na wyłączniku podczas blokady LOTO?",
+   "odpowiedz": "Szyfrowa kłódka z logo nie nadaje się do blokady LOTO. Na wyłączniku wiszą osobiste kłódki, których nie używa się do niczego innego [6]. Każdy, kto bierze się do naprawy, zawiesza swoją i wpisuje na zawieszce nazwisko oraz przyczynę prac [6]. Kłódka z logo zostaje na szafce. Szyfr z trzech cyfr ma 1000 kombinacji, a z fabryki wychodzi ustawiony na 000. Taka kłódka obroni drugie śniadanie przed kolegą, ale mechanika przed rozruchem maszyny już nie. Kłódek ani zawieszek LOTO w sklepie nie mamy.",
+   "zrodla": [
+    6
+   ]
+  },
+  {
+   "pytanie": "Czy pod odzieżą antyelektrostatyczną można nosić polo z logo?",
+   "odpowiedz": "Polo z logo może być pod spodem, jeśli ubranie antyelektrostatyczne zakrywa je całkowicie, także przy schylaniu się, i w strefie pozostaje zapięte [7]. CIOP-PIB radził w 2011 r., żeby naszywkę z logo na samym ubraniu przymocować na stałe i bez szczelin [7].\n\nŁadunek powinien też spływać z człowieka do ziemi, na przykład przez buty, przy oporze mniejszym niż 10⁸ Ω [7]. Według producentów 7 z 8 modeli butów na tej stronie ma oznaczenie A, czyli antystatyczne. Pomiar przed wejściem do strefy, który CIOP-PIB zalecał w 2017 r., pokaże, czy pracownik w konkretnej parze mieści się w tym limicie [8].",
+   "zrodla": [
+    7,
+    8
+   ]
+  },
+  {
+   "pytanie": "Którędy prowadzić dzieci pracowników po zakładzie na dniu rodzinnym i co im dać?",
+   "odpowiedz": "Radzimy poprowadzić trasę zwiedzania z dala od pracujących maszyn i odgrodzić ją łańcuchem. Wózki widłowe stoją wtedy z widłami na ziemi i bez kluczyka. Gdy dzieci wchodzą na teren, na którym ktoś akurat pracuje, pracodawca musi je chronić jak każdego gościa spoza załogi [1].\n\nNasza kamizelka odblaskowa w rozmiarze dziecięcym pasuje na wzrost do 140 cm i ma logo na plecach. Producent podaje dla niej normę EN 1150, której polską wersję PKN wycofał w 2021 r. i zastąpił normą PN-EN 17353 [9]. Jeśli worek do kolorowania z mazakami trafia do dzieci jako zabawka, znak CE musi być na nim, na etykiecie albo na opakowaniu [10]. Daj dzieciom kamizelki już przy bramie, zanim ruszą na trasę.",
+   "zrodla": [
+    1,
+    9,
+    10
+   ]
+  },
+  {
+   "pytanie": "Czy statuetka z grawerem na 25 lat pracy jest dla jubilata przychodem?",
+   "odpowiedz": "Statuetka z nazwiskiem jubilata może być jego przychodem ze stosunku pracy, bo nagrody stoją w ustawie o PIT na liście takich przychodów [11]. Grawer z nazwiskiem przypisuje statuetkę jednej osobie, a jej cenę widać na fakturze. Korzyść jest zatem wymierna i przypisana jubilatowi, czyli spełnia trzeci z warunków przychodu postawionych przez Trybunał Konstytucyjny [12]. Dwa pierwsze to przyjęcie rzeczy z własnej woli i w swoim interesie [12]. Niska cena nie pomaga, skoro pracownik nie korzysta ze zwolnienia do 200 zł dla upominków reklamowych [11].\n\nW interpretacjach z 2026 r., w których KIS nie widziała przychodu, chodziło o obowiązkowy zestaw powitalny i nagrody z logo niezależne od wyników pracy [13][14]. Żadna nie dotyczyła imiennej nagrody za staż. Obie dają innym zakładom najwyżej argument. Wartość statuetki policz z kadrami przed jubileuszem.",
+   "zrodla": [
+    11,
+    12,
+    13,
+    14
+   ]
+  }
+ ],
+ "tabela": {
+  "naglowki": [
+   "Produkt i technika znakowania",
+   "Cena od, zł netto za sztukę przy 250 szt. (gadżety z logo w 1 kolorze, ubrania i buty bez znakowania)",
+   "Gdzie w zakładzie, rozmiary i pole znakowania"
+  ],
+  "wiersze": [
+   [
+    "Spodnie robocze z twillu (65% poliestru), unisex, z elementami odblaskowymi",
+    "185,74",
+    "Rozmiary 44–62. Nieparzyste 45–55 to wersje z dłuższą nogawką. Krój damski 34–46 od 176,44 zł."
+   ],
+   [
+    "Koszulka polo z piki, 65% bawełny, 200 g/m², kroje damski i męski",
+    "29,12",
+    "Damskie XS–3XL, męskie S–5XL od 30,52 zł. Biała do laboratorium, ciemna na halę."
+   ],
+   [
+    "Identyfikator z PVC 54 × 86 mm, tampodruk",
+    "2,72",
+    "Tampodruk na polu 70 × 30 mm. Druk cyfrowy na całej karcie od 3,68 zł."
+   ],
+   [
+    "Okrągła zawieszka do identyfikatora z metalowym klipsem, tampodruk",
+    "3,94",
+    "Logo 15 × 15 mm na froncie, metalowy klips do paska."
+   ],
+   [
+    "Zatyczki do uszu w plastikowej tubie, tampodruk na tubie",
+    "3,88",
+    "Na drogę autobusem na wyjazd firmowy."
+   ],
+   [
+    "Kłódka szyfrowa z metalu, grawer",
+    "12,29",
+    "Pole grawerowania 20 × 9 mm z przodu i z tyłu, na nazwisko albo numer szafki."
+   ],
+   [
+    "Latarka COB z metalu z magnesem i trzema bitami, tampodruk",
+    "23,76",
+    "Magnes trzyma ją na osłonie maszyny przy przezbrojeniu. Bez oznaczenia do stref zagrożenia wybuchem, gdzie o każdym urządzeniu decyduje dokument zabezpieczenia przed wybuchem [15]."
+   ],
+   [
+    "Teleskopowa latarka z aluminium z magnesem na głowicy, grawer",
+    "21,73",
+    "Wysuwa się do 57 cm i wyciąga zgubiony klips spod regału. Też bez oznaczenia do stref Ex."
+   ],
+   [
+    "Półbuty robocze OB, oznaczenie A (antystatyczne), podeszwa SRC, bez metalu",
+    "162,38",
+    "Rozmiary 35–47, wierzch z mikrofibry. Na stanowiska, gdzie wymagane jest obuwie antystatyczne."
+   ],
+   [
+    "Dziecięca kamizelka odblaskowa do 140 cm wzrostu, producent podaje wycofaną normę EN 1150, sitodruk",
+    "11,97",
+    "Nadruk na plecach do 25 × 15 cm, dwa pasy odblaskowe szerokości 5 cm. Pełnokolorowy nadruk DTF jest tu tańszy, od 11,31 zł."
+   ],
+   [
+    "Pluszowy miś w białej bluzie, 13 × 15 cm, sublimacja",
+    "17,28, sublimacja w pełnym kolorze",
+    "Logo z przodu albo na plecach bluzy. Prezent dla dzieci na dzień rodzinny."
+   ],
+   [
+    "Worek ze sznurkiem do kolorowania z 5 mazakami, sitodruk",
+    "8,27",
+    "Logo w pasie 15 × 3 cm u dołu, reszta zostaje dla dziecka."
+   ],
+   [
+    "Butelka termiczna 500 ml ze stali, z uchwytem, tampodruk",
+    "23,87",
+    "Na zmianę przy linii produkcyjnej."
+   ],
+   [
+    "Szklana statuetka 22 cm w pudełku (w opisie: kryształowa), grawer laserowy",
+    "50,36",
+    "Nazwisko i liczba lat pracy na froncie 3 × 12 cm."
+   ]
+  ]
+ },
+ "zrodla": [
+  {
+   "nr": 1,
+   "tytul": "Ustawa z dnia 26 czerwca 1974 r. – Kodeks pracy, tekst jednolity Dz.U. 2026 poz. 1245, art. 237⁶ § 3, art. 237⁷ § 1–4, art. 283 § 1 i § 2 pkt 4, art. 304 § 4",
+   "wydawca": "Sejm RP, Dziennik Ustaw (ELI/ISAP)",
+   "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/1245/text/T/D20261245L.pdf",
+   "dostep": "2026-12-19"
+  },
+  {
+   "nr": 2,
+   "tytul": "Rozporządzenie Ministra Edukacji Narodowej z dnia 22 lutego 2019 r. w sprawie praktycznej nauki zawodu, Dz.U. 2019 poz. 391, § 8 ust. 2 pkt 1 lit. b",
+   "wydawca": "Sejm RP, Dziennik Ustaw (ELI/ISAP)",
+   "url": "https://api.sejm.gov.pl/eli/acts/DU/2019/391/text.html",
+   "dostep": "2026-12-19"
+  },
+  {
+   "nr": 3,
+   "tytul": "Rozporządzenie Ministra Pracy i Polityki Socjalnej z dnia 26 września 1997 r. w sprawie ogólnych przepisów bezpieczeństwa i higieny pracy, tekst jednolity Dz.U. 2003 nr 169 poz. 1650 z późn. zm., § 60 ust. 2",
+   "wydawca": "Sejm RP, Dziennik Ustaw (ELI/ISAP)",
+   "url": "https://api.sejm.gov.pl/eli/acts/DU/2003/1650/text.html",
+   "dostep": "2026-12-19"
+  },
+  {
+   "nr": 4,
+   "tytul": "Rozporządzenie Ministra Gospodarki i Pracy z dnia 5 sierpnia 2005 r. w sprawie bezpieczeństwa i higieny pracy przy pracach związanych z narażeniem na hałas lub drgania mechaniczne, Dz.U. 2005 nr 157 poz. 1318, § 6 i załącznik",
+   "wydawca": "Sejm RP, Dziennik Ustaw (ELI/ISAP)",
+   "url": "https://api.sejm.gov.pl/eli/acts/DU/2005/1318/text/O/D20051318.pdf",
+   "dostep": "2026-12-19"
+  },
+  {
+   "nr": 5,
+   "tytul": "Rozporządzenie Parlamentu Europejskiego i Rady (UE) 2016/425 z dnia 9 marca 2016 r. w sprawie środków ochrony indywidualnej oraz uchylenia dyrektywy Rady 89/686/EWG (Dz.Urz. UE L 81 z 31.3.2016), art. 19 i załącznik I",
+   "wydawca": "Urząd Publikacji Unii Europejskiej (repozytorium Cellar, wersja polska)",
+   "url": "https://publications.europa.eu/resource/cellar/eb5411ef-f714-11e5-abb1-01aa75ed71a1.0018.03/DOC_1",
+   "dostep": "2026-12-19"
+  },
+  {
+   "nr": 6,
+   "tytul": "M. Dźwiarek, Wytyczne do stosowania procedur LOTO w systemach wytwórczych Przemysłu 4.0, Materiały informacyjne CIOP-PIB, Warszawa 2022",
+   "wydawca": "Centralny Instytut Ochrony Pracy – Państwowy Instytut Badawczy (BIP CIOP-PIB)",
+   "url": "https://bip.ciop.pl/CIOPPortalWAR/file/94490/Wytyczne-Loto-M-Dzwiarek-3-SP-09.pdf",
+   "dostep": "2026-12-19"
+  },
+  {
+   "nr": 7,
+   "tytul": "A. Kurczewska, Odzież ochronna antyelektrostatyczna – wymagania, „Bezpieczeństwo Pracy – Nauka i Praktyka” 2/2011, s. 12–15 (artykuł opisuje wydanie PN-EN 1149-5:2009; obecnie obowiązuje PN-EN 1149-5:2018-10)",
+   "wydawca": "Centralny Instytut Ochrony Pracy – Państwowy Instytut Badawczy",
+   "url": "https://www.ciop.pl/CIOPPortalWAR/file/45107/2013031212458&bezp_02_2011_s_12_15.pdf",
+   "dostep": "2026-12-19"
+  },
+  {
+   "nr": 8,
+   "tytul": "Zagrożenia elektrostatyczne (ZES) w środowisku pracy i życia – materiały szkoleniowe, Serwis internetowy BEZPIECZNIEJ, 2017",
+   "wydawca": "Centralny Instytut Ochrony Pracy – Państwowy Instytut Badawczy",
+   "url": "https://www.ciop.pl/CIOPPortalWAR/file/84231/BEZPIECZNIEJ_ES_mat_szkoleniowe_2017.pdf",
+   "dostep": "2026-12-19"
+  },
+  {
+   "nr": 9,
+   "tytul": "PN-EN 1150:2001 Odzież ochronna – Odzież o intensywnej widzialności do użytku pozazawodowego – Metody badań i wymagania (karta normy)",
+   "wydawca": "Polski Komitet Normalizacyjny, katalog norm",
+   "url": "https://sklep.pkn.pl/pn-en-1150-2001p.html",
+   "dostep": "2026-12-19"
+  },
+  {
+   "nr": 10,
+   "tytul": "Rozporządzenie Ministra Rozwoju i Finansów z dnia 20 października 2016 r. w sprawie wymagań dla zabawek, tekst jednolity Dz.U. 2023 poz. 1260 z późn. zm., § 13 ust. 2",
+   "wydawca": "Sejm RP, Dziennik Ustaw (ELI/ISAP)",
+   "url": "https://api.sejm.gov.pl/eli/acts/DU/2023/1260/text/O/D20231260.pdf",
+   "dostep": "2026-12-19"
+  },
+  {
+   "nr": 11,
+   "tytul": "Ustawa z dnia 26 lipca 1991 r. o podatku dochodowym od osób fizycznych, tekst jednolity Dz.U. 2026 poz. 592 z późn. zm., art. 12 ust. 1 i art. 21 ust. 1 pkt 68a",
+   "wydawca": "Sejm RP, Dziennik Ustaw (ELI/ISAP)",
+   "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/592/text/T/D20260592L.pdf",
+   "dostep": "2026-12-19"
+  },
+  {
+   "nr": 12,
+   "tytul": "Wyrok Trybunału Konstytucyjnego z 8 lipca 2014 r., sygn. akt K 7/13 (OTK ZU 7/A/2014, poz. 69)",
+   "wydawca": "Trybunał Konstytucyjny (strona trybunal.gov.pl)",
+   "url": "https://trybunal.gov.pl/postepowanie-i-orzeczenia/wyroki/art/6939-opodatkowanie-swiadczen-ktore-moga-byc-nawet-potencjalnie-otrzymane-przez-pracownika-w-zwiazk",
+   "dostep": "2026-12-19"
+  },
+  {
+   "nr": 13,
+   "tytul": "Interpretacja indywidualna Dyrektora Krajowej Informacji Skarbowej z 23 września 2026 r., sygn. 0114-KDIP3-2.4011.754.2026.2.JM (zestawy powitalne dla nowych pracowników)",
+   "wydawca": "Krajowa Informacja Skarbowa, baza EUREKA Ministerstwa Finansów",
+   "url": "https://eureka.mf.gov.pl/informacje/podglad/711652",
+   "dostep": "2026-12-19"
+  },
+  {
+   "nr": 14,
+   "tytul": "Interpretacja indywidualna Dyrektora Krajowej Informacji Skarbowej z 12 listopada 2026 r., sygn. 0115-KDIT2.4011.572.2026.2.ENB (nagrody z logo w programie aktywności fizycznej pracowników)",
+   "wydawca": "Krajowa Informacja Skarbowa, baza EUREKA Ministerstwa Finansów",
+   "url": "https://eureka.mf.gov.pl/informacje/podglad/720233",
+   "dostep": "2026-12-19"
+  },
+  {
+   "nr": 15,
+   "tytul": "Rozporządzenie Ministra Gospodarki z dnia 8 lipca 2010 r. w sprawie minimalnych wymagań dotyczących bezpieczeństwa i higieny pracy, związanych z możliwością wystąpienia w miejscu pracy atmosfery wybuchowej, Dz.U. 2010 nr 138 poz. 931, § 11 ust. 1",
+   "wydawca": "Sejm RP, Dziennik Ustaw (ELI/ISAP)",
+   "url": "https://api.sejm.gov.pl/eli/acts/DU/2010/931/text/O/D20100931.pdf",
+   "dostep": "2026-12-19"
+  }
+ ]
+}

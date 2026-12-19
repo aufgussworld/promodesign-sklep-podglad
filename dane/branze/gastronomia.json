@@ -1,6 +1,6 @@
 {
   "id": "gastronomia",
-  "nazwa": "Gastronomia i hotele",
+  "nazwa": "HoReCa",
   "idea": "Szyna z bonami. W gastronomii wszystko zaczyna się od bonu, a każdy bon ma adres w języku obsługi: gość przy oknie to „siódemka”, gość hotelowy to „dwieście czternaście”, piekarnia rozwozi „trasą trzy”, kurier jedzie na „Klonową 12”. Osiem scen to osiem bonów. Tytuł sceny jest adresem z nagłówka bonu, a przewijanie drukuje kolejny bon i wpina go na stalową szynę nad wydawką, aż szyna się zapełni. Po drodze cała branża, która ubiera ludzi i obdarowuje gości: piekarka o 4:30, baristka, szefowa kuchni w szczycie lunchu, służba pięter przed zameldowaniem, gospodyni pensjonatu nad Bałtykiem, ekipa food trucka, gospodyni kwatery w górach i kurier pod drzwiami kamienicy.",
   "wersja": 2,
   "schemat": 2,

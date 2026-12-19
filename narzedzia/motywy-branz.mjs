@@ -148,7 +148,7 @@ export const MOTYWY = {
     przejscie: 'bon',
     punkt: 'pierscien',
     licznik: null, // adres bonu („Stolik 7”) jest tytułem; cyfry tylko w adresach, więc bez godzin
-    dla: 'gastronomii i hoteli',
+    dla: 'branży HoReCa',
     fonty: 'family=Sofia+Sans+Extra+Condensed:wght@700;800&family=Hanken+Grotesk:wght@400;600',
     krojNaglowka: '"Sofia Sans Extra Condensed", "Archivo", system-ui, sans-serif',
     krojLicznika: '"Sofia Sans Extra Condensed", "Archivo", system-ui, sans-serif',

@@ -106,7 +106,7 @@ const FILTRY = {
   // gadżety: drzewo – dział (nagłówek, zaznacza cały dział) → kategorie; odzież: jedna lista rodzajów
   dzial: t.drzewo ? { nazwa: t.nazwaDzialu, lista: (p) => [p.kategoria], grupa: (p) => p.dzial } : { nazwa: t.nazwaDzialu, lista: (p) => [p.dzial] },
   branze: { nazwa: 'Branża', lista: (p) => p.branze ?? [], wstep: 'Gadżety, które firmy z danej branży zamawiają najczęściej – na inspirację. Jeden produkt pasuje zwykle do kilku branż.',
-    kolejnosc: ['Szkoły i uczelnie', 'Medycyna i zdrowie', 'Budownictwo', 'Przemysł i produkcja', 'Transport i logistyka', 'Motoryzacja', 'Finanse i ubezpieczenia', 'Biuro i usługi dla firm', 'IT i nowe technologie', 'Konferencje i targi', 'Gastronomia i hotele', 'Sport i kluby', 'Urzędy i samorządy', 'Fundacje i NGO', 'Rolnictwo'] },
+    kolejnosc: ['Szkoły i uczelnie', 'Medycyna i zdrowie', 'Budownictwo', 'Przemysł i produkcja', 'Transport i logistyka', 'Motoryzacja', 'Finanse i ubezpieczenia', 'Biuro i usługi dla firm', 'IT i nowe technologie', 'Konferencje i targi', 'HoReCa', 'Sport i kluby', 'Urzędy i samorządy', 'Fundacje i NGO', 'Rolnictwo'] },
   kolekcje: { nazwa: 'Kolekcje', lista: (p) => p.kolekcje ?? [], wstep: 'Kolekcje naszych katalogów. YourChoice to produkcja na zamówienie: duże nakłady, długi termin, każdą ofertę przygotowujemy indywidualnie.' },
   marka: { nazwa: 'Marka', lista: (p) => (p.marka ? [p.marka] : []), grupa: (p) => (p.klasa === 'Robocza' ? 'Odzież robocza' : p.klasa ? `Klasa ${p.klasa.toLowerCase()}` : 'Pozostałe marki'),
     kolejnoscGrup: ['Klasa premium', 'Klasa standard', 'Klasa ekonomiczna', 'Odzież robocza', 'Pozostałe marki'],

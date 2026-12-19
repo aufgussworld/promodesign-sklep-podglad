@@ -40,7 +40,7 @@ const ODBIORCY = [
   ['mlodziez', 'Młodzież i studenci', 'Juwenalia, dni otwarte, rekrutacja'],
 ];
 const WIEK = [['do3', 'Do 3 lat'], ['3-7', '3–7 lat'], ['8-14', '8–14 lat']];
-const BRANZE = ['Szkoły i uczelnie', 'Medycyna i zdrowie', 'Budownictwo', 'Przemysł i produkcja', 'Transport i logistyka', 'Motoryzacja', 'Finanse i ubezpieczenia', 'Biuro i usługi dla firm', 'IT i nowe technologie', 'Konferencje i targi', 'Gastronomia i hotele', 'Sport i kluby', 'Urzędy i samorządy', 'Fundacje i NGO', 'Rolnictwo'];
+const BRANZE = ['Szkoły i uczelnie', 'Medycyna i zdrowie', 'Budownictwo', 'Przemysł i produkcja', 'Transport i logistyka', 'Motoryzacja', 'Finanse i ubezpieczenia', 'Biuro i usługi dla firm', 'IT i nowe technologie', 'Konferencje i targi', 'HoReCa', 'Sport i kluby', 'Urzędy i samorządy', 'Fundacje i NGO', 'Rolnictwo'];
 const AKCJE = [
   ['pakiety', 'Pakiety', 'Kilka różnych rzeczy dla każdej osoby'],
   ['jeden', 'Rozdajemy jeden gadżet', 'Jedna rzecz, dużo sztuk'],

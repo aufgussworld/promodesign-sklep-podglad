@@ -14,7 +14,7 @@ export const BRANZE = [
   ['konferencje', 'Konferencje', 'Konferencje i targi'],
   ['medycyna', 'Medycyna', 'Medycyna i zdrowie'],
   ['motoryzacja', 'Motoryzacja', 'Motoryzacja'],
-  ['ngo', 'NGO', 'Fundacje i NGO'],
+  ['ngo', 'Wolontariat', 'Fundacje i wolontariat'],
   ['przemysl', 'Przemysł', 'Przemysł i produkcja'],
   ['rolnictwo', 'Rolnictwo', 'Rolnictwo'],
   ['sport', 'Sport', 'Sport i kluby'],

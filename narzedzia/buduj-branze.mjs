@@ -378,13 +378,7 @@ function strona(d, wszystkie) {
     [k.deckTekst, k.deck, 4.5, 'tekst pod sceną'], [k.licznikTekst, k.licznikTlo, 3, 'licznik (duży)'], [k.tekst, k.karta, 4.5, 'tekst / karta']])
     if (kontrast(a, b) < min) uwaga(`${d.id}: kontrast ${co} ${kontrast(a, b).toFixed(2)} < ${min}`);
 
-  // zajawki między scenami: rozkładamy je równo na przejścia (po scenie i)
-  const przejsc = Math.max(1, N - 1), zajawkaPo = new Map();
-  d.zajawki.forEach((z, j) => {
-    let i = d.zajawki.length > 1 ? Math.round((j * (przejsc - 1)) / (d.zajawki.length - 1)) : 0;
-    while (zajawkaPo.has(i) && i < przejsc - 1) i++;
-    if (!zajawkaPo.has(i)) zajawkaPo.set(i, z);
-  });
+  // Zajawki (żarty w dymku przy zmianie sceny) usunięte 19.12 na prośbę Kamila: „nic nie wnoszą”. Pole `zajawki` w danych jest pomijane.
 
   const pary = podzielWszystkie(d.sceny, m.licznik);
   // tablica wyników (sport): ile odzieży i ile gadżetów gra w scenie, na ostatniej także cały sezon
@@ -425,7 +419,7 @@ function strona(d, wszystkie) {
         <ul class="mini-karty" aria-label="Produkty ze sceny ${esc(tytul)}">
           ${mini}
         </ul>
-      </div>${zajawkaPo.has(i) && i < N - 1 ? `\n      <p class="zajawka">${esc(zajawkaPo.get(i))}</p>` : ''}
+      </div>
     </li>`, dane: { id: s.id, licznik, ...(skrot !== licznik ? { krotko: skrot } : {}), tytul, ...(kolor ? { kolor, kolorTekst } : {}), produkty: karty } };
   });
 
@@ -457,7 +451,6 @@ function strona(d, wszystkie) {
     deck: k.deck, 'deck-tekst': k.deckTekst, 'licznik-tlo': k.licznikTlo, 'licznik-tekst': k.licznikTekst, tryb: k.tryb, drugi: k.drugi ?? k.linia,
     'akcent-tekst': kontrast(k.akcent, k.lista) >= 4.5 && kontrast(k.akcent, k.tlo) >= 4.5 ? k.akcent : k.tekst, punkt: k.akcent,
     'akcent-deck': kontrast(k.akcent, k.deck) >= 4.5 ? k.akcent : k.deckTekst, // licznik w opisie na pasie pod sceną
-    zajawka: k.zajawka ?? k.lista,
     mini: kontrast(k.deck, '#FFFFFF') >= 4.5 ? `color-mix(in srgb, ${k.deckTekst} 9%, transparent)` : `color-mix(in srgb, ${k.karta} 50%, transparent)`,
     'kroj-naglowka': m.krojNaglowka, 'kroj-licznika': m.krojLicznika, 'kroj-akcentu': m.krojAkcentu, 'kroj-tekstu': m.krojTekstu })
     .map(([a, b]) => `--b-${a}:${b}`).join(';');

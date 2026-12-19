@@ -269,7 +269,7 @@ function zalamek(r) {
    init()                      raz na starcie: dokłada swoje elementy (efektEl, ui) – tylko w trybie z ruchem
    mierz()                     po zmianie rozmiaru: zapamiętuje wymiary (geo, efektEl.offsetWidth…)
    para(baza, nast)            gdy zmienia się para scen (nast = -1 na postoju): podmiana treści, stan startowy masek
-   klatka(A, B, e, f, n)       co klatkę: A/B = { el, kadr, zajawka } sceny bieżącej i następnej (B = null na postoju),
+   klatka(A, B, e, f, n)       co klatkę: A/B = { el, kadr } sceny bieżącej i następnej (B = null na postoju),
                                e = 0…1 postęp przejścia (wygładzony), f = pozycja w scenach (0…N−1), n = indeks B
    ruch(kat)                   prędkość przewijania jako „przechył” (−9…9), wygasa po zatrzymaniu
    wlot(n) → [klatki, opcje]   jak n-ta karta paska wchodzi z nową sceną (WAAPI)
@@ -718,7 +718,7 @@ const PRZEJSCIA = {
   },
 };
 const przejscie = PRZEJSCIA[M.przejscie] ?? PRZEJSCIA.przenikanie;
-const warstwy = sceny.map((el) => ({ el, kadr: el.querySelector('.kadr'), zajawka: el.querySelector('.zajawka') }));
+const warstwy = sceny.map((el) => ({ el, kadr: el.querySelector('.kadr') }));
 
 function mierz() {
   // opis sceny: najwyższy ze wszystkich, żeby pas pod sceną nie skakał przy zmianie sceny
@@ -751,7 +751,6 @@ function klatka() {
       w.el.classList.toggle('nastepna', k === nast);
       w.el.classList.toggle('daleko', !widac && (k < baza - 1 || k > baza + KOLEJNE_ZE_ZDJECIEM));
       w.kadr.style.transform = ''; w.kadr.style.clipPath = ''; w.kadr.style.opacity = ''; // stan warstw ustawia od nowa przejscie.klatka
-      if (w.zajawka && k !== baza) w.zajawka.style.opacity = '';
     });
     przejscie.para?.(baza, nast);
     para = klucz;
@@ -764,7 +763,6 @@ function klatka() {
     zamknijKarte();
   }
   przejscie.klatka(warstwy[baza], nast >= 0 ? warstwy[nast] : null, e, f, nast);
-  const zaj = warstwy[baza].zajawka; if (zaj) zaj.style.opacity = nast >= 0 ? Math.sin(Math.PI * e).toFixed(3) : '0';
   if (!przejscie.wlasnyLicznik) { const napis = napisLicznika(baza, nast, e); if (licznikDuzy.textContent !== napis) licznikDuzy.textContent = napis; }
   postep.style.setProperty('--p', (f / Math.max(1, N - 1)).toFixed(4));
 

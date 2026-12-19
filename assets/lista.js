@@ -15,7 +15,7 @@ const TRESC = {
     most: ['Koszulki i czapki do tego samego koszyka', 'Odzież reklamową liczymy razem z gadżetami: rabat za wartość koszyka obejmuje całe zamówienie.', 'odziez.html', 'Przejdź do odzieży'],
   },
   odziez: {
-    dane: 'katalog-odziez', bloki: 'bloki-odziez', karta: 'karta-odziez.html', wzor: 'PDJPJ2VU', tytul: 'Cała odzież',
+    dane: 'katalog-odziez', bloki: 'bloki-odziez', karta: 'karta-odziez.html', wzor: 'PDJPJ2VU', tytul: 'Kolekcja odzieży',
     promocje: 'Końcówki kolekcji, dostępne do wyczerpania zapasu.',
     nowosci: 'Nowe fasony i kolory w katalogu. Dla tych, którym zwykła koszulka już się opatrzyła.',
     bestsellery: 'Modele, które firmy zamawiają najczęściej.',

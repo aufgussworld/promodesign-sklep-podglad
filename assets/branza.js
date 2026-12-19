@@ -44,7 +44,7 @@ widzet.innerHTML = `<button type="button" class="lista-otworz" aria-expanded="fa
     <div class="lista-panel-glowa"><h2 id="lista-tytul">${esc(znakListy || M.lista.nazwa)}</h2><button type="button" aria-label="Zamknij">×</button></div>
     <ul class="lista-pozycje"></ul>
     <button type="button" class="przycisk lista-cta">${esc(M.lista.cta)}</button>
-    <p class="meta lista-uwaga">Wycena nie jest zamówieniem.</p>
+    <p class="meta lista-uwaga">Pytasz o cenę, nic nie zamawiasz.</p>
     <p class="meta">${esc(M.lista.nazwa)} zostaje w tej przeglądarce. Makieta niczego nie wysyła.</p>
   </section>`;
 document.body.append(widzet);

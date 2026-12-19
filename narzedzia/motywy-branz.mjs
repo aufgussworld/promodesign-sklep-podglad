@@ -55,7 +55,7 @@ export const MOTYWY = {
     },
     tryb: { nazwa: 'Tryb RTG', opis: 'Prześwietlamy scenę. Tło znika, produkty świecą z podpisami.' },
     lista: { nazwa: 'Recepta', znak: 'Rp.', dopisz: 'Dopisz do recepty', usun: 'Skreśl z recepty', cta: 'Wyślij receptę do wyceny',
-      pusta: 'Recepta jeszcze czysta. Co dopiszesz plusikiem, na to wypiszemy wycenę z Twoim logo.' },
+      pusta: 'Dopisz plusikiem produkty pod nadruk logo, a wypiszemy na nie cenę razem ze znakowaniem.' },
   },
   budownictwo: {
     przejscie: 'winda',
@@ -71,9 +71,9 @@ export const MOTYWY = {
       lista: 'Kreda', tekst: 'Asfalt', deck: 'Asfalt', deckTekst: 'Kreda',
       licznikTlo: 'Asfalt', licznikTekst: 'Pomarańcz sygnałowy', tryb: 'Niebieski kalki', drugi: 'Żółć kasku',
     },
-    tryb: { nazwa: 'Wymiarowanie', opis: 'Scena zamienia się w niebieską kalkę. Produkty dostają linie wymiarowe z nazwami.' },
+    tryb: { nazwa: 'Rysunek techniczny', opis: 'Scena blaknie do niebieskiej kopii planu. Każdy produkt opisuje linia wymiarowa z nazwą.' },
     lista: { nazwa: 'Skrzynka', znak: 'Skrzynka', dopisz: 'Wrzuć do skrzynki', usun: 'Wyjmij ze skrzynki', cta: 'Zapytaj o wycenę skrzynki',
-      pusta: 'Pusto jak na budowie w niedzielę. Najpierw plusikiem do skrzynki, potem wycena z logo firmy.' },
+      pusta: 'Pusto jak na budowie w niedzielę. Kosztorys z logo firmy zaczniemy od pierwszej rzeczy w skrzynce.' },
   },
   urzedy: {
     przejscie: 'datownik',
@@ -96,7 +96,7 @@ export const MOTYWY = {
     tryb: { typ: 'negatyw', nazwa: 'Kserokopia', opis: 'Scena jak trzecia kserokopia z rzędu. Na wierzchu tylko produkty z nazwami.' },
     // lista to „Wniosek”, bo „paszport gminy” to już postęp scen (odciski datownika)
     lista: { nazwa: 'Wniosek', znak: '', dopisz: 'Dołącz do wniosku', usun: 'Wycofaj z wniosku', cta: 'Złóż wniosek o wycenę',
-      pusta: 'Wniosek bez załączników nie przejdzie. Załącznikiem jest każdy produkt dodany plusikiem, odpowiedzią wycena z herbem lub logo.' },
+      pusta: 'Wniosek bez załączników nie przejdzie. Wycenę z herbem lub logo odeślemy, gdy dołączysz produkty plusikiem.' },
   },
   konferencje: {
     przejscie: 'identyfikator',
@@ -121,7 +121,7 @@ export const MOTYWY = {
     kolorySceny: ['#1F1F21', '#3E8A4A', '#D9478B', '#2F6FB5', '#1E2A4A', '#F7F7F5', '#C8262C', '#E3B341'],
     tryb: { typ: 'skaner', nazwa: 'Skaner', opis: 'Czytnik z bramki jedzie po scenie i odczytuje każdy produkt po nazwie.' },
     lista: { nazwa: 'Pakiet powitalny', znak: '', dopisz: 'Dorzuć do pakietu', usun: 'Wyjmij z pakietu', cta: 'Wyceń mi ten pakiet',
-      pusta: 'Rejestracja rusza, pakiet wciąż pusty. Dorzuć produkty plusikiem i dostaniesz wycenę z logo wydarzenia.' },
+      pusta: 'Goście się rejestrują, a w pakiecie nic. Wycenę z logo wydarzenia zrobimy ze wszystkiego, co dorzucisz plusikiem.' },
   },
   'szkoly-uczelnie': {
     przejscie: 'kartka',
@@ -160,10 +160,10 @@ export const MOTYWY = {
       lista: 'Papier bonu', tekst: 'Śliwka', deck: 'Śliwka', deckTekst: 'Papier bonu',
       licznikTlo: 'Śliwka', licznikTekst: 'Papier bonu', tryb: 'Śliwka', drugi: 'Oliwka', zajawka: 'Papier bonu',
     },
-    tryb: { typ: 'kalka', nazwa: 'Kopia bonu', opis: 'Kuchnia dostaje przebitkę. Z sali zostaje cień, z produktów pozycje z nazwami.' },
+    tryb: { typ: 'kalka', nazwa: 'Przebitka', opis: 'Scena blednie jak przebitka spod kalki, a produkty wychodzą wyraźne i podpisane.' },
     // „Bon na kuchnię”, nie „Mój bon” (to brzmiało jak bon rabatowy)
-    lista: { nazwa: 'Bon na kuchnię', znak: '', dopisz: 'Dopisz do bonu', usun: 'Skreśl z bonu', cta: 'Oddaj bon do wyceny',
-      pusta: 'Bon czysty, kuchnia czeka. Każdy plusik to nowa pozycja, a z kuchni wyjdzie wycena z logo lokalu.' },
+    lista: { nazwa: 'Bon na kuchnię', znak: '', dopisz: 'Wpisz na bon', usun: 'Zdejmij z bonu', cta: 'Oddaj bon do wyceny',
+      pusta: 'Długopis zawisł nad pustym bonem. Nasza kuchnia wyda wycenę z logo lokalu, gdy wpiszesz pierwszą pozycję.' },
   },
   finanse: {
     przejscie: 'szyfr',
@@ -181,7 +181,7 @@ export const MOTYWY = {
       lista: 'Papier banknotowy', tekst: 'Grafit skarbca', deck: 'Grafit skarbca', deckTekst: 'Papier banknotowy',
       licznikTlo: 'Grafit skarbca', licznikTekst: 'Mosiądz tarczy', tryb: 'Mosiądz tarczy', drugi: 'Mosiądz tarczy', zajawka: 'Papier banknotowy',
     },
-    tryb: { typ: 'negatyw', nazwa: 'Znak wodny', opis: 'Podnieś scenę pod światło jak banknot, a zostaną na niej tylko produkty z nazwami.' },
+    tryb: { typ: 'negatyw', nazwa: 'Znak wodny', opis: 'Podnieś scenę pod światło jak banknot. W miejscu znaku wodnego pojawią się produkty i ich nazwy.' },
     // CTA bez „Złóż depozyt” – to brzmiało jak wpłata pieniędzy
     lista: { nazwa: 'Depozyt', znak: '', dopisz: 'Odłóż do depozytu', usun: 'Wyjmij z depozytu', cta: 'Poproś o wycenę depozytu',
       pusta: 'Saldo: zero produktów. Odkładaj plusikiem, co ma nosić Twoje logo, a depozyt wycenimy na koniec.' },
@@ -199,10 +199,15 @@ export const MOTYWY = {
     },
     akcentSceny: Object.fromEntries(['nabrzeze', 'bocznica', 'rampa', 'mop', 'dyspozytornia', 'sortownia', 'ostatnia-mila', 'baza']
       .map((s) => [s, 'Turkus taśmy'])),
-    tryb: { typ: 'negatyw', nazwa: 'Spis ładunku', opis: 'Każdy produkt dostaje etykietę z nazwą, reszta sceny przygasa.' },
+    tryb: { typ: 'negatyw', nazwa: 'Spis ładunku', opis: 'Na produktach lądują etykiety z nazwami, reszta sceny przygasa.' },
     // dla firmy TSL „wycena paczki” to wycena przewozu – CTA mówi o zawartości
     lista: { nazwa: 'Paczka', znak: '', dopisz: 'Dopakuj do paczki', usun: 'Wypakuj z paczki', cta: 'Wyceń zawartość paczki',
-      pusta: 'Paczka jeszcze pusta. Dopakuj produkty plusikiem. Wyceniamy to, co w środku, z Twoim logo.' },
+      pusta: 'Zawartość z Twoim logo wycenimy, gdy coś dopakujesz plusikiem. Na razie kurier wiózłby sam wypełniacz.' },
+  },
+  it: {
+    dla: 'firm IT', // bez tego generator pisał „dla branży „IT i nowe technologie””
+    lista: { nazwa: 'Lista do wyceny', znak: '', dopisz: 'Dodaj do listy', usun: 'Usuń z listy', cta: 'Poproś o wycenę z logo',
+      pusta: 'Dodaj produkty plusikiem i poproś o wycenę z logo. Ticketu zakładać nie trzeba.' },
   },
   sport: {
     przejscie: 'proporczyk',
@@ -243,7 +248,7 @@ const DOMYSLNY = {
   tryb: { typ: 'negatyw', nazwa: 'Same produkty', opis: 'Scena przygaszona, a przy każdym produkcie jego nazwa.' },
   pasek: { prefiks: 'W tej scenie: ', wszystko: 'Pokaż wszystko ze sceny' },
   lista: { nazwa: 'Lista do wyceny', znak: '', dopisz: 'Dodaj do listy', usun: 'Usuń z listy', cta: 'Poproś o wycenę z logo',
-    pusta: 'Lista czeka na pierwszy plusik. Gdy coś na niej będzie, poprosisz o wycenę z logo.' },
+    pusta: 'Dodaj produkty plusikiem, a przycisk niżej poprosi o wycenę z logo.' },
 };
 
 /* ── Kontrast (WCAG 2.x) ─────────────────────────────────────────────── */

@@ -24,13 +24,8 @@ const rangaRozmiaru = (r) => {
 export const porownajRozmiary = (a, b) => rangaRozmiaru(a) - rangaRozmiaru(b) || String(a).localeCompare(String(b), 'pl', { numeric: true });
 export const dane = (n) => fetch(`dane/${n}.json`).then((r) => r.json());
 
-const POLSKIE = { Bialy: 'biały', Zolty: 'żółty', Pomaranczowy: 'pomarańczowy', Rozowy: 'różowy', Brazowy: 'brązowy', Bezowy: 'beżowy', Zloty: 'złoty', Blekitny: 'błękitny', Fioletowy: 'fioletowy' };
-/** Nazwa koloru po polsku, małą literą po pierwszym słowie („Przezroczysty Bialy” → „Przezroczysty biały”). */
-export function kolor(n) {
-  if (!n) return '';
-  const s = n.split(/\s+/).map((w, i) => { const p = POLSKIE[w] ?? w; return i ? p.toLowerCase() : p.charAt(0).toUpperCase() + p.slice(1); }).join(' ');
-  return s;
-}
+/** Nazwa koloru wariantu do pokazania (wspólna mapa wszystkich widoków): „Pomaranczowy” → „pomarańczowy”, „French Navy” → „granatowy”. */
+export { nazwaKoloru as kolor } from './kolory.js';
 
 const IKONA = {
   ksiazka: '<svg class="ikona" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H10a2 2 0 0 1 2 2v14a1.5 1.5 0 0 0-1.5-1.5h-5A1.5 1.5 0 0 1 4 17z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H14a2 2 0 0 0-2 2v14a1.5 1.5 0 0 1 1.5-1.5h5a1.5 1.5 0 0 0 1.5-1.5z"/></svg>',

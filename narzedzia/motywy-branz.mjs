@@ -9,15 +9,18 @@
                 | 'kartka' (scena odrywa się jak kartka z kołonotatnika, pod nią liniatura następnego zeszytu)
                 | 'bon' (z drukarki wysuwa się bon jak kurtyna, odrywa się i wpina na stalową szynę = postęp)
                 | 'szyfr' (pokrętło sejfu obraca się, scena chowa się do skrytki, następna wychodzi z kolejnej)
+                | 'proporczyk' (wstawka realizatora: proporczyk klubu przelatuje i na moment zakrywa kadr; tablica wyników)
                 | 'przenikanie' (domyślne). Kod przejść: PRZEJSCIA w assets/branza.js.
    punkt:       'puls' | 'geodezja' | 'pieczatka' (czerwony okrąg ze znakiem) | 'oczko' (pierścień z otworem)
                 | 'kolko' (kółko zakreślane długopisem) | 'pierscien' (kropka w pierścieniu) | 'pokretlo' (małe pokrętło)
+                | 'proporczyk' (mały proporczyk: odzież w kolorze „drugi”, gadżety w akcencie; data-typ ustawia branza.js)
                 | 'kropka' (domyślne). Wygląd: [data-punkt="…"] w assets/branza.css.
    licznik:     'godzina' („07:00”) | 'kota' („+3,20”) | 'data' („12 stycznia”, krótko „12 STY”)
                 | 'numer' („Skrytka 7”, krótko „7”) | 'etykieta' (lewa część tytułu to podpis, np. „Kratka”; licznik = numer sceny) | null.
                 Tytuł sceny to „licznik · tytuł” albo „tytuł · licznik” – generator bierze tę stronę, która pasuje do typu.
    dla:         dopełniacz do nagłówka poradnika („Poradnik: gadżety i odzież reklamowa dla …”)
    fonty:       parametry family=… do Google Fonts (sprawdzić, że rodzina istnieje i ma latin-ext – inaczej pada cały arkusz)
+   archivo:     inny zakres osi Archivo niż sklepowy ('Archivo:wdth,wght@62..125,100..900') – zamiast, nie obok (dwa wpisy tej samej rodziny się gryzą)
    krojNaglowka, krojLicznika, krojAkcentu, krojTekstu: font-family dla nagłówków, licznika, zajawek, opisów scen
    kolory:      role (tlo, karta, linia, akcent, naAkcencie, lista, tekst, deck, deckTekst, licznikTlo, licznikTekst,
                 tryb, drugi, zajawka). Wartość: NAZWA z palety scenariusza („Granat wieczoru” – zmiana palety w JSON
@@ -27,7 +30,10 @@
    akcentSceny: { '<id sceny>': nazwa | '#hex' } – inny kolor hotspotów jednej sceny (np. Złoto VIP na gali)
    kolorySceny: ['#hex', …] po jednym na scenę (przepustki, smycze). Gdy pole „przejscie” scenariusza wymienia
                 dokładnie tyle kodów #hex, ile jest scen, generator bierze je stamtąd, a ta lista jest zapasem.
-   tryb:        { typ: 'negatyw' | 'skaner' | 'kalka', nazwa, opis } – przełącznik podglądu nad sceną
+   tryb:        { typ: 'negatyw' | 'skaner' | 'kalka' | 'analiza', nazwa, opis, skrot?, ikona? } – przełącznik podglądu nad sceną;
+                skrot: jedna litera (działa, gdy fokus jest w scenach albo nigdzie), ikona: 'flamaster'
+   pasek:       { prefiks, wszystko } – „W tej scenie: ” i „Pokaż wszystko ze sceny” pod sceną po swojemu
+   wynik:       true – w opisie sceny „Odzież n : m Gadżety” (galeria bez ruchu; z ruchem pokazuje to tablica przejścia)
    lista:       nazwy listy produktów; znak może być pusty (wtedy na przycisku stoi sama nazwa) */
 
 export const MOTYWY = {
@@ -174,6 +180,30 @@ export const MOTYWY = {
     lista: { nazwa: 'Depozyt', znak: '', dopisz: 'Odłóż do depozytu', usun: 'Wyjmij z depozytu', cta: 'Złóż depozyt',
       pusta: 'Plusik przy produkcie odkłada go do depozytu.' },
   },
+  sport: {
+    przejscie: 'proporczyk',
+    punkt: 'proporczyk',
+    licznik: 'etykieta', // „Żaki · Rozgrzewka”: sekcja klubu to podpis (pasek tablicy wyników), licznik to numer akcji
+    dla: 'klubów sportowych',
+    // jedna rodzina z osią szerokości: nagłówki wąsko (wdth 62–75), tekst w normalnej szerokości
+    archivo: 'Archivo:wdth,wght@62..125,100..900',
+    krojNaglowka: 'var(--archivo)',
+    krojLicznika: 'var(--archivo)',
+    krojAkcentu: 'var(--archivo)',
+    krojTekstu: 'var(--archivo)',
+    kolory: {
+      // pas pod sceną (karty „Skład”) i kadr zastępczy na Parkiecie hali; tablica wyników i tryb Analiza na Nocy
+      tlo: 'Parkiet hali', karta: 'Kreda linii', linia: 'Kreda linii', akcent: 'Bordo klubowe', naAkcencie: '#FFFFFF',
+      lista: 'Kreda linii', tekst: 'Noc pod jupiterami', deck: 'Parkiet hali', deckTekst: 'Noc pod jupiterami',
+      licznikTlo: 'Noc pod jupiterami', licznikTekst: 'Kreda linii', tryb: 'Noc pod jupiterami', drugi: 'Błękit klubowy', zajawka: 'Kreda linii',
+    },
+    tryb: { typ: 'analiza', nazwa: 'Analiza', skrot: 'a', ikona: 'flamaster',
+      opis: 'Scena przygasa, a pod każdym produktem elipsa jak w analizie meczu: odzież w błękicie, gadżety w bordo.' },
+    pasek: { prefiks: 'W składzie: ', wszystko: 'Rozstaw skład' },
+    wynik: true, // tablica „Odzież n : m Gadżety” (liczona ze scenariusza) także w galerii bez ruchu
+    lista: { nazwa: 'Kadra', znak: '', dopisz: 'Powołaj do kadry', usun: 'Skreśl z kadry', cta: 'Zgłoś kadrę do wyceny',
+      pusta: 'Plusik przy produkcie powołuje go do kadry.' },
+  },
 };
 
 const DOMYSLNY = {
@@ -187,6 +217,7 @@ const DOMYSLNY = {
   krojAkcentu: 'var(--archivo)',
   krojTekstu: 'var(--open)',
   tryb: { typ: 'negatyw', nazwa: 'Same produkty', opis: 'Scena przygaszona, a przy każdym produkcie jego nazwa.' },
+  pasek: { prefiks: 'W tej scenie: ', wszystko: 'Pokaż wszystko ze sceny' },
   lista: { nazwa: 'Lista', znak: 'Lista', dopisz: 'Dodaj do listy', usun: 'Usuń z listy', cta: 'Zapytaj o wycenę listy',
     pusta: 'Plusik przy produkcie dodaje go do listy.' },
 };
@@ -238,6 +269,7 @@ function kolorZ(v, paleta) {
 export function motywDla(id, paleta) {
   const m = { ...DOMYSLNY, ...(MOTYWY[id] ?? {}) }, zPalety = koloryZPalety(paleta), braki = [];
   m.tryb = { ...DOMYSLNY.tryb, ...m.tryb };
+  m.pasek = { ...DOMYSLNY.pasek, ...m.pasek };
   const rozwiaz = (rola, v, zapas) => { const h = kolorZ(v, paleta); if (!h) braki.push(`${rola}: ${JSON.stringify(v)}`); return h ?? zapas; };
   m.kolory = { ...zPalety };
   for (const [rola, v] of Object.entries(MOTYWY[id]?.kolory ?? {})) m.kolory[rola] = rozwiaz(rola, v, zPalety[rola] ?? zPalety.lista);

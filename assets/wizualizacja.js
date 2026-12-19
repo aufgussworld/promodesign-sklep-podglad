@@ -1,7 +1,7 @@
 /* Makieta: wzór wizualizacji do akceptacji (projekt B1 konfiguratora). Logo klienta jest zmyślone.
    Trzy przypadki: ?p=prosty (1 nadruk), ?p=parasol (4 nadruki, 2 techniki), ?p=dookola (pełny kolor dookoła).
    ZASADA: logo i zdjęcia produktów nigdy nie zmieniają proporcji – grafiki mają stały stosunek boków, skalujemy jedną skalą. */
-import { osadz, esc } from './sklep.js';
+import { osadz, esc, kolor } from './sklep.js';
 
 // ---------- Grafiki klienta (wektor, naturalne proporcje w mm) ----------
 const GRAFIKI = {
@@ -168,7 +168,7 @@ document.getElementById('tresc').innerHTML = `<div class="kontener wz">
     <dl class="wz-numer"><div><dt>Projekt</dt><dd class="liczba">${projekt.nr}</dd></div><div><dt>Wersja</dt><dd class="liczba">${projekt.wersja}</dd></div><div><dt>Utworzono</dt><dd class="liczba">${projekt.data}</dd></div></dl>
   </header>
   <section class="wz-przeglad" aria-labelledby="wz-przeglad">
-    <h2 id="wz-przeglad">${esc(karta.nazwa)}${wariant.kolor ? `, ${esc(wariant.kolor.toLowerCase().replace('bialy', 'biały'))}` : ''}&nbsp;· ${P.naklad}&nbsp;szt.&nbsp;· ${nadruki.length}&nbsp;${nadruki.length === 1 ? 'nadruk' : 'nadruki'}</h2>
+    <h2 id="wz-przeglad">${esc(karta.nazwa)}${wariant.kolor ? `, ${esc(kolor(wariant.kolor))}` : ''}&nbsp;· ${P.naklad}&nbsp;szt.&nbsp;· ${nadruki.length}&nbsp;${nadruki.length === 1 ? 'nadruk' : 'nadruki'}</h2>
     <div class="wz-widoki">${widoki}</div>
     <p class="wz-szary wz-maly">Podgląd na zdjęciu pokazuje miejsce i proporcje. Wiążące są wymiary i kolory z rysunków technicznych poniżej.</p>
     ${wiele ? zestawienie : ''}

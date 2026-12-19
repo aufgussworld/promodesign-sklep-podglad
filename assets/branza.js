@@ -6,7 +6,7 @@
    - „Pokaż więcej” w sekcjach sklepu, tryb ?punkty=1 do ustawiania hotspotów na gotowych zdjęciach.
    Animacje tylko przez transform i opacity (poza maskami odsłaniającymi kolejną scenę, które z definicji są clip-path).
    Przejście branży to obiekt w PRZEJSCIA (klucz = motyw.przejscie); haki opisane nad PRZEJSCIA. */
-import { osadz, probka, esc, notkaMakiety } from './sklep.js';
+import { osadz, probka, esc, notkaMakiety, kolor } from './sklep.js';
 
 osadz(null);
 const D = JSON.parse(document.getElementById('dane-branzy').textContent);
@@ -20,6 +20,11 @@ const N = sceny.length;
 const ogranicz = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const gladko = (u) => u * u * (3 - 2 * u);
 const produkt = (i, j) => D.sceny[i].produkty[j];
+// typ produktu na hotspotach i kartach paska: motywy, które rozróżniają odzież i gadżety (sport: dwie „drużyny”)
+sceny.forEach((s, i) => {
+  s.querySelectorAll('.punkt').forEach((b) => { b.dataset.typ = produkt(i, +b.dataset.p).typ; });
+  s.querySelectorAll('.mini').forEach((li, j) => { li.dataset.typ = produkt(i, j).typ; });
+});
 const telefon = matchMedia('(max-width: 767px)');
 const najazd = matchMedia('(hover: hover) and (pointer: fine)');
 const PLUS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
@@ -87,10 +92,11 @@ function otworzKarte(btn, przypnij, klawiatura = false) {
   if (zrodlo && zrodlo !== btn) zrodlo.setAttribute('aria-expanded', 'false');
   karta.innerHTML = `<button type="button" class="kp-zamknij" aria-label="Zamknij">×</button>
     <span class="kp-foto"><img src="${esc(p.zdjecie)}" alt="" width="700" height="700"></span>
-    <div class="kp-glowa"><span class="kp-typ">${p.typ === 'odziez' ? 'Odzież' : 'Gadżet'}${p.kolor ? ` · ${esc(p.kolor)}` : ''}</span><h3 class="kp-nazwa" id="kp-nazwa">${esc(p.nazwa)}</h3></div>
+    <div class="kp-glowa"><span class="kp-typ">${p.typ === 'odziez' ? 'Odzież' : 'Gadżet'}${p.kolor ? ` · ${esc(kolor(p.kolor))}` : ''}</span><h3 class="kp-nazwa" id="kp-nazwa">${esc(p.nazwa)}</h3></div>
     ${p.rola ? `<p class="kp-rola">${esc(p.rola)}</p>` : ''}
     <p class="kp-cena">${cenaHtml(p)}</p>
     <div class="kp-akcje"><a class="przycisk" href="${p.link}">Zobacz produkt</a><button type="button" class="przycisk drugi dopisz-duzy" data-i="${i}" data-p="${j}" aria-pressed="${na}">${esc(na ? M.lista.usun : M.lista.dopisz)}</button></div>`;
+  karta.dataset.typ = p.typ;
   karta.hidden = false; zrodlo = btn; przypieta = przypnij; kartaY = scrollY;
   btn.setAttribute('aria-expanded', 'true');
   ustawKarte();
@@ -150,7 +156,8 @@ function pokazWszystko(i) {
   okno.innerHTML = `<div class="ws-glowa"><h2 id="ws-tytul">${esc(s.licznik ? `${s.licznik} · ${s.tytul}` : s.tytul)}</h2>
     <div class="ws-filtr" role="group" aria-label="Pokaż">${[['', 'Wszystko'], ['gadzet', 'Gadżety'], ['odziez', 'Odzież']].map(([t, n]) => `<button type="button" data-filtr="${t}" aria-pressed="${!t}">${n} (${ile(t)})</button>`).join('')}</div>
     <button type="button" class="ws-zamknij" aria-label="Zamknij">×</button></div>
-    <ul class="ws-karty">${s.produkty.map((p, j) => `<li class="ws-karta" data-typ="${p.typ}"><a class="ws-link" href="${p.link}"><span class="ws-foto"><img src="${esc(p.zdjecie)}" alt="" width="700" height="700" loading="lazy"></span><span class="ws-typ">${p.typ === 'odziez' ? 'Odzież' : 'Gadżet'}</span><span class="ws-nazwa">${esc(p.nazwa)}</span></a>${p.rola ? `<p class="ws-rola">${esc(p.rola)}</p>` : ''}<p class="ws-cena">${cenaHtml(p)}</p><button type="button" class="dopisz" data-i="${i}" data-p="${j}" aria-pressed="${naLiscie(p.kod)}" aria-label="${esc(M.lista.dopisz)}: ${esc(p.nazwa)}">${PLUS}</button></li>`).join('')}</ul>`;
+    <ul class="ws-karty">${s.produkty.map((p, j) => `<li class="ws-karta" data-typ="${p.typ}"><a class="ws-link" href="${p.link}"><span class="ws-foto"><img src="${esc(p.zdjecie)}" alt="" width="700" height="700" loading="lazy"></span><span class="ws-typ">${p.typ === 'odziez' ? 'Odzież' : 'Gadżet'}${p.kolor ? ` · ${esc(kolor(p.kolor))}` : ''}</span><span class="ws-nazwa">${esc(p.nazwa)}</span></a>${p.rola ? `<p class="ws-rola">${esc(p.rola)}</p>` : ''}<p class="ws-cena">${cenaHtml(p)}</p><button type="button" class="dopisz" data-i="${i}" data-p="${j}" aria-pressed="${naLiscie(p.kod)}" aria-label="${esc(M.lista.dopisz)}: ${esc(p.nazwa)}">${PLUS}</button></li>`).join('')}</ul>`;
+  przejscie.wszystko?.(okno, i);
   zamknijKarte();
   okno.showModal();
   okno.scrollTop = 0;
@@ -193,6 +200,14 @@ sekcja.addEventListener('click', (e) => {
   if (t) { const on = sekcja.classList.toggle('tryb'); t.setAttribute('aria-pressed', String(on)); return; }
   const s = e.target.closest('[data-do]');
   if (s) przewinDo(+s.dataset.do);
+});
+
+/* Skrót trybu (np. A = Analiza): działa, gdy fokus jest w scenach albo nigdzie, więc nie łapie liter pisanych gdzie indziej. */
+if (M.tryb.skrot) document.addEventListener('keydown', (e) => {
+  if (e.key.toLowerCase() !== M.tryb.skrot || e.ctrlKey || e.metaKey || e.altKey || e.repeat || okno.open) return;
+  const a = document.activeElement;
+  if (a && a !== document.body && !sekcja.contains(a)) return;
+  sekcja.querySelector('.przelacznik-trybu')?.click();
 });
 
 /** Hotspoty, które wypadły poza przycięty kadr (telefon, bardzo szeroki ekran) albo leżą pod stałym elementem interfejsu
@@ -256,6 +271,7 @@ function zalamek(r) {
    ruch(kat)                   prędkość przewijania jako „przechył” (−9…9), wygasa po zatrzymaniu
    wlot(n) → [klatki, opcje]   jak n-ta karta paska wchodzi z nową sceną (WAAPI)
    rozsyp(c) → [klatki, opcje] jak karta wchodzi do okna „Pokaż wszystko” (c: n, ile, dx/dy do środka, doDolu)
+   wszystko(okno, i)           po wypełnieniu okna „Pokaż wszystko” sceny i: własny układ kart (działa też bez ruchu)
    wlasnyLicznik: true         przejście samo pokazuje licznik (wtedy duży licznik w rogu znika)
    Animujemy transform i opacity; clip-path tylko na masce sceny B. */
 const PRZEJSCIA = {
@@ -585,6 +601,109 @@ const PRZEJSCIA = {
     wlot: (n) => [[{ transform: 'translateX(28px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 420, delay: 60 + n * 45, easing: 'cubic-bezier(.2, .9, .25, 1)', fill: 'backwards' }],
     rozsyp: ({ n, doDolu }) => [[{ transform: `translateY(${doDolu}px)`, opacity: 0 }, { transform: 'none', opacity: 1 }],
       { duration: 520, delay: n * 26, easing: 'cubic-bezier(.2, .9, .25, 1)', fill: 'backwards' }],
+  },
+
+  /* Sport: wstawka realizatora. Proporczyk klubu wjeżdża z lewej, rośnie i skręca się na drążku, na moment zakrywa kadr
+     bordową płachtą (wtedy podmiana scen), a odjeżdżając w prawo odsłania następną. Tablica wyników w rogu
+     („Odzież n : m Gadżety”, ze scenariusza; na ostatniej scenie cały sezon) przestawia cyfry jak klapki.
+     Powtórka: przycisk albo dwuklik na kadrze – wolny najazd 1 → 1,25 i powrót. */
+  proporczyk: {
+    wlasnyLicznik: true,
+    init() {
+      efektEl.innerHTML = '<div class="wstawka"><span class="wstawka-drazek"></span><span class="wstawka-plachta"><span class="wstawka-cien"></span></span></div>';
+      this.w = efektEl.firstElementChild; this.cien = this.w.querySelector('.wstawka-cien');
+      const ile = (l) => { const o = l.filter((p) => p.typ === 'odziez').length; return [o, l.length - o]; };
+      this.wyniki = D.sceny.map((s, k) => ile(k === N - 1 ? D.sceny.flatMap((x) => x.produkty) : s.produkty));
+      this.podpisy = D.sceny.map((s, k) => (k === N - 1 ? 'Cały sezon' : s.licznik ?? ''));
+      const t = document.createElement('div');
+      t.className = 'tablica'; t.setAttribute('aria-hidden', 'true');
+      t.title = 'Ile ubrań i ile gadżetów gra w tej scenie. Na ostatniej scenie: cały sezon.';
+      t.innerHTML = '<span class="tablica-druzyna" data-typ="odziez"><span class="tablica-barwa"></span><span class="tablica-nazwa">Odzież</span></span>'
+        + '<span class="tablica-wynik"><span class="klapka liczba"></span><span class="tablica-dwukropek">:</span><span class="klapka liczba"></span></span>'
+        + '<span class="tablica-druzyna" data-typ="gadzet"><span class="tablica-nazwa">Gadżety</span><span class="tablica-barwa"></span></span>'
+        + '<span class="tablica-sekcja"></span><span class="tablica-powtorka">Powtórka</span>';
+      ui.append(t);
+      Object.assign(this, { tab: t, klapki: [...t.querySelectorAll('.klapka')], etyk: t.querySelector('.tablica-sekcja'), powt: t.querySelector('.tablica-powtorka'), pokazana: -1 });
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'powtorka'; b.setAttribute('aria-label', 'Powtórka: wolny najazd na scenę');
+      b.innerHTML = '<svg class="ikona" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 3.5v4h4"/></svg><span class="powtorka-napis">Powtórka</span>';
+      sekcja.querySelector('.akcje-scen').prepend(b);
+      b.addEventListener('click', () => this.powtorka());
+      przyp.addEventListener('dblclick', (e) => { if (e.target.closest('.kadr') && !e.target.closest('.punkt')) this.powtorka(); });
+    },
+    mierz() {
+      // wymiary kadru (efekt ma jego wielkość); płachta na szczycie: trójkąt 1 : 1,4 z wierzchołkiem w dół zakrywa cały kadr
+      const kw = efektEl.offsetWidth, kh = efektEl.offsetHeight, w0 = Math.max(56, 0.2 * kh), Wc = 1.1 * kw + 0.8 * kh;
+      Object.assign(this, { kw, kh, w0, S: Wc / w0, yS: -0.05 * Wc - 0.04 * kh });
+      this.w.style.width = w0 + 'px'; this.w.style.marginLeft = -w0 / 2 + 'px';
+    },
+    para(baza, nast) { this.w.style.visibility = 'hidden'; this.w.style.transform = ''; },
+    tablica(k) {
+      if (k === this.pokazana) return;
+      const zmiana = this.pokazana >= 0;
+      this.wyniki[k].forEach((v, j) => {
+        const el = this.klapki[j]; if (el.textContent === String(v)) return;
+        el.textContent = v;
+        if (zmiana) el.animate([{ transform: 'perspective(160px) rotateX(-90deg)' }, { transform: 'perspective(160px) rotateX(14deg)', offset: 0.7 }, { transform: 'none' }], { duration: 340, delay: j * 70, easing: 'ease-out', fill: 'backwards' });
+      });
+      const p = this.podpisy[k];
+      if (this.etyk.textContent !== p) {
+        this.etyk.textContent = p;
+        if (zmiana) this.etyk.animate([{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0 0 0)' }], { duration: 320, easing: 'cubic-bezier(.2, .9, .25, 1)' });
+      }
+      this.tab.classList.toggle('sezon', k === N - 1);
+      this.pokazana = k;
+    },
+    klatka(A, B, e, f, n) {
+      this.tablica(B && e >= 0.5 ? n : warstwy.indexOf(A));
+      if (!B) return;
+      const { kw, kh, w0, S, yS } = this;
+      let x, y, s, ry, rz;
+      if (e < 0.5) { // wjazd z lewej: rośnie wykładniczo, skręt na drążku wygasa przy zakryciu kadru
+        const u = gladko(e / 0.5);
+        x = -w0 + (kw / 2 + w0) * u; y = 0.18 * kh + (yS - 0.18 * kh) * u; s = S ** u;
+        ry = 52 * (1 - u) * Math.sin(u * 3 * Math.PI); rz = -10 * (1 - u);
+      } else { // odjazd w prawo: lewa krawędź płachty odsłania nową scenę po skosie
+        const v = gladko((e - 0.5) / 0.5);
+        s = S * (1 - 0.3 * v); x = kw / 2 + v * (kw / 2 + 0.6 * w0 * s + 24); y = yS;
+        ry = -18 * Math.sin(Math.PI * v); rz = 4 * v;
+      }
+      this.w.style.visibility = e > 0.01 && e < 0.995 ? 'visible' : 'hidden';
+      this.w.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) perspective(${(4 * w0 * s).toFixed(0)}px) rotateY(${ry.toFixed(2)}deg) rotateZ(${rz.toFixed(2)}deg) scale(${s.toFixed(4)})`;
+      this.cien.style.opacity = Math.min(0.6, Math.abs(ry) / 70).toFixed(3);
+      // przy e = 0,5 kadr jest zakryty: wtedy podmiana scen; stara scena lekko najeżdża, nowa osiada
+      const pod = e >= 0.5;
+      B.kadr.style.opacity = pod ? '1' : '0';
+      A.kadr.style.transform = pod ? '' : `scale(${(1 + 0.05 * gladko(e / 0.5)).toFixed(4)})`;
+      B.kadr.style.transform = pod ? `scale(${(1 + 0.06 * (1 - gladko((e - 0.5) / 0.5))).toFixed(4)})` : '';
+    },
+    powtorka() {
+      const ob = przyp.querySelector('.odslona.aktywna .obraz'); if (!ob || this.gra) return;
+      this.gra = true; zamknijKarte();
+      const t = (k) => ({ transform: `translate(-50%, -50%) scale(${k})`, easing: 'ease-in-out' });
+      ob.animate([t(1), t(1.25), t(1)], { duration: 2400 }).finished.finally(() => { this.gra = false; });
+      this.powt.animate([{ opacity: 0, transform: 'translateX(-8px)' }, { opacity: 1, transform: 'none', offset: 0.08 }, { opacity: 1, transform: 'none', offset: 0.92 }, { opacity: 0, transform: 'none' }], { duration: 2400 });
+    },
+    /** karty paska wchodzą jak grafika telewizyjna: wycięcie od lewej, jedna po drugiej */
+    wlot: (n) => [[{ clipPath: 'inset(0 100% 0 0)', transform: 'translateX(-14px)' }, { clipPath: 'inset(0 0 0 0)', transform: 'none' }],
+      { duration: 360, delay: 60 + n * 45, easing: 'cubic-bezier(.2, .9, .25, 1)', fill: 'backwards' }],
+    /** w oknie składu karty wybiegają na boisko po kolei, jak drużyna z tunelu (linie kart przewijają się w bok, więc krótki skok) */
+    rozsyp: ({ n }) => [[{ transform: 'translateY(36px) scale(.94)', opacity: 0 }, { transform: 'none', opacity: 1 }],
+      { duration: 420, delay: n * 45, easing: 'cubic-bezier(.2, .9, .25, 1)', fill: 'backwards' }],
+    /** „Rozstaw skład”: karty w dwóch liniach na boisku – odzież i gadżety – z numerami jak na planszy wyjściowej jedenastki */
+    wszystko(o) {
+      const ul = o.querySelector('.ws-karty'), karty = [...ul.children], boisko = document.createElement('div');
+      boisko.className = 'boisko';
+      karty.forEach((k, j) => k.insertAdjacentHTML('afterbegin', `<span class="sklad-numer liczba" aria-hidden="true">${j + 1}</span>`));
+      for (const [t, nazwa] of [['odziez', 'Odzież'], ['gadzet', 'Gadżety']]) {
+        const moje = karty.filter((k) => k.dataset.typ === t); if (!moje.length) continue;
+        const sl = document.createElement('section');
+        sl.className = 'boisko-linia'; sl.dataset.typ = t;
+        sl.innerHTML = `<h3 class="boisko-nazwa">${nazwa} <span class="liczba">${moje.length}</span></h3><ul class="ws-karty"></ul>`;
+        sl.lastElementChild.append(...moje); boisko.append(sl);
+      }
+      ul.replaceWith(boisko);
+    },
   },
 
   przenikanie: {

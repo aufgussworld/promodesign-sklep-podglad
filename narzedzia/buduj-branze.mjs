@@ -23,7 +23,7 @@ import { motywDla, kontrast } from './motywy-branz.mjs';
 // assets/sklep.js to moduł przeglądarki bez package.json – Node ostrzega przy imporcie; to ostrzeżenie wyciszamy
 const ostrzez = process.emitWarning;
 process.emitWarning = (w, ...r) => (String(w).includes('Module type of') || r.some((x) => x?.code === 'MODULE_TYPELESS_PACKAGE_JSON') ? undefined : ostrzez.call(process, w, ...r));
-const { esc, zl, probka, odmiana } = await import('../assets/sklep.js');
+const { esc, zl, probka, odmiana, kolor: nazwaKoloru } = await import('../assets/sklep.js');
 
 const KORZEN = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const DANE = join(KORZEN, 'dane', 'branze');
@@ -232,11 +232,19 @@ function krotko(licznik, typ) {
 }
 const produktow = (n) => `${n} ${odmiana(n, 'produkt', 'produkty', 'produktów')}`;
 const PLUS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
+/** Tekst z motywu (kod, nie treść scenariusza): tylko znaki HTML, bez twardych spacji, jakie dokłada esc(). */
+const html = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const IKONY_TRYBU = { flamaster: '<svg class="ikona" viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 3.5 6 6L11 19H5v-6z"/><path d="m12 6 6 6"/><path d="M3 22h10"/></svg>' };
+/** „Odzież 5 : 6 Gadżety” (sport); z sezonem: „… · cały sezon 44 : 43”. */
+function wynikSceny(karty, sezon) {
+  const o = (l) => l.filter((p) => p.typ === 'odziez').length, g = (l) => l.length - o(l);
+  return `Odzież ${o(karty)} : ${g(karty)} Gadżety${sezon ? ` · cały sezon ${o(sezon)} : ${g(sezon)}` : ''}`;
+}
 
 function kartaSceny(p) {
   const k = zKatalogu(p.kod);
   return { kod: p.kod, nazwa: k.nazwa, rola: p.rola, typ: p.typ, zdjecie: p.zdjecie || k.warianty.find((w) => w.zdjecie)?.zdjecie || '',
-    link: linkDo(p.kod), cena: k.cenaOd ? zl(k.cenaOd.cenaSzt) : null, warunek: warunek(k.cenaOd), x: p.x, y: p.y, ...(p.kolor ? { kolor: p.kolor } : {}), ...(p.ukryty ? { ukryty: true } : {}) };
+    link: linkDo(p.kod), cena: k.cenaOd ? zl(k.cenaOd.cenaSzt) : null, warunek: warunek(k.cenaOd), x: p.x, y: p.y, ...(p.kolor ? { kolor: nazwaKoloru(p.kolor) } : {}), ...(p.ukryty ? { ukryty: true } : {}) };
 }
 
 const MIESIACE_DOP = ['stycznia', 'lutego', 'marca', 'kwietnia', 'maja', 'czerwca', 'lipca', 'sierpnia', 'września', 'października', 'listopada', 'grudnia'];
@@ -356,6 +364,8 @@ function strona(d, wszystkie) {
   });
 
   const pary = podzielWszystkie(d.sceny, m.licznik);
+  // tablica wyników (sport): ile odzieży i ile gadżetów gra w scenie, na ostatniej także cały sezon
+  const sezon = d.sceny.flatMap((s) => s.produkty);
   // skrót licznika (kadr zastępczy, postęp, pokrętło): przy etykiecie („Kratka”) to numer sceny
   const skrotSceny = (i) => (m.licznik === 'etykieta' ? String(i + 1) : krotko(pary[i][0], m.licznik));
   const sceny = d.sceny.map((s, i) => {
@@ -383,12 +393,12 @@ function strona(d, wszystkie) {
         </div>
       </figure>
       <div class="odslona-opis">
-        <p class="opis-meta"><span>Scena ${i + 1} z ${N}</span>${licznik ? `<span class="opis-licznik liczba">${esc(licznik)}</span>` : ''}</p>
+        <p class="opis-meta"><span>Scena ${i + 1} z ${N}</span>${licznik ? `<span class="opis-licznik liczba">${esc(licznik)}</span>` : ''}${m.wynik ? `<span class="opis-wynik liczba">${wynikSceny(karty, i === N - 1 ? sezon : null)}</span>` : ''}</p>
         <h2 class="opis-tytul" id="t-${s.id}" tabindex="-1">${esc(tytul)}</h2>
         <p class="opis-podpis">${esc(s.podpis)}</p>
       </div>
       <div class="pasek">
-        <div class="pasek-glowa"><h3 class="pasek-tytul"><span class="pasek-prefiks">W tej scenie: </span>${produktow(karty.length)}</h3><button type="button" class="link-przycisk pokaz-wszystko" data-i="${i}" aria-haspopup="dialog">Pokaż wszystko ze sceny</button></div>
+        <div class="pasek-glowa"><h3 class="pasek-tytul"><span class="pasek-prefiks">${html(m.pasek.prefiks)}</span>${produktow(karty.length)}</h3><button type="button" class="link-przycisk pokaz-wszystko" data-i="${i}" aria-haspopup="dialog">${html(m.pasek.wszystko)}</button></div>
         <ul class="mini-karty" aria-label="Produkty ze sceny ${esc(tytul)}">
           ${mini}
         </ul>
@@ -440,7 +450,7 @@ function strona(d, wszystkie) {
 <title>${esc(d.nazwa)}: gadżety i odzież reklamowa z logo – inspiracje (makieta)</title>
 <meta name="description" content="${esc(d.podtytul)}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,600..800&family=Open+Sans:wght@400;600;700${m.fonty ? '&' + m.fonty : ''}&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=${m.archivo ?? 'Archivo:wdth,wght@100..125,600..800'}&family=Open+Sans:wght@400;600;700${m.fonty ? '&' + m.fonty : ''}&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="stylesheet" href="assets/branza.css">
 <style>:root{${zmienne}}</style>
@@ -459,7 +469,7 @@ function strona(d, wszystkie) {
       <p class="wstep-lead">${esc(d.podtytul)}</p>
     </header>
     <div class="akcje-scen">
-      <button type="button" class="przelacznik-trybu" aria-pressed="false" title="${esc(m.tryb.opis)}">${esc(m.tryb.nazwa)}</button>
+      <button type="button" class="przelacznik-trybu" aria-pressed="false" title="${esc(m.tryb.opis)}${m.tryb.skrot ? ` (klawisz ${m.tryb.skrot.toUpperCase()})` : ''}"${m.tryb.skrot ? ` aria-keyshortcuts="${esc(m.tryb.skrot.toUpperCase())}"` : ''}>${IKONY_TRYBU[m.tryb.ikona] ?? ''}${esc(m.tryb.nazwa)}</button>
       <a class="do-sklepu" href="#sklep">Do produktów<svg class="ikona" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>
     </div>
     <ol class="lista-scen">${sceny.map((s) => s.html).join('')}

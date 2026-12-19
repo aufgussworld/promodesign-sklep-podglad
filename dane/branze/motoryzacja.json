@@ -1,0 +1,270 @@
+{
+  "id": "motoryzacja",
+  "nazwa": "Motoryzacja",
+  "idea": "Deska rozdzielcza zamiast osi czasu. Nad kadrem slidera biegnie pasek ośmiu kontrolek narysowanych od nowa kreską znaku Apeks, bez liter i cyfr: pasy, silnik, ładowanie, hamulce, ciśnienie w oponach, kontrola trakcji, spryskiwacze i ssanie. Po wejściu na stronę świeci cała ósemka, jak w nagłówku. Scena to miejsce, w którym gaśnie jedna z nich: kursant zapina pas, mechaniczka szuka luźnej wtyczki, pomoc drogowa odpala auto z kabli, diagnostka hamuje na rolkach, wulkanizator dopompowuje koła po przymrozku. Obejrzana kontrolka zostaje zgaszona, widać z niej sam kontur. Po ostatniej scenie, na zlocie klasyków przy odnowionej stacji benzynowej, ciemna jest cała deska i pojawia się napis „Można jechać”. Po drodze szkoła jazdy, serwis, pomoc drogowa, stacja kontroli, wulkanizacja, ośrodek doskonalenia techniki jazdy, studio detailingu i zlot.",
+  "wersja": 2,
+  "schemat": 2,
+  "data": "2026-12-19",
+  "naglowek": "Coś się świeci na desce",
+  "podtytul": "„Jaka kontrolka?” – „Żółta, podobna do garnka, w środku chyba wykrzyknik.”",
+  "wstepListy": "Przy kole mechaniczka klęczy z otwartym etui z wkrętakami na kolanie ogrodniczek. Plama smaru ma potem kształt etui.",
+  "zajawki": [
+    "Instruktorka jedzie na fotelu pasażera z nogą nad własnym hamulcem.",
+    "Opony letnie i zimowe mijają się w wulkanizacji dwa razy w roku.",
+    "Przez szybę poczekalni stacji kontroli widać, jak przednie koła kręcą się na rolkach w miejscu.",
+    "Na zlocie klasyków maski stoją otwarte od rana, choć żadne auto się nie zepsuło. Silnik pokazuje się tu jak mieszkanie po remoncie."
+  ],
+  "paleta": [
+    {
+      "hex": "#9C2C8F",
+      "nazwa": "Purpura lakieru",
+      "rola": "Kolor marki, jak metalik z lat siedemdziesiątych, zawsze płaski, bez gradientów: znak Apeks, hotspoty, przyciski, obwódka aktywnej karty produktu. Nie stoi obok innych magent i fioletów: gdy zdjęcie produktu w karcie jest malinowe albo fioletowe, obwódka karty przechodzi na Skórę fotela. Biały tekst na Purpurze ma kontrast 6,6:1, Purpura na Szybie przedniej 5,6:1. Na ciemnym pasku znak jest biały, bo Purpura na Skórze fotela ma tylko 2,0:1."
+    },
+    {
+      "hex": "#7CF58E",
+      "nazwa": "Zieleń kontrolki",
+      "rola": "Akcent tylko na ciemnym pasku kontrolek: napis „Można jechać” po ostatniej scenie i obwódka fokusu na ciemnym tle. Na Skórze fotela 9,6:1; na jasnym tle nie występuje."
+    },
+    {
+      "hex": "#482818",
+      "nazwa": "Skóra fotela",
+      "rola": "Tekst i ciemne tła: pasek kontrolek (deska), stopka, karta w trybie „Sprzęgło”. Na Szybie przedniej kontrast 11,1:1."
+    },
+    {
+      "hex": "#EB8A0A",
+      "nazwa": "Bursztyn kontrolki",
+      "rola": "Wypełnienie nieobejrzanych bursztynowych kontrolek (silnik, ciśnienie w oponach, kontrola trakcji, spryskiwacze, ssanie), wyłącznie na pasku. Na Skórze fotela 5,1:1."
+    },
+    {
+      "hex": "#F42525",
+      "nazwa": "Czerwień kontrolki",
+      "rola": "Wypełnienie nieobejrzanych czerwonych kontrolek (pasy, ładowanie, hamulce), wyłącznie na pasku. Na Skórze fotela 3,2:1, czyli powyżej progu 3:1 dla elementów interfejsu."
+    },
+    {
+      "hex": "#E4EEEC",
+      "nazwa": "Szyba przednia",
+      "rola": "Tło strony, kart i sekcji sklepu, z zielonkawym odcieniem szkła przedniej szyby. Na pasku: kreska pod bieżącą kontrolką (11,1:1 na Skórze fotela). Kontur obejrzanych kontrolek nie jest w Szybie, tylko w ciepłej średniej szarości #7E7972 (opis w interakcjach)."
+    }
+  ],
+  "sceny": [
+    {
+      "id": "plac",
+      "kolejnosc": 1,
+      "tytul": "Pasy · Plac manewrowy",
+      "podpis": "Kontrolka pasów gaśnie z cichym kliknięciem. Od kontenera idzie kursantka z następnej godziny, z kubkiem w ręce.",
+      "bohater": "mix",
+      "opis": "Kursant siedzi za kierownicą przy otwartych drzwiach i zatrzaskuje klamrę pasa. Instruktorka stoi przy drzwiach i patrzy na niego z cierpliwym rozbawieniem. Od kontenera idzie kursantka z następnej godziny, z fioletowym workiem-plecakiem na plecach i kubkiem w ręce.",
+      "produkty": [
+        {"kod":"PDVFTAPQ","x":53.5,"y":58,"ustawiony":true,"typ":"odziez","nazwa":"Bluza Columbia unisex","rola":"Bluza z okrągłym dekoltem z bawełny z dodatkiem poliestru z recyklingu, w sam raz na godzinę jazdy.","gdzie":"x≈50%, y≈35–60% · kursant za kierownicą","karta":"karta-odziez.html?k=PDVFTAPQ","zdjecie":"https://cdn1.midocean.com/image/700X700/s03814-fn.jpg","kolor":"French Navy","barwa":"#1E2A4A"},
+        {"kod":"PD6F3J8K","x":52.5,"y":41,"ustawiony":true,"typ":"odziez","nazwa":"Czapka unisex Sunshine","rola":"Lekka bawełniana czapka sześciopanelowa z obszytymi wywietrznikami i regulacją na rzep.","gdzie":"x≈50%, y≈28% · na głowie kursanta","karta":"karta-odziez.html?k=PD6F3J8K","zdjecie":"https://api.malfini.com/image/product/p31/p31_02_a~w800.jpg","kolor":"granatowy","barwa":"#1E2A4A"},
+        {"kod":"PDQ7G86U","x":73,"y":37,"ustawiony":true,"typ":"odziez","nazwa":"Kamizelka polarowa unisex Exit","rola":"Kamizelka z polaru z antypillingiem, z zamkiem na całej długości i ochroną podbródka.","gdzie":"x≈61%, y≈32–60% · instruktorka przy drzwiach","karta":"karta-odziez.html?k=PDQ7G86U","zdjecie":"https://api.malfini.com/image/product/525/525_07_a~w800.jpg","kolor":"czerwony","barwa":"#C8262C"},
+        {"kod":"PDCNCKTJ","x":78.5,"y":55,"ustawiony":true,"typ":"odziez","nazwa":"Koszulka polo damska Pique Polo LS","rola":"Damskie polo z długim rękawem z piki, pod kamizelką na cały dzień w fotelu pasażera.","gdzie":"x≈61%, y≈30–55% · pod kamizelką instruktorki","karta":"karta-odziez.html?k=PDCNCKTJ","zdjecie":"https://api.malfini.com/image/product/231/231_00_a~w800.jpg","kolor":"biały","barwa":"#F7F7F5"},
+        {"kod":"PDKM4RYP","x":68.6,"y":40,"ustawiony":true,"typ":"gadzet","nazwa":"Smycz do identyfikatora Gant","rola":"Smycz z etui i rozwijaną linką; legitymację da się przyłożyć do czytnika bez zdejmowania z szyi.","gdzie":"x≈61%, y≈40% · na szyi instruktorki","karta":"produkt.html?k=PDKM4RYP","zdjecie":"https://www.par.com.pl/shared/zdjecia_katalog/full/R17853_02_c.png","kolor":"czarny","barwa":"#1F1F21"},
+        {"kod":"PDDXRNKU","x":68,"y":12,"ustawiony":true,"typ":"gadzet","nazwa":"Klasyczne i stylowe okulary z lustrzanymi soczewkami","rola":"Okulary z lustrzanymi soczewkami z ochroną UV400, na niskie październikowe słońce.","gdzie":"x≈61%, y≈20% · na głowie instruktorki","karta":"produkt.html?k=PDDXRNKU","zdjecie":"https://cdn1.midocean.com/image/700X700/mo8652-03.jpg","kolor":"Czarny","barwa":"#1F1F21"},
+        {"kod":"PD8NW48M","x":75.5,"y":66,"ustawiony":true,"typ":"gadzet","nazwa":"Notes rVITAL A5","rola":"Notes A5 z szytymi kartkami w kratkę, na uwagi po jeździe.","gdzie":"x≈64%, y≈60% · w ręce instruktorki","karta":"produkt.html?k=PD8NW48M","zdjecie":"https://bluecollection.eu/assets/img/18225-02.jpg","kolor":"czarny","barwa":"#1F1F21"},
+        {"kod":"PDQEGNWA","x":7.8,"y":42,"ustawiony":true,"typ":"gadzet","nazwa":"Plecak z linką","rola":"Lekki worek-plecak z linką z poliestru, na dojście z kontenera na plac.","gdzie":"x≈36%, y≈35–50% · na plecach kursantki","karta":"produkt.html?k=PDQEGNWA","zdjecie":"https://cdn1.midocean.com/image/700X700/mo7208-21.jpg","kolor":"Fioletowy","barwa":"#6B2E6E"},
+        {"kod":"PDJFTWNX","x":16.4,"y":41,"ustawiony":true,"typ":"gadzet","nazwa":"Dwuścienny kubek 350 ml","rola":"Szczelny dwuścienny kubek ze stali, 350 ml.","gdzie":"x≈40%, y≈58% · w ręce kursantki","karta":"produkt.html?k=PDJFTWNX","zdjecie":"https://cdn1.midocean.com/image/700X700/mo6276-20.jpg","kolor":"Petrol","barwa":"#1E2A4A"},
+        {"kod":"PD8Y8XSE","x":14,"y":31,"ustawiony":true,"typ":"odziez","nazwa":"Softshell kurtka damska Performance","rola":"Trójwarstwowy softshell damski z membraną, wodoodporność 14 000 mm.","gdzie":"x≈37%, y≈35–75% · kursantka idąca od kontenera","karta":"karta-odziez.html?k=PD8Y8XSE","zdjecie":"https://api.malfini.com/image/product/521/521_36_a~w800.jpg","kolor":"stalowy","barwa":"#D4D4D6"},
+        {"kod":"PDNQ6E6J","x":14.8,"y":20,"ustawiony":true,"typ":"odziez","nazwa":"Czapka unisex Beanie","rola":"Dwuwarstwowa czapka z dzianiny ściągaczowej z rolowanym dołem.","gdzie":"x≈37%, y≈26% · na głowie kursantki","karta":"karta-odziez.html?k=PDNQ6E6J","zdjecie":"https://api.malfini.com/image/product/315/315_05_a~w800.jpg","kolor":"chabrowy","barwa":"#D4D4D6"}
+      ]
+    },
+    {
+      "id": "serwis",
+      "kolejnosc": 2,
+      "tytul": "Silnik · Serwis",
+      "podpis": "Na ekranie jest już kod błędu. Teraz trzeba jeszcze znaleźć wtyczkę, która go wywołuje, gdzieś za kolektorem.",
+      "bohater": "gadzety",
+      "opis": "Ujęcie z góry, z drabiny: mechaniczka sięga do wtyczki wiązki za silnikiem, starszy mechanik odsuwa jej wiązkę kabli ręką w rękawicy, praktykant trzyma tablet z abstrakcyjnymi słupkami. Na osłonie przodu auta leżą w rzędzie cztery otwarte zestawy narzędzi i latarka, wyłączona; na wózku stoi kubek.",
+      "produkty": [
+        {"kod":"PDUUC7QH","x":39,"y":88,"ustawiony":true,"typ":"gadzet","nazwa":"Zestaw narzędzi Expand, czarny/czerwony","rola":"Zestaw narzędzi w poliestrowym etui na zamek: szczypce, klucze imbusowe, wkrętak i końcówki.","gdzie":"x≈38%, y≈84% · otwarty na osłonie","karta":"produkt.html?k=PDUUC7QH","zdjecie":"https://www.par.com.pl/shared/zdjecia_katalog/full/R17722_02.png","kolor":"czarny","barwa":"#1F1F21"},
+        {"kod":"PDN5UAF3","x":50.5,"y":87,"ustawiony":true,"typ":"gadzet","nazwa":"Zestaw narzędzi Amberg","rola":"Zestaw w pudełku: uchwyt magnetyczny, wkrętaki płaskie i krzyżakowe, klucze imbusowe, Torx i nasadowe.","gdzie":"x≈45%, y≈86% · otwarty na osłonie","karta":"produkt.html?k=PDN5UAF3","zdjecie":"https://www.par.com.pl/shared/zdjecia_katalog/full/R17726_21.png","kolor":"szary","barwa":"#7A7A7E"},
+        {"kod":"PDZKU8QS","x":56,"y":80,"ustawiony":true,"typ":"gadzet","nazwa":"32-cz zestaw wkrętakowy","rola":"Trzydzieści dwie końcówki wkrętakowe z obrotowym uchwytem, w pudełku z przezroczystą pokrywką.","gdzie":"x≈52%, y≈86% · otwarty na osłonie","karta":"produkt.html?k=PDZKU8QS","zdjecie":"https://cdn1.midocean.com/image/700X700/mo2736-03.jpg","kolor":"Czarny","barwa":"#1F1F21"},
+        {"kod":"PDD2X7ZD","x":63,"y":75.5,"ustawiony":true,"typ":"gadzet","nazwa":"Zestaw narzędzi Miniset","rola":"Etui na zamek z sześcioma dwustronnymi wkrętakami, kluczami imbusowymi i rękojeścią.","gdzie":"x≈59%, y≈84% · otwarty na osłonie","karta":"produkt.html?k=PDD2X7ZD","zdjecie":"https://www.par.com.pl/shared/zdjecia_katalog/full/R17727_01.png","kolor":"srebrny","barwa":"#B9BBBE"},
+        {"kod":"PD99NTSE","x":68,"y":72,"ustawiony":true,"typ":"gadzet","nazwa":"Latarka Vision","rola":"Latarka 230 lumenów z zoomem i trzema trybami świecenia, w nylonowym etui.","gdzie":"x≈66%, y≈84% · zgaszona, ostatnia w rzędzie na osłonie","karta":"produkt.html?k=PD99NTSE","zdjecie":"https://www.par.com.pl/shared/zdjecia_katalog/full/R35676_41.png","kolor":"grafitowy","barwa":"#7A7A7E"},
+        {"kod":"PDCEYUWU","x":74,"y":70,"ustawiony":true,"typ":"gadzet","nazwa":"Dwuścienny kubek ze stali nierdzewnej z wewnętrznym PP","rola":"Dwuścienny kubek 350 ml ze stali z przezroczystą pokrywką.","gdzie":"x≈74%, y≈70% · na wózku narzędziowym","karta":"produkt.html?k=PDCEYUWU","zdjecie":"https://cdn1.midocean.com/image/700X700/mo6700-03.jpg","kolor":"Czarny","barwa":"#1F1F21","ukryty":true},
+        {"kod":"PDG5KG4S","x":19,"y":62,"ustawiony":true,"typ":"odziez","nazwa":"Spodnie robocze ogrodniczki unisex Bib & Brace Twill Cordura","rola":"Ogrodniczki robocze z Cordurą: regulowane szelki z klamrą, kieszenie na narzędzia, elementy odblaskowe i nogawki do wydłużenia.","gdzie":"x≈43%, y≈30–70% · mechaniczka nad komorą silnika","karta":"karta-odziez.html?k=PDG5KG4S","zdjecie":"https://api.malfini.com/image/product/t67/t67_t1_a~w800.jpg","kolor":"czarny","barwa":"#1F1F21"},
+        {"kod":"PDGZNTDQ","x":11.5,"y":50,"ustawiony":true,"typ":"odziez","nazwa":"Koszulka damska Basic","rola":"Liliowa bawełniana koszulka damska o dopasowanym kroju, pod ogrodniczki.","gdzie":"x≈43%, y≈30–45% · pod napierśnikiem ogrodniczek","karta":"karta-odziez.html?k=PDGZNTDQ","zdjecie":"https://api.malfini.com/image/product/134/134_64_a~w800.jpg","kolor":"fioletowy","barwa":"#6B2E6E"},
+        {"kod":"PDDEGKKF","x":69,"y":40,"ustawiony":true,"typ":"odziez","nazwa":"Stretch polar męski Vertex","rola":"Elastyczny mikropolar z recyklingu, z otworem na kciuk w mankiecie.","gdzie":"x≈55%, y≈18–45% · starszy mechanik po drugiej stronie komory","karta":"karta-odziez.html?k=PDDEGKKF","zdjecie":"https://api.malfini.com/image/product/w41/w41_01_a~w800.jpg","kolor":"czarny","barwa":"#1F1F21"},
+        {"kod":"PD43G296","x":64,"y":17,"ustawiony":true,"typ":"odziez","nazwa":"Czapka unisex Sandwich 6P","rola":"Sześciopanelowa czapka z czesanego twillu z mosiężnym klipsem regulacji.","gdzie":"x≈55%, y≈14% · na głowie mechanika","karta":"karta-odziez.html?k=PD43G296","zdjecie":"https://api.malfini.com/image/product/306/306_02_a~w800.jpg","kolor":"granatowy","barwa":"#1E2A4A"},
+        {"kod":"PD6Y8VJ5","x":85,"y":42,"ustawiony":true,"typ":"odziez","nazwa":"Bluza męska Vertex","rola":"Bluza z dwustronnej dzianiny interlock z raglanowymi rękawami i wzmocnioną lamówką na karku.","gdzie":"x≈64%, y≈25–55% · praktykant z tabletem","karta":"karta-odziez.html?k=PD6Y8VJ5","zdjecie":"https://api.malfini.com/image/product/w42/w42_93_a~w800.jpg","kolor":"petrol blue","barwa":"#2F6FB5"}
+      ]
+    },
+    {
+      "id": "pomoc",
+      "kolejnosc": 3,
+      "tytul": "Ładowanie · Pomoc drogowa",
+      "podpis": "Akumulator nie przeżył nocy przy minus piętnastu. Zanim pomoc drogowa podpięła kable, sąsiad z naprzeciwka odkopał już przednie koła saperką.",
+      "bohater": "mix",
+      "opis": "Kable z czarnego urządzenia rozruchowego są podpięte do akumulatora. Kobieta z pomocy drogowej daje kierowcy znak ręką, a on wciska przycisk startu. Sąsiad z naprzeciwka, który odkopał przednie koła, trzyma saperkę przy nodze i kubek w drugiej ręce. Starsza sąsiadka stoi przy furtce z butelką przyciśniętą do piersi i patrzy, czy silnik złapie.",
+      "produkty": [
+        {"kod":"PD6B49A9","x":75.5,"y":44,"ustawiony":true,"typ":"gadzet","nazwa":"Kamizelka odbijająca światło VORS","rola":"Kamizelka odblaskowa z lekkiego materiału, w rozmiarze uniwersalnym dla dorosłego.","gdzie":"x≈50%, y≈35–60% · na kurtce kobiety z pomocy drogowej","karta":"produkt.html?k=PD6B49A9","zdjecie":"https://bluecollection.eu/assets/img/20301.jpg","kolor":"żółty","barwa":"#E8C21E"},
+        {"kod":"PDYUUNRB","x":78.8,"y":42,"ustawiony":true,"typ":"odziez","nazwa":"Kurtka damska Phantom","rola":"Damska kurtka pikowana z wodoodpornym wykończeniem, składana do wewnętrznej kieszeni.","gdzie":"x≈50%, y≈35–70% · pod kamizelką","karta":"karta-odziez.html?k=PDYUUNRB","zdjecie":"https://api.malfini.com/image/product/541/541_01_a~w800.jpg","kolor":"czarny","barwa":"#1F1F21"},
+        {"kod":"PDX3VZZP","x":76,"y":29,"ustawiony":true,"typ":"odziez","nazwa":"Dzianinowa czapka unisex z miękkiego, rozciągliwego","rola":"Czapka z miękkiej, rozciągliwej dzianiny z RPET, z mankietem.","gdzie":"x≈50%, y≈24% · na głowie kobiety z pomocy drogowej","karta":"karta-odziez.html?k=PDX3VZZP","zdjecie":"https://cdn1.midocean.com/image/700X700/mo2359-85.jpg","kolor":"Francuski Granat","barwa":"#1E2A4A"},
+        {"kod":"PD7KH52H","x":76.9,"y":47.6,"ustawiony":true,"typ":"gadzet","nazwa":"Opaska Snap band 30 cm","rola":"Opaska zatrzaskowa z powłoką odbijającą światło, trzydzieści centymetrów.","gdzie":"x≈46%, y≈52% · na przedramieniu kobiety z pomocy drogowej","karta":"produkt.html?k=PD7KH52H","zdjecie":"https://www.par.com.pl/shared/zdjecia_katalog/full/R17763.A_03.png","kolor":"żółty","barwa":"#E8C21E"},
+        {"kod":"PDQNHXMC","x":66.5,"y":47,"ustawiony":true,"typ":"odziez","nazwa":"Kurtka męska Everest","rola":"Pikowana kurtka męska z kapturem i odwróconym zamkiem z ochroną podbródka.","gdzie":"x≈62%, y≈40–65% · kierowca w otwartych drzwiach","karta":"karta-odziez.html?k=PDQNHXMC","zdjecie":"https://api.malfini.com/image/product/552/552_a4_a~w800.jpg","kolor":"silver gray","barwa":"#7A7A7E"},
+        {"kod":"PDSSG7SH","x":29,"y":64,"ustawiony":true,"typ":"gadzet","nazwa":"Składana saperka Mulgyver","rola":"Składana saperka z kilofem, pakowana w etui zamykane na rzep.","gdzie":"x≈40%, y≈62–76% · przy nodze sąsiada, ostrze tuż nad śniegiem","karta":"produkt.html?k=PDSSG7SH","zdjecie":"https://www.par.com.pl/shared/zdjecia_katalog/full/R17552_02.png","kolor":"czarny","barwa":"#1F1F21"},
+        {"kod":"PDXPS9YR","x":33.8,"y":43,"ustawiony":true,"typ":"gadzet","nazwa":"Kubek o podwójnych ściankach z izolacją","rola":"Kubek 900 ml ze stali z recyklingu o podwójnych ściankach, z uchwytem i pokrywką ze słomką.","gdzie":"x≈38%, y≈56% · w drugiej ręce sąsiada","karta":"produkt.html?k=PDXPS9YR","zdjecie":"https://cdn1.midocean.com/image/700X700/mo3213-07.jpg","kolor":"Szary","barwa":"#7A7A7E"},
+        {"kod":"PDXNV985","x":29.5,"y":37,"ustawiony":true,"typ":"odziez","nazwa":"Bluza z kapturem SNAKE","rola":"Bluza z kapturem z kieszenią kangurką i elastanem w mankietach.","gdzie":"x≈40%, y≈35–65% · sąsiad z naprzeciwka","karta":"karta-odziez.html?k=PDXNV985","zdjecie":"https://cdn1.midocean.com/image/700X700/s47101-da.jpg","kolor":"Dark Purple","barwa":"#6B2E6E"},
+        {"kod":"PDM3ZNDW","x":19.4,"y":42,"ustawiony":true,"typ":"gadzet","nazwa":"Butelka termiczna Jowi 500 ml","rola":"Szczelna butelka termiczna 500 ml ze stali, z korkowym spodem.","gdzie":"x≈29%, y≈48% · przyciśnięta do piersi sąsiadki","karta":"produkt.html?k=PDM3ZNDW","zdjecie":"https://www.par.com.pl/shared/zdjecia_katalog/full/R08445_08.png","kolor":"czerwony","barwa":"#C8262C"},
+        {"kod":"PDG7Z9DE","x":15.5,"y":45,"ustawiony":true,"typ":"odziez","nazwa":"Kurtka damska Everest","rola":"Damska kurtka pikowana z kapturem, lekko taliowana.","gdzie":"x≈29%, y≈35–70% · sąsiadka przy furtce","karta":"karta-odziez.html?k=PDG7Z9DE","zdjecie":"https://api.malfini.com/image/product/551/551_a3_a~w800.jpg","kolor":"zieleń avocado","barwa":"#D4D4D6"}
+      ]
+    },
+    {
+      "id": "skp",
+      "kolejnosc": 4,
+      "tytul": "Hamulce · Stacja kontroli",
+      "podpis": "Tu wolno hamować z całej siły.",
+      "bohater": "mix",
+      "opis": "Przednie koła zielonego SUV-a bez emblematów stoją na rolkach, za kierownicą siedzi diagnostka i hamuje z całej siły. Młodszy diagnosta patrzy na słupki na ekranie, właściciel auta czeka w drzwiach poczekalni za żółtą linią. Nikt nie stoi przy rolkach ani przy kanale.",
+      "produkty": [
+        {"kod":"PDW73SPE","x":57.5,"y":39.5,"ustawiony":true,"typ":"odziez","nazwa":"Kamizelka hybrydowa damska Cross","rola":"Damska kamizelka hybrydowa: pikowany przód i softshell na bokach.","gdzie":"x≈50%, y≈40–60% · diagnostka za kierownicą","karta":"karta-odziez.html?k=PDW73SPE","zdjecie":"https://api.malfini.com/image/product/558/558_83_a~w800.jpg","kolor":"jasny antracyt","barwa":"#7A7A7E"},
+        {"kod":"PDCNCKTJ","x":58.8,"y":42,"ustawiony":true,"typ":"odziez","nazwa":"Koszulka polo damska Pique Polo LS","rola":"Damskie polo z długim rękawem z piki, pod kamizelkę.","gdzie":"x≈50%, y≈40–60% · rękawy i kołnierzyk diagnostki","karta":"karta-odziez.html?k=PDCNCKTJ","zdjecie":"https://api.malfini.com/image/product/231/231_02_a~w800.jpg","kolor":"granatowy","barwa":"#1E2A4A"},
+        {"kod":"PDD7SPXT","x":50,"y":50,"ustawiony":true,"typ":"gadzet","nazwa":"Smycz z metalowym zaczepem","rola":"Smycz z metalowym karabinkiem, odpinaną klamrą i złączką bezpieczeństwa.","gdzie":"x≈50%, y≈50% · na szyi diagnostki","karta":"produkt.html?k=PDD7SPXT","zdjecie":"https://cdn1.midocean.com/image/700X700/mo8595-04.jpg","kolor":"Niebieski","barwa":"#2F6FB5","ukryty":true},
+        {"kod":"PDTEF58A","x":82.5,"y":37,"ustawiony":true,"typ":"odziez","nazwa":"Bluza unisex Chill","rola":"Bluza z kapturem z dzianiny czesanej od środka, bez metki producenta.","gdzie":"x≈64%, y≈30–60% · diagnosta przy pulpicie","karta":"karta-odziez.html?k=PDTEF58A","zdjecie":"https://api.malfini.com/image/product/422/422_06_a~w800.jpg","kolor":"zieleń butelkowa","barwa":"#D4D4D6"},
+        {"kod":"PDGTE7ZE","x":81.5,"y":62,"ustawiony":true,"typ":"odziez","nazwa":"Spodnie męskie Chinos","rola":"Męskie chinosy z elastycznego czesanego twillu, bez metki producenta.","gdzie":"x≈64%, y≈60–92% · diagnosta przy pulpicie","karta":"karta-odziez.html?k=PDGTE7ZE","zdjecie":"https://api.malfini.com/image/product/616/616_01_a~w800.jpg","kolor":"czarny","barwa":"#1F1F21"},
+        {"kod":"PD724S2S","x":80.5,"y":23,"ustawiony":true,"typ":"odziez","nazwa":"Czapka unisex Rap 5P","rola":"Pięciopanelowa czapka z płaskim daszkiem i regulacją snapback.","gdzie":"x≈64%, y≈22% · na głowie diagnosty","karta":"karta-odziez.html?k=PD724S2S","zdjecie":"https://api.malfini.com/image/product/301/301_25_a~w800.jpg","kolor":"siwoszary melanż","barwa":"#7A7A7E"},
+        {"kod":"PDJ7FVK8","x":78,"y":38,"ustawiony":true,"typ":"gadzet","nazwa":"Kartonowa podkładka A4","rola":"Lekka kartonowa podkładka A4 z metalowym klipsem, na protokół badania.","gdzie":"x≈62%, y≈52% · w ręce diagnosty","karta":"produkt.html?k=PDJ7FVK8","zdjecie":"https://cdn1.midocean.com/image/700X700/mo2887-03.jpg","kolor":"Czarny","barwa":"#1F1F21"},
+        {"kod":"PDK2EZ97","x":82.8,"y":45.5,"ustawiony":true,"typ":"gadzet","nazwa":"Latarka z magnesem ITI","rola":"Metalowa latarka z teleskopowym korpusem, ruchomą główką i magnesami na obu końcach.","gdzie":"x≈66%, y≈56% · przypięta do kieszeni bluzy","karta":"produkt.html?k=PDK2EZ97","zdjecie":"https://bluecollection.eu/assets/img/29125.jpg","kolor":"czarny","barwa":"#1F1F21"},
+        {"kod":"PD9RB7VU","x":15,"y":33,"ustawiony":true,"typ":"odziez","nazwa":"REPLAY męski softshell 340","rola":"Męski softshell z kapturem: trzy warstwy, membrana 8000 mm i polarowa podszewka.","gdzie":"x≈31%, y≈35–70% · właściciel w drzwiach poczekalni","karta":"karta-odziez.html?k=PD9RB7VU","zdjecie":"https://cdn1.midocean.com/image/700X700/s46602-fn.jpg","kolor":"French Navy","barwa":"#1E2A4A"},
+        {"kod":"PD3ZZSD3","x":13.5,"y":46,"ustawiony":true,"typ":"gadzet","nazwa":"Składany parasol Moray","rola":"Automatyczny parasol składany ze stelażem z metalu i włókna szklanego, odporny na wywinięcie przez wiatr.","gdzie":"x≈28%, y≈66% · zamknięty, w ręce właściciela","karta":"produkt.html?k=PD3ZZSD3","zdjecie":"https://www.par.com.pl/shared/zdjecia_katalog/full/R17952_02.png","kolor":"czarny","barwa":"#1F1F21"},
+        {"kod":"PD82W4HH","x":18,"y":38,"ustawiony":true,"typ":"gadzet","nazwa":"Butelka termiczna z uchwytem Mendoza Duo 500 ml","rola":"Szczelna butelka termiczna 500 ml z czarnym silikonowym uchwytem.","gdzie":"x≈34%, y≈60% · w drugiej ręce właściciela","karta":"produkt.html?k=PD82W4HH","zdjecie":"https://www.par.com.pl/shared/zdjecia_katalog/full/R08993_21.png","kolor":"szary","barwa":"#7A7A7E"}
+      ]
+    },
+    {
+      "id": "wulkanizacja",
+      "kolejnosc": 5,
+      "tytul": "Ciśnienie w oponach · Wulkanizacja",
+      "podpis": "Po pierwszym przymrozku pół miasta przyjeżdża z tą samą żółtą lampką, a wulkanizator dopompowuje koła i tłumaczy, że opony zmarzły.",
+      "bohater": "odziez",
+      "opis": "Wulkanizator kuca przy przednim kole, dopompowuje oponę wężem z manometrem bez cyfr i przez ramię tłumaczy coś klientowi, który stoi przy ladzie ze skrobaczką w ręce. Na jasnym stole warsztatowym na pierwszym planie stoi zestaw narzędzi w pudełku-oponie, otwarty pod kątem prostym: dolna połówka leży płasko, górna stoi pionowo jak opona na bieżniku; obok stoi biały kubek, a techniczka wyjmuje z zestawu wkrętak.",
+      "produkty": [
+        {"kod":"PDHQDW8J","x":17,"y":54,"ustawiony":true,"typ":"odziez","nazwa":"Zimowa kurtka softshellowa męska Vertex","rola":"Zimowy softshell Vertex z mikropolarem i membraną TPU, wodoodporność 10 000 mm.","gdzie":"x≈50%, y≈40–70% · wulkanizator przy kole","karta":"karta-odziez.html?k=PDHQDW8J","zdjecie":"https://api.malfini.com/image/product/w55/w55_23_a~w800.jpg","kolor":"marlboro czerwony","barwa":"#C8262C"},
+        {"kod":"PDPFX9SH","x":15,"y":73,"ustawiony":true,"typ":"odziez","nazwa":"Spodnie robocze męskie Vertex","rola":"Spodnie robocze Vertex do kompletu z kurtką: dziesięć kieszeni, kieszenie na nakolanniki i wentylacja pod kolanami.","gdzie":"x≈50%, y≈60–80% · wulkanizator","karta":"karta-odziez.html?k=PDPFX9SH","zdjecie":"https://api.malfini.com/image/product/w07/w07_23_a~w800.jpg","kolor":"marlboro czerwony","barwa":"#C8262C"},
+        {"kod":"PDX3VZZP","x":19.5,"y":44,"ustawiony":true,"typ":"odziez","nazwa":"Dzianinowa czapka unisex z miękkiego, rozciągliwego","rola":"Czapka z miękkiej dzianiny z RPET, z mankietem.","gdzie":"x≈49%, y≈36% · na głowie wulkanizatora","karta":"karta-odziez.html?k=PDX3VZZP","zdjecie":"https://cdn1.midocean.com/image/700X700/mo2359-03.jpg","kolor":"Czarny","barwa":"#1F1F21"},
+        {"kod":"PDJW392Y","x":73.5,"y":54.5,"ustawiony":true,"typ":"gadzet","nazwa":"Skrobaczka GLACE","rola":"Skrobaczka z trzema końcówkami: płaską, ząbkowaną i gumową.","gdzie":"x≈60%, y≈55% · w ręce klienta","karta":"produkt.html?k=PDJW392Y","zdjecie":"https://bluecollection.eu/assets/img/29051-01.jpg","kolor":"biały","barwa":"#F7F7F5"},
+        {"kod":"PDAQ53T6","x":84,"y":48,"ustawiony":true,"typ":"odziez","nazwa":"Kurtka męska Phantom","rola":"Męska kurtka pikowana z wodoodpornym wykończeniem, składana do wewnętrznej kieszeni.","gdzie":"x≈62%, y≈30–65% · klient przy ladzie","karta":"karta-odziez.html?k=PDAQ53T6","zdjecie":"https://api.malfini.com/image/product/540/540_87_a~w800.jpg","kolor":"ciemnoniebieski","barwa":"#2F6FB5"},
+        {"kod":"PDWC9YC7","x":91,"y":62.5,"ustawiony":true,"typ":"gadzet","nazwa":"Notes VITAL A5","rola":"Notes A5 w okładce ze skóry syntetycznej z kolorową gumką, osiemdziesiąt kartek w linie.","gdzie":"x≈66%, y≈58% · otwarty na ladzie","karta":"produkt.html?k=PDWC9YC7","zdjecie":"https://bluecollection.eu/assets/img/17545-02.jpg","kolor":"czarny","barwa":"#1F1F21"},
+        {"kod":"PD5ETN92","x":52,"y":62,"ustawiony":true,"typ":"gadzet","nazwa":"Zestaw narzędzi Tire","rola":"Dwadzieścia cztery narzędzia, w tym miarka zwijana, w pudełku w kształcie opony.","gdzie":"x≈46%, y≈78–90% · na stole, otwarty pod kątem prostym, górna połówka pionowo","karta":"produkt.html?k=PD5ETN92","zdjecie":"https://www.par.com.pl/shared/zdjecia_katalog/full/R17723_02.png","kolor":"czarny","barwa":"#1F1F21"},
+        {"kod":"PD5B7ZPC","x":60,"y":81,"ustawiony":true,"typ":"gadzet","nazwa":"Kubek ze stali nierdzewnej o podwójnych ściankach","rola":"Stalowy kubek o podwójnych ściankach z uchwytem w formie karabińczyka, 300 ml.","gdzie":"x≈54%, y≈82% · na stole obok zestawu","karta":"produkt.html?k=PD5B7ZPC","zdjecie":"https://cdn1.midocean.com/image/700X700/mo6873-06.jpg","kolor":"Bialy","barwa":"#F7F7F5"},
+        {"kod":"PDAEJ2YJ","x":40.5,"y":50,"ustawiony":true,"typ":"odziez","nazwa":"Polar damski Jacket","rola":"Damski polar z antypillingiem, lekko taliowany, z zamkiem na całej długości.","gdzie":"x≈38%, y≈45–75% · techniczka za stołem","karta":"karta-odziez.html?k=PDAEJ2YJ","zdjecie":"https://api.malfini.com/image/product/504/504_01_a~w800.jpg","kolor":"czarny","barwa":"#1F1F21"},
+        {"kod":"PD7J7CNM","x":35.5,"y":48,"ustawiony":true,"typ":"odziez","nazwa":"Softshell kamizelka damska Trail","rola":"Damska kamizelka softshell: ciepłe plecy i swobodne ramiona przy zdejmowaniu kół.","gdzie":"x≈38%, y≈45–70% · na polarze techniczki","karta":"karta-odziez.html?k=PD7J7CNM","zdjecie":"https://api.malfini.com/image/product/569/569_69_a~w800.jpg","kolor":"military","barwa":"#D4D4D6"},
+        {"kod":"PDD7SPXT","x":43.2,"y":65.5,"ustawiony":true,"typ":"gadzet","nazwa":"Smycz z metalowym zaczepem","rola":"Smycz z metalowym karabinkiem i złączką bezpieczeństwa.","gdzie":"x≈38%, y≈52% · na szyi techniczki","karta":"produkt.html?k=PDD7SPXT","zdjecie":"https://cdn1.midocean.com/image/700X700/mo8595-03.jpg","kolor":"Czarny","barwa":"#1F1F21"}
+      ]
+    },
+    {
+      "id": "plyta",
+      "kolejnosc": 6,
+      "tytul": "Kontrola trakcji · Płyta poślizgowa",
+      "podpis": "Na mokrej płycie, po kilku wjazdach, tył auta zaczyna słuchać kierownicy.",
+      "bohater": "odziez",
+      "opis": "Daleko na płycie biały hatchback bez emblematów wpada w kontrolowany poślizg. Instruktorka za barierką mówi do radia i patrzy na auto. Uczestnicy czekają na trawie za barierką; najmłodszy z mężczyzn rozkłada krzesło turystyczne: zatrzymana chwila, trzyma je na wysokości pasa za oba podłokietniki i rozciąga, nogi w pół rozłożenia, krzesło w rękach.",
+      "produkty": [
+        {"kod":"PDDS82RE","x":50,"y":55,"ustawiony":true,"typ":"odziez","nazwa":"Koszulka polo unisex HV Runway","rola":"Polo ostrzegawcze z piki z pasami odblaskowymi, bawełna od środka.","gdzie":"x≈50%, y≈30–65% · instruktorka za barierką","karta":"karta-odziez.html?k=PDDS82RE","zdjecie":"https://api.malfini.com/image/product/2v9/2v9_97_a~w800.jpg","kolor":"fluorescencyjny żółty","barwa":"#E8C21E"},
+        {"kod":"PDNCZYZM","x":46.5,"y":30,"ustawiony":true,"typ":"gadzet","nazwa":"Okulary przeciwsłon., korek","rola":"Okulary przeciwsłoneczne z filtrem UV400 i zausznikami pokrytymi korkiem.","gdzie":"x≈50%, y≈24% · na twarzy instruktorki","karta":"produkt.html?k=PDNCZYZM","zdjecie":"https://cdn1.midocean.com/image/700X700/mo6231-03.jpg","kolor":"Czarny","barwa":"#1F1F21"},
+        {"kod":"PD6F3J8K","x":48.5,"y":24.5,"ustawiony":true,"typ":"odziez","nazwa":"Czapka unisex Sunshine","rola":"Lekka bawełniana czapka sześciopanelowa z regulacją na rzep.","gdzie":"x≈50%, y≈18% · na głowie instruktorki","karta":"karta-odziez.html?k=PD6F3J8K","zdjecie":"https://api.malfini.com/image/product/p31/p31_01_a~w800.jpg","kolor":"czarny","barwa":"#1F1F21"},
+        {"kod":"PDZ8VYDZ","x":21,"y":55,"ustawiony":true,"typ":"odziez","nazwa":"Bluza damska Trendy Zipper","rola":"Damska bluza na zamek z kapturem, dopasowana, z dzianiny czesanej od środka.","gdzie":"x≈32%, y≈35–70% · najmłodsza uczestniczka","karta":"karta-odziez.html?k=PDZ8VYDZ","zdjecie":"https://api.malfini.com/image/product/411/411_40_a~w800.jpg","kolor":"czerwień purpurowa","barwa":"#D4D4D6"},
+        {"kod":"PDV3RUZN","x":31.5,"y":48,"ustawiony":true,"typ":"odziez","nazwa":"Kurtka damska Rainbow","rola":"Lekka damska kurtka z membraną, wodoodporność 5 000 mm; na zdjęciu dwukolorowa, morska góra i granatowy dół.","gdzie":"x≈40%, y≈35–70% · uczestniczka z notesem","karta":"karta-odziez.html?k=PDV3RUZN","zdjecie":"https://api.malfini.com/image/product/539/539_19_a~w800.jpg","kolor":"szmaragdowy","barwa":"#D4D4D6"},
+        {"kod":"PDCMFW53","x":34.5,"y":28.5,"ustawiony":true,"typ":"odziez","nazwa":"Kapelusz przeciwsłoneczny ze szczotkowanej bawełny","rola":"Kapelusz przeciwsłoneczny ze szczotkowanej bawełny, jeden rozmiar.","gdzie":"x≈40%, y≈26% · na głowie uczestniczki","karta":"karta-odziez.html?k=PDCMFW53","zdjecie":"https://cdn1.midocean.com/image/700X700/mo2261-39.jpg","kolor":"Khaki","barwa":"#3E8A4A"},
+        {"kod":"PD8NW48M","x":37,"y":54,"ustawiony":true,"typ":"gadzet","nazwa":"Notes rVITAL A5","rola":"Notes A5 z szytymi kartkami w kratkę, na uwagi instruktorki.","gdzie":"x≈42%, y≈55% · w ręce uczestniczki","karta":"produkt.html?k=PD8NW48M","zdjecie":"https://bluecollection.eu/assets/img/18225-04.jpg","kolor":"czerwony","barwa":"#C8262C"},
+        {"kod":"PDJNTXRU","x":63,"y":42,"ustawiony":true,"typ":"odziez","nazwa":"RELAX Męski softshell 340g","rola":"Trójwarstwowy softshell 340 g z membraną 8 000 mm i polarową podszewką.","gdzie":"x≈59%, y≈35–70% · uczestnik z plecakiem","karta":"karta-odziez.html?k=PDJNTXRU","zdjecie":"https://cdn1.midocean.com/image/700X700/s46600-ab.jpg","kolor":"Abyss Blue","barwa":"#2F6FB5"},
+        {"kod":"PD7YYY6Y","x":57.8,"y":35,"ustawiony":true,"typ":"gadzet","nazwa":"Plecak 600D RPET","rola":"Modułowy plecak z poliestru 600D z recyklingu, z kilkoma przegródkami.","gdzie":"x≈60%, y≈40% · na ramieniu uczestnika","karta":"produkt.html?k=PD7YYY6Y","zdjecie":"https://cdn1.midocean.com/image/700X700/mo6901-03.jpg","kolor":"Czarny","barwa":"#1F1F21"},
+        {"kod":"PDX5DBVX","x":74,"y":44,"ustawiony":true,"typ":"odziez","nazwa":"Koszulka unisex Paint","rola":"Bawełniana koszulka unisex bez szwów bocznych.","gdzie":"x≈64%, y≈35–60% · uczestnik z krzesłem","karta":"karta-odziez.html?k=PDX5DBVX","zdjecie":"https://api.malfini.com/image/product/p73/p73_06_a~w800.jpg","kolor":"zieleń butelkowa","barwa":"#D4D4D6"},
+        {"kod":"PDR8PHCZ","x":72,"y":62,"ustawiony":true,"typ":"gadzet","nazwa":"Krzesło turystyczne","rola":"Krzesło turystyczne z poliestru 600D na stalowej ramie, z pokrowcem.","gdzie":"x≈62%, y≈55–75% · w rękach, w pół rozłożenia","karta":"produkt.html?k=PDR8PHCZ","zdjecie":"https://cdn1.midocean.com/image/700X700/kc6382-03.jpg","kolor":"Czarny","barwa":"#1F1F21"}
+      ]
+    },
+    {
+      "id": "myjnia",
+      "kolejnosc": 7,
+      "tytul": "Spryskiwacze · Myjnia",
+      "podpis": "Praktykantka prowadzi ręcznik złożony na cztery po ostatnim pasie dachu. Za ręcznikiem znika matowy nalot pasty i w lakierze pojawiają się lampy z sufitu.",
+      "bohater": "mix",
+      "opis": "Detailerka prowadzi polerkę po błotniku obiema rękami. Kolega zakręca wlew płynu do spryskiwaczy pod otwartą maską. Praktykantka wyciera ostatni pas dachu ręcznikiem z mikrofibry złożonym na cztery: zatrzymana chwila w pół ruchu, za ręcznikiem lakier jak lustro z odbiciem listew z sufitu, przed nim jeszcze cienki matowy nalot zaschniętej pasty.",
+      "produkty": [
+        {"kod":"PDX5DBVX","x":55,"y":42,"ustawiony":true,"typ":"odziez","nazwa":"Koszulka unisex Paint","rola":"Bawełniana koszulka unisex bez szwów bocznych, z dekoltem z dzianiny ściągaczowej.","gdzie":"x≈50%, y≈35–55% · detailerka z polerką","karta":"karta-odziez.html?k=PDX5DBVX","zdjecie":"https://api.malfini.com/image/product/p73/p73_14_a~w800.jpg","kolor":"lazurowy","barwa":"#D4D4D6"},
+        {"kod":"PDNA3PDQ","x":55,"y":85,"ustawiony":true,"typ":"odziez","nazwa":"Spodnie dresowe damskie Leisure","rola":"Damskie spodnie dresowe z bawełny z elastanem, z szerokim pasem z gumką.","gdzie":"x≈50%, y≈55–90% · detailerka","karta":"karta-odziez.html?k=PDNA3PDQ","zdjecie":"https://api.malfini.com/image/product/603/603_01_a~w800.jpg","kolor":"czarny","barwa":"#1F1F21"},
+        {"kod":"PD43G296","x":52,"y":17,"ustawiony":true,"typ":"odziez","nazwa":"Czapka unisex Sandwich 6P","rola":"Czapka z daszkiem z czesanej bawełny z haftowanymi wywietrznikami; klips regulacji jest z tyłu.","gdzie":"x≈50%, y≈24% · na głowie detailerki","karta":"karta-odziez.html?k=PD43G296","zdjecie":"https://api.malfini.com/image/product/306/306_27_a~w800.jpg","kolor":"kawowy","barwa":"#D4D4D6"},
+        {"kod":"PDSAW22D","x":83,"y":38,"ustawiony":true,"typ":"odziez","nazwa":"Koszulka polo męska Cotton Heavy","rola":"Męskie polo z grubej bawełnianej piki z rozporkami po bokach.","gdzie":"x≈62%, y≈30–60% · kolega przy masce","karta":"karta-odziez.html?k=PDSAW22D","zdjecie":"https://api.malfini.com/image/product/215/215_12_a~w800.jpg","kolor":"ciemnoszary melanż","barwa":"#7A7A7E"},
+        {"kod":"PD9SK873","x":21.5,"y":34.5,"ustawiony":true,"typ":"gadzet","nazwa":"Ręcznik z mikrofibry Atoll 70","rola":"Ręcznik z mikrofibry z overlockiem, do wycierania lakieru po polerowaniu.","gdzie":"x≈40%, y≈44–52% · na dachu, w dłoni praktykantki","karta":"produkt.html?k=PD9SK873","zdjecie":"https://cdn1.midocean.com/image/700X700/s01210-pg.jpg","kolor":"Pure Grey","barwa":"#7A7A7E"},
+        {"kod":"PDTF3MUN","x":38.5,"y":32,"ustawiony":true,"typ":"odziez","nazwa":"Bluza męska Vertex Hoodie","rola":"Bluza z kapturem z dzianiny interlock, z raglanowymi rękawami.","gdzie":"x≈38%, y≈35–70% · praktykantka","karta":"karta-odziez.html?k=PDTF3MUN","zdjecie":"https://api.malfini.com/image/product/w43/w43_94_a~w800.jpg","kolor":"ebony gray","barwa":"#7A7A7E"},
+        {"kod":"PD9J7ZAT","x":34.5,"y":13,"ustawiony":true,"typ":"odziez","nazwa":"Czapka unisex Rap 6P","rola":"Sześciopanelowa czapka z płaskim daszkiem i regulacją snapback.","gdzie":"x≈38%, y≈24% · na głowie praktykantki","karta":"karta-odziez.html?k=PD9J7ZAT","zdjecie":"https://api.malfini.com/image/product/302/302_96_a~w800.jpg","kolor":"cytrynowy","barwa":"#D4D4D6"},
+        {"kod":"PD44Z65M","x":84,"y":74,"ustawiony":true,"typ":"gadzet","nazwa":"Organizer do samochodu Tidy-up","rola":"Składany, usztywniany organizer z uszami i bocznymi uchwytami, tu na butelki z pastami.","gdzie":"x≈72%, y≈70% · na wózku","karta":"produkt.html?k=PD44Z65M","zdjecie":"https://www.par.com.pl/shared/zdjecia_katalog/full/R08163_04.png","kolor":"niebieski","barwa":"#2F6FB5"},
+        {"kod":"PDQM5ZQU","x":87.8,"y":87,"ustawiony":true,"typ":"gadzet","nazwa":"Power bank 10000 mAh","rola":"Powerbank 10000 mAh z aluminium z recyklingu, z kablem USB.","gdzie":"x≈76%, y≈66% · na wózku","karta":"produkt.html?k=PDQM5ZQU","zdjecie":"https://cdn1.midocean.com/image/700X700/mo6770-16.jpg","kolor":"Srebrny Mat","barwa":"#B9BBBE"},
+        {"kod":"PDEBWYUC","x":95,"y":81,"ustawiony":true,"typ":"gadzet","nazwa":"Głośnik bezprzewodowy 5","rola":"Głośnik bezprzewodowy z uchwytem z PU, około czterech godzin grania.","gdzie":"x≈74%, y≈62% · na wózku","karta":"produkt.html?k=PDEBWYUC","zdjecie":"https://cdn1.midocean.com/image/700X700/mo2666-03.jpg","kolor":"Czarny","barwa":"#1F1F21"}
+      ]
+    },
+    {
+      "id": "zlot",
+      "kolejnosc": 8,
+      "tytul": "Ssanie · Zlot klasyków",
+      "podpis": "Silnik łapie równe obroty i właściciel wciska ssanie. Nastolatka, która poleruje mu zderzak, pyta, do czego jest ta gałka. Odpowiedź potrwa do wieczora.",
+      "bohater": "mix",
+      "opis": "Silnik kremowo-zielonego sedana pracuje na postoju. Właściciel siedzi bokiem i wciska chromowaną gałkę ssania. Córka sąsiadów przestaje polerować, opiera ręcznik na zderzaku i pyta, do czego jest ta gałka. Koleżanka z klubu składa osłonę na szybę skrętem: zatrzymana chwila, dwa sprężynowe koła krzyżują się w ósemkę, sekundę przed tym, jak osłona zwinie się w płaski krążek. W cieniu daszku stoją krzesło turystyczne i torba termiczna.",
+      "produkty": [
+        {"kod":"PDBQQ9DC","x":50,"y":43.5,"ustawiony":true,"typ":"odziez","nazwa":"Czapka newsboy 335 gr/m²","rola":"Jodełkowy kaszkiet z zapięciem na metalową sprzączkę.","gdzie":"x≈48%, y≈30% · na głowie właściciela","karta":"karta-odziez.html?k=PDBQQ9DC","zdjecie":"https://cdn1.midocean.com/image/700X700/mo2966-07.jpg","kolor":"Szary","barwa":"#7A7A7E"},
+        {"kod":"PDSAW22D","x":51.5,"y":55,"ustawiony":true,"typ":"odziez","nazwa":"Koszulka polo męska Cotton Heavy","rola":"Polo z grubej bawełnianej piki, na lipcowy upał.","gdzie":"x≈48%, y≈38–60% · właściciel w fotelu kierowcy","karta":"karta-odziez.html?k=PDSAW22D","zdjecie":"https://api.malfini.com/image/product/215/215_15_a~w800.jpg","kolor":"błękitny","barwa":"#2F6FB5"},
+        {"kod":"PD9SK873","x":80.5,"y":54.5,"ustawiony":true,"typ":"gadzet","nazwa":"Ręcznik z mikrofibry Atoll 70","rola":"Ręcznik z mikrofibry z overlockiem, do polerowania chromu.","gdzie":"x≈58%, y≈70% · złożony na zderzaku, pod dłonią dziewczyny","karta":"produkt.html?k=PD9SK873","zdjecie":"https://cdn1.midocean.com/image/700X700/s01210-rb.jpg","kolor":"Niebieski","barwa":"#2F6FB5"},
+        {"kod":"PDJPJ2VU","x":86.5,"y":47.5,"ustawiony":true,"typ":"odziez","nazwa":"Koszulka REGENT unisex 150 g","rola":"Bawełniana koszulka unisex 150 g.","gdzie":"x≈59%, y≈40–62% · córka sąsiadów przy zderzaku","karta":"karta-odziez.html?k=PDJPJ2VU","zdjecie":"https://cdn1.midocean.com/image/700X700/s11380-da.jpg","kolor":"Dark Purple","barwa":"#6B2E6E"},
+        {"kod":"PDCMFW53","x":86,"y":37,"ustawiony":true,"typ":"odziez","nazwa":"Kapelusz przeciwsłoneczny ze szczotkowanej bawełny","rola":"Kapelusz przeciwsłoneczny ze szczotkowanej bawełny, jeden rozmiar.","gdzie":"x≈59%, y≈27% · na głowie dziewczyny","karta":"karta-odziez.html?k=PDCMFW53","zdjecie":"https://cdn1.midocean.com/image/700X700/mo2261-13.jpg","kolor":"Bezowy","barwa":"#9A6B43"},
+        {"kod":"PDRVXVJA","x":85.3,"y":40,"ustawiony":true,"typ":"gadzet","nazwa":"Okulary przeciwsłoneczne i oprawka","rola":"Okulary przeciwsłoneczne z filtrem UV400, oprawka z tworzywa SEAQUAL.","gdzie":"x≈59%, y≈32% · na twarzy dziewczyny","karta":"produkt.html?k=PDRVXVJA","zdjecie":"https://cdn1.midocean.com/image/700X700/mo2864-13.jpg","kolor":"Bezowy","barwa":"#9A6B43"},
+        {"kod":"PDV32M6U","x":31,"y":43,"ustawiony":true,"typ":"odziez","nazwa":"Koszulka polo damska Urban","rola":"Damskie polo z piki z kontrastowym paskiem na kołnierzyku i mankietach.","gdzie":"x≈38%, y≈38–65% · koleżanka z klubu","karta":"karta-odziez.html?k=PDV32M6U","zdjecie":"https://api.malfini.com/image/product/220/220_00_a~w800.jpg","kolor":"biały","barwa":"#F7F7F5"},
+        {"kod":"PDP2KNWF","x":33,"y":32.5,"ustawiony":true,"typ":"gadzet","nazwa":"Klasyczne i stylowe okulary przeciwsłoneczne w oprawce","rola":"Klasyczne okulary przeciwsłoneczne w oprawce z RPET, UV400.","gdzie":"x≈38%, y≈30% · na twarzy koleżanki","karta":"produkt.html?k=PDP2KNWF","zdjecie":"https://cdn1.midocean.com/image/700X700/mo6531-03.jpg","kolor":"Czarny","barwa":"#1F1F21"},
+        {"kod":"PDA3T28Y","x":34.5,"y":52,"ustawiony":true,"typ":"gadzet","nazwa":"Składana osłona na szybę","rola":"Składana osłona na przednią szybę z poliestru 170T, w etui.","gdzie":"x≈38%, y≈35–55% · w rękach koleżanki, w pół skrętu","karta":"produkt.html?k=PDA3T28Y","zdjecie":"https://cdn1.midocean.com/image/700X700/mo8941-16.jpg","kolor":"Srebrny Mat","barwa":"#B9BBBE"},
+        {"kod":"PDR8PHCZ","x":13.5,"y":66,"ustawiony":true,"typ":"gadzet","nazwa":"Krzesło turystyczne","rola":"Krzesło turystyczne z poliestru 600D na stalowej ramie, z pokrowcem.","gdzie":"x≈25%, y≈65% · w cieniu daszku","karta":"produkt.html?k=PDR8PHCZ","zdjecie":"https://cdn1.midocean.com/image/700X700/kc6382-85.jpg","kolor":"Francuski Granat","barwa":"#1E2A4A"},
+        {"kod":"PDKZQ5N6","x":24.5,"y":86,"ustawiony":true,"typ":"gadzet","nazwa":"Torba termiczna","rola":"Torba termiczna 600D z dwiema komorami wyściełanymi folią aluminiową i paskiem na ramię.","gdzie":"x≈30%, y≈78% · w cieniu daszku","karta":"produkt.html?k=PDKZQ5N6","zdjecie":"https://cdn1.midocean.com/image/700X700/mo8949-37.jpg","kolor":"Niebieski","barwa":"#2F6FB5"}
+      ]
+    }
+  ],
+  "sklep": {
+    "gadzety": [
+      "PDKM4RYP", "PDDXRNKU", "PD8NW48M", "PDQEGNWA", "PDJFTWNX", "PDUUC7QH", "PDN5UAF3", "PDZKU8QS", "PDD2X7ZD", "PD99NTSE",
+      "PDCEYUWU", "PD6B49A9", "PD7KH52H", "PDSSG7SH", "PDXPS9YR", "PDM3ZNDW", "PDD7SPXT", "PDJ7FVK8", "PDK2EZ97", "PD3ZZSD3",
+      "PD82W4HH", "PDJW392Y", "PDWC9YC7", "PD5ETN92", "PD5B7ZPC", "PDNCZYZM", "PD7YYY6Y", "PDR8PHCZ", "PD9SK873", "PD44Z65M",
+      "PDQM5ZQU", "PDEBWYUC", "PDRVXVJA", "PDP2KNWF", "PDA3T28Y", "PDKZQ5N6", "PDHZAVBH", "PD2WWE76", "PD6CTK4F", "PD352UQB",
+      "PDXK9KHC", "PDCN299J", "PDZTNT49", "PDGT4TVN", "PD7NQNZ8", "PDF6XEVN", "PD98FMQV", "PDS9CW36", "PD9CT3DG", "PDCF7KKS",
+      "PDWSG34H", "PD9YQNFP", "PDZUKGXG", "PD9C6D8Y", "PDPBCH9E", "PD4HH2FZ", "PDCT2298", "PD88VC7F", "PDVQEYQ8", "PDXNRXY3",
+      "PD7HKBST", "PDGCKR5T", "PDB6TYBQ", "PD9KETNF", "PDPMGDH3", "PDR6FBZ3", "PDSDZFC9", "PD9FGZTU", "PDDZUTP2", "PDBQAM4C",
+      "PDP6G9T2", "PDUD5AXE", "PDEZDG23", "PDA2F4GK", "PD4WNM9P", "PDJ4N5FD", "PDGDD6H8", "PDWGKUP5", "PDYUTM3P", "PD5JPTWY",
+      "PDXF5Z6P", "PDSYX2VY", "PDMVAMYS", "PDJB7JB2", "PD7AK3RW", "PD45YRFC", "PDFD7U2D", "PD9KVBCC", "PDPBUXN2", "PDYQ3YNX",
+      "PDUJYUEP", "PD9RZD74", "PDA5KGQ8", "PDT4S3R5", "PDDJ4VBU", "PDEWDUZ6", "PDZ3M8C9", "PDZVMPAV", "PDRT4N26", "PDVD3DCP",
+      "PDX24KA9", "PD4JW7PR", "PD7UA62A", "PDPUTDT3", "PD7NTSVA", "PD395FAP", "PD8FZ9KC", "PD74NDYN", "PDA3RHGD", "PDA3ASPS",
+      "PD7J8XPG", "PD8ZQM25", "PDU75AW9", "PDQEJ68M", "PDBRTXE8", "PDT6PPVF", "PD4RE7QR", "PDDWFFV9", "PD8Z6U5Z", "PDWFJP7A",
+      "PDQ5XBVR", "PDS9C6MA", "PDCPFXDE", "PD757H5X", "PD2Q8KEA", "PD52SBKE", "PD6SBU89", "PDQP26WZ", "PDR43A2K", "PDD6V5VV",
+      "PDK7VSMD", "PDAATMSX", "PDYUGKCA", "PDH5BMR6", "PD9ZXDTG", "PDKNTUWR", "PD33MSPE", "PDVVRK75", "PDDTMYEH", "PDUVQ8QZ",
+      "PDHR5MPK", "PDPPZFHS", "PD86AB6P", "PDWTEERM", "PDT2FGS6", "PD9TNZMT", "PDSJZTF4", "PDACNG46", "PDQ5CHH3", "PDWAFAGJ",
+      "PDV4BVGV", "PDTZJ85H", "PDFWFFVH", "PDQEHVJX", "PDB95PFW", "PD7HF5M6", "PDBCWMWY", "PD7QXB2D", "PDGKW2SD", "PDS2C7BP",
+      "PD24EMAB", "PDRK5EVR", "PDHBN68R", "PDN6WKMN", "PDEDM7ZJ", "PD49XU98", "PDTAN3CW", "PD3EG9JJ", "PD9DNBX8", "PDWJYM6R",
+      "PDJ79ZUU", "PDETPTSR", "PDFJQ6ST", "PDPN7QFP", "PDUT8M2T", "PDJFEQRV", "PD8Y66JA", "PDCGWEEM", "PD79B37Q", "PDERTPKZ",
+      "PD7Y6N9U", "PDXMH9W9", "PDYXNNW4", "PDPCGX8Z", "PD636SNH", "PDSPYMRM", "PDRUCME9", "PDCW4MGM", "PDFCAV2C", "PDMTRF47",
+      "PDT9UUNG", "PDYERK5N", "PDZWSZFK", "PDKCC3Y2", "PD9Z8GY2", "PDH88NFN", "PDDWFPFE", "PDWYTVQF", "PDNE9755", "PD92H9VA",
+      "PDR2PFT6", "PDYJ9GVH", "PD3D3CXS", "PDAMKWAP", "PDAYVT2T", "PD9T94UX", "PD9YK3QN", "PDFZHP5D", "PDH56BRP", "PDEHNGFZ",
+      "PDM4ZZQD", "PDCEGRQA", "PDKPCJV5"
+    ],
+    "odziez": [
+      "PDVFTAPQ", "PD6F3J8K", "PDQ7G86U", "PDCNCKTJ", "PD8Y8XSE", "PDNQ6E6J", "PDG5KG4S", "PDGZNTDQ", "PDDEGKKF", "PD43G296",
+      "PD6Y8VJ5", "PDYUUNRB", "PDX3VZZP", "PDQNHXMC", "PDXNV985", "PDG7Z9DE", "PDW73SPE", "PDTEF58A", "PDGTE7ZE", "PD724S2S",
+      "PD9RB7VU", "PDHQDW8J", "PDPFX9SH", "PDAQ53T6", "PDAEJ2YJ", "PD7J7CNM", "PDDS82RE", "PDZ8VYDZ", "PDV3RUZN", "PDCMFW53",
+      "PDJNTXRU", "PDX5DBVX", "PDNA3PDQ", "PDSAW22D", "PDTF3MUN", "PD9J7ZAT", "PDBQQ9DC", "PDJPJ2VU", "PDV32M6U", "PDAJ25FC",
+      "PD4379K4", "PDXXHSBC", "PD7DC4QF", "PDNB2KPT", "PDM8AG9C", "PDZJUQ83", "PDWYFSWS", "PDG4DYZ2", "PDU354HD", "PDTZA4PG",
+      "PDQFXQ46", "PDDK5CHM", "PDYYPF42", "PD2ZU9VG", "PDD936RX", "PDER7DJD", "PDGXMJCQ", "PDNUQD89", "PDEZ4QSV", "PD4FDRBC",
+      "PD94V9HN", "PD44N6TQ", "PDEEQ69A", "PD8J74R6", "PD2VRXFW", "PDJ7Z6BE", "PDFQMZSZ", "PDJK3VUJ", "PDUYJ9KK", "PDZ6CGPX",
+      "PDNCURQV", "PDDZW8VM", "PD8AEAFC", "PD6XE376", "PD8H8NVB", "PDHWW398", "PDUMZBCX", "PDSHBDKR", "PDMA8GEU", "PD7NKHBB",
+      "PDTTA4E8", "PD5T3PAH", "PDPCKX7U", "PD55X6D9", "PDN39PKM", "PD8WUCGY", "PDQURWAR", "PDUMSGBD", "PDQZRFT4", "PDHY7JVK",
+      "PDUMBJB3", "PD3BHNU4", "PDBUEGG7", "PDXC539F", "PDWF99PB", "PD33TFEY", "PDNPRUMY", "PD6X8Z29", "PDED6KAY", "PDHYBSVK",
+      "PDDKXRMN", "PDBYK2YW", "PDATKN37", "PDDZWD32", "PDZD6E44", "PDQSAX6K", "PDFHWXER", "PDDXSEWJ", "PDK8ZW4W", "PDA5MW2M",
+      "PD9K3S9V", "PD5XW2GW", "PDBXGSPQ", "PDD32SP6", "PDSVQP8J", "PDKBBP36", "PDK2753G", "PD5A5Z4U", "PDDAUVN5", "PDYVWY6T",
+      "PDV44SGV", "PDYVR3RT", "PDJWWW3H", "PDAXQXDH", "PDHK3TDY", "PDNFGM25", "PDTQ9ZEM", "PD43JE5W", "PD9HKMDX", "PDPWPC65",
+      "PD65VXXN", "PDQDHQ3C", "PDJZZ85J", "PDYFATTE", "PDTVV76T", "PDR4FUYQ", "PD6N542R", "PDYHKK4V", "PDSQ363J", "PDURKCUV",
+      "PDYUKEYC", "PD6VTWWX", "PD9DFUA9", "PDA7TQCC", "PDR2TF7V", "PDU7W7JU", "PDSV2V3A", "PDKEDA2Y", "PDA3CNRE", "PDD2MJHF",
+      "PD4BB4GM", "PDZY6WKE", "PDHZ8PJ2", "PDRZK4ZP", "PD29SSXP", "PDNWM5JM", "PD5H2TFP", "PDKZBES9", "PD5H4XZK", "PD7G496S",
+      "PDS72549", "PDU6RYEB", "PDCX8YWQ", "PDS3X5BE", "PDCQY6SM", "PDS5HMEB", "PDQ5NY4N", "PDTDM7XT", "PDXA8KME", "PD2DJBTY",
+      "PDSQCJ6A", "PDUT925T", "PDQTZBU3", "PDTRBH3U", "PDZNGPZP", "PDYAXRSB", "PDWEB9US", "PDA93K2R", "PDR38FK9", "PDA7HKT2",
+      "PDMZ2SQS", "PDRW9DB7", "PDD74FTU", "PDPCW379", "PDJBQR52", "PD7WWJ44", "PD85QGEV", "PDBVF643", "PDYXZNYW", "PD8YAD6T",
+      "PDRNS6JC", "PD3H9YT5", "PDH3AYJ8", "PDMCVGR7", "PDEUSWK8", "PDG5ECEF", "PDHJ4JTP", "PDR7ZHTG", "PD39G5SZ", "PDE9CA25",
+      "PDJ43GKA", "PDCX4R8J", "PDMMDABQ", "PDVF496D", "PD8HTJ9N", "PDJ6557Q", "PDPPQGW9", "PD475FTU", "PDNP6XJ5", "PDXZN3M2",
+      "PDRB2W9Z", "PD4EQP8B", "PDVJ6CFR", "PDDXVUNW", "PDTA5N5Q", "PDTE5T52", "PDNQKQ9C", "PDEFXPFJ", "PDPG49NQ", "PD4RDM7F",
+      "PD2K89HU", "PD6GP9KJ", "PDFWDJVC", "PDD93A4R", "PDS4XWFY", "PDWDM8K3", "PDE62ZET", "PD9RC4FW", "PDKN4CBG", "PD765EJK",
+      "PDH5JJGZ", "PDMQ4MJ9", "PD3GZR22", "PDHXFBBK", "PDJ8RPGT", "PDAU327E", "PD7EMHR9", "PDQ6HEVP", "PDQMPXM9", "PDJ7PW82",
+      "PDRFA59V", "PDS8Y8YX", "PDNFYYWD", "PDRZGPYS", "PDX29GVN", "PDSJN6R3", "PDJF3GTZ"
+    ]
+  }
+}

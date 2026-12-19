@@ -1,0 +1,281 @@
+{
+  "id": "przemysl",
+  "nazwa": "Przemysł i produkcja",
+  "idea": "Marszruta i tablica cieni. Strona prowadzi przez zakład produkcyjny tak, jak marszruta technologiczna prowadzi detal przez halę: osiem operacji numerowanych co dziesięć, od Op. 10 do Op. 80. Każda operacja to inne miejsce i inni ludzie: wydawka odzieży dla praktykantów z technikum, biuro konstrukcyjne nad halą, supermarket przy linii z pociągiem logistycznym, linia montażowa, nocne przezbrojenie przy tablicy cieni, laboratorium barwy, dzień rodzinny na placu i odbiór końcowy pierwszej seryjnej maszyny, sfotografowany z kabiny suwnicy. Nagłówek mówi o tablicy cieni 5S, na której każde narzędzie ma swój obrys: w Op. 50 to nasze narzędzia wiszą w obrysach, a jeden obrys jest pusty, bo latarka świeci właśnie w maszynie; interakcja „Tablica cieni” rozkłada tak samo produkty każdej sceny. Między operacjami laser wycina w kadrze nakrętkę ze znaku branży, a przez otwór widać już następne stanowisko. Karta marszruty w foliowej koszulce, taka sama jak ta, która jeździ z detalem po hali, pokazuje postęp, a jej ostatni, pusty wiersz „Op. 85” jest miejscem na operację klienta, czyli zapytanie o wycenę. Wolnego numeru strona nie tłumaczy: etykieta „dopisz swoją” wystarcza za aluzję.",
+  "wersja": 3,
+  "schemat": 2,
+  "data": "2026-12-19",
+  "naglowek": "Każde narzędzie ma tu swój obrys",
+  "podtytul": "Jeśli któryś jest pusty, ktoś akurat tym pracuje.",
+  "wstepListy": "Tydzień przed audytem klienta zakład odmalowuje linie na posadzce i wydaje nowe polary. Audytor patrzy na jedno i drugie, chociaż w raporcie pisze tylko o liniach.",
+  "zajawki": [
+    "Pierwszą sztukę po przezbrojeniu ogląda pięć osób, każda z innej strony.",
+    "Praktykant, który zobaczył swoje nazwisko na identyfikatorze, przez tydzień nie zdejmuje go nawet w autobusie.",
+    "Na wydziale są dwie tokarki z sześćdziesiątego ósmego. Jedna ma uchwyt trójszczękowy, druga czterdzieści lat stażu.",
+    "Operatorka pokazuje na przerwie rysę na podnosku buta roboczego jak bliznę."
+  ],
+  "paleta": [
+    {
+      "hex": "#2E6DB4",
+      "nazwa": "Niebieski drelichowy",
+      "rola": "kolor główny, jak odzież robocza i tablice nakazów BHP: nagłówki, numery operacji, znak na jasnym tle, obrysy na „Tablicy cieni”, hotspoty, linki i jedyny przycisk „Op. 85 · dopisz swoją” (biały tekst na nim 5,3:1, sam na bieli hali 4,8:1)"
+    },
+    {
+      "hex": "#0092C8",
+      "nazwa": "Lazur lasera",
+      "rola": "akcent: punkt głowicy i świecąca szczelina w przejściu „Wykrój”, kropki odbioru i podkreślenie bieżącego wiersza w karcie marszruty, obrys fokusu; tekst na nim tylko w granacie kombinezonu (4,6:1), nigdy biały, i nigdy jako drobny tekst na jasnym tle"
+    },
+    {
+      "hex": "#8FAE9F",
+      "nazwa": "Seledyn obrabiarki",
+      "rola": "jasna szarozielona farba, którą malowano obrabiarki: płyta „Tablicy cieni”, ramka karty marszruty, tło sekcji sklepu; tylko płaszczyzny (granat kombinezonu na nim 6,7:1)"
+    },
+    {
+      "hex": "#F1F4F2",
+      "nazwa": "Biel hali",
+      "rola": "tło strony, karta marszruty pod folią, karty produktów"
+    },
+    {
+      "hex": "#0F2238",
+      "nazwa": "Granat kombinezonu",
+      "rola": "tekst (14,5:1 na bieli hali), cienkie linie rysunkowe, ciemne klatki przejścia, tekst na lazurze"
+    }
+  ],
+  "sceny": [
+    {
+      "id": "wydawka",
+      "kolejnosc": 1,
+      "tytul": "Op. 10 · Wydawka odzieży",
+      "podpis": "Kod do kłódki na szafkę praktykanci ustawiają sami. Do całej reszty w zakładzie jest już instrukcja stanowiskowa.",
+      "bohater": "odziez",
+      "opis": "Praktykant wciąga softshell, jedną ręką już w rękawie. Praktykantka przykłada do pasa niebieskie spodnie robocze i patrzy, gdzie wypadną nogawki. Specjalistka BHP podaje jej kask, magazynier kładzie na ladzie stos koszulek. Na ladzie czeka wyprawka: zatyczki do uszu, kłódka szyfrowa do szafki, identyfikator na zwijanej zawieszce, czerwona butelka termiczna i pudełko na drugie śniadanie.",
+      "produkty": [
+        {"kod":"PD2VRXFW","x":58,"y":48,"ustawiony":true,"typ":"odziez","nazwa":"Softshell kurtka męska Performance","rola":"Trzywarstwowa kurtka softshell z membraną i odpinanym kapturem, na drogę między halą a parkingiem.","gdzie":"x≈50%, y≈30–65% · praktykant wciągający kurtkę, oś kadru","karta":"karta-odziez.html?k=PD2VRXFW","zdjecie":"https://api.malfini.com/image/product/522/522_05_a~w800.jpg","kolor":"chabrowy","barwa":"#D4D4D6"},
+        {"kod":"PDQZRFT4","x":35.5,"y":72,"ustawiony":true,"typ":"odziez","nazwa":"Spodnie robocze unisex Work Pants Twill","rola":"Spodnie robocze z twillu z elastycznym pasem, wielofunkcyjnymi kieszeniami i elementami odblaskowymi.","gdzie":"x≈38%, y≈55–80% · w dłoniach praktykantki, przyłożone do pasa","karta":"karta-odziez.html?k=PDQZRFT4","zdjecie":"https://api.malfini.com/image/product/t64/t64_t5_a~w800.jpg","kolor":"chabrowy","barwa":"#D4D4D6"},
+        {"kod":"PDAEJ2YJ","x":13,"y":50,"ustawiony":true,"typ":"odziez","nazwa":"Polar damski Jacket","rola":"Taliowany polar z kieszeniami zapinanymi na zamek.","gdzie":"x≈22%, y≈30–70% · specjalistka BHP, lewa tercja","karta":"karta-odziez.html?k=PDAEJ2YJ","zdjecie":"https://api.malfini.com/image/product/504/504_36_a~w800.jpg","kolor":"stalowy","barwa":"#D4D4D6"},
+        {"kod":"PD7MKSMS","x":25,"y":54,"ustawiony":true,"typ":"gadzet","nazwa":"Kask ochronny z ABS","rola":"Kask ochronny z tworzywa ABS, pierwszy punkt na liście rzeczy do odebrania.","gdzie":"x≈30%, y≈45% · w wyciągniętej dłoni specjalistki BHP","karta":"produkt.html?k=PD7MKSMS","zdjecie":"https://cdn1.midocean.com/image/700X700/mo2456-37.jpg","kolor":"Niebieski","barwa":"#2F6FB5"},
+        {"kod":"PDTQ9ZEM","x":81.5,"y":42,"ustawiony":true,"typ":"odziez","nazwa":"Koszulka unisex Heavy New","rola":"Gruba bawełniana koszulka unisex pod kamizelkę.","gdzie":"x≈74%, y≈35–60% · magazynier, prawa tercja","karta":"karta-odziez.html?k=PDTQ9ZEM","zdjecie":"https://api.malfini.com/image/product/137/137_12_a~w800.jpg","kolor":"ciemnoszary melanż","barwa":"#7A7A7E"},
+        {"kod":"PDS72549","x":87,"y":52,"ustawiony":true,"typ":"odziez","nazwa":"Kamizelka unisex Body Warmer","rola":"Kamizelka z ripstopu na polarowej podszewce, do chłodnego magazynu.","gdzie":"x≈74%, y≈35–65% · magazynier","karta":"karta-odziez.html?k=PDS72549","zdjecie":"https://api.malfini.com/image/product/509/509_02_a~w800.jpg","kolor":"granatowy","barwa":"#1E2A4A"},
+        {"kod":"PDQSAX6K","x":76,"y":79,"ustawiony":true,"typ":"odziez","nazwa":"Koszulka męska Basic","rola":"Bawełniana koszulka męska wydawana na zmianę, w stosie na ladzie.","gdzie":"x≈64%, y≈72% · stos koszulek na ladzie","karta":"karta-odziez.html?k=PDQSAX6K","zdjecie":"https://api.malfini.com/image/product/129/129_05_a~w800.jpg","kolor":"chabrowy","barwa":"#D4D4D6"},
+        {"kod":"PDTEFDQA","x":38.5,"y":93,"ustawiony":true,"typ":"gadzet","nazwa":"Zatyczki do uszu","rola":"Zatyczki do uszu w plastikowej tubie, mieszczą się w każdej kieszeni.","gdzie":"x≈42%, y≈86% · wyprawka na ladzie","karta":"produkt.html?k=PDTEFDQA","zdjecie":"https://cdn1.midocean.com/image/700X700/mo9501-05.jpg","kolor":"Czerwony","barwa":"#C8262C"},
+        {"kod":"PDCYKYWZ","x":45.5,"y":92.5,"ustawiony":true,"typ":"gadzet","nazwa":"Kłódka ADO","rola":"Kłódka szyfrowa ze spiralną stalową linką, na szafkę w szatni; trzycyfrowy kod ustawia się samemu.","gdzie":"x≈46%, y≈86% · wyprawka na ladzie","karta":"produkt.html?k=PDCYKYWZ","zdjecie":"https://bluecollection.eu/assets/img/17825-02.jpg","kolor":"czarny","barwa":"#1F1F21"},
+        {"kod":"PD5CDA4U","x":48.5,"y":88,"ustawiony":true,"typ":"gadzet","nazwa":"Skipass BUCK","rola":"Uchwyt na identyfikator z wysuwaną linką i metalowym zaczepem; przy maszynie identyfikator wisi przy pasku, a nie na szyi.","gdzie":"x≈51%, y≈84% · wyprawka na ladzie","karta":"produkt.html?k=PD5CDA4U","zdjecie":"https://bluecollection.eu/assets/img/17595-03.jpg","kolor":"niebieski","barwa":"#2F6FB5"},
+        {"kod":"PD9XSMGQ","x":51.5,"y":92.5,"ustawiony":true,"typ":"gadzet","nazwa":"Identyfikator 54 x 86 mm","rola":"Identyfikator w formacie karty, z nadrukiem.","gdzie":"x≈51%, y≈89% · na linkę uchwytu, wyprawka","karta":"produkt.html?k=PD9XSMGQ","zdjecie":"https://cdn1.midocean.com/image/700X700/mo2856-06.jpg","kolor":"Bialy","barwa":"#F7F7F5"},
+        {"kod":"PD82W4HH","x":53,"y":77,"ustawiony":true,"typ":"gadzet","nazwa":"Butelka termiczna z uchwytem Mendoza Duo 500 ml","rola":"Szczelna stalowa butelka termiczna na pół litra, z silikonowym uchwytem do noszenia.","gdzie":"x≈57%, y≈78% · wyprawka na ladzie, stoi","karta":"produkt.html?k=PD82W4HH","zdjecie":"https://www.par.com.pl/shared/zdjecia_katalog/full/R08993_08.png","kolor":"czerwony","barwa":"#C8262C"},
+        {"kod":"PDTNA435","x":61.5,"y":87,"ustawiony":true,"typ":"gadzet","nazwa":"Pudełko na lunch lub kanapki z PP z bambusową pokrywką","rola":"Pudełko na drugie śniadanie z bambusową pokrywką.","gdzie":"x≈62%, y≈86% · wyprawka na ladzie","karta":"produkt.html?k=PDTNA435","zdjecie":"https://cdn1.midocean.com/image/700X700/mo6240-85.jpg","kolor":"Francuski Granat","barwa":"#1E2A4A"}
+      ]
+    },
+    {
+      "id": "biuro-konstrukcyjne",
+      "kolejnosc": 2,
+      "tytul": "Op. 20 · Biuro konstrukcyjne",
+      "podpis": "„Za co to złapać na obrabiarce?” Technolog obraca w palcach prototyp wspornika pod światło z okna.",
+      "bohater": "mix",
+      "opis": "Technolog obraca pod światło z okna szary wydruk 3D prototypu wspornika z dwoma płaskimi bokami i pyta, za co go chwycić na obrabiarce. Młody konstruktor przykłada do jednego z płaskich boków kieszonkową poziomicę. Konstruktorka pochyla się nad rysunkiem i prowadzi linię ołówkiem.",
+      "produkty": [
+        {"kod":"PDURKCUV","x":49.5,"y":35.5,"ustawiony":true,"typ":"odziez","nazwa":"Koszula męska Fitted Shirt","rola":"Dopasowana koszula męska z oxfordu, z wykończeniem przeciw zapachom.","gdzie":"x≈52%, y≈30–60% · technolog w osi kadru","karta":"karta-odziez.html?k=PDURKCUV","zdjecie":"https://api.malfini.com/image/product/t21/t21_t0_a~w800.jpg","kolor":"biały","barwa":"#F7F7F5"},
+        {"kod":"PDN39PKM","x":53,"y":47,"ustawiony":true,"typ":"odziez","nazwa":"Męski kardigan rozpinany Gordon","rola":"Rozpinany sweter ze stójką na zamek, na chłodne biuro nad halą.","gdzie":"x≈52%, y≈35–70% · technolog","karta":"karta-odziez.html?k=PDN39PKM","zdjecie":"https://cdn1.midocean.com/image/700X700/s00548-ny.jpg","kolor":"Granatowy","barwa":"#1E2A4A"},
+        {"kod":"PDJZZ85J","x":77,"y":52,"ustawiony":true,"typ":"odziez","nazwa":"Bluza męska Trendy Zipper","rola":"Bluza męska rozpinana na zamek.","gdzie":"x≈66%, y≈30–70% · młody konstruktor","karta":"karta-odziez.html?k=PDJZZ85J","zdjecie":"https://api.malfini.com/image/product/410/410_36_a~w800.jpg","kolor":"stalowy","barwa":"#D4D4D6"},
+        {"kod":"PDG9BDPG","x":70,"y":45,"ustawiony":true,"typ":"odziez","nazwa":"Koszulka męska Basic Free","rola":"Bawełniana koszulka męska bez metki, gotowa do znakowania.","gdzie":"x≈66%, y≈35–55% · pod rozpiętą bluzą młodego konstruktora","karta":"karta-odziez.html?k=PDG9BDPG","zdjecie":"https://api.malfini.com/image/product/f29/f29_00_a~w800.jpg","kolor":"biały","barwa":"#F7F7F5"},
+        {"kod":"PDR6KEKD","x":61,"y":47,"ustawiony":true,"typ":"gadzet","nazwa":"Poziomica kieszonkowa Beny","rola":"Kieszonkowa poziomica-brelok z magnesem i dwiema libellami, 0° i 90°.","gdzie":"x≈60%, y≈40% · przyłożona do płaskiego boku wspornika","karta":"produkt.html?k=PDR6KEKD","zdjecie":"https://www.par.com.pl/shared/zdjecia_katalog/full/R17612_02.png","kolor":"czarny","barwa":"#1F1F21"},
+        {"kod":"PDB8ERH9","x":32,"y":52,"ustawiony":true,"typ":"odziez","nazwa":"Koszula damska Journey","rola":"Taliowana koszula damska z bawełnianego mikrotwillu.","gdzie":"x≈38%, y≈35–70% · konstruktorka nad rysunkiem","karta":"karta-odziez.html?k=PDB8ERH9","zdjecie":"https://api.malfini.com/image/product/265/265_c7_a~w800.jpg","kolor":"storm gray melange","barwa":"#7A7A7E"},
+        {"kod":"PDV6BZFK","x":41,"y":70.5,"ustawiony":true,"typ":"gadzet","nazwa":"Ołówek wieczny z miarką DRAWI","rola":"Ołówek wieczny z aluminium z recyklingu, z sześciokątnym korpusem, który nie stacza się ze stołu, i podziałką na boku.","gdzie":"x≈41%, y≈66% · dłoń konstruktorki","karta":"produkt.html?k=PDV6BZFK","zdjecie":"https://bluecollection.eu/assets/img/19834-03.jpg","kolor":"niebieski","barwa":"#2F6FB5"},
+        {"kod":"PDGT77H6","x":34,"y":87,"ustawiony":true,"typ":"gadzet","nazwa":"Notatnik A5 z okładką wykonaną w 70%","rola":"Notatnik A5 w okładce ze skóry z recyklingu, z gumką i uchwytem na przybór do pisania.","gdzie":"x≈44%, y≈84% · stół, otwarty na szkicach","karta":"produkt.html?k=PDGT77H6","zdjecie":"https://cdn1.midocean.com/image/700X700/mo6835-15-top.jpg","kolor":"Kamienny Szary","barwa":"#7A7A7E"},
+        {"kod":"PDE9HHTY","x":64,"y":87,"ustawiony":true,"typ":"gadzet","nazwa":"Kalkulator z tabletem LCD","rola":"Kalkulator z tabletem LCD do odręcznych szkiców i rysikiem.","gdzie":"x≈58%, y≈84% · stół","karta":"produkt.html?k=PDE9HHTY","zdjecie":"https://cdn1.midocean.com/image/700X700/mo2845-03.jpg","kolor":"Czarny","barwa":"#1F1F21"},
+        {"kod":"PDHKEPS5","x":18,"y":70,"ustawiony":true,"typ":"gadzet","nazwa":"Kubek z podwójnymi ściankami ze stali nierdzewnej","rola":"Wysoki kubek ze stali nierdzewnej z podwójnymi ściankami i pokrywką, 700 ml, na długie narady.","gdzie":"x≈30%, y≈72% · stół","karta":"produkt.html?k=PDHKEPS5","zdjecie":"https://cdn1.midocean.com/image/700X700/mo2995-08.jpg","kolor":"Zólty","barwa":"#E8C21E"}
+      ]
+    },
+    {
+      "id": "supermarket",
+      "kolejnosc": 3,
+      "tytul": "Op. 30 · Supermarket przy linii",
+      "podpis": "Klęcząc przy regale, logistyk wyciąga spod najniższej półki zgubiony klips magnesem teleskopowej latarki.",
+      "bohater": "mix",
+      "opis": "Młody logistyk klęczy przy regale i wyciąga spod najniższej półki zgubiony klips magnesem na głowicy teleskopowej latarki. Kierowniczka magazynu stoi tuż za nim i wskazuje kierowcy tor zwrotny. Kierowca zdejmuje z górnego toru zwrotnego pusty pojemnik; jego ciągnik stoi wyłączony na własnym, wyznaczonym pasie transportowym, na hamulcu postojowym, bez kluczyka w stacyjce, a kluczyk z pomarańczowym brelokiem-kulką ma przypięty do szlufki przy pasku.",
+      "produkty": [
+        {"kod":"PDHWW398","x":50.5,"y":80,"ustawiony":true,"typ":"odziez","nazwa":"Spodnie robocze unisex Work Pants Twill Cordura","rola":"Spodnie robocze z twillu, z kolanami wzmocnionymi wytrzymałym poliamidem i z odblaskami.","gdzie":"x≈48%, y≈70–90% · klęczący logistyk","karta":"karta-odziez.html?k=PDHWW398","zdjecie":"https://api.malfini.com/image/product/t63/t63_t4_a~w800.jpg","kolor":"ciemnoszary","barwa":"#7A7A7E"},
+        {"kod":"PDG9BDPG","x":48.5,"y":60,"ustawiony":true,"typ":"odziez","nazwa":"Koszulka męska Basic Free","rola":"Bawełniana koszulka męska bez metki, gotowa do znakowania.","gdzie":"x≈48%, y≈50–70% · klęczący logistyk","karta":"karta-odziez.html?k=PDG9BDPG","zdjecie":"https://api.malfini.com/image/product/f29/f29_05_a~w800.jpg","kolor":"chabrowy","barwa":"#D4D4D6"},
+        {"kod":"PD7Y6N9U","x":34,"y":85,"ustawiony":true,"typ":"gadzet","nazwa":"Latarka teleskopowa","rola":"Teleskopowa latarka z aluminium z trzema diodami, klipsem i magnesem na głowicy; magnes wyciąga ze szczelin to, co do nich wpadło.","gdzie":"x≈46%, y≈78% · dłoń klęczącego logistyka, pod najniższą półką","karta":"produkt.html?k=PD7Y6N9U","zdjecie":"https://cdn1.midocean.com/image/700X700/mo8621-03.jpg","kolor":"Czarny","barwa":"#1F1F21"},
+        {"kod":"PD7G496S","x":16,"y":37,"ustawiony":true,"typ":"odziez","nazwa":"Polar damski Frosty","rola":"Lekko taliowany polar damski z ochroną podbródka i kieszeniami na zamek.","gdzie":"x≈36%, y≈25–60% · kierowniczka magazynu","karta":"karta-odziez.html?k=PD7G496S","zdjecie":"https://api.malfini.com/image/product/528/528_02_a~w800.jpg","kolor":"granatowy","barwa":"#1E2A4A"},
+        {"kod":"PDQDHQ3C","x":13,"y":72,"ustawiony":true,"typ":"odziez","nazwa":"Spodnie robocze damskie Work Pants Twill Women","rola":"Damskie spodnie robocze z twillu: elastyczny pas, podwyższony tył, wielofunkcyjne kieszenie i odblaski.","gdzie":"x≈36%, y≈60–92% · kierowniczka magazynu","karta":"karta-odziez.html?k=PDQDHQ3C","zdjecie":"https://api.malfini.com/image/product/t70/t70_t7_a~w800.jpg","kolor":"czerwony","barwa":"#C8262C"},
+        {"kod":"PDWK5AEZ","x":11.7,"y":53,"ustawiony":true,"typ":"gadzet","nazwa":"Skipass metalowy VIP","rola":"Metalowy zwijacz na identyfikator z klipsem i elastyczną linką; karta wraca na miejsce przy pasku, nic nie wisi na szyi.","gdzie":"x≈39%, y≈56% · lewe biodro kierowniczki","karta":"produkt.html?k=PDWK5AEZ","zdjecie":"https://bluecollection.eu/assets/img/17652.jpg","kolor":"srebrny","barwa":"#B9BBBE"},
+        {"kod":"PDDS82RE","x":63,"y":33,"ustawiony":true,"typ":"odziez","nazwa":"Koszulka polo unisex HV Runway","rola":"Polo o wysokiej widoczności z odblaskowymi paskami 3M, na trasę pociągu logistycznego po hali.","gdzie":"x≈62%, y≈25–55% · kierowca pociągu","karta":"karta-odziez.html?k=PDDS82RE","zdjecie":"https://api.malfini.com/image/product/2v9/2v9_98_a~w800.jpg","kolor":"fluorescencyjny pomarańczowy","barwa":"#E56A1C"},
+        {"kod":"PDYUKEYC","x":63,"y":63,"ustawiony":true,"typ":"odziez","nazwa":"Spodnie robocze męskie Ranger","rola":"Męskie spodnie robocze z dziesięcioma kieszeniami, wzmocnionymi kolanami, pętlą na młotek i zawieszką na identyfikator.","gdzie":"x≈62%, y≈55–90% · kierowca pociągu","karta":"karta-odziez.html?k=PDYUKEYC","zdjecie":"https://api.malfini.com/image/product/w03/w03_02_a~w800.jpg","kolor":"granatowy","barwa":"#1E2A4A"},
+        {"kod":"PD5Z3R2F","x":64,"y":47,"ustawiony":true,"typ":"gadzet","nazwa":"Skipass PULL","rola":"Uchwyt na identyfikator z wysuwaną linką i metalowym zaczepem.","gdzie":"x≈65%, y≈56% · prawe biodro kierowcy","karta":"produkt.html?k=PD5Z3R2F","zdjecie":"https://bluecollection.eu/assets/img/17075-03.jpg","kolor":"niebieski","barwa":"#2F6FB5"},
+        {"kod":"PDE6QDY5","x":64,"y":50.5,"ustawiony":true,"typ":"gadzet","nazwa":"Identyfikator 120 x 80 mm","rola":"Identyfikator z PVC w dużym formacie, 120 × 80 mm.","gdzie":"x≈65%, y≈62% · na linkę uchwytu kierowcy","karta":"produkt.html?k=PDE6QDY5","zdjecie":"https://cdn1.midocean.com/image/700X700/mo2974-06.jpg","kolor":"Bialy","barwa":"#F7F7F5"},
+        {"kod":"PD7AK3RW","x":66.8,"y":50.5,"ustawiony":true,"typ":"gadzet","nazwa":"Brelok do kluczy w kształcie kuli z PU","rola":"Brelok w kształcie kulki z pianki PU na kluczyku ciągnika; po wyjęciu ze stacyjki kluczyk zostaje przy pasku kierowcy.","gdzie":"x≈59%, y≈62% · kluczyk przy szlufce kierowcy","karta":"produkt.html?k=PD7AK3RW","zdjecie":"https://cdn1.midocean.com/image/700X700/mo2454-10.jpg","kolor":"Pomaranczowy","barwa":"#E56A1C"}
+      ]
+    },
+    {
+      "id": "linia",
+      "kolejnosc": 4,
+      "tytul": "Op. 40 · Linia montażowa",
+      "podpis": "Operator zatrzymał swój odcinek przenośnika, bo pokrywa nie chciała wejść. Mistrzyni zmiany była przy nim w niecałą minutę. Teraz oboje upierają się, że zaczęła pokrywa.",
+      "bohater": "odziez",
+      "opis": "Operator zatrzymał swój odcinek przenośnika, bo pokrywa nie chciała wejść; teraz dociska ją lewą ręką do obudowy, a prawą wkręca śrubę wkrętakiem. Mistrzyni zmiany zakreśla czerwonym markerem miejsce na krawędzi pokrywy, które nie pasuje. Operatorka przy sąsiednim stanowisku pracuje w kamizelce, bo na hali jest chłodno. Wszyscy w okularach ochronnych, identyfikatory na zwijanych zawieszkach przy pasku; przy linii bez jedzenia i picia.",
+      "produkty": [
+        {"kod":"PDJ7Z6BE","x":51,"y":40,"ustawiony":true,"typ":"odziez","nazwa":"Koszulka polo męska Pique Polo","rola":"Męskie polo z piki, wspólne dla operatorów całej linii.","gdzie":"x≈52%, y≈30–60% · operator w osi kadru","karta":"karta-odziez.html?k=PDJ7Z6BE","zdjecie":"https://api.malfini.com/image/product/203/203_05_a~w800.jpg","kolor":"chabrowy","barwa":"#D4D4D6"},
+        {"kod":"PDHWW398","x":47,"y":94,"ustawiony":true,"typ":"odziez","nazwa":"Spodnie robocze unisex Work Pants Twill Cordura","rola":"Spodnie robocze z twillu, z kolanami wzmocnionymi wytrzymałym poliamidem i z odblaskami.","gdzie":"x≈52%, y≈60–90% · operator","karta":"karta-odziez.html?k=PDHWW398","zdjecie":"https://api.malfini.com/image/product/t63/t63_t2_a~w800.jpg","kolor":"granatowy","barwa":"#1E2A4A"},
+        {"kod":"PDDWFPFE","x":43.3,"y":57,"ustawiony":true,"typ":"gadzet","nazwa":"Śrubokręt z 6 końcówkami","rola":"Plastikowy wkrętak z sześcioma końcówkami i lampką LED w rękojeści.","gdzie":"x≈56%, y≈50% · prawa dłoń operatora","karta":"produkt.html?k=PDDWFPFE","zdjecie":"https://cdn1.midocean.com/image/700X700/it3874-27.jpg","kolor":"Przezroczysty Szary","barwa":"#7A7A7E"},
+        {"kod":"PD5CDA4U","x":55,"y":84.5,"ustawiony":true,"typ":"gadzet","nazwa":"Skipass BUCK","rola":"Uchwyt z wysuwaną linką: identyfikator przypięty do paska, bez smyczy przy przenośniku.","gdzie":"x≈58%, y≈62% · pasek operatora","karta":"produkt.html?k=PD5CDA4U","zdjecie":"https://bluecollection.eu/assets/img/17595-03.jpg","kolor":"niebieski","barwa":"#2F6FB5"},
+        {"kod":"PD9XSMGQ","x":55,"y":91,"ustawiony":true,"typ":"gadzet","nazwa":"Identyfikator 54 x 86 mm","rola":"Identyfikator w formacie karty, z nadrukiem.","gdzie":"x≈58%, y≈68% · na zawieszce operatora","karta":"produkt.html?k=PD9XSMGQ","zdjecie":"https://cdn1.midocean.com/image/700X700/mo2856-06.jpg","kolor":"Bialy","barwa":"#F7F7F5"},
+        {"kod":"PDUMSGBD","x":28,"y":48,"ustawiony":true,"typ":"odziez","nazwa":"Koszulka polo damska Pique Polo","rola":"Dopasowane damskie polo z piki.","gdzie":"x≈38%, y≈30–60% · mistrzyni zmiany","karta":"karta-odziez.html?k=PDUMSGBD","zdjecie":"https://api.malfini.com/image/product/210/210_14_a~w800.jpg","kolor":"lazurowy","barwa":"#D4D4D6"},
+        {"kod":"PDBXGSPQ","x":23,"y":90,"ustawiony":true,"typ":"odziez","nazwa":"Spodnie robocze unisex Work Pants Twill Cordura Stretch","rola":"Spodnie robocze z elastycznymi wstawkami, kieszeniami na nakolanniki i odblaskami.","gdzie":"x≈38%, y≈60–90% · mistrzyni zmiany","karta":"karta-odziez.html?k=PDBXGSPQ","zdjecie":"https://api.malfini.com/image/product/t62/t62_t4_a~w800.jpg","kolor":"ciemnoszary","barwa":"#7A7A7E"},
+        {"kod":"PDFDSXKY","x":37.5,"y":55.5,"ustawiony":true,"typ":"gadzet","nazwa":"Marker 2 w 1 SNIP","rola":"Marker z zatyczką i wykręcanym nożykiem z blokadą ostrza w drugiej końcówce: zakreśla wadę na detalu, a potem tnie taśmę na kartonie.","gdzie":"x≈46%, y≈48% · dłoń mistrzyni, przy krawędzi pokrywy","karta":"produkt.html?k=PDFDSXKY","zdjecie":"https://bluecollection.eu/assets/img/29216-04.jpg","kolor":"czerwony","barwa":"#C8262C"},
+        {"kod":"PDHYBSVK","x":74,"y":38,"ustawiony":true,"typ":"odziez","nazwa":"Koszulka polo damska Single J","rola":"Dopasowane polo damskie z bawełny, w kolorze reszty linii.","gdzie":"x≈76%, y≈30–60% · operatorka, prawa tercja","karta":"karta-odziez.html?k=PDHYBSVK","zdjecie":"https://api.malfini.com/image/product/223/223_05_a~w800.jpg","kolor":"chabrowy","barwa":"#D4D4D6"},
+        {"kod":"PD7J7CNM","x":81,"y":45,"ustawiony":true,"typ":"odziez","nazwa":"Softshell kamizelka damska Trail","rola":"Lekko taliowana kamizelka softshell na chłodną halę.","gdzie":"x≈76%, y≈35–65% · operatorka","karta":"karta-odziez.html?k=PD7J7CNM","zdjecie":"https://api.malfini.com/image/product/569/569_05_a~w800.jpg","kolor":"chabrowy","barwa":"#D4D4D6"}
+      ]
+    },
+    {
+      "id": "przezbrojenie",
+      "kolejnosc": 5,
+      "tytul": "Op. 50 · Przezbrojenie",
+      "podpis": "Na wyłączniku wiszą czerwone kłódki ekipy, po jednej na osobę. Maszyna ruszy dopiero wtedy, gdy ostatni zdejmie swoją.",
+      "bohater": "gadzety",
+      "opis": "Mechaniczka pracuje w otwartej maszynie przy mocowaniu; latarkę COB przyczepiła magnesem do wnętrza osłony, bo martwa maszyna nie daje światła. Na tablicy cieni jedyny pusty obrys należy właśnie do tej latarki. Ślusarz z lekkim uśmiechem pokazuje palcem pusty obrys, młody mechanik wiesza swoją czerwoną kłódkę LOTO na zaczepie wyłącznika obok kłódek reszty ekipy. Na dolnej półce wózka stoi czerwona butelka próżniowa na nocną zmianę.",
+      "produkty": [
+        {"kod":"PD6SMTZA","x":44,"y":30,"ustawiony":true,"typ":"gadzet","nazwa":"Drewniany młotek z pazurem","rola":"Młotek ze stalową głowicą i trzonkiem z drewna bukowego z certyfikatem FSC.","gdzie":"x≈45%, y≈30% · tablica cieni","karta":"produkt.html?k=PD6SMTZA","zdjecie":"https://cdn1.midocean.com/image/700X700/mo2276-40.jpg","kolor":"Drewna","barwa":"#9A6B43"},
+        {"kod":"PDR2PFT6","x":48,"y":29,"ustawiony":true,"typ":"gadzet","nazwa":"Zestaw śrubokrętów SCREW","rola":"Wkrętak w kształcie pióra z klipsem i ośmioma końcówkami trzymanymi na magnes.","gdzie":"x≈50%, y≈30% · tablica cieni","karta":"produkt.html?k=PDR2PFT6","zdjecie":"https://bluecollection.eu/assets/img/29106.jpg","kolor":"czarny","barwa":"#1F1F21"},
+        {"kod":"PD493UJT","x":51.5,"y":29,"ustawiony":true,"typ":"gadzet","nazwa":"Narzędzie wielofunkcyjne Exploit","rola":"Kieszonkowe narzędzie dziewięciofunkcyjne w aluminiowej obudowie, ze szczypcami i wkrętakami.","gdzie":"x≈55%, y≈30% · tablica cieni","karta":"produkt.html?k=PD493UJT","zdjecie":"https://www.par.com.pl/shared/zdjecia_katalog/full/R17499_04.png","kolor":"niebieski","barwa":"#2F6FB5"},
+        {"kod":"PD84EF55","x":44,"y":48,"ustawiony":true,"typ":"gadzet","nazwa":"Miarka zwijana 5 m Correct, niebieski/czarny","rola":"Miarka zwijana pięć metrów z zaczepem do paska.","gdzie":"x≈60%, y≈32% · tablica cieni","karta":"produkt.html?k=PD84EF55","zdjecie":"https://www.par.com.pl/shared/zdjecia_katalog/full/R17608_08.png","kolor":"czerwony","barwa":"#C8262C"},
+        {"kod":"PD2Q5MRB","x":47.5,"y":45.5,"ustawiony":true,"typ":"gadzet","nazwa":"Mały chowany nóż","rola":"Mały nożyk z wysuwanym ostrzem ze stali węglowej.","gdzie":"x≈46%, y≈48% · tablica cieni","karta":"produkt.html?k=PD2Q5MRB","zdjecie":"https://cdn1.midocean.com/image/700X700/mo2768-10.jpg","kolor":"Pomaranczowy","barwa":"#E56A1C"},
+        {"kod":"PDR6KEKD","x":50.2,"y":46,"ustawiony":true,"typ":"gadzet","nazwa":"Poziomica kieszonkowa Beny","rola":"Kieszonkowa poziomica z magnesem i dwiema libellami.","gdzie":"x≈52%, y≈48% · tablica cieni","karta":"produkt.html?k=PDR6KEKD","zdjecie":"https://www.par.com.pl/shared/zdjecia_katalog/full/R17612_02.png","kolor":"czarny","barwa":"#1F1F21"},
+        {"kod":"PD9TNZMT","x":46.3,"y":62.5,"ustawiony":true,"typ":"gadzet","nazwa":"Apteczka Entire","rola":"Apteczka z czterdziestoma elementami, na własnym haku na dole tablicy.","gdzie":"x≈56%, y≈62% · tablica cieni, dół","karta":"produkt.html?k=PD9TNZMT","zdjecie":"https://www.par.com.pl/shared/zdjecia_katalog/full/R17740_08_a.png","kolor":"czerwony","barwa":"#C8262C"},
+        {"kod":"PDCNCKTJ","x":30,"y":55,"ustawiony":true,"typ":"odziez","nazwa":"Koszulka polo damska Pique Polo LS","rola":"Damskie polo z piki z długim rękawem.","gdzie":"x≈26%, y≈30–60% · mechaniczka","karta":"karta-odziez.html?k=PDCNCKTJ","zdjecie":"https://api.malfini.com/image/product/231/231_05_a~w800.jpg","kolor":"chabrowy","barwa":"#D4D4D6"},
+        {"kod":"PDBXGSPQ","x":34,"y":87,"ustawiony":true,"typ":"odziez","nazwa":"Spodnie robocze unisex Work Pants Twill Cordura Stretch","rola":"Spodnie robocze z elastycznymi wstawkami i kieszeniami na nakolanniki, do pracy na kolanach i w pochyleniu.","gdzie":"x≈26%, y≈60–90% · mechaniczka","karta":"karta-odziez.html?k=PDBXGSPQ","zdjecie":"https://api.malfini.com/image/product/t62/t62_t2_a~w800.jpg","kolor":"granatowy","barwa":"#1E2A4A"},
+        {"kod":"PDSNFJFT","x":31.5,"y":30,"ustawiony":true,"typ":"gadzet","nazwa":"Latarka COB MAESTRO","rola":"Metalowa latarka COB z klipsem, magnesem i trzema bitami w zestawie; trzyma się na magnesie wewnątrz osłony, a jej obrys na tablicy jest pusty.","gdzie":"x≈30%, y≈38% · na magnesie wewnątrz osłony maszyny","karta":"produkt.html?k=PDSNFJFT","zdjecie":"https://bluecollection.eu/assets/img/29165-02.jpg","kolor":"czarny","barwa":"#1F1F21"},
+        {"kod":"PDG5KG4S","x":68,"y":75,"ustawiony":true,"typ":"odziez","nazwa":"Spodnie robocze ogrodniczki unisex Bib & Brace Twill Cordura","rola":"Ogrodniczki robocze z regulowanymi szelkami i odblaskami.","gdzie":"x≈70%, y≈40–90% · ślusarz przy tablicy","karta":"karta-odziez.html?k=PDG5KG4S","zdjecie":"https://api.malfini.com/image/product/t67/t67_t2_a~w800.jpg","kolor":"granatowy","barwa":"#1E2A4A"},
+        {"kod":"PD65VXXN","x":74,"y":42,"ustawiony":true,"typ":"odziez","nazwa":"Koszulka polo męska Pique Polo LS","rola":"Męskie polo z piki z długim rękawem, pod ogrodniczki.","gdzie":"x≈70%, y≈30–55% · ślusarz","karta":"karta-odziez.html?k=PD65VXXN","zdjecie":"https://api.malfini.com/image/product/221/221_12_a~w800.jpg","kolor":"ciemnoszary melanż","barwa":"#7A7A7E"},
+        {"kod":"PDTQ9ZEM","x":83,"y":50,"ustawiony":true,"typ":"odziez","nazwa":"Koszulka unisex Heavy New","rola":"Gruba bawełniana koszulka unisex.","gdzie":"x≈84%, y≈35–65% · młody mechanik przy wyłączniku","karta":"karta-odziez.html?k=PDTQ9ZEM","zdjecie":"https://api.malfini.com/image/product/137/137_14_a~w800.jpg","kolor":"lazurowy","barwa":"#D4D4D6"},
+        {"kod":"PDFA72A7","x":56.5,"y":75,"ustawiony":true,"typ":"gadzet","nazwa":"Termos 500ml","rola":"Stalowa butelka próżniowa z podwójnymi ściankami, pół litra, szczelna; na nocną zmianę.","gdzie":"x≈46%, y≈88% · dolna półka wózka","karta":"produkt.html?k=PDFA72A7","zdjecie":"https://cdn1.midocean.com/image/700X700/mo8314-05.jpg","kolor":"Czerwony","barwa":"#C8262C"}
+      ]
+    },
+    {
+      "id": "laboratorium",
+      "kolejnosc": 6,
+      "tytul": "Op. 60 · Laboratorium",
+      "podpis": "Laborantka przełącza lampę nad próbkami na sklepową i jedna z dwóch identycznych płytek ciemnieje. W laboratorium mówią na to metameria.",
+      "bohater": "mix",
+      "opis": "Laborantka porównuje dwie identyczne pary niebieskich płytek próbnych: w lewej komorze, w chłodnym świetle dziennym, płytki wyglądają tak samo; w prawej światło właśnie przełączyło się na ciepłe sklepowe i jedna płytka wyraźnie pociemniała. Inżynier jakości przykłada krawędź aluminiowej linijki do obrobionej powierzchni detalu i patrzy, czy pod linijką prześwituje szczelina. Technik w tle opisuje woreczki z próbkami, obok leży kalkulator z tabletem LCD.",
+      "produkty": [
+        {"kod":"PDEFXPFJ","x":38.5,"y":48,"ustawiony":true,"typ":"odziez","nazwa":"Koszulka polo damska Cotton Heavy","rola":"Damskie polo z grubej bawełny.","gdzie":"x≈48%, y≈35–65% · laborantka między komorami kabiny","karta":"karta-odziez.html?k=PDEFXPFJ","zdjecie":"https://api.malfini.com/image/product/216/216_00_a~w800.jpg","kolor":"biały","barwa":"#F7F7F5"},
+        {"kod":"PD8WUCGY","x":45,"y":62,"ustawiony":true,"typ":"odziez","nazwa":"Kamizelka polarowa unisex Next","rola":"Polarowa kamizelka na chłodne laboratorium.","gdzie":"x≈48%, y≈35–65% · laborantka","karta":"karta-odziez.html?k=PD8WUCGY","zdjecie":"https://api.malfini.com/image/product/518/518_36_a~w800.jpg","kolor":"stalowy","barwa":"#D4D4D6"},
+        {"kod":"PDD2MJHF","x":78,"y":50,"ustawiony":true,"typ":"odziez","nazwa":"Koszula męska Dynamic","rola":"Męska koszula slim z perłowymi guzikami.","gdzie":"x≈64%, y≈30–65% · inżynier jakości","karta":"karta-odziez.html?k=PDD2MJHF","zdjecie":"https://api.malfini.com/image/product/262/262_02_a~w800.jpg","kolor":"granatowy","barwa":"#1E2A4A"},
+        {"kod":"PDVEK3KH","x":91.5,"y":58,"ustawiony":true,"typ":"gadzet","nazwa":"Linijka metalowa 30 cm FERRA","rola":"Metalowa linijka 30 cm z aluminium; przyłożona krawędzią do płaskiej powierzchni pokazuje prześwit.","gdzie":"x≈61%, y≈70% · na krawędzi na detalu, w dłoniach inżyniera","karta":"produkt.html?k=PDVEK3KH","zdjecie":"https://bluecollection.eu/assets/img/17927-00.jpg","kolor":"srebrny","barwa":"#B9BBBE"},
+        {"kod":"PD5Z3R2F","x":72.8,"y":70.5,"ustawiony":true,"typ":"gadzet","nazwa":"Skipass PULL","rola":"Uchwyt na identyfikator z wysuwaną linką i metalowym zaczepem.","gdzie":"x≈66%, y≈58% · lewe biodro inżyniera","karta":"produkt.html?k=PD5Z3R2F","zdjecie":"https://bluecollection.eu/assets/img/17075-02.jpg","kolor":"czarny","barwa":"#1F1F21"},
+        {"kod":"PDE6QDY5","x":72.8,"y":79,"ustawiony":true,"typ":"gadzet","nazwa":"Identyfikator 120 x 80 mm","rola":"Identyfikator z PVC w dużym formacie, 120 × 80 mm.","gdzie":"x≈66%, y≈64% · na linkę uchwytu inżyniera","karta":"produkt.html?k=PDE6QDY5","zdjecie":"https://cdn1.midocean.com/image/700X700/mo2974-06.jpg","kolor":"Bialy","barwa":"#F7F7F5"},
+        {"kod":"PDSAW22D","x":18,"y":62,"ustawiony":true,"typ":"odziez","nazwa":"Koszulka polo męska Cotton Heavy","rola":"Męskie polo z grubej bawełny.","gdzie":"x≈26%, y≈35–65% · technik w lewej tercji","karta":"karta-odziez.html?k=PDSAW22D","zdjecie":"https://api.malfini.com/image/product/215/215_00_a~w800.jpg","kolor":"biały","barwa":"#F7F7F5"},
+        {"kod":"PDCVHBCN","x":19.5,"y":78,"ustawiony":true,"typ":"gadzet","nazwa":"Przekręcany długopis z poziomicą, wykonany z ABS","rola":"Przekręcany przybór do pisania z czarnym tuszem, poziomicą, linijką, rysikiem i podwójnym wkrętakiem.","gdzie":"x≈30%, y≈62% · dłoń technika","karta":"produkt.html?k=PDCVHBCN","zdjecie":"https://cdn1.midocean.com/image/700X700/mo8679-03.jpg","kolor":"Czarny","barwa":"#1F1F21"},
+        {"kod":"PDE9HHTY","x":37,"y":85.5,"ustawiony":true,"typ":"gadzet","nazwa":"Kalkulator z tabletem LCD","rola":"Kalkulator z tabletem LCD na szybkie notatki z pomiarów.","gdzie":"x≈34%, y≈74% · blat obok technika","karta":"produkt.html?k=PDE9HHTY","zdjecie":"https://cdn1.midocean.com/image/700X700/mo2845-03.jpg","kolor":"Czarny","barwa":"#1F1F21"}
+      ]
+    },
+    {
+      "id": "dzien-rodzinny",
+      "kolejnosc": 7,
+      "tytul": "Op. 70 · Dzień rodzinny",
+      "podpis": "Sześciolatka siada w fotelu, w którym na co dzień jeździ jej mama, i od razu zapina pas, przez siebie i przez misia.",
+      "bohater": "gadzety",
+      "opis": "Dziewczynka w dziecięcej kamizelce odblaskowej siedzi w fotelu operatora z misiem na kolanach. Pas biodrowy wózka zapięła przez siebie i przez misia, bo w tym fotelu jeździ się w pasach. Mama stoi obok z ręką na osłonie dachu kabiny i się śmieje. Dziadek, emerytowany ślusarz zakładu, trzyma otwarty worek do kolorowania, a wnuk z piłką pod pachą podnosi z niego mazak i pokazuje go siostrze.",
+      "produkty": [
+        {"kod":"PDR2GGDV","x":62,"y":41.2,"ustawiony":true,"typ":"gadzet","nazwa":"Pluszowy miś w koszulce","rola":"Brązowy pluszowy miś w szarej bluzie z kapturem; w fotelu wózka jeździ w pasach.","gdzie":"x≈48%, y≈58% · na kolanach dziewczynki, pod pasem biodrowym","karta":"produkt.html?k=PDR2GGDV","zdjecie":"https://cdn1.midocean.com/image/700X700/mo7375-07.jpg","kolor":"Szary","barwa":"#7A7A7E"},
+        {"kod":"PDE2FAPM","x":20.5,"y":43.5,"ustawiony":true,"typ":"odziez","nazwa":"Koszulka dziecięca Basic","rola":"Bawełniana koszulka dziecięca.","gdzie":"x≈48%, y≈45–65% · dziewczynka w fotelu wózka; ta sama koszulka na chłopcu (x≈26%)","karta":"karta-odziez.html?k=PDE2FAPM","zdjecie":"https://api.malfini.com/image/product/138/138_05_a~w800.jpg","kolor":"chabrowy","barwa":"#D4D4D6"},
+        {"kod":"PDKTFAS7","x":28,"y":48,"ustawiony":true,"typ":"gadzet","nazwa":"Dziecięca kamizelka Kid Reflect","rola":"Dziecięca kamizelka odblaskowa zgodna z EN 1150, na trasę zwiedzania hali.","gdzie":"x≈48%, y≈45–65% · dziewczynka; ta sama kamizelka na chłopcu","karta":"produkt.html?k=PDKTFAS7","zdjecie":"https://www.par.com.pl/shared/zdjecia_katalog/full/R17761.png","kolor":"żółty","barwa":"#E8C21E"},
+        {"kod":"PDCTXQGR","x":63.6,"y":46.1,"ustawiony":true,"typ":"gadzet","nazwa":"Opaska Snap band 30 cm","rola":"Opaska odblaskowa, która sama owija się wokół nadgarstka.","gdzie":"x≈45%, y≈62% · nadgarstek dziewczynki","karta":"produkt.html?k=PDCTXQGR","zdjecie":"https://www.par.com.pl/shared/zdjecia_katalog/full/R17763_08.png","kolor":"czerwony","barwa":"#C8262C"},
+        {"kod":"PDUMSGBD","x":72,"y":42,"ustawiony":true,"typ":"odziez","nazwa":"Koszulka polo damska Pique Polo","rola":"Damskie polo z piki na dzień rodzinny w zakładzie.","gdzie":"x≈58%, y≈30–60% · mama, operatorka wózka","karta":"karta-odziez.html?k=PDUMSGBD","zdjecie":"https://api.malfini.com/image/product/210/210_14_a~w800.jpg","kolor":"lazurowy","barwa":"#D4D4D6"},
+        {"kod":"PD8WUCGY","x":39,"y":34,"ustawiony":true,"typ":"odziez","nazwa":"Kamizelka polarowa unisex Next","rola":"Polarowa kamizelka na wrześniowe popołudnie.","gdzie":"x≈36%, y≈35–65% · dziadek","karta":"karta-odziez.html?k=PD8WUCGY","zdjecie":"https://api.malfini.com/image/product/518/518_02_a~w800.jpg","kolor":"granatowy","barwa":"#1E2A4A"},
+        {"kod":"PD2HGYAU","x":37,"y":55,"ustawiony":true,"typ":"gadzet","nazwa":"Worek ze sznurkiem do kolorowania, z 5 mazakami","rola":"Biały worek do kolorowania z konturem samolotu, sznurkami w kolorze baby blue i pięcioma mazakami w komplecie.","gdzie":"x≈36%, y≈55% · otwarty w dłoniach dziadka","karta":"produkt.html?k=PD2HGYAU","zdjecie":"https://cdn1.midocean.com/image/700X700/mo9887-66.jpg","kolor":"Baby Blue","barwa":"#2F6FB5"},
+        {"kod":"PDFERVKJ","x":26.5,"y":18.5,"ustawiony":true,"typ":"odziez","nazwa":"Czapka dziecięca 6P Kids","rola":"Dziecięca czapka z daszkiem, regulowana na rzep.","gdzie":"x≈26%, y≈38% · głowa chłopca","karta":"karta-odziez.html?k=PDFERVKJ","zdjecie":"https://api.malfini.com/image/product/303/303_11_a~w800.jpg","kolor":"pomarańczowy","barwa":"#E56A1C"},
+        {"kod":"PDJ4UQ79","x":22,"y":54,"ustawiony":true,"typ":"gadzet","nazwa":"Piłka plażowa NUBA","rola":"Dmuchana piłka plażowa, 18 cm średnicy, na plac zabaw przy bramie.","gdzie":"x≈23%, y≈60% · pod pachą chłopca","karta":"produkt.html?k=PDJ4UQ79","zdjecie":"https://bluecollection.eu/assets/img/20172-03.jpg","kolor":"niebieski","barwa":"#2F6FB5"}
+      ]
+    },
+    {
+      "id": "odbior-koncowy",
+      "kolejnosc": 8,
+      "tytul": "Op. 80 · Odbiór końcowy",
+      "podpis": "Kto składał tę maszynę, przychodzi jeszcze przed jutrzejszym transportem klepnąć ją po folii.",
+      "bohater": "odziez",
+      "opis": "Załoga, która prowadziła maszynę od Op. 10 do Op. 80, stoi wokół niej i patrzy w górę na fotografa w kabinie suwnicy; kilka osób z pierwszego rzędu trzyma dłoń na folii. Dyrektorka stoi przy rogu palety, obok niej praktykanci z pierwszego dnia, już w roboczych ubraniach. Na najbliższym rogu palety stoi pięć albo sześć otwartych białych toreb przechylonych w stronę suwnicy, a dalsze ciągną się rzędem poza kadr. Komplet jest częściowo wyjęty: butelka termiczna i kubek stoją na krawędzi palety obok torby, pudełko na lunch i powerbank wystają z torby. Za szybą operatorzy drugiej zmiany stoją przy zatrzymanych stanowiskach i machają.",
+      "produkty": [
+        {"kod":"PDQSAX6K","x":14.5,"y":45,"ustawiony":true,"typ":"odziez","nazwa":"Koszulka męska Basic","rola":"Bawełniana koszulka męska, jednakowa dla całej załogi przy wysyłce maszyny.","gdzie":"x≈30–70%, y≈30–85% · panowie w tłumie","karta":"karta-odziez.html?k=PDQSAX6K","zdjecie":"https://api.malfini.com/image/product/129/129_05_a~w800.jpg","kolor":"chabrowy","barwa":"#D4D4D6"},
+        {"kod":"PDGZNTDQ","x":78.5,"y":52,"ustawiony":true,"typ":"odziez","nazwa":"Koszulka damska Basic","rola":"Damska koszulka z bawełny do kompletu z męską.","gdzie":"x≈30–70%, y≈30–85% · panie w tłumie","karta":"karta-odziez.html?k=PDGZNTDQ","zdjecie":"https://api.malfini.com/image/product/134/134_05_a~w800.jpg","kolor":"chabrowy","barwa":"#D4D4D6"},
+        {"kod":"PD3BHNU4","x":27,"y":40.5,"ustawiony":true,"typ":"odziez","nazwa":"Czapka unisex 5P","rola":"Pięciopanelowa czapka z czesanego twillu bawełnianego, regulowana mosiężnym klipsem.","gdzie":"x≈36–64%, y≈30–50% · kilka osób w tłumie","karta":"karta-odziez.html?k=PD3BHNU4","zdjecie":"https://api.malfini.com/image/product/307/307_14_a~w800.jpg","kolor":"lazurowy","barwa":"#D4D4D6"},
+        {"kod":"PDHYBSVK","x":58.3,"y":51.5,"ustawiony":true,"typ":"odziez","nazwa":"Koszulka polo damska Single J","rola":"Dopasowane polo damskie z bawełny.","gdzie":"x≈58%, y≈48–58% · dyrektorka, pod bezrękawnikiem","karta":"karta-odziez.html?k=PDHYBSVK","zdjecie":"https://api.malfini.com/image/product/223/223_00_a~w800.jpg","kolor":"biały","barwa":"#F7F7F5"},
+        {"kod":"PDED6KAY","x":63,"y":60,"ustawiony":true,"typ":"odziez","nazwa":"Bezrękawnik STREAM WOMEN","rola":"Lekki damski bezrękawnik z ociepleniem, wysokim kołnierzem i kieszeniami na zamek.","gdzie":"x≈58%, y≈50–65% · dyrektorka przy rogu palety","karta":"karta-odziez.html?k=PDED6KAY","zdjecie":"https://cdn1.midocean.com/image/700X700/s04021-fn.jpg","kolor":"French Navy","barwa":"#1E2A4A"},
+        {"kod":"PDQZRFT4","x":36,"y":75,"ustawiony":true,"typ":"odziez","nazwa":"Spodnie robocze unisex Work Pants Twill","rola":"Spodnie robocze z twillu, te same, które praktykantka mierzyła pierwszego dnia.","gdzie":"x≈40%, y≈65–85% · praktykantka obok dyrektorki","karta":"karta-odziez.html?k=PDQZRFT4","zdjecie":"https://api.malfini.com/image/product/t64/t64_t5_a~w800.jpg","kolor":"chabrowy","barwa":"#D4D4D6"},
+        {"kod":"PD2VRXFW","x":70,"y":48,"ustawiony":true,"typ":"odziez","nazwa":"Softshell kurtka męska Performance","rola":"Kurtka softshell z membraną, ta sama co pierwszego dnia praktyk.","gdzie":"x≈64%, y≈55–75% · praktykant","karta":"karta-odziez.html?k=PD2VRXFW","zdjecie":"https://api.malfini.com/image/product/522/522_05_a~w800.jpg","kolor":"chabrowy","barwa":"#D4D4D6"},
+        {"kod":"PDDS82RE","x":31,"y":41,"ustawiony":true,"typ":"odziez","nazwa":"Koszulka polo unisex HV Runway","rola":"Polo o wysokiej widoczności; kierowca pociągu logistycznego z Op. 30 też dowoził części do tej maszyny.","gdzie":"x≈34%, y≈45–60% · kierowca w tłumie","karta":"karta-odziez.html?k=PDDS82RE","zdjecie":"https://api.malfini.com/image/product/2v9/2v9_98_a~w800.jpg","kolor":"fluorescencyjny pomarańczowy","barwa":"#E56A1C"},
+        {"kod":"PDM7YFWX","x":44,"y":77,"ustawiony":true,"typ":"gadzet","nazwa":"Średnia prezentowa torba","rola":"Średnia torba prezentowa z papieru z recyklingu, z certyfikatem FSC.","gdzie":"x≈42–58%, y≈78–92% · pięć albo sześć przechylonych toreb na najbliższym rogu palety","karta":"produkt.html?k=PDM7YFWX","zdjecie":"https://cdn1.midocean.com/image/700X700/mo6173-06.jpg","kolor":"Bialy","barwa":"#F7F7F5"},
+        {"kod":"PD82W4HH","x":48.5,"y":83,"ustawiony":true,"typ":"gadzet","nazwa":"Butelka termiczna z uchwytem Mendoza Duo 500 ml","rola":"Butelka termiczna z silikonowym uchwytem, w torbie dla każdego z załogi.","gdzie":"x≈44%, y≈84% · stoi na krawędzi palety obok torby","karta":"produkt.html?k=PD82W4HH","zdjecie":"https://www.par.com.pl/shared/zdjecia_katalog/full/R08993_08.png","kolor":"czerwony","barwa":"#C8262C"},
+        {"kod":"PDPCGX8Z","x":51,"y":84,"ustawiony":true,"typ":"gadzet","nazwa":"Kubek z 2 ściankami 400 ml","rola":"Kubek z podwójnymi ściankami i przesuwaną przezroczystą pokrywką, 400 ml.","gdzie":"x≈47%, y≈86% · stoi na krawędzi palety obok torby","karta":"produkt.html?k=PDPCGX8Z","zdjecie":"https://cdn1.midocean.com/image/700X700/mo2900-85.jpg","kolor":"Francuski Granat","barwa":"#1E2A4A"},
+        {"kod":"PDTNA435","x":53.5,"y":82,"ustawiony":true,"typ":"gadzet","nazwa":"Pudełko na lunch lub kanapki z PP z bambusową pokrywką","rola":"Pudełko na lunch z bambusową pokrywką.","gdzie":"x≈51%, y≈80% · wystaje z otwartej torby","karta":"produkt.html?k=PDTNA435","zdjecie":"https://cdn1.midocean.com/image/700X700/mo6240-85.jpg","kolor":"Francuski Granat","barwa":"#1E2A4A"},
+        {"kod":"PDPBUXN2","x":52.8,"y":87.4,"ustawiony":true,"typ":"gadzet","nazwa":"Power bank 8000mAh","rola":"Aluminiowy powerbank 8000 mAh z kablem.","gdzie":"x≈55%, y≈81% · wystaje z otwartej torby","karta":"produkt.html?k=PDPBUXN2","zdjecie":"https://cdn1.midocean.com/image/700X700/mo8839-37.jpg","kolor":"Niebieski","barwa":"#2F6FB5"}
+      ]
+    }
+  ],
+  "sklep": {
+    "gadzety": [
+      "PD7MKSMS", "PDTEFDQA", "PDCYKYWZ", "PD5CDA4U", "PD9XSMGQ", "PD82W4HH", "PDTNA435", "PDR6KEKD", "PDV6BZFK", "PDGT77H6",
+      "PDE9HHTY", "PDHKEPS5", "PD7Y6N9U", "PDWK5AEZ", "PD5Z3R2F", "PDE6QDY5", "PD7AK3RW", "PDDWFPFE", "PDFDSXKY", "PD6SMTZA",
+      "PDR2PFT6", "PD493UJT", "PD84EF55", "PD2Q5MRB", "PD9TNZMT", "PDSNFJFT", "PDFA72A7", "PDVEK3KH", "PDCVHBCN", "PDR2GGDV",
+      "PDKTFAS7", "PDCTXQGR", "PD2HGYAU", "PDJ4UQ79", "PDM7YFWX", "PDPCGX8Z", "PDPBUXN2", "PDD26P5M", "PDJFTWNX", "PDCN299J",
+      "PD564UDC", "PDA8EWSE", "PD44GEEY", "PD6CTK4F", "PDGER7HH", "PD5S49K9", "PD8RG4A5", "PDXCC5HZ", "PDF6XEVN", "PDGT4TVN",
+      "PDRYHAQ7", "PDQEGNWA", "PDS9CW36", "PDEQKGYB", "PDWBZ49Y", "PDD7SPXT", "PDZTNT49", "PDAXJUBA", "PDC3R8VR", "PDFR46P4",
+      "PDH9DTV2", "PDR6XWUD", "PDWN62UC", "PDSDZFC9", "PDGCKR5T", "PDPR62AW", "PDJ4N5FD", "PD3J5WZ7", "PDPMGDH3", "PDVQEYQ8",
+      "PDTQ782C", "PDBHSJTT", "PDTMND7V", "PDQM5ZQU", "PDR6FBZ3", "PDQXZNSB", "PDBQAM4C", "PDBKJTXB", "PDZAJ2EP", "PD9KETNF",
+      "PDREEGTU", "PDPKSHTN", "PDHN3TAD", "PDQ6GD88", "PD3X32JY", "PDMZABAM", "PDKQMANZ", "PD9KVBCC", "PDJB7JB2", "PDZVMPAV",
+      "PD9PYGTS", "PDD6V5VV", "PDA3T28Y", "PDQUKYGX", "PDRKHQ6E", "PDSYTT7K", "PDVSDFDC", "PDSSVZU4", "PDZ9M6CW", "PD7E9CJH",
+      "PDUJYUEP", "PDH9HCJ9", "PDGSR2MF", "PDR43A2K", "PD8JEB6Q", "PDSZR9HY", "PDT5A83J", "PDBK323J", "PD7N6NKF", "PDAQDBD7",
+      "PDAATMSX", "PD7NTSVA", "PDRPPWGG", "PDQ5XBVR", "PDYDKXRH", "PDT2FGS6", "PDJW392Y", "PDP759TF", "PD5N4QNF", "PDYJXS8K",
+      "PD8ZQM25", "PD38MACA", "PDKWSDUR", "PDQEJ68M", "PDHWJVS3", "PDFUJZEQ", "PDB95PFW", "PDPBCH9E", "PDB8466V", "PDP7AK2G",
+      "PDCEYUWU", "PD6SBU89", "PDB6TYBQ", "PDNQ55C3", "PDA3QU3Q", "PDV4BVGV", "PDPE34K5", "PDBD3HYE", "PDKZQ5N6", "PDJ2WVPC",
+      "PDYUGKCA", "PD4BTN7T", "PDFUSXRX", "PDGAGKWS", "PD4JJJX2", "PDUT8M2T", "PDR7XQEU", "PD2VM8TJ", "PDWQVTGD", "PDBCWMWY",
+      "PDPPZFHS", "PD395FAP", "PDWAFAGJ", "PD4JQZQ2", "PDYXNNW4", "PDS2C7BP", "PDGBBYGE", "PD6PFFAU", "PD5A2HTM", "PDSJZTF4",
+      "PDFD7U2D", "PD8G88R4", "PD7YYY6Y", "PDZ5Q4WY", "PDHDBV2Y", "PDQXH3QQ", "PDTE7X52", "PDJQEWFP", "PDTAN3CW", "PDFWFFVH",
+      "PDQP26WZ", "PD8BQBGR", "PDSPYMRM", "PDCP2XX9", "PDFNMVRJ", "PD7QXB2D", "PDA3RHGD", "PDMZNCBE", "PD2BRR38", "PDTSERMC",
+      "PD8Y66JA", "PDHBN68R", "PD86AB6P", "PDK7JQU4", "PDWYMN5D", "PD4J3V94", "PD9Z8GY2", "PDKEUEMX", "PD9DNBX8", "PDK7VSMD",
+      "PDVNXT83", "PDZQBSBD", "PD34XKNE", "PDFJQ6ST", "PDJZ22FD", "PDYXX74N", "PDZMBHBH", "PDYVHJYC", "PD3D3CXS", "PDEPEZT7",
+      "PDVE72KZ", "PDCGWEEM", "PDDCW4KH", "PDMTRF47", "PDQEHVJX", "PDRV7JW7", "PD2WWPWS", "PDCXWEXV", "PD9T94UX", "PD6EZHQK",
+      "PD22H4SZ", "PD636SNH", "PD4XKJS8", "PD5B7ZPC", "PDCW4MGM", "PDN6WKMN", "PDB8Q2KP", "PDEW5RMM", "PDAPHDBV", "PDAGBWAB",
+      "PD9MFT6U", "PDWYTVQF", "PDH88NFN", "PDPN7QFP", "PD546MQE", "PDV454U8", "PDHZAVBH", "PDK74MB4", "PD3M8PJV", "PDW7GZ3P",
+      "PDYJ9GVH", "PD92H9VA", "PD5ETN92", "PDGQNDWX", "PDGM79BA", "PDBVJYJE", "PDGXM7DM", "PDYYWR5A", "PD5DE27J", "PDAYVT2T",
+      "PD2EYE8W", "PDD2X7ZD", "PDGEYTTU", "PDTXW383", "PDDRFSG3", "PD74SBC4", "PD49GST7", "PDFZHP5D", "PD99NTSE", "PDUUC7QH",
+      "PD58AF7V", "PDKXH8UQ", "PD2WWE76", "PDFA43BS", "PDCAZJTQ", "PDM3ZNDW", "PDM4ZZQD", "PDXGVEDJ", "PDK6XGMP", "PD5HCCRY",
+      "PDVCYYQD", "PDKPCJV5", "PDWTTTCV", "PDAHNHHT", "PDE6BEQ9", "PDRYR4S9", "PDSEXGVT", "PDXPS9YR", "PDWBSEXE", "PDKWPUFE",
+      "PD7QRW66", "PDNZX7SB", "PD5AX5DV", "PDXUCT7W", "PDGTXVBS", "PDCM29WE", "PD54VFUT", "PDQR5W76", "PD6HDCEK", "PD6B49A9",
+      "PD8UZB36", "PDMCXQ8U", "PD4Y5EP8", "PDUFEDR2", "PDBJ7CP3", "PDGVNTFX", "PDZPW2QW", "PDBWZMCF", "PD3RB5H5", "PD6CHFT9",
+      "PDKWNCFY", "PDS6B2GZ", "PDRU26DD", "PDFB2P6P", "PD54PE98", "PDAMKWAP", "PD28DC95", "PDQYPM5D", "PDU9HNM9", "PDTV43UN",
+      "PD8PNBKE", "PDXJW7TJ", "PD786C9P", "PDEEKYRD", "PDSWYGPS", "PDP9MPV9", "PDQYS3NT", "PDNEBSD8", "PD9YK3QN", "PD8ZRDXK",
+      "PD3PBAGA", "PDRUH5EP", "PDEQ96XQ", "PD95HZS6", "PDEHNGFZ", "PDA62XJW", "PDRBRZ3D", "PDJQZ8V4", "PDTHA4TZ", "PDK2EZ97",
+      "PDN5UAF3", "PDGYCTX3", "PDFZ28CN", "PD5XCG73", "PDFFN8CG", "PDVPSBZ4", "PDH45HFP", "PDZPDYTC", "PDKJ9ZN4", "PDZKU8QS",
+      "PD6GN59F", "PDBVYHA4", "PD9MX8YT", "PD7FXH59", "PDJYNR4P", "PDRU4FD7", "PDAPBRXT", "PD3UE3H3", "PDWAUR9J", "PD2UBRCM",
+      "PDGFSEKA", "PD57VV6W", "PDZX9WXV", "PDRQZBYN", "PD7ETC7P", "PDC6NFMU", "PDUCTAQT", "PDCQMMER", "PD4257QM", "PDU9ZUEU",
+      "PDFFYA5Q", "PD4ZGTCX", "PDPZUY5U", "PDR4FZWW", "PDU24TZ2", "PDGGDKA8", "PDUJBXMD", "PDEWAXD2", "PDDZY493", "PDBMFKH7",
+      "PDSVJJNH", "PDSTTVB6", "PDE93UCD", "PDDWWN7C", "PDXFR2X2", "PD9ZUSE4", "PDGMJ2GJ", "PD6RRCFJ", "PDH548B5", "PDKPFRGP",
+      "PDS94F4F", "PD4DY27M"
+    ],
+    "odziez": [
+      "PD2VRXFW", "PDQZRFT4", "PDAEJ2YJ", "PDTQ9ZEM", "PDS72549", "PDQSAX6K", "PDURKCUV", "PDN39PKM", "PDJZZ85J", "PDG9BDPG",
+      "PDB8ERH9", "PDHWW398", "PD7G496S", "PDQDHQ3C", "PDDS82RE", "PDYUKEYC", "PDJ7Z6BE", "PDUMSGBD", "PDBXGSPQ", "PDHYBSVK",
+      "PD7J7CNM", "PDCNCKTJ", "PDG5KG4S", "PD65VXXN", "PDEFXPFJ", "PD8WUCGY", "PDD2MJHF", "PDSAW22D", "PDE2FAPM", "PDFERVKJ",
+      "PDGZNTDQ", "PD3BHNU4", "PDED6KAY", "PDCX8YWQ", "PDUT925T", "PDMZ2SQS", "PDDXSEWJ", "PDCXCBDD", "PD39G5SZ", "PD85QGEV",
+      "PDAJ25FC", "PD4379K4", "PDU7W7JU", "PD7DC4QF", "PDXXHSBC", "PDNB2KPT", "PDJPJ2VU", "PDXNV985", "PDZJUQ83", "PDWYFSWS",
+      "PDG4DYZ2", "PDU354HD", "PDQFXQ46", "PD44N6TQ", "PD4BB4GM", "PDPFX9SH", "PDYYPF42", "PDDK5CHM", "PD2ZU9VG", "PDEZ4QSV",
+      "PDER7DJD", "PDGXMJCQ", "PDNUQD89", "PD4FDRBC", "PDZ6CGPX", "PDEEQ69A", "PDCWR6SE", "PDNCURQV", "PD8J74R6", "PDT86KGY",
+      "PDN2GMYD", "PDJK3VUJ", "PDFQMZSZ", "PDTZA4PG", "PDUYJ9KK", "PDPCKX7U", "PDDZW8VM", "PD55X6D9", "PD8AEAFC", "PDU549WX",
+      "PDUMZBCX", "PD8Y8XSE", "PD6XE376", "PD8H8NVB", "PDTTA4E8", "PDSHBDKR", "PDMA8GEU", "PD7NKHBB", "PDHT4QBJ", "PDTF3MUN",
+      "PDR49JTY", "PDHY7JVK", "PDQURWAR", "PDXC539F", "PDUMBJB3", "PDBUEGG7", "PD6Y8VJ5", "PDNPRUMY", "PDDRXX6R", "PDBYK2YW",
+      "PD6X8Z29", "PDATKN37", "PDDZWD32", "PDZD6E44", "PDFHWXER", "PD5BE64D", "PDD32SP6", "PD9K3S9V", "PDA5MW2M", "PD5XW2GW",
+      "PDSVQP8J", "PDKBBP36", "PDK2753G", "PDTVV76T", "PDWVCCZ3", "PDAXQXDH", "PDYVR3RT", "PDV44SGV", "PDV32M6U", "PDHK3TDY",
+      "PD876Z67", "PDNFGM25", "PDH38EWQ", "PD7HCYTE", "PDPWPC65", "PDJNTXRU", "PD9DFUA9", "PDYFATTE", "PDR4FUYQ", "PDYHKK4V",
+      "PD6N542R", "PDSQ363J", "PDR2TF7V", "PD6VTWWX", "PDNQ6E6J", "PDA7TQCC", "PDDEGKKF", "PDSV2V3A", "PDKEDA2Y", "PDTEF58A",
+      "PDRZK4ZP", "PDWF99PB", "PDG7Z9DE", "PDZY6WKE", "PDNWM5JM", "PDHZ8PJ2", "PDCQY6SM", "PD5H4XZK", "PDU6RYEB", "PDQ5NY4N",
+      "PDS3X5BE", "PDTRBH3U", "PDDAUVN5", "PDDKXRMN", "PD2DJBTY", "PDXA8KME", "PDSQCJ6A", "PDYAXRSB", "PDQTZBU3", "PDD74FTU",
+      "PD43JE5W", "PDWEB9US", "PDR38FK9", "PDA93K2R", "PDA7HKT2", "PDRW9DB7", "PDHQDW8J", "PDPCW379", "PD7WWJ44", "PDJBQR52",
+      "PDYXZNYW", "PDVFTAPQ", "PD5MQMS6", "PD8YAD6T", "PDRNS6JC", "PD3H9YT5", "PDZ8VYDZ", "PDMCVGR7", "PDG5ECEF", "PDEUSWK8",
+      "PDHJ4JTP", "PDCX4R8J", "PDE9CA25", "PDVF496D", "PD8HTJ9N", "PD9RB7VU", "PDJ6557Q", "PDNP6XJ5", "PDRB2W9Z", "PDXZN3M2",
+      "PD4EQP8B", "PDTA5N5Q", "PDWBTCSJ", "PD6GP9KJ", "PDNQKQ9C", "PDTE5T52", "PD2K89HU", "PDD93A4R", "PDFWDJVC", "PDS4XWFY",
+      "PD9RC4FW", "PDV3RUZN", "PDKN4CBG", "PDX29GVN", "PDM8AG9C", "PDMQ4MJ9", "PDH5JJGZ", "PDD82SDV", "PDKZBES9", "PDTDM7XT",
+      "PDD936RX", "PDMMDABQ", "PDJWWW3H", "PDA3CNRE", "PDR7ZHTG", "PDPPQGW9"
+    ]
+  }
+}

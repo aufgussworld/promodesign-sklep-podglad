@@ -1,0 +1,262 @@
+{
+  "id": "rolnictwo",
+  "nazwa": "Rolnictwo",
+  "idea": "Pogoda. Na wsi to pierwszy temat rozmowy i pierwsza aplikacja w telefonie, bo od niej zależy, czy zboże zejdzie z pola suche, czy pszczoły wylecą z ula i czy cielę przetrzyma mroźną noc. Slider to osiem pogód jednego roku w polskim rolnictwie, każda w innym miejscu i z innymi ludźmi: rosa na dniu pola firmy nasiennej, spiekota w pasiece, burza nad żniwami, ulewa na stoisku dealera maszyn na targach, babie lato na dożynkach, tęcza nad sadem, mróz w oborze i śnieg, który sypie na plantacji choinek. Tytuł sceny to nazwa pogody, a przejście między scenami to cień chmury, który przechodzi przez kadr z zachodu na wschód, tak jak fronty nad Polską. Znak branży to symbol frontu z mapy pogody. W każdej pogodzie widać, co ludzie wtedy noszą i co zabierają ze sobą: kurtki na ulewę, polary na mróz, czapki na spiekotę, ogrodniczki i spodnie robocze na żniwa, a obok nich miód, nasiona, butelki, pojemniki z obiadem i miarkę do choinek. Odzież i gadżety mają po równo miejsca. Swój dzień znajdzie tu firma nasienna, dealer maszyn, sad, pasieka, gospodarstwo mleczne, plantacja i koło gospodyń wiejskich.",
+  "wersja": 3,
+  "schemat": 2,
+  "data": "2026-12-19",
+  "naglowek": "Deszcz ma padać w nocy",
+  "podtytul": "Najlepiej po kolacji, a nad ranem niech przestanie. Na radarze w telefonie zielona plama sunie od zachodu prosto na wczorajsze pokosy siana.",
+  "wstepListy": "W sieni gospodarstwa wisi kolekcja czapek od firm nasiennych i dealerów maszyn. Gospodarz nosi z nich jedną, zawsze tę samą, a reszta czeka, aż tamta się spierze.",
+  "zajawki": [
+    "Sąsiedzi porównują po burzy deszczomierze przez płot. Ulewa potrafi skończyć się na miedzy.",
+    "Przed żniwami właścicielka gospodarstwa rozciera kłos w dłoniach i rozgryza jedno ziarno. Jeśli trzaska pod zębem, jutro można wjeżdżać w pole.",
+    "Kiedy w marcu schodzi śnieg, ozimina jest pod nim zielona.",
+    "Weronika i jej ojciec w polarach narzuconych na piżamy zapalają między jabłoniami parafinowe świece. Czujnik przymrozku zadzwonił o trzeciej, w połowie maja.",
+    "Wrota obory stoją w styczniu otwarte na oścież. Najcieplej ubrany jest tam doradca żywieniowy, który przyjechał obejrzeć kiszonkę."
+  ],
+  "paleta": [
+    {
+      "hex": "#45B06A",
+      "nazwa": "Ozimina",
+      "rola": "kolor marki: znak, półkoliste hotspoty odzieży (zawsze z białą obwódką albo na Mleku), wypełnienie deszczomierza i podkreślenia jako dodatek. Nigdy jedyny sygnał stanu i nigdy tekst: kontrast na Mleku 2,5:1, na Mgle 2,0:1, na Chmurze burzowej 3,3:1 (tam tylko duże elementy)"
+    },
+    {
+      "hex": "#7B73E8",
+      "nazwa": "Chaber",
+      "rola": "drugi akcent, odcień bławatka, tylko w małych dawkach: trójkątne hotspoty gadżetów (z białą obwódką albo na Mleku) i cienkie ikony pogody przy tytułach. Bez wypełnionych przycisków, pól, teł, gradientów i poświat: #7B73E8 ma ΔE2000 tylko 5,3 do indygo #6366F1 z domyślnych szablonów interfejsów, więc w dużej plamie strona wyglądałaby na zrobioną z gotowca. Kontrast na Mleku 3,5:1, na Mgle 2,8:1, dlatego nigdy bezpośrednio na Mgle i nigdy jako tekst"
+    },
+    {
+      "hex": "#3C4A5C",
+      "nazwa": "Chmura burzowa",
+      "rola": "tekst i nagłówki, tło przycisków (tekst na nim w kolorze Mleka, 8,1:1), stan aktywny (wybrana grupa przełącznika, bieżąca kreska deszczomierza, wybrany filtr), cień chmury w przejściu, ciemne pasy stopki"
+    },
+    {
+      "hex": "#CFDDE0",
+      "nazwa": "Mgła",
+      "rola": "tło kart produktów, pasa kart pod sceną i pól formularza wyceny; figury hotspotów i przełącznika nie stoją bezpośrednio na Mgle"
+    },
+    {
+      "hex": "#F7F3E6",
+      "nazwa": "Mleko",
+      "rola": "dominujące tło strony i sekcji sklepu"
+    }
+  ],
+  "sceny": [
+    {
+      "id": "rosa",
+      "kolejnosc": 1,
+      "tytul": "Rosa",
+      "podpis": "Pan Stanisław przychodzi na dzień pola o świcie, póki leży rosa. Obchód zaczyna od odmiany, którą sieje od trzydziestu lat.",
+      "bohater": "mix",
+      "opis": "Doradczyni kuca przy poletku pszenicy i przykłada do kłosów rozłożoną miarkę. Pan Stanisław stoi za nią z kubkiem herbaty, młody rolnik notuje, przedstawiciel firmy nasiennej zakręca butelkę termiczną nad rzędem napełnionych kubków. Z jęczmienia za ich plecami wyskakuje zając i przecina ścieżkę.",
+      "produkty": [
+        {"kod":"PDDCSNM8","x":57.5,"y":63.5,"ustawiony":true,"typ":"odziez","nazwa":"Softshell kurtka damska Valley","rola":"softshell doradczyni agronomicznej","gdzie":"x 50%, y 55%","karta":"karta-odziez.html?k=PDDCSNM8","zdjecie":"https://api.malfini.com/image/product/537/537_07_a~w800.jpg","kolor":"czerwony","barwa":"#C8262C"},
+        {"kod":"PD44GEEY","x":44.1,"y":67.6,"ustawiony":true,"typ":"gadzet","nazwa":"Składana miarka","rola":"miarka składana przy poletku pszenicy","gdzie":"x 42%, y 58%","karta":"produkt.html?k=PD44GEEY","zdjecie":"https://cdn1.midocean.com/image/700X700/mo9592-06.jpg","kolor":"Bialy","barwa":"#F7F7F5"},
+        {"kod":"PD6XE376","x":57.3,"y":26.2,"ustawiony":true,"typ":"odziez","nazwa":"Polar męski Jacket","rola":"polar pana Stanisława","gdzie":"x 62%, y 45%","karta":"karta-odziez.html?k=PD6XE376","zdjecie":"https://api.malfini.com/image/product/501/501_36_a~w800.jpg","kolor":"stalowy","barwa":"#D4D4D6"},
+        {"kod":"PD43G296","x":53.8,"y":13.1,"ustawiony":true,"typ":"odziez","nazwa":"Czapka unisex Sandwich 6P","rola":"czapka pana Stanisława","gdzie":"x 62%, y 20%","karta":"karta-odziez.html?k=PD43G296","zdjecie":"https://api.malfini.com/image/product/306/306_08_a~w800.jpg","kolor":"piaskowy","barwa":"#9A6B43"},
+        {"kod":"PDJFTWNX","x":55.5,"y":35.2,"ustawiony":true,"typ":"gadzet","nazwa":"Dwuścienny kubek 350 ml","rola":"kubek z herbatą w ręku pana Stanisława","gdzie":"x 66%, y 52%","karta":"produkt.html?k=PDJFTWNX","zdjecie":"https://cdn1.midocean.com/image/700X700/mo6276-16.jpg","kolor":"Srebrny Mat","barwa":"#B9BBBE"},
+        {"kod":"PD3BHNU4","x":44.4,"y":12.4,"ustawiony":true,"typ":"odziez","nazwa":"Czapka unisex 5P","rola":"czapka młodego rolnika","gdzie":"x 36%, y 20%","karta":"karta-odziez.html?k=PD3BHNU4","zdjecie":"https://api.malfini.com/image/product/307/307_11_a~w800.jpg","kolor":"pomarańczowy","barwa":"#E56A1C"},
+        {"kod":"PDSR9VD2","x":46.2,"y":34.5,"ustawiony":true,"typ":"gadzet","nazwa":"Notes Kraft z długopisem, czarny/beżowy","rola":"notes kraftowy młodego rolnika","gdzie":"x 36%, y 50%","karta":"produkt.html?k=PDSR9VD2","zdjecie":"https://www.par.com.pl/shared/zdjecia_katalog/full/R73795_05.png","kolor":"zielony","barwa":"#3E8A4A"},
+        {"kod":"PDCDUK9E","x":37.3,"y":42.1,"ustawiony":true,"typ":"gadzet","nazwa":"Bawełniana torba na zakupy","rola":"torba z broszurami na ramieniu młodego rolnika","gdzie":"x 30%, y 60%","karta":"produkt.html?k=PDCDUK9E","zdjecie":"https://cdn1.midocean.com/image/700X700/mo9846-65.jpg","kolor":"Sznur","barwa":"#9A6B43"},
+        {"kod":"PDD93A4R","x":86.2,"y":32.4,"ustawiony":true,"typ":"odziez","nazwa":"Softshell kamizelka męska Trail","rola":"kamizelka przedstawiciela firmy nasiennej","gdzie":"x 80%, y 45%","karta":"karta-odziez.html?k=PDD93A4R","zdjecie":"https://api.malfini.com/image/product/568/568_05_a~w800.jpg","kolor":"chabrowy","barwa":"#D4D4D6"},
+        {"kod":"PD2QNVA2","x":79.2,"y":26.9,"ustawiony":true,"typ":"odziez","nazwa":"Męska koszula oxford Brisbane","rola":"koszula przedstawiciela pod kamizelką","gdzie":"x 80%, y 36%","karta":"karta-odziez.html?k=PD2QNVA2","zdjecie":"https://cdn1.midocean.com/image/700X700/s16010-wh.jpg","kolor":"Bialy","barwa":"#F7F7F5"},
+        {"kod":"PD9MFT6U","x":80.2,"y":38.6,"ustawiony":true,"typ":"gadzet","nazwa":"Butelka dwuścienna 500 ml","rola":"butelka termiczna z herbatą przy stoliku","gdzie":"x 86%, y 52%","karta":"produkt.html?k=PD9MFT6U","zdjecie":"https://cdn1.midocean.com/image/700X700/mo2413-06.jpg","kolor":"Bialy","barwa":"#F7F7F5"}
+      ]
+    },
+    {
+      "id": "spiekota",
+      "kolejnosc": 2,
+      "tytul": "Spiekota",
+      "podpis": "W upał pszczoły stają rzędem w wylotku i wachlują ul skrzydłami. Pszczelarka robi przy stole z miodem to samo, tylko ręcznie.",
+      "bohater": "gadzety",
+      "opis": "Pszczelarka wachluje się przy stole i zamachem wachlarza zrywa z tacki trzy koperty z nasionami; wolną ręką już po nie sięga. Ojciec w kapeluszu pszczelarskim z siatką zarzuconą na rondo wraca od uli z ramką zasklepionego miodu, syn pije wodę, klientka wkłada słoiczek miodu do torby chłodzącej.",
+      "produkty": [
+        {"kod":"PDZD6E44","x":60.6,"y":44.9,"ustawiony":true,"typ":"odziez","nazwa":"Damska koszula oxford Embassy","rola":"jasna koszula pszczelarki","gdzie":"x 50%, y 45%","karta":"karta-odziez.html?k=PDZD6E44","zdjecie":"https://cdn1.midocean.com/image/700X700/s16020-sk.jpg","kolor":"Blekitny","barwa":"#1E2A4A"},
+        {"kod":"PD2J6DNQ","x":41.3,"y":64.2,"ustawiony":true,"typ":"gadzet","nazwa":"Wachlarz","rola":"wachlarz pszczelarki","gdzie":"x 56%, y 32%","karta":"produkt.html?k=PD2J6DNQ","zdjecie":"https://cdn1.midocean.com/image/700X700/mo9532-06.jpg","kolor":"Bialy","barwa":"#F7F7F5"},
+        {"kod":"PD46MA47","x":65.2,"y":87,"ustawiony":true,"typ":"gadzet","nazwa":"Miód wielokwiatowy 50 gr","rola":"słoiczki miodu na stole","gdzie":"x 48%, y 74%","karta":"produkt.html?k=PD46MA47","zdjecie":"https://cdn1.midocean.com/image/700X700/mo6439-40.jpg","kolor":"Drewna","barwa":"#9A6B43"},
+        {"kod":"PDGFUG9D","x":50.5,"y":73.2,"ustawiony":true,"typ":"gadzet","nazwa":"Mieszanka nasion kwiatów","rola":"koperty na nasiona kwiatów miododajnych, trzy unoszą się nad stołem","gdzie":"x 50%, y 60%","karta":"produkt.html?k=PDGFUG9D","zdjecie":"https://cdn1.midocean.com/image/700X700/mo6501-13.jpg","kolor":"Bezowy","barwa":"#9A6B43"},
+        {"kod":"PD7MRHQ3","x":86.6,"y":91.8,"ustawiony":true,"typ":"gadzet","nazwa":"Deska do krojenia 31 cm","rola":"deska z plastrami miodu pod szklaną pokrywą","gdzie":"x 40%, y 78%","karta":"produkt.html?k=PD7MRHQ3","zdjecie":"https://cdn1.midocean.com/image/700X700/mo6151-40.jpg","kolor":"Drewna","barwa":"#9A6B43"},
+        {"kod":"PD4EC3ZE","x":12,"y":40.7,"ustawiony":true,"typ":"odziez","nazwa":"Kapelusik unisex Classic","rola":"kapelusik syna pszczelarki","gdzie":"x 20%, y 22%","karta":"karta-odziez.html?k=PD4EC3ZE","zdjecie":"https://api.malfini.com/image/product/304/304_00_a~w800.jpg","kolor":"biały","barwa":"#F7F7F5"},
+        {"kod":"PDQSAX6K","x":11.6,"y":62.1,"ustawiony":true,"typ":"odziez","nazwa":"Koszulka męska Basic","rola":"koszulka syna","gdzie":"x 20%, y 48%","karta":"karta-odziez.html?k=PDQSAX6K","zdjecie":"https://api.malfini.com/image/product/129/129_08_a~w800.jpg","kolor":"piaskowy","barwa":"#9A6B43"},
+        {"kod":"PDMEJCGR","x":18.6,"y":51.1,"ustawiony":true,"typ":"gadzet","nazwa":"Butelka z 1 ścianką 500 ml","rola":"butelka z wodą w ręku syna","gdzie":"x 24%, y 32%","karta":"produkt.html?k=PDMEJCGR","zdjecie":"https://cdn1.midocean.com/image/700X700/mo2903-60.jpg","kolor":"Ciemnozielony","barwa":"#3E8A4A"},
+        {"kod":"PD4379K4","x":84.6,"y":48.3,"ustawiony":true,"typ":"odziez","nazwa":"Koszulka damska Pure","rola":"koszulka klientki","gdzie":"x 78%, y 48%","karta":"karta-odziez.html?k=PD4379K4","zdjecie":"https://api.malfini.com/image/product/122/122_a1_a~w800.jpg","kolor":"coral","barwa":"#D4D4D6"},
+        {"kod":"PDW6UJBC","x":82.3,"y":20,"ustawiony":true,"typ":"gadzet","nazwa":"Okulary przeciwsłoneczne","rola":"okulary przeciwsłoneczne na głowie klientki","gdzie":"x 78%, y 18%","karta":"produkt.html?k=PDW6UJBC","zdjecie":"https://cdn1.midocean.com/image/700X700/mo9617-04.jpg","kolor":"Niebieski","barwa":"#2F6FB5"},
+        {"kod":"PD5N4QNF","x":73.8,"y":73.2,"ustawiony":true,"typ":"gadzet","nazwa":"Bawełniana torba chłodząca","rola":"torba chłodząca klientki na miód","gdzie":"x 74%, y 66%","karta":"produkt.html?k=PD5N4QNF","zdjecie":"https://cdn1.midocean.com/image/700X700/mo6751-13.jpg","kolor":"Bezowy","barwa":"#9A6B43"}
+      ]
+    },
+    {
+      "id": "burza-idzie",
+      "kolejnosc": 3,
+      "tytul": "Burza idzie",
+      "podpis": "Kombajnowi zostały dwa nawroty, chmurze jeden. Obiad czeka na opuszczonej burcie przyczepy.",
+      "bohater": "odziez",
+      "opis": "Właścicielka je zupę z pojemnika termicznego i ogląda się na chmurę, ojciec pokazuje burzę jedną ręką, w drugiej trzyma kubek, brat wyjmuje pudełko z obiadem z torby termicznej na opuszczonej burcie przyczepy. Pierwszy podmuch burzy kładzie ostatni pas pszenicy jasną falą.",
+      "godzina": "17:00",
+      "produkty": [
+        {"kod":"PDG5KG4S","x":52.8,"y":72.5,"ustawiony":true,"typ":"odziez","nazwa":"Spodnie robocze ogrodniczki unisex Bib & Brace Twill Cordura","rola":"robocze ogrodniczki właścicielki gospodarstwa","gdzie":"x 50%, y 60%","karta":"karta-odziez.html?k=PDG5KG4S","zdjecie":"https://api.malfini.com/image/product/t67/t67_t8_a~w800.jpg","kolor":"ink","barwa":"#D4D4D6"},
+        {"kod":"PDGZNTDQ","x":58.2,"y":50.4,"ustawiony":true,"typ":"odziez","nazwa":"Koszulka damska Basic","rola":"koszulka właścicielki pod ogrodniczkami","gdzie":"x 50%, y 40%","karta":"karta-odziez.html?k=PDGZNTDQ","zdjecie":"https://api.malfini.com/image/product/134/134_00_a~w800.jpg","kolor":"biały","barwa":"#F7F7F5"},
+        {"kod":"PDTY58TM","x":54.2,"y":59.7,"ustawiony":true,"typ":"gadzet","nazwa":"Pojemnik termiczny NOMIO 600 ml","rola":"pojemnik termiczny z zupą","gdzie":"x 47%, y 50%","karta":"produkt.html?k=PDTY58TM","zdjecie":"https://bluecollection.eu/assets/img/16558-14.jpg","kolor":"szary","barwa":"#7A7A7E"},
+        {"kod":"PDJWWW3H","x":74.9,"y":55.2,"ustawiony":true,"typ":"odziez","nazwa":"Koszula męska Fitted Stretch Shirt","rola":"robocza koszula ojca","gdzie":"x 64%, y 45%","karta":"karta-odziez.html?k=PDJWWW3H","zdjecie":"https://api.malfini.com/image/product/t23/t23_tc_a~w800.jpg","kolor":"blue","barwa":"#2F6FB5"},
+        {"kod":"PDDZWD32","x":71.4,"y":32.8,"ustawiony":true,"typ":"odziez","nazwa":"Czapka unisex 6P","rola":"czapka ojca","gdzie":"x 64%, y 20%","karta":"karta-odziez.html?k=PDDZWD32","zdjecie":"https://api.malfini.com/image/product/305/305_16_a~w800.jpg","kolor":"zieleń trawy","barwa":"#D4D4D6"},
+        {"kod":"PD7FXH59","x":69.9,"y":62.8,"ustawiony":true,"typ":"gadzet","nazwa":"Kubek termiczny Bergen 340 ml","rola":"kubek termiczny w ręku ojca","gdzie":"x 68%, y 52%","karta":"produkt.html?k=PD7FXH59","zdjecie":"https://www.par.com.pl/shared/zdjecia_katalog/full/R08479_08.png","kolor":"czerwony","barwa":"#C8262C"},
+        {"kod":"PDJ7Z6BE","x":40.8,"y":52.4,"ustawiony":true,"typ":"odziez","nazwa":"Koszulka polo męska Pique Polo","rola":"polo brata","gdzie":"x 34%, y 42%","karta":"karta-odziez.html?k=PDJ7Z6BE","zdjecie":"https://api.malfini.com/image/product/203/203_11_a~w800.jpg","kolor":"pomarańczowy","barwa":"#E56A1C"},
+        {"kod":"PDN2GMYD","x":38.8,"y":79.4,"ustawiony":true,"typ":"odziez","nazwa":"Szorty robocze męskie Woody","rola":"szorty robocze brata","gdzie":"x 34%, y 68%","karta":"karta-odziez.html?k=PDN2GMYD","zdjecie":"https://api.malfini.com/image/product/w05/w05_02_a~w800.jpg","kolor":"granatowy","barwa":"#1E2A4A"},
+        {"kod":"PDFHWXER","x":39.8,"y":41.4,"ustawiony":true,"typ":"odziez","nazwa":"Chusta Twister","rola":"komin na szyi brata przeciw kurzowi","gdzie":"x 34%, y 30%","karta":"karta-odziez.html?k=PDFHWXER","zdjecie":"https://api.malfini.com/image/product/328/328_05_b~w800.jpg","kolor":"chabrowy","barwa":"#D4D4D6"},
+        {"kod":"PDGXM7DM","x":35.5,"y":60.7,"ustawiony":true,"typ":"gadzet","nazwa":"Victor lunch box podwójny 1000 ml","rola":"pudełko z obiadem","gdzie":"x 30%, y 55%","karta":"produkt.html?k=PDGXM7DM","zdjecie":"https://www.par.com.pl/shared/zdjecia_katalog/full/R08226_13.png","kolor":"beżowy","barwa":"#9A6B43"},
+        {"kod":"PD8RG4A5","x":32.6,"y":71.8,"ustawiony":true,"typ":"gadzet","nazwa":"Torba termoizolacyjna RPET","rola":"torba termiczna na burcie przyczepy","gdzie":"x 22%, y 62%","karta":"produkt.html?k=PD8RG4A5","zdjecie":"https://cdn1.midocean.com/image/700X700/mo9915-04.jpg","kolor":"Niebieski","barwa":"#2F6FB5"},
+        {"kod":"PD3WP9EG","x":24.8,"y":69.7,"ustawiony":true,"typ":"gadzet","nazwa":"Termos dwuścienny 1L","rola":"litrowa butelka termiczna z kubkiem na burcie przyczepy","gdzie":"x 15%, y 58%","karta":"produkt.html?k=PD3WP9EG","zdjecie":"https://cdn1.midocean.com/image/700X700/mo2710-85.jpg","kolor":"Francuski Granat","barwa":"#1E2A4A"}
+      ]
+    },
+    {
+      "id": "ulewa",
+      "kolejnosc": 4,
+      "tytul": "Ulewa",
+      "podpis": "Przy takiej ulewie najbardziej oblegane jest stoisko najbliżej bramy. Wystawcy rozdają peleryny i udają, że wszyscy przyszli po katalog.",
+      "bohater": "gadzety",
+      "opis": "Kierowniczka stoiska wprowadza pod dach przemoczonego rolnika pod otwartym parasolem. Młody handlowiec podaje mu przez ladę kulę z ponczem, rolnik bierze ją za karabińczyk. Handlowczyni podsuwa kubek herbaty obok stacji pogody na ladzie. Na lewo od środka starsza para wchodzi pod krawędź dachu, a podmuch ulewy wygina ich duży niebieski parasol w głęboki łuk; dalej w lewo stoi kobieta w przezroczystej pelerynie z torbą katalogów.",
+      "produkty": [
+        {"kod":"PDV3RUZN","x":41.9,"y":62.1,"ustawiony":true,"typ":"odziez","nazwa":"Kurtka damska Rainbow","rola":"kurtka przeciwdeszczowa kierowniczki stoiska","gdzie":"x 44%, y 50%","karta":"karta-odziez.html?k=PDV3RUZN","zdjecie":"https://api.malfini.com/image/product/539/539_83_a~w800.jpg","kolor":"jasny antracyt","barwa":"#7A7A7E"},
+        {"kod":"PDQEJ68M","x":49.3,"y":26.2,"ustawiony":true,"typ":"gadzet","nazwa":"Parasol z drewnianą rączką","rola":"parasol, pod którym kierowniczka wprowadza rolnika","gdzie":"x 47%, y 18%","karta":"produkt.html?k=PDQEJ68M","zdjecie":"https://cdn1.midocean.com/image/700X700/kc5132-09.jpg","kolor":"Zielony","barwa":"#3E8A4A"},
+        {"kod":"PDCQY6SM","x":56.7,"y":38.6,"ustawiony":true,"typ":"odziez","nazwa":"Czapka 6-panelowa Buffalo","rola":"czapka przemoczonego rolnika","gdzie":"x 54%, y 26%","karta":"karta-odziez.html?k=PDCQY6SM","zdjecie":"https://cdn1.midocean.com/image/700X700/s88100-bo.jpg","kolor":"Ciemno-Zielony","barwa":"#3E8A4A"},
+        {"kod":"PDPYQ5U8","x":53.6,"y":58.7,"ustawiony":true,"typ":"odziez","nazwa":"Robyn ocieplana kurtka","rola":"ocieplana kurtka PVC rolnika","gdzie":"x 54%, y 52%","karta":"karta-odziez.html?k=PDPYQ5U8","zdjecie":"https://cdn1.midocean.com/image/700X700/s02109-fn.jpg","kolor":"French Navy","barwa":"#1E2A4A"},
+        {"kod":"PD2VRXFW","x":77.3,"y":56.6,"ustawiony":true,"typ":"odziez","nazwa":"Softshell kurtka męska Performance","rola":"softshell młodego handlowca","gdzie":"x 70%, y 45%","karta":"karta-odziez.html?k=PD2VRXFW","zdjecie":"https://api.malfini.com/image/product/522/522_07_a~w800.jpg","kolor":"czerwony","barwa":"#C8262C"},
+        {"kod":"PDZ9M6CW","x":62.3,"y":59.7,"ustawiony":true,"typ":"gadzet","nazwa":"Ponczo przeciwdeszczowe","rola":"ponczo w kuli z karabińczykiem, podawane rolnikowi przez ladę","gdzie":"x 60%, y 50%","karta":"produkt.html?k=PDZ9M6CW","zdjecie":"https://cdn1.midocean.com/image/700X700/mo7421-48.jpg","kolor":"Limonka","barwa":"#3E8A4A"},
+        {"kod":"PDBSP9SY","x":67.5,"y":69,"ustawiony":true,"typ":"gadzet","nazwa":"Stacja pogody JUPITER","rola":"stacja pogody na ladzie","gdzie":"x 64%, y 64%","karta":"produkt.html?k=PDBSP9SY","zdjecie":"https://bluecollection.eu/assets/img/03093.jpg","kolor":"naturalny","barwa":"#F7F7F5"},
+        {"kod":"PDUMSGBD","x":90.5,"y":58,"ustawiony":true,"typ":"odziez","nazwa":"Koszulka polo damska Pique Polo","rola":"polo handlowczyni","gdzie":"x 82%, y 48%","karta":"karta-odziez.html?k=PDUMSGBD","zdjecie":"https://api.malfini.com/image/product/210/210_07_a~w800.jpg","kolor":"czerwony","barwa":"#C8262C"},
+        {"kod":"PDWBZ49Y","x":79.8,"y":74.5,"ustawiony":true,"typ":"gadzet","nazwa":"Kubek Tomek Classic","rola":"kubek z herbatą na ladzie","gdzie":"x 80%, y 62%","karta":"produkt.html?k=PDWBZ49Y","zdjecie":"https://api.maxim.com.pl/uploads/1683200370_8553_14_1010.jpg","kolor":"reflex blue","barwa":"#2F6FB5"},
+        {"kod":"PDWJYM6R","x":23.3,"y":32.4,"ustawiony":true,"typ":"gadzet","nazwa":"Parasol odporny na wiatr","rola":"duży parasol odporny na wiatr, wygięty podmuchem nad starszą parą","gdzie":"x 41%, y 22%","karta":"produkt.html?k=PDWJYM6R","zdjecie":"https://cdn1.midocean.com/image/700X700/kc5187-04.jpg","kolor":"Niebieski","barwa":"#2F6FB5"},
+        {"kod":"PDRYHAQ7","x":8.9,"y":58.7,"ustawiony":true,"typ":"gadzet","nazwa":"Poncho przeciwdeszczowe","rola":"peleryna zwiedzającej","gdzie":"x 20%, y 50%","karta":"produkt.html?k=PDRYHAQ7","zdjecie":"https://cdn1.midocean.com/image/700X700/it0972-22.jpg","kolor":"Przezroczysty","barwa":"#D8DEE2"},
+        {"kod":"PDJKEPSF","x":18.2,"y":82.8,"ustawiony":true,"typ":"gadzet","nazwa":"Torba na zakupy","rola":"torba z katalogami","gdzie":"x 22%, y 66%","karta":"produkt.html?k=PDJKEPSF","zdjecie":"https://cdn1.midocean.com/image/700X700/mo8967-13.jpg","kolor":"Bezowy","barwa":"#9A6B43"}
+      ]
+    },
+    {
+      "id": "babie-lato",
+      "kolejnosc": 5,
+      "tytul": "Babie lato",
+      "podpis": "Koło gospodyń plotło wieniec przez trzy tygodnie, a teraz na kłosach osiadają nitki babiego lata.",
+      "bohater": "mix",
+      "opis": "Pani Krystyna opowiada staroście o wieńcu i pokazuje go ręką, starosta pije z kubka i słucha. Członek koła kroi chleb na desce, najmłodsza członkini fotografuje wieniec telefonem na profil koła. Starościna stoi obok starosty, klientka czeka na kawałek ciasta z bawełnianą torbą w ręku.",
+      "produkty": [
+        {"kod":"PDGZNTDQ","x":60.6,"y":44.9,"ustawiony":true,"typ":"odziez","nazwa":"Koszulka damska Basic","rola":"jednakowe koszulki członkiń koła gospodyń","gdzie":"x 46%, y 40%","karta":"karta-odziez.html?k=PDGZNTDQ","zdjecie":"https://api.malfini.com/image/product/134/134_14_a~w800.jpg","kolor":"lazurowy","barwa":"#D4D4D6"},
+        {"kod":"PDQSAX6K","x":74.9,"y":44.2,"ustawiony":true,"typ":"odziez","nazwa":"Koszulka męska Basic","rola":"ta sama koszulka w kroju męskim dla członka koła","gdzie":"x 58%, y 40%","karta":"karta-odziez.html?k=PDQSAX6K","zdjecie":"https://api.malfini.com/image/product/129/129_14_a~w800.jpg","kolor":"lazurowy","barwa":"#D4D4D6"},
+        {"kod":"PDB4TAKF","x":55.9,"y":56.6,"ustawiony":true,"typ":"gadzet","nazwa":"Bawełniany fartuch kuchenny","rola":"jednakowe fartuchy koła gospodyń","gdzie":"x 52%, y 55%","karta":"produkt.html?k=PDB4TAKF","zdjecie":"https://cdn1.midocean.com/image/700X700/mo7251-05.jpg","kolor":"Czerwony","barwa":"#C8262C"},
+        {"kod":"PDWK264F","x":52,"y":72.5,"ustawiony":true,"typ":"gadzet","nazwa":"Duża deska do krojenia","rola":"deska z bochnem chleba","gdzie":"x 52%, y 78%","karta":"produkt.html?k=PDWK264F","zdjecie":"https://cdn1.midocean.com/image/700X700/mo8861-40.jpg","kolor":"Drewna","barwa":"#9A6B43"},
+        {"kod":"PDSE88ER","x":58.2,"y":66.3,"ustawiony":true,"typ":"gadzet","nazwa":"Ręcznik kuchenny z polibawełny z recyklingu (50% bawełna","rola":"ręcznik kuchenny na chlebie","gdzie":"x 46%, y 75%","karta":"produkt.html?k=PDSE88ER","zdjecie":"https://cdn1.midocean.com/image/700X700/mo6871-05.jpg","kolor":"Czerwony","barwa":"#C8262C"},
+        {"kod":"PD46MA47","x":59.4,"y":73.8,"ustawiony":true,"typ":"gadzet","nazwa":"Miód wielokwiatowy 50 gr","rola":"słoiczki miodu na stoisku","gdzie":"x 62%, y 74%","karta":"produkt.html?k=PD46MA47","zdjecie":"https://cdn1.midocean.com/image/700X700/mo6439-40.jpg","kolor":"Drewna","barwa":"#9A6B43"},
+        {"kod":"PDEEWBYG","x":43.1,"y":71.1,"ustawiony":true,"typ":"gadzet","nazwa":"Cynkowa wanienka na rośliny z wyborem 3 nasion ziół wraz","rola":"cynkowa wanienka z ziołami na stole","gdzie":"x 68%, y 72%","karta":"produkt.html?k=PDEEWBYG","zdjecie":"https://cdn1.midocean.com/image/700X700/mo6497-16.jpg","kolor":"Srebrny Mat","barwa":"#B9BBBE"},
+        {"kod":"PDK2753G","x":34.2,"y":48.3,"ustawiony":true,"typ":"odziez","nazwa":"Męska koszula popelinowa Baltimore","rola":"koszula starosty dożynek","gdzie":"x 36%, y 48%","karta":"karta-odziez.html?k=PDK2753G","zdjecie":"https://cdn1.midocean.com/image/700X700/s16040-wh.jpg","kolor":"Bialy","barwa":"#F7F7F5"},
+        {"kod":"PDQ5KPZH","x":38.4,"y":33.8,"ustawiony":true,"typ":"gadzet","nazwa":"Kubek ceramiczny o pojemności 300 ml pokryty specjalną","rola":"kubek z herbatą w ręku starosty","gdzie":"x 38%, y 34%","karta":"produkt.html?k=PDQ5KPZH","zdjecie":"https://cdn1.midocean.com/image/700X700/mo8422-09.jpg","kolor":"Zielony","barwa":"#3E8A4A"},
+        {"kod":"PD29SSXP","x":44.6,"y":46.9,"ustawiony":true,"typ":"odziez","nazwa":"Damska koszula oxford Elite","rola":"koszula starościny","gdzie":"x 28%, y 50%","karta":"karta-odziez.html?k=PD29SSXP","zdjecie":"https://cdn1.midocean.com/image/700X700/s16030-sk.jpg","kolor":"Blekitny","barwa":"#1E2A4A"},
+        {"kod":"PDDZW8VM","x":85.4,"y":56.6,"ustawiony":true,"typ":"odziez","nazwa":"NORWAY UNI CARDIGAN 320g","rola":"polarowy bezrękawnik klientki","gdzie":"x 80%, y 52%","karta":"karta-odziez.html?k=PDDZW8VM","zdjecie":"https://cdn1.midocean.com/image/700X700/s51000-ny.jpg","kolor":"Granatowy","barwa":"#1E2A4A"},
+        {"kod":"PD74ZMQE","x":88.1,"y":82.8,"ustawiony":true,"typ":"gadzet","nazwa":"Składana bawełniana torba","rola":"składana bawełniana torba klientki","gdzie":"x 82%, y 68%","karta":"produkt.html?k=PD74ZMQE","zdjecie":"https://cdn1.midocean.com/image/700X700/mo9638-13.jpg","kolor":"Bezowy","barwa":"#9A6B43"}
+      ]
+    },
+    {
+      "id": "tecza",
+      "kolejnosc": 6,
+      "tytul": "Tęcza",
+      "podpis": "Ekipa Henryka składa parasole i próbuje jabłek prosto ze skrzyni. Zbiór ruszy, kiedy liście obeschną i zgaśnie tęcza nad końcem rzędu.",
+      "bohater": "mix",
+      "opis": "Sadownik zakręca butelkę termiczną, zbieraczka grzeje dłonie na kubku z herbatą. Zbieracz zamyka pomarańczowy parasol, najmłodszy trzyma składany kosz z jabłkami do domu dla ekipy. Na skrzyni leży złożona torba z juty i zamknięty nożyk obok przekrojonego jabłka. Z gałęzi nad skrzynią odrywa się jabłko.",
+      "produkty": [
+        {"kod":"PDS72549","x":61.7,"y":49.7,"ustawiony":true,"typ":"odziez","nazwa":"Kamizelka unisex Body Warmer","rola":"kamizelka sadownika","gdzie":"x 54%, y 45%","karta":"karta-odziez.html?k=PDS72549","zdjecie":"https://api.malfini.com/image/product/509/509_06_a~w800.jpg","kolor":"zieleń butelkowa","barwa":"#D4D4D6"},
+        {"kod":"PDYUKEYC","x":60.2,"y":79.4,"ustawiony":true,"typ":"odziez","nazwa":"Spodnie robocze męskie Ranger","rola":"robocze spodnie sadownika","gdzie":"x 54%, y 75%","karta":"karta-odziez.html?k=PDYUKEYC","zdjecie":"https://api.malfini.com/image/product/w03/w03_94_a~w800.jpg","kolor":"ebony gray","barwa":"#7A7A7E"},
+        {"kod":"PDWN62UC","x":53.4,"y":58.7,"ustawiony":true,"typ":"gadzet","nazwa":"Dwuścienna, izolacyjna butelka próżniowa","rola":"butelka termiczna z herbatą","gdzie":"x 48%, y 42%","karta":"produkt.html?k=PDWN62UC","zdjecie":"https://cdn1.midocean.com/image/700X700/mo6750-90.jpg","kolor":"Miedziany","barwa":"#9A6B43"},
+        {"kod":"PD5B7ZPC","x":41.1,"y":44.9,"ustawiony":true,"typ":"gadzet","nazwa":"Kubek ze stali nierdzewnej o podwójnych ściankach","rola":"kubek z karabińczykiem w rękach zbieraczki","gdzie":"x 44%, y 50%","karta":"produkt.html?k=PD5B7ZPC","zdjecie":"https://cdn1.midocean.com/image/700X700/mo6873-60.jpg","kolor":"Ciemnozielony","barwa":"#3E8A4A"},
+        {"kod":"PDAEJ2YJ","x":38.8,"y":58.7,"ustawiony":true,"typ":"odziez","nazwa":"Polar damski Jacket","rola":"polar zbieraczki","gdzie":"x 38%, y 52%","karta":"karta-odziez.html?k=PDAEJ2YJ","zdjecie":"https://api.malfini.com/image/product/504/504_07_a~w800.jpg","kolor":"czerwony","barwa":"#C8262C"},
+        {"kod":"PD9FFYJW","x":47.7,"y":75.2,"ustawiony":true,"typ":"gadzet","nazwa":"Torba na zakupy z juty Natural Shopper","rola":"torba z juty na skrzyni","gdzie":"x 46%, y 82%","karta":"produkt.html?k=PD9FFYJW","zdjecie":"https://www.par.com.pl/shared/zdjecia_katalog/full/R08507_13.png","kolor":"beżowy","barwa":"#9A6B43"},
+        {"kod":"PD9ZKPFZ","x":46.2,"y":84.5,"ustawiony":true,"typ":"gadzet","nazwa":"Nóż składany z bambusa","rola":"nożyk przy przekrojonym jabłku","gdzie":"x 54%, y 84%","karta":"produkt.html?k=PD9ZKPFZ","zdjecie":"https://cdn1.midocean.com/image/700X700/mo6623-40.jpg","kolor":"Drewna","barwa":"#9A6B43"},
+        {"kod":"PD9K3S9V","x":16.3,"y":53.8,"ustawiony":true,"typ":"odziez","nazwa":"Softshell kurtka męska Trail","rola":"softshell zbieracza","gdzie":"x 20%, y 48%","karta":"karta-odziez.html?k=PD9K3S9V","zdjecie":"https://api.malfini.com/image/product/548/548_05_a~w800.jpg","kolor":"chabrowy","barwa":"#D4D4D6"},
+        {"kod":"PDDM9JA8","x":29.1,"y":73.2,"ustawiony":true,"typ":"gadzet","nazwa":"Wiatroodporny parasol o przekątnej 23 cali","rola":"parasol zamykany po deszczu","gdzie":"x 14%, y 40%","karta":"produkt.html?k=PDDM9JA8","zdjecie":"https://cdn1.midocean.com/image/700X700/mo2694-10.jpg","kolor":"Pomaranczowy","barwa":"#E56A1C"},
+        {"kod":"PDUMBJB3","x":82.3,"y":49.7,"ustawiony":true,"typ":"odziez","nazwa":"Bluza męska Cape","rola":"bluza najmłodszego zbieracza","gdzie":"x 78%, y 48%","karta":"karta-odziez.html?k=PDUMBJB3","zdjecie":"https://api.malfini.com/image/product/413/413_44_a~w800.jpg","kolor":"turkus","barwa":"#2F6FB5"},
+        {"kod":"PD6F3J8K","x":80.4,"y":30.4,"ustawiony":true,"typ":"odziez","nazwa":"Czapka unisex Sunshine","rola":"czapka najmłodszego zbieracza","gdzie":"x 78%, y 22%","karta":"karta-odziez.html?k=PD6F3J8K","zdjecie":"https://api.malfini.com/image/product/p31/p31_07_a~w800.jpg","kolor":"czerwony","barwa":"#C8262C"},
+        {"kod":"PDZC7VUA","x":76.9,"y":83.5,"ustawiony":true,"typ":"gadzet","nazwa":"Kosz zakupowy Cully","rola":"składany kosz z jabłkami do domu dla ekipy","gdzie":"x 82%, y 66%","karta":"produkt.html?k=PDZC7VUA","zdjecie":"https://www.par.com.pl/shared/zdjecia_katalog/full/R08093_04_b.png","kolor":"niebieski","barwa":"#2F6FB5"}
+      ]
+    },
+    {
+      "id": "mroz",
+      "kolejnosc": 7,
+      "tytul": "Mróz",
+      "podpis": "Cielę urodziło się przed świtem, w najzimniejszą noc listopada. Weterynarka osłuchuje serce. Mateusz wyciera sierść ręcznikiem, aż cielę samo stanie na nogi.",
+      "bohater": "odziez",
+      "opis": "Mateusz klęczy w słomie i wyciera nowo narodzone cielę ręcznikiem, weterynarka osłuchuje je stetoskopem, a cielę próbuje wstać na tylne nogi. Matka cielęcia stoi spokojnie za niską bramką. Jadwiga stoi obok z kubkiem gorącej herbaty dla syna. Lampka-klips na pasku torby weterynarki jeszcze świeci po przejściu przez ciemne podwórze.",
+      "produkty": [
+        {"kod":"PDXXHSBC","x":44.6,"y":56.6,"ustawiony":true,"typ":"odziez","nazwa":"NORTH Bluza polarowa","rola":"polar Mateusza","gdzie":"x 46%, y 52%","karta":"karta-odziez.html?k=PDXXHSBC","zdjecie":"https://cdn1.midocean.com/image/700X700/s55000-rd.jpg","kolor":"Czerwony","barwa":"#C8262C"},
+        {"kod":"PDAXQXDH","x":43.5,"y":81.4,"ustawiony":true,"typ":"odziez","nazwa":"Jeansy robocze męskie Vertex","rola":"jeansy robocze Mateusza","gdzie":"x 44%, y 74%","karta":"karta-odziez.html?k=PDAXQXDH","zdjecie":"https://api.malfini.com/image/product/w08/w08_a9_a~w800.jpg","kolor":"ciemny denim","barwa":"#D4D4D6"},
+        {"kod":"PDDZWD32","x":47.9,"y":34.2,"ustawiony":true,"typ":"odziez","nazwa":"Czapka unisex 6P","rola":"czapka Mateusza","gdzie":"x 46%, y 30%","karta":"karta-odziez.html?k=PDDZWD32","zdjecie":"https://api.malfini.com/image/product/305/305_25_a~w800.jpg","kolor":"siwoszary melanż","barwa":"#7A7A7E"},
+        {"kod":"PDXPCTT2","x":53.6,"y":73.2,"ustawiony":true,"typ":"gadzet","nazwa":"Ręcznik do rąk wykonany w 100% z bawełny","rola":"bawełniany ręcznik do wycierania cielęcia","gdzie":"x 50%, y 66%","karta":"produkt.html?k=PDXPCTT2","zdjecie":"https://cdn1.midocean.com/image/700X700/mo2765-65.jpg","kolor":"Sznur","barwa":"#9A6B43"},
+        {"kod":"PD8Y8XSE","x":75.7,"y":63.5,"ustawiony":true,"typ":"odziez","nazwa":"Softshell kurtka damska Performance","rola":"softshell weterynarki","gdzie":"x 62%, y 55%","karta":"karta-odziez.html?k=PD8Y8XSE","zdjecie":"https://api.malfini.com/image/product/521/521_05_a~w800.jpg","kolor":"chabrowy","barwa":"#D4D4D6"},
+        {"kod":"PDG28KTU","x":80.9,"y":80.1,"ustawiony":true,"typ":"gadzet","nazwa":"Lampka LED z magnesem CLIPSY","rola":"odblaskowa lampka-klips na pasku torby weterynarki","gdzie":"x 64%, y 44%","karta":"produkt.html?k=PDG28KTU","zdjecie":"https://bluecollection.eu/assets/img/20328-13.jpg","kolor":"zielony jasny","barwa":"#3E8A4A"},
+        {"kod":"PDAEJ2YJ","x":86.6,"y":38.6,"ustawiony":true,"typ":"odziez","nazwa":"Polar damski Jacket","rola":"polar pani Jadwigi","gdzie":"x 80%, y 46%","karta":"karta-odziez.html?k=PDAEJ2YJ","zdjecie":"https://api.malfini.com/image/product/504/504_06_a~w800.jpg","kolor":"zieleń butelkowa","barwa":"#D4D4D6"},
+        {"kod":"PDA93K2R","x":82.7,"y":13.1,"ustawiony":true,"typ":"odziez","nazwa":"Czapka polarowa unisex Practic","rola":"polarowa czapka pani Jadwigi","gdzie":"x 80%, y 16%","karta":"karta-odziez.html?k=PDA93K2R","zdjecie":"https://api.malfini.com/image/product/519/519_36_a~w800.jpg","kolor":"stalowy","barwa":"#D4D4D6"},
+        {"kod":"PDKPCJV5","x":76.9,"y":33.1,"ustawiony":true,"typ":"gadzet","nazwa":"Kubek termiczny Moline 350 ml","rola":"kubek termiczny z herbatą dla syna","gdzie":"x 76%, y 50%","karta":"produkt.html?k=PDKPCJV5","zdjecie":"https://www.par.com.pl/shared/zdjecia_katalog/full/R08426_04_c.png","kolor":"niebieski","barwa":"#2F6FB5"},
+        {"kod":"PDJQEWFP","x":25.6,"y":55.9,"ustawiony":true,"typ":"gadzet","nazwa":"Dwuścienna, izolowana próżniowo butelka","rola":"butelka termiczna na balocie słomy","gdzie":"x 22%, y 60%","karta":"produkt.html?k=PDJQEWFP","zdjecie":"https://cdn1.midocean.com/image/700X700/mo2107-06.jpg","kolor":"Bialy","barwa":"#F7F7F5"},
+        {"kod":"PD9YQNFP","x":32.6,"y":60.7,"ustawiony":true,"typ":"gadzet","nazwa":"Koc polarowy RPET 280 gr/m²","rola":"koc dla cielęcia na barierce kojca","gdzie":"x 28%, y 52%","karta":"produkt.html?k=PD9YQNFP","zdjecie":"https://cdn1.midocean.com/image/700X700/mo6804-15.jpg","kolor":"Kamienny Szary","barwa":"#7A7A7E"}
+      ]
+    },
+    {
+      "id": "sypie",
+      "kolejnosc": 8,
+      "tytul": "Sypie",
+      "podpis": "O cenie choinki decyduje tu miarka. Tata jej pilnuje. Syn wybrał już najwyższą.",
+      "bohater": "odziez",
+      "opis": "Właścicielka rozkłada miarkę przy jodle i ostatni człon właśnie odskakuje do góry, tata patrzy na miarkę z udawanym niepokojem. Mama kawałek dalej zatrzymała sanki, na których siedzi syn z kubkiem kakao i pokazuje najwyższe drzewko w rzędzie. Z lewej pracownik niesie choinkę w siatce, obok na stoliku butelka termiczna z herbatą dla klientów.",
+      "godzina": "14:00",
+      "produkty": [
+        {"kod":"PDFR9VHC","x":37.3,"y":46.9,"ustawiony":true,"typ":"odziez","nazwa":"Kurtka hybrydowa damska Cross","rola":"kurtka hybrydowa właścicielki plantacji","gdzie":"x 48%, y 52%","karta":"karta-odziez.html?k=PDFR9VHC","zdjecie":"https://api.malfini.com/image/product/556/556_02_a~w800.jpg","kolor":"granatowy","barwa":"#1E2A4A"},
+        {"kod":"PDNQ6E6J","x":34.7,"y":27.3,"ustawiony":true,"typ":"odziez","nazwa":"Czapka unisex Beanie","rola":"czapka właścicielki plantacji","gdzie":"x 48%, y 20%","karta":"karta-odziez.html?k=PDNQ6E6J","zdjecie":"https://api.malfini.com/image/product/315/315_06_a~w800.jpg","kolor":"zieleń butelkowa","barwa":"#D4D4D6"},
+        {"kod":"PD44GEEY","x":44.1,"y":33.1,"ustawiony":true,"typ":"gadzet","nazwa":"Składana miarka","rola":"miarka przyłożona do jodły","gdzie":"x 40%, y 48%","karta":"produkt.html?k=PD44GEEY","zdjecie":"https://cdn1.midocean.com/image/700X700/mo9592-06.jpg","kolor":"Bialy","barwa":"#F7F7F5"},
+        {"kod":"PDJNTXRU","x":61.7,"y":41.4,"ustawiony":true,"typ":"odziez","nazwa":"RELAX Męski softshell 340g","rola":"softshell taty","gdzie":"x 58%, y 50%","karta":"karta-odziez.html?k=PDJNTXRU","zdjecie":"https://cdn1.midocean.com/image/700X700/s46600-cr.jpg","kolor":"Szarość Węgla Drzewnego","barwa":"#7A7A7E"},
+        {"kod":"PDV44SGV","x":76.7,"y":41.4,"ustawiony":true,"typ":"odziez","nazwa":"Polar unisex Effect","rola":"polar mamy","gdzie":"x 68%, y 46%","karta":"karta-odziez.html?k=PDV44SGV","zdjecie":"https://api.malfini.com/image/product/530/530_07_a~w800.jpg","kolor":"czerwony","barwa":"#C8262C"},
+        {"kod":"PDR6FBZ3","x":72.3,"y":46.1,"ustawiony":true,"typ":"gadzet","nazwa":"Ogrzewacz do rąk","rola":"ogrzewacz do rąk mamy","gdzie":"x 72%, y 54%","karta":"produkt.html?k=PDR6FBZ3","zdjecie":"https://cdn1.midocean.com/image/700X700/mo8496-22.jpg","kolor":"Przezroczysty","barwa":"#D8DEE2"},
+        {"kod":"PD9YQNFP","x":79.6,"y":72.5,"ustawiony":true,"typ":"gadzet","nazwa":"Koc polarowy RPET 280 gr/m²","rola":"koc na sankach","gdzie":"x 64%, y 80%","karta":"produkt.html?k=PD9YQNFP","zdjecie":"https://cdn1.midocean.com/image/700X700/mo6804-15.jpg","kolor":"Kamienny Szary","barwa":"#7A7A7E"},
+        {"kod":"PD5B7ZPC","x":79.4,"y":61.1,"ustawiony":true,"typ":"gadzet","nazwa":"Kubek ze stali nierdzewnej o podwójnych ściankach","rola":"kubek z kakao w ręku syna","gdzie":"x 64%, y 70%","karta":"produkt.html?k=PD5B7ZPC","zdjecie":"https://cdn1.midocean.com/image/700X700/mo6873-60.jpg","kolor":"Ciemnozielony","barwa":"#3E8A4A"},
+        {"kod":"PDNW6YYU","x":21.4,"y":44.9,"ustawiony":true,"typ":"odziez","nazwa":"Pikowana kamizelka WARM","rola":"pikowana kamizelka pracownika plantacji","gdzie":"x 20%, y 50%","karta":"karta-odziez.html?k=PDNW6YYU","zdjecie":"https://cdn1.midocean.com/image/700X700/s44002-or.jpg","kolor":"Pomaranczowy","barwa":"#E56A1C"},
+        {"kod":"PDDCW4KH","x":14.3,"y":58,"ustawiony":true,"typ":"gadzet","nazwa":"Termos dwuścienny 750ml","rola":"butelka termiczna z herbatą dla klientów","gdzie":"x 28%, y 66%","karta":"produkt.html?k=PDDCW4KH","zdjecie":"https://cdn1.midocean.com/image/700X700/mo6372-85.jpg","kolor":"Francuski Granat","barwa":"#1E2A4A"}
+      ]
+    }
+  ],
+  "sklep": {
+    "gadzety": [
+      "PD44GEEY", "PDJFTWNX", "PDSR9VD2", "PDCDUK9E", "PD9MFT6U", "PD2J6DNQ", "PD46MA47", "PDGFUG9D", "PD7MRHQ3", "PDMEJCGR",
+      "PDW6UJBC", "PD5N4QNF", "PDTY58TM", "PD7FXH59", "PDGXM7DM", "PD8RG4A5", "PD3WP9EG", "PDQEJ68M", "PDZ9M6CW", "PDBSP9SY",
+      "PDWBZ49Y", "PDWJYM6R", "PDRYHAQ7", "PDJKEPSF", "PDB4TAKF", "PDWK264F", "PDSE88ER", "PDEEWBYG", "PDQ5KPZH", "PD74ZMQE",
+      "PDWN62UC", "PD5B7ZPC", "PD9FFYJW", "PD9ZKPFZ", "PDDM9JA8", "PDZC7VUA", "PDXPCTT2", "PDG28KTU", "PDKPCJV5", "PDJQEWFP",
+      "PD9YQNFP", "PDR6FBZ3", "PDDCW4KH", "PDD26P5M", "PD5S49K9", "PDCN299J", "PDS9CW36", "PD3ZZSD3", "PDA8EWSE", "PDAGEF7Q",
+      "PDNVPB24", "PDCDHTBD", "PDCTXQGR", "PDGT4TVN", "PD7NQNZ8", "PDCS5DN9", "PD3HWRSZ", "PDVBT38H", "PDEQKGYB", "PD564UDC",
+      "PD6CTK4F", "PDYUGKCA", "PDH9DTV2", "PD8UMPP5", "PDTYWRNF", "PDQEGNWA", "PDSDZFC9", "PDTQ782C", "PDBHSJTT", "PDGCKR5T",
+      "PDBQAM4C", "PDP6G9T2", "PDJ4N5FD", "PD9AWUM9", "PDW5DNK6", "PDAPGRGW", "PD3J5WZ7", "PDPMGDH3", "PDEZDG23", "PD8UW556",
+      "PDBKJTXB", "PDXCC5HZ", "PD553QWJ", "PDE96ZNP", "PDGT77H6", "PDPR62AW", "PDJW392Y", "PD5WGVBQ", "PD4K8U9Z", "PD5K3QU2",
+      "PDQXZNSB", "PDKQMANZ", "PD9KVBCC", "PDRKHQ6E", "PDSYTT7K", "PDJB7JB2", "PDUJYUEP", "PD9RZD74", "PDZVMPAV", "PD4JQTNX",
+      "PD8779CX", "PD9PYGTS", "PD74NDYN", "PDSSVZU4", "PDDJ4VBU", "PDQ7W7TS", "PD573VAB", "PDGSR2MF", "PDTMND7V", "PDFEKQNW",
+      "PDFRCAAA", "PDH9HCJ9", "PD2Q5MRB", "PDGHT9S3", "PDQ6GD88", "PDP2KNWF", "PD6SBQWQ", "PDKWSDUR", "PDAQDBD7", "PDAATMSX",
+      "PDP759TF", "PD7NTSVA", "PD8G88R4", "PDQ5XBVR", "PDADVWJW", "PDTUPJJX", "PDYRWSYZ", "PDYDKXRH", "PDD6V5VV", "PD38MACA",
+      "PD8Z6U5Z", "PD9FGZTU", "PDAQ9QP3", "PDFUJZEQ", "PDVSDFDC", "PDE5CKQB", "PDXX3TFY", "PD3ZCYVG", "PDHWJVS3", "PDRPPWGG",
+      "PD79B37Q", "PDT5A83J", "PDP7AK2G", "PDCEYUWU", "PDBD3HYE", "PDKZQ5N6", "PD6SBU89", "PD9ZXDTG", "PDSEH87G", "PDNQ55C3",
+      "PDBRK6SP", "PD5PV92B", "PDA3QU3Q", "PDT2FGS6", "PDFD7U2D", "PDVVRK75", "PD9V9WHE", "PD4JJJX2", "PDYJXS8K", "PDDPT8AQ",
+      "PDB6TYBQ", "PDT9UUNG", "PDWQVTGD", "PDBCWMWY", "PD65CB7W", "PD6PFFAU", "PDPPZFHS", "PDWAFAGJ", "PD4JQZQ2", "PDHDBV2Y",
+      "PDGTU6US", "PD6VHMPJ", "PDTAN3CW", "PDGBBYGE", "PDFNMVRJ", "PDFWFFVH", "PDGKW2SD", "PDU2WTSS", "PD49XU98", "PD8Y66JA",
+      "PDCP2XX9", "PDKEUEMX", "PDHBN68R", "PDHQWEW6", "PDJFEQRV", "PDPV2337", "PDTSERMC", "PDPCGX8Z", "PDTNA435", "PDBHSCTN",
+      "PD34XKNE", "PDMTRF47", "PDEPEZT7", "PDY55KBF", "PDCU8MSZ", "PD4XKJS8", "PDWYTVQF", "PDW7GZ3P"
+    ],
+    "odziez": [
+      "PDDCSNM8", "PD6XE376", "PD43G296", "PD3BHNU4", "PDD93A4R", "PD2QNVA2", "PDZD6E44", "PD4EC3ZE", "PDQSAX6K", "PD4379K4",
+      "PDG5KG4S", "PDGZNTDQ", "PDJWWW3H", "PDDZWD32", "PDJ7Z6BE", "PDN2GMYD", "PDFHWXER", "PDV3RUZN", "PDCQY6SM", "PDPYQ5U8",
+      "PD2VRXFW", "PDUMSGBD", "PDK2753G", "PD29SSXP", "PDDZW8VM", "PDS72549", "PDYUKEYC", "PDAEJ2YJ", "PD9K3S9V", "PDUMBJB3",
+      "PD6F3J8K", "PDXXHSBC", "PDAXQXDH", "PD8Y8XSE", "PDA93K2R", "PDFR9VHC", "PDNQ6E6J", "PDJNTXRU", "PDV44SGV", "PDNW6YYU",
+      "PDAJ25FC", "PDHQDW8J", "PDTF3MUN", "PDG4DYZ2", "PDU7W7JU", "PD44N6TQ", "PD7DC4QF", "PDNUQD89", "PDJPJ2VU", "PDNB2KPT",
+      "PDXNV985", "PDEEQ69A", "PD94V9HN", "PDPFX9SH", "PDM8AG9C", "PD6Y8VJ5", "PDURKCUV", "PDUYJ9KK", "PD4BB4GM", "PDNCURQV",
+      "PDDK5CHM", "PDYYPF42", "PD7NKHBB", "PDEZ4QSV", "PD2ZU9VG", "PDER7DJD", "PD55X6D9", "PDKZBES9", "PDA3CNRE", "PDWF99PB",
+      "PDBUEGG7", "PDJK3VUJ", "PDFQMZSZ", "PDN39PKM", "PDUMZBCX", "PDTDM7XT", "PDCX8YWQ", "PDDXSEWJ", "PDTTA4E8", "PD8H8NVB",
+      "PDSHBDKR", "PD33TFEY", "PDTVV76T", "PDHY7JVK", "PDD936RX", "PDDAUVN5", "PD8WUCGY", "PDQURWAR", "PDTRBH3U", "PDNFGM25",
+      "PDXC539F", "PDK8ZW4W", "PDK2ND32", "PDD32SP6", "PDMMDABQ", "PD6X8Z29", "PDED6KAY", "PDHYBSVK", "PDATKN37", "PDYVWY6T",
+      "PD5H2TFP", "PDA5MW2M", "PD724S2S", "PD5XW2GW", "PDSVQP8J", "PD7HCYTE", "PDYVR3RT", "PD5GKUZC", "PDTQ9ZEM", "PDV32M6U",
+      "PDHK3TDY", "PDPWPC65", "PD6BQTDC", "PD65VXXN", "PDJZZ85J", "PD6N542R", "PDYHKK4V", "PD6CWYMM", "PDRZ74NQ", "PDR2TF7V",
+      "PDSQ363J", "PD6VTWWX", "PDHWW398", "PDSV2V3A", "PD9J7ZAT", "PD8J74R6", "PDTEF58A", "PDQZRFT4", "PDZY6WKE", "PDG7Z9DE",
+      "PD5MQMS6", "PDNWM5JM", "PDHZ8PJ2", "PDDKXRMN", "PD7G496S", "PD2DJBTY", "PDFFBN46", "PDQ5NY4N", "PDBXGSPQ", "PDXA8KME",
+      "PDR38FK9", "PDMC5E4W", "PDYAXRSB", "PDQDHQ3C", "PD7WWJ44", "PDDZXW3Q", "PD8AEAFC", "PD85QGEV", "PDJBQR52", "PDRNS6JC",
+      "PD2UWY68", "PDYXZNYW", "PDG5ECEF", "PDNPRUMY", "PD8HTJ9N", "PDCX4R8J", "PDNP6XJ5", "PDTA5N5Q"
+    ]
+  }
+}

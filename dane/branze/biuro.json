@@ -1,0 +1,274 @@
+{
+  "id": "biuro",
+  "nazwa": "Biuro i usługi dla firm",
+  "idea": "Schemat organizacyjny. Strona jest schematem jednej średniej firmy usługowej, a każda scena to jedno pudełko. Linią ciągłą połączone są własne działy (recepcja, kadry), przerywaną firmy z zewnątrz, czyli cała branża usług dla firm: kancelaria, biuro rachunkowe, serwis roślin, coworking i ekipa sprzątająca. Kuchni na schemacie nie ma, choć zbiegają się w niej wszystkie linie, więc ktoś dopisał ją z boku odręcznie i przeciągnął różowym zakreślaczem. Oficjalny schemat mówi, kto komu podlega, a zdjęcia pokazują, kto naprawdę trzyma biuro w ruchu. Odzież i gadżety ze znakiem łączą wszystkie pudełka, także te za linią przerywaną.",
+  "wersja": 3,
+  "schemat": 2,
+  "data": "2026-12-19",
+  "naglowek": "Kuchni nie ma na schemacie",
+  "podtytul": "Na schemacie firma to prostokąty i kreski. Każda i tak kończy się przy ekspresie.",
+  "wstepListy": "Niżej reszta tego, co office manager zamawia co kwartał i wydaje po sztuce, za podpisem. Jeśli w twojej firmie nie ma office managera, zamawia zwykle ten, kto siedzi najbliżej drukarki.",
+  "zajawki": [
+    "Roślinę na recepcji podlewa codziennie pięć różnych osób. Jest sztuczna.",
+    "Schemat organizacyjny wisi w kadrach na czterech pinezkach i od wiosny ma już trzecią wersję.",
+    "Prezeska trzyma w biurze zapasową koszulę, jeszcze w foliowym pokrowcu.",
+    "Mała sala na trzecim piętrze jest w kalendarzu zajęta do końca marca. Nikt jeszcze nie widział w niej ani jednej osoby."
+  ],
+  "paleta": [
+    {
+      "hex": "#FF4FC0",
+      "nazwa": "Fuksja zakreślacza",
+      "rola": "jedyny akcent: znak, pas zakreślacza pod etykietą bieżącego pudełka na minimapie i w przejściu, kropki hotspotów odzieży, zakreślenie odręcznej „Kuchni”. Nigdy kolor tekstu ani tło przycisku z białym napisem (biały na fuksji 2,9:1, fuksja na bieli 2,7:1); na fuksji wolno pisać tylko Grafitem tonera (4,9:1)"
+    },
+    {
+      "hex": "#2A2A2A",
+      "nazwa": "Grafit tonera",
+      "rola": "tekst, linie schematu (ciągłe i przerywane), obrysy hotspotów, przyciski z białym napisem (14,4:1), tło planszy „Cały schemat” w „Nocnej trasie”"
+    },
+    {
+      "hex": "#A3A09A",
+      "nazwa": "Szary filc",
+      "rola": "pudełka bez sceny na schemacie (Zarząd, Sprzedaż), linie podziału, ikony pomocnicze; nie do tekstu na jasnym tle (2,4:1)"
+    },
+    {
+      "hex": "#E6E5E1",
+      "nazwa": "Przekładka",
+      "rola": "tło minimapy, pudełka własnych działów, ramka kart hotspotów, hover; tekst na niej tylko grafitowy (11,4:1)"
+    },
+    {
+      "hex": "#F7F7F4",
+      "nazwa": "Biel ksero",
+      "rola": "tło strony, listy produktów i kart produktu; neutralna biel ryzy papieru, bez podbarwienia"
+    }
+  ],
+  "sceny": [
+    {
+      "id": "recepcja",
+      "kolejnosc": 1,
+      "tytul": "Recepcja · Dostawa",
+      "podpis": "Kurierowi zostały jeszcze cztery piętra, więc office manager podpisuje się na skanerze, który już odjeżdża.",
+      "bohater": "mix",
+      "opis": "Recepcjonistka za ladą trzyma płaską kopertę z dostawy i patrzy rozbawiona na kuriera, który jest już w pół kroku do wyjścia. Rękę ze skanerem kurier trzyma wyciągniętą do tyłu, żeby office manager zdążył się podpisać rysikiem. Office manager wychyla się za nim przez ladę. Gościni na ławce przy drzwiach podkula nogi, żeby kurier przeszedł.",
+      "produkty": [
+        {"kod":"PD66Z22P","x":58.2,"y":44.9,"ustawiony":true,"typ":"odziez","nazwa":"Koszula damska Flash","rola":"Recepcjonistka: damska koszula z krótkim rękawem w kolorze kawy.","gdzie":"x≈50% y≈40%","karta":"karta-odziez.html?k=PD66Z22P","zdjecie":"https://api.malfini.com/image/product/261/261_27_a~w800.jpg","kolor":"kawowy","barwa":"#D4D4D6"},
+        {"kod":"PDR38FK9","x":29.5,"y":41.4,"ustawiony":true,"typ":"odziez","nazwa":"Softshell kurtka męska Casual","rola":"Kurier: męski softshell z dzianinowym kołnierzem i panelami.","gdzie":"x≈38% y≈45%","karta":"karta-odziez.html?k=PDR38FK9","zdjecie":"https://api.malfini.com/image/product/550/550_80_a~w800.jpg","kolor":"knit gray","barwa":"#7A7A7E"},
+        {"kod":"PDDZWD32","x":33.4,"y":14.8,"ustawiony":true,"typ":"odziez","nazwa":"Czapka unisex 6P","rola":"Kurier: czapka z daszkiem z sześciu paneli, khaki.","gdzie":"x≈37% y≈18%","karta":"karta-odziez.html?k=PDDZWD32","zdjecie":"https://api.malfini.com/image/product/305/305_09_a~w800.jpg","kolor":"khaki","barwa":"#3E8A4A"},
+        {"kod":"PDEG2F6E","x":71.8,"y":38.6,"ustawiony":true,"typ":"odziez","nazwa":"Sweter Gentlemen unisex","rola":"Office manager: granatowa kamizelka swetrowa w serek.","gdzie":"x≈62% y≈42%","karta":"karta-odziez.html?k=PDEG2F6E","zdjecie":"https://cdn1.midocean.com/image/700X700/s00591-ny.jpg","kolor":"Granatowy","barwa":"#1E2A4A"},
+        {"kod":"PD2QNVA2","x":76.9,"y":33.1,"ustawiony":true,"typ":"odziez","nazwa":"Męska koszula oxford Brisbane","rola":"Pod kamizelką: męska koszula oxford z krótkim rękawem, błękit.","gdzie":"x≈62% y≈34%","karta":"karta-odziez.html?k=PD2QNVA2","zdjecie":"https://cdn1.midocean.com/image/700X700/s16010-sk.jpg","kolor":"Blekitny","barwa":"#1E2A4A"},
+        {"kod":"PD57FSZW","x":53.2,"y":40.7,"ustawiony":true,"typ":"gadzet","nazwa":"Długopis z rysikiem z recyklingowanego aluminium","rola":"Długopis z rysikiem w malinowym różu: podpis na skanerze kuriera.","gdzie":"x≈55% y≈46%","karta":"produkt.html?k=PD57FSZW","zdjecie":"https://cdn1.midocean.com/image/700X700/mo2798-38.jpg","kolor":"Fuksja","barwa":"#D9478B"},
+        {"kod":"PDBSKS4X","x":66.2,"y":49.7,"ustawiony":true,"typ":"gadzet","nazwa":"Mini sztuczna roślina","rola":"Mini sztuczna roślina w białej doniczce, na ladę recepcji.","gdzie":"x≈38% y≈74%","karta":"produkt.html?k=PDBSKS4X","zdjecie":"https://cdn1.midocean.com/image/700X700/mo2852-06.jpg","kolor":"Bialy","barwa":"#F7F7F5"},
+        {"kod":"PDSE9H8B","x":70.7,"y":55.2,"ustawiony":true,"typ":"gadzet","nazwa":"Przybornik na biurko KOS","rola":"Przybornik z kartonu z karteczkami i zakładkami indeksującymi.","gdzie":"x≈45% y≈76%","karta":"produkt.html?k=PDSE9H8B","zdjecie":"https://bluecollection.eu/assets/img/18206-17.jpg","kolor":"naturalny","barwa":"#F7F7F5"},
+        {"kod":"PDAWT93Q","x":75.7,"y":52.4,"ustawiony":true,"typ":"gadzet","nazwa":"Zestaw karteczek BLOC","rola":"Kostka karteczek w szarym pudełku z wieczkiem.","gdzie":"x≈52% y≈77%","karta":"produkt.html?k=PDAWT93Q","zdjecie":"https://bluecollection.eu/assets/img/17676.jpg","kolor":"szary","barwa":"#7A7A7E"},
+        {"kod":"PDXERC4Q","x":81.9,"y":59,"ustawiony":true,"typ":"gadzet","nazwa":"Bezprzewodowa, bambusowa, szybka ładowarka","rola":"Bambusowa ładowarka bezprzewodowa pod telefon recepcji.","gdzie":"x≈59% y≈77%","karta":"produkt.html?k=PDXERC4Q","zdjecie":"https://cdn1.midocean.com/image/700X700/mo6924-40.jpg","kolor":"Drewna","barwa":"#9A6B43"},
+        {"kod":"PD9XDEFC","x":91.6,"y":58.7,"ustawiony":true,"typ":"gadzet","nazwa":"Składana tacka na klucze PU","rola":"Składana tacka na klucze do sal i szafek.","gdzie":"x≈66% y≈76%","karta":"produkt.html?k=PD9XDEFC","zdjecie":"https://cdn1.midocean.com/image/700X700/mo3131-01.jpg","kolor":"Brazowy","barwa":"#9A6B43"},
+        {"kod":"PDG7Z9DE","x":6.2,"y":52.4,"ustawiony":true,"typ":"odziez","nazwa":"Kurtka damska Everest","rola":"Gościni: pikowana kurtka damska w srebrnej szarości.","gdzie":"x≈18% y≈55%","karta":"karta-odziez.html?k=PDG7Z9DE","zdjecie":"https://api.malfini.com/image/product/551/551_a4_a~w800.jpg","kolor":"silver gray","barwa":"#7A7A7E"}
+      ]
+    },
+    {
+      "id": "kadry",
+      "kolejnosc": 2,
+      "tytul": "Kadry · Próbna ewakuacja",
+      "podpis": "Alarm zapowiedziano na dziesiątą i ludzie wyszli w kurtkach i polarach. Kadrowy zakreśla nazwiska na alfabetycznym wydruku. Przy literze M zaczyna kropić.",
+      "bohater": "odziez",
+      "opis": "Próbna ewakuacja, bez dymu, straży i paniki. Kadrowy trzyma otwarte portfolio z pustym wydrukiem i zaznacza na nim nazwisko zakreślaczem. Prezeska owija szyję szalikiem. Handlowiec ma softshell z kapturem narzucony na ramiona jak pelerynę i kubek w ręce. Księgowa zapina pod szyję chabrowy polar. Asystentka za nimi otwiera szary parasol z drewnianą rączką; na jasnej kostce pojawiają się pierwsze ciemne kropki.",
+      "godzina": "10:00",
+      "produkty": [
+        {"kod":"PDEUSWK8","x":53.2,"y":49,"ustawiony":true,"typ":"odziez","nazwa":"Męska kurtka softshell Rallye","rola":"Kadrowy: męski bezrękawnik softshell w granacie.","gdzie":"x≈50% y≈48%","karta":"karta-odziez.html?k=PDEUSWK8","zdjecie":"https://cdn1.midocean.com/image/700X700/s46601-fn.jpg","kolor":"French Navy","barwa":"#1E2A4A"},
+        {"kod":"PDHAPPRJ","x":50.1,"y":41.4,"ustawiony":true,"typ":"odziez","nazwa":"Męska koszula Balthazar","rola":"Pod bezrękawnikiem: męska koszula w jasnym błękicie.","gdzie":"x≈50% y≈38%","karta":"karta-odziez.html?k=PDHAPPRJ","zdjecie":"https://cdn1.midocean.com/image/700X700/n03198-eu.jpg","kolor":"Soft Blue","barwa":"#2F6FB5"},
+        {"kod":"PDMGFFX8","x":54.3,"y":63.5,"ustawiony":true,"typ":"gadzet","nazwa":"Portfolio A4, klejona skóra","rola":"Portfolio A4 na zamek z notatnikiem: wydruk do sprawdzania obecności.","gdzie":"x≈49% y≈62%","karta":"produkt.html?k=PDMGFFX8","zdjecie":"https://cdn1.midocean.com/image/700X700/mo7597-03.jpg","kolor":"Czarny","barwa":"#1F1F21"},
+        {"kod":"PDJRYBKT","x":50.1,"y":57.3,"ustawiony":true,"typ":"gadzet","nazwa":"Zakreślacz RPET","rola":"Zakreślacz z różową fluorescencyjną końcówką.","gdzie":"x≈54% y≈60%","karta":"produkt.html?k=PDJRYBKT","zdjecie":"https://cdn1.midocean.com/image/700X700/mo2427-72.jpg","kolor":"Fluorescencyjny -Fuksja","barwa":"#D9478B"},
+        {"kod":"PDQURWAR","x":73,"y":69,"ustawiony":true,"typ":"odziez","nazwa":"Damska kurtka WILSON 380T","rola":"Prezeska: lekka damska kurtka puchowa w granacie.","gdzie":"x≈62% y≈50%","karta":"karta-odziez.html?k=PDQURWAR","zdjecie":"https://cdn1.midocean.com/image/700X700/s02899-fn.jpg","kolor":"French Navy","barwa":"#1E2A4A"},
+        {"kod":"PD5H2TFP","x":69.9,"y":60.7,"ustawiony":true,"typ":"odziez","nazwa":"Szalik polarowy Arctic unisex","rola":"Prezeska: szalik z polaru.","gdzie":"x≈62% y≈34%","karta":"karta-odziez.html?k=PD5H2TFP","zdjecie":"https://cdn1.midocean.com/image/700X700/s88103-bk.jpg","kolor":"Czarny","barwa":"#1F1F21"},
+        {"kod":"PDJMAUC9","x":34.2,"y":51.8,"ustawiony":true,"typ":"odziez","nazwa":"Męska koszula stretch Blake","rola":"Handlowiec: biała męska koszula z długim rękawem.","gdzie":"x≈38% y≈50%","karta":"karta-odziez.html?k=PDJMAUC9","zdjecie":"https://cdn1.midocean.com/image/700X700/s01426-wh.jpg","kolor":"Bialy","barwa":"#F7F7F5"},
+        {"kod":"PD9RB7VU","x":27.2,"y":55.2,"ustawiony":true,"typ":"odziez","nazwa":"REPLAY męski softshell 340","rola":"Handlowiec: męski softshell z kapturem narzucony na ramiona.","gdzie":"x≈38% y≈38%","karta":"karta-odziez.html?k=PD9RB7VU","zdjecie":"https://cdn1.midocean.com/image/700X700/s46602-gm.jpg","kolor":"Szary Melanż","barwa":"#7A7A7E"},
+        {"kod":"PDSDZFC9","x":36.5,"y":61.4,"ustawiony":true,"typ":"gadzet","nazwa":"Kubek dwuścienny 350 ml","rola":"Kubek dwuścienny z paskiem, wyniesiony z biura w ręce.","gdzie":"x≈36% y≈62%","karta":"produkt.html?k=PDSDZFC9","zdjecie":"https://cdn1.midocean.com/image/700X700/mo2317-15.jpg","kolor":"Kamienny Szary","barwa":"#7A7A7E"},
+        {"kod":"PD7G496S","x":17.5,"y":62.1,"ustawiony":true,"typ":"odziez","nazwa":"Polar damski Frosty","rola":"Księgowa: damski polar w kolorze chabrowym z czarnymi bokami.","gdzie":"x≈26% y≈50%","karta":"karta-odziez.html?k=PD7G496S","zdjecie":"https://api.malfini.com/image/product/528/528_05_a~w800.jpg","kolor":"chabrowy","barwa":"#D4D4D6"},
+        {"kod":"PDQEJ68M","x":66,"y":22.8,"ustawiony":true,"typ":"gadzet","nazwa":"Parasol z drewnianą rączką","rola":"Szary parasol z drewnianą rączką, otwierany nad grupą.","gdzie":"x≈58% y≈14%","karta":"produkt.html?k=PDQEJ68M","zdjecie":"https://cdn1.midocean.com/image/700X700/kc5132-07.jpg","kolor":"Szary","barwa":"#7A7A7E"}
+      ]
+    },
+    {
+      "id": "kancelaria",
+      "kolejnosc": 3,
+      "tytul": "Kancelaria · Akwarium",
+      "podpis": "Kiedy przed klientem stoją trzy puste szklanki, całe piętro widzi przez szkło, że doszedł do przypisów.",
+      "bohater": "mix",
+      "opis": "Klient po raz kolejny sięga po karafkę; przed nim stoją trzy puste, suche szklanki. Korek, który właśnie wyjął, toczy się po kamiennym blacie do krawędzi stołu, a młodszy prawnik jest o centymetr od złapania go. Partnerka czyta umowę (puste kartki) i nie podnosi wzroku. Woda w karafce stoi nieruchomo.",
+      "produkty": [
+        {"kod":"PDPWPC65","x":54.3,"y":48.3,"ustawiony":true,"typ":"odziez","nazwa":"Kamizelka męska Everest","rola":"Klient: pikowana kamizelka męska w srebrnej szarości.","gdzie":"x≈50% y≈45%","karta":"karta-odziez.html?k=PDPWPC65","zdjecie":"https://api.malfini.com/image/product/553/553_a4_a~w800.jpg","kolor":"silver gray","barwa":"#7A7A7E"},
+        {"kod":"PDHTRHEW","x":41.1,"y":54.5,"ustawiony":true,"typ":"odziez","nazwa":"Męska koszula stretch Broadway","rola":"Pod kamizelką: biała męska koszula z krótkim rękawem.","gdzie":"x≈50% y≈36%","karta":"karta-odziez.html?k=PDHTRHEW","zdjecie":"https://cdn1.midocean.com/image/700X700/s17030-wh.jpg","kolor":"Bialy","barwa":"#F7F7F5"},
+        {"kod":"PD2HKGYN","x":47,"y":66.3,"ustawiony":true,"typ":"gadzet","nazwa":"Karafka z recyklingu 1L","rola":"Szklana karafka 1 l z korkiem; korek toczy się do krawędzi stołu.","gdzie":"x≈52% y≈52%","karta":"produkt.html?k=PD2HKGYN","zdjecie":"https://cdn1.midocean.com/image/700X700/mo6655-22.jpg","kolor":"Przezroczysty","barwa":"#D8DEE2"},
+        {"kod":"PDYBM4ZM","x":52.8,"y":69,"ustawiony":true,"typ":"gadzet","nazwa":"Szklanka 300 ml","rola":"Szklanka 300 ml bez stopki, trzy puste przed klientem.","gdzie":"x≈46% y≈64%","karta":"produkt.html?k=PDYBM4ZM","zdjecie":"https://cdn1.midocean.com/image/700X700/mo2744-22.jpg","kolor":"Przezroczysty","barwa":"#D8DEE2"},
+        {"kod":"PDMHSSZE","x":24.1,"y":53.8,"ustawiony":true,"typ":"odziez","nazwa":"Damska koszula w jodełkę Brody","rola":"Partnerka: damska koszula w jodełkę, błękit.","gdzie":"x≈36% y≈46%","karta":"karta-odziez.html?k=PDMHSSZE","zdjecie":"https://cdn1.midocean.com/image/700X700/s02103-sk.jpg","kolor":"Blekitny","barwa":"#1E2A4A"},
+        {"kod":"PDBNW36D","x":32.2,"y":73.2,"ustawiony":true,"typ":"gadzet","nazwa":"Teczka konferencyjna AGENDE A4","rola":"Korkowa teczka konferencyjna A4 z gumką.","gdzie":"x≈37% y≈68%","karta":"produkt.html?k=PDBNW36D","zdjecie":"https://bluecollection.eu/assets/img/07172-09.jpg","kolor":"brązowy","barwa":"#9A6B43"},
+        {"kod":"PDMEQDFY","x":18.2,"y":74.5,"ustawiony":true,"typ":"gadzet","nazwa":"Wizytownik Torre","rola":"Wizytownik w korkowej okładce.","gdzie":"x≈43% y≈71%","karta":"produkt.html?k=PDMEQDFY","zdjecie":"https://www.par.com.pl/shared/zdjecia_katalog/full/R00550_10.png","kolor":"brązowy","barwa":"#9A6B43"},
+        {"kod":"PDEMQ8V3","x":78.4,"y":58,"ustawiony":true,"typ":"odziez","nazwa":"Męski sweter w serek Sullivan","rola":"Młodszy prawnik: męski sweter w serek, granat.","gdzie":"x≈64% y≈46%","karta":"karta-odziez.html?k=PDEMQ8V3","zdjecie":"https://cdn1.midocean.com/image/700X700/n03987-nh.jpg","kolor":"Night","barwa":"#1E2A4A"},
+        {"kod":"PDYFATTE","x":75.7,"y":46.9,"ustawiony":true,"typ":"odziez","nazwa":"Koszula męska Journey","rola":"Pod swetrem: dopasowana koszula męska w błękicie.","gdzie":"x≈64% y≈37%","karta":"karta-odziez.html?k=PDYFATTE","zdjecie":"https://api.malfini.com/image/product/264/264_c6_a~w800.jpg","kolor":"slant blue/white","barwa":"#F7F7F5"},
+        {"kod":"PDDBBSHH","x":74.5,"y":72.5,"ustawiony":true,"typ":"gadzet","nazwa":"Notes VASCO A5","rola":"Notes A5 w brązowej okładce z klapką.","gdzie":"x≈62% y≈71%","karta":"produkt.html?k=PDDBBSHH","zdjecie":"https://bluecollection.eu/assets/img/17677-09.jpg","kolor":"brązowy","barwa":"#9A6B43"},
+        {"kod":"PDVWQMGD","x":64.8,"y":70,"ustawiony":true,"typ":"gadzet","nazwa":"Zestaw piśmienniczy ARIZONA","rola":"Zestaw dwóch piór w czarnym etui, gotowy do podpisania umowy.","gdzie":"x≈66% y≈67%","karta":"produkt.html?k=PDVWQMGD","zdjecie":"https://bluecollection.eu/assets/img/19219.jpg","kolor":"czarny","barwa":"#1F1F21"}
+      ]
+    },
+    {
+      "id": "magazynek",
+      "kolejnosc": 4,
+      "tytul": "Biuro rachunkowe · Magazynek",
+      "podpis": "W grudniu przyjeżdża księgowy i dotyka po kolei powerbanków na półce.",
+      "bohater": "gadzety",
+      "opis": "Spis z natury. Księgowy liczy palcem czarne powerbanki ustawione w jednym rzędzie na półce na wysokości oczu; ten pod jego palcem właśnie lekko się przechylił i oparł o sąsiedni. Administratorka stoi wyżej na dwustopniowej drabince z poręczą, jedną ręką trzyma się regału, drugą uchyla wieko pudła na najwyższej półce i zagląda do środka.",
+      "produkty": [
+        {"kod":"PDDU9QC3","x":45.8,"y":53.8,"ustawiony":true,"typ":"odziez","nazwa":"Męski kardigan w serek Golden","rola":"Księgowy z biura rachunkowego: męski kardigan w serek, granat.","gdzie":"x≈46% y≈48%","karta":"karta-odziez.html?k=PDDU9QC3","zdjecie":"https://cdn1.midocean.com/image/700X700/s90011-ny.jpg","kolor":"Granatowy","barwa":"#1E2A4A"},
+        {"kod":"PD8YCJK8","x":41.1,"y":38.6,"ustawiony":true,"typ":"odziez","nazwa":"Męska koszula popelinowa Bristol","rola":"Pod kardiganem: męska koszula z popeliny w średnim błękicie.","gdzie":"x≈46% y≈36%","karta":"karta-odziez.html?k=PD8YCJK8","zdjecie":"https://cdn1.midocean.com/image/700X700/s16050-mb.jpg","kolor":"Średni Niebieski","barwa":"#2F6FB5"},
+        {"kod":"PDYYWR5A","x":33,"y":72.5,"ustawiony":true,"typ":"gadzet","nazwa":"Powerbank SIMPLE 10000 mAh","rola":"Czarny powerbank 10 000 mAh z dwoma wyjściami USB, cały rząd na półce.","gdzie":"x≈53% y≈40%","karta":"produkt.html?k=PDYYWR5A","zdjecie":"https://bluecollection.eu/assets/img/09150-02.jpg","kolor":"czarny","barwa":"#1F1F21"},
+        {"kod":"PDAEJ2YJ","x":60.6,"y":48.3,"ustawiony":true,"typ":"odziez","nazwa":"Polar damski Jacket","rola":"Administratorka: damski polar na zamek w kolorze petrol.","gdzie":"x≈63% y≈38%","karta":"karta-odziez.html?k=PDAEJ2YJ","zdjecie":"https://api.malfini.com/image/product/504/504_93_a~w800.jpg","kolor":"petrol blue","barwa":"#2F6FB5"},
+        {"kod":"PD4379K4","x":65.2,"y":38.6,"ustawiony":true,"typ":"odziez","nazwa":"Koszulka damska Pure","rola":"Pod polarem: biała koszulka damska.","gdzie":"x≈63% y≈44%","karta":"karta-odziez.html?k=PD4379K4","zdjecie":"https://api.malfini.com/image/product/122/122_00_a~w800.jpg","kolor":"biały","barwa":"#F7F7F5"},
+        {"kod":"PD3DJHS2","x":8.9,"y":31.1,"ustawiony":true,"typ":"gadzet","nazwa":"Notes VITAL A6","rola":"Czarne notesy A6 z gumką, na zapas.","gdzie":"x≈28% y≈56%","karta":"produkt.html?k=PD3DJHS2","zdjecie":"https://bluecollection.eu/assets/img/17529-02.jpg","kolor":"czarny","barwa":"#1F1F21"},
+        {"kod":"PDRDV6SH","x":92.4,"y":32.4,"ustawiony":true,"typ":"gadzet","nazwa":"Jednościenna butelka z recyklingowanej stali nierdzewnej","rola":"Butelki ze stali z recyklingu w zieleni, rząd na półce.","gdzie":"x≈74% y≈56%","karta":"produkt.html?k=PDRDV6SH","zdjecie":"https://cdn1.midocean.com/image/700X700/mo2562-09.jpg","kolor":"Zielony","barwa":"#3E8A4A"},
+        {"kod":"PDCDUK9E","x":90.5,"y":65.6,"ustawiony":true,"typ":"gadzet","nazwa":"Bawełniana torba na zakupy","rola":"Bawełniane torby w kamiennej szarości, złożone w stos.","gdzie":"x≈80% y≈36%","karta":"produkt.html?k=PDCDUK9E","zdjecie":"https://cdn1.midocean.com/image/700X700/mo9846-15.jpg","kolor":"Kamienny Szary","barwa":"#7A7A7E"},
+        {"kod":"PDZU9Z8R","x":83.5,"y":52.4,"ustawiony":true,"typ":"gadzet","nazwa":"Teczka A-4 na suwak","rola":"Teczki A4 zapinane na suwak.","gdzie":"x≈22% y≈34%","karta":"produkt.html?k=PDZU9Z8R","zdjecie":"https://cdn1.midocean.com/image/700X700/kc2387-03.jpg","kolor":"Czarny","barwa":"#1F1F21"},
+        {"kod":"PD2HZD5X","x":9.3,"y":84.2,"ustawiony":true,"typ":"gadzet","nazwa":"Zestaw zakreślaczy","rola":"Cztery zakreślacze w kartonowym pudełku.","gdzie":"x≈40% y≈87%","karta":"produkt.html?k=PD2HZD5X","zdjecie":"https://cdn1.midocean.com/image/700X700/mo2812-13.jpg","kolor":"Bezowy","barwa":"#9A6B43"},
+        {"kod":"PDDZNJJF","x":23.3,"y":89.7,"ustawiony":true,"typ":"gadzet","nazwa":"Zestaw karteczek samoprzyl","rola":"Zestaw karteczek i zakładek w bambusowej okładce.","gdzie":"x≈48% y≈86%","karta":"produkt.html?k=PDDZNJJF","zdjecie":"https://cdn1.midocean.com/image/700X700/mo6529-03.jpg","kolor":"Czarny","barwa":"#1F1F21"}
+      ]
+    },
+    {
+      "id": "serwis-roslin",
+      "kolejnosc": 5,
+      "tytul": "Serwis roślin · Wtorek",
+      "podpis": "Ogrodniczka celuje rozpylaczem w liść monstery. Handlowiec przy biurku pod spodem trzyma notes nad laptopem jak daszek.",
+      "bohater": "mix",
+      "opis": "Ogrodniczka przykłada mosiężny rozpylacz do liścia monstery, palec ma już na spuście, ale jeszcze nie nacisnęła. Handlowiec przy biurku pod rośliną odchyla się na krześle i trzyma nad zamkniętym laptopem biały notes jak daszek. Koleżanka obok odsuwa zieloną butelkę i patrzy rozbawiona. Na biurku stoi doniczka z miętą, którą ogrodniczka właśnie mu zostawiła. Nic jeszcze nie leci, liście i biurko są suche.",
+      "produkty": [
+        {"kod":"PD553QWJ","x":54,"y":58.7,"ustawiony":true,"typ":"gadzet","nazwa":"Fartuch z bawełny 340 gr/m²","rola":"Ogrodniczka: płócienny fartuch z bawełny ze skórzanymi paskami.","gdzie":"x≈51% y≈55%","karta":"produkt.html?k=PD553QWJ","zdjecie":"https://cdn1.midocean.com/image/700X700/mo6260-13.jpg","kolor":"Bezowy","barwa":"#9A6B43"},
+        {"kod":"PDUMSGBD","x":60.6,"y":41.4,"ustawiony":true,"typ":"odziez","nazwa":"Koszulka polo damska Pique Polo","rola":"Ogrodniczka: damskie polo z piki w kolorze szałwii.","gdzie":"x≈51% y≈38%","karta":"karta-odziez.html?k=PDUMSGBD","zdjecie":"https://api.malfini.com/image/product/210/210_c9_a~w800.jpg","kolor":"sage","barwa":"#D4D4D6"},
+        {"kod":"PDTZA4PG","x":36.1,"y":62.1,"ustawiony":true,"typ":"odziez","nazwa":"Męska koszula BRIGHTON 140 g","rola":"Handlowiec: męska koszula w jasnym błękicie.","gdzie":"x≈37% y≈52%","karta":"karta-odziez.html?k=PDTZA4PG","zdjecie":"https://cdn1.midocean.com/image/700X700/s17000-bf.jpg","kolor":"Bright Sky","barwa":"#1E2A4A"},
+        {"kod":"PDWC9YC7","x":41.5,"y":77.3,"ustawiony":true,"typ":"gadzet","nazwa":"Notes VITAL A5","rola":"Biały notes A5 z gumką, tym razem jako daszek nad laptopem.","gdzie":"x≈40% y≈60%","karta":"produkt.html?k=PDWC9YC7","zdjecie":"https://bluecollection.eu/assets/img/17545-01.jpg","kolor":"biały","barwa":"#F7F7F5"},
+        {"kod":"PDZNGPZP","x":73,"y":55.2,"ustawiony":true,"typ":"odziez","nazwa":"Koszula damska Dynamic","rola":"Specjalistka ds. płac: czarna damska koszula z długim rękawem.","gdzie":"x≈64% y≈48%","karta":"karta-odziez.html?k=PDZNGPZP","zdjecie":"https://api.malfini.com/image/product/263/263_01_a~w800.jpg","kolor":"czarny","barwa":"#1F1F21"},
+        {"kod":"PDRDV6SH","x":65.6,"y":55.2,"ustawiony":true,"typ":"gadzet","nazwa":"Jednościenna butelka z recyklingowanej stali nierdzewnej","rola":"Butelka ze stali z recyklingu w zieleni.","gdzie":"x≈62% y≈58%","karta":"produkt.html?k=PDRDV6SH","zdjecie":"https://cdn1.midocean.com/image/700X700/mo2562-09.jpg","kolor":"Zielony","barwa":"#3E8A4A"},
+        {"kod":"PD2CE2H3","x":18.2,"y":75.2,"ustawiony":true,"typ":"gadzet","nazwa":"Szklana butelka o pojemności 500 ml z neoprenowym etui","rola":"Szklana butelka 500 ml w szarym pokrowcu z neoprenu.","gdzie":"x≈45% y≈70%","karta":"produkt.html?k=PD2CE2H3","zdjecie":"https://cdn1.midocean.com/image/700X700/mo9358-07.jpg","kolor":"Szary","barwa":"#7A7A7E"},
+        {"kod":"PDH3Q985","x":28,"y":82.1,"ustawiony":true,"typ":"gadzet","nazwa":"Korkowa podkładka pod mysz","rola":"Korkowa podkładka pod mysz.","gdzie":"x≈34% y≈74%","karta":"produkt.html?k=PDH3Q985","zdjecie":"https://cdn1.midocean.com/image/700X700/mo6344-13.jpg","kolor":"Bezowy","barwa":"#9A6B43"},
+        {"kod":"PDBHSCTN","x":54,"y":80.7,"ustawiony":true,"typ":"gadzet","nazwa":"Nasiona mięty w doniczce","rola":"Mięta do wyhodowania w doniczce, prezent od ogrodniczki.","gdzie":"x≈52% y≈72%","karta":"produkt.html?k=PDBHSCTN","zdjecie":"https://cdn1.midocean.com/image/700X700/mo2218-40.jpg","kolor":"Drewna","barwa":"#9A6B43"}
+      ]
+    },
+    {
+      "id": "kuchnia",
+      "kolejnosc": 6,
+      "tytul": "Kuchnia · Zebranie",
+      "podpis": "W szafce nad ekspresem stoi siedem modeli firmowych kubków. Sięgają do niej naraz zarząd, stażysta, kancelaria i biuro rachunkowe.",
+      "bohater": "gadzety",
+      "opis": "Office manager przytrzymuje otwarte drzwi szafki. Prezeska, stażysta, partnerka kancelarii i księgowy w tej samej chwili sięgają do środka, każde po inny kubek; drzwi szafki jeszcze się kołyszą.",
+      "godzina": "9:05",
+      "produkty": [
+        {"kod":"PDXA8KME","x":69.5,"y":55.2,"ustawiony":true,"typ":"odziez","nazwa":"Ness sweat fleece 1/4 zip","rola":"Office manager: polar z zamkiem pod szyją, granat.","gdzie":"x≈62% y≈50%","karta":"karta-odziez.html?k=PDXA8KME","zdjecie":"https://cdn1.midocean.com/image/700X700/s56000-ny.jpg","kolor":"Granatowy","barwa":"#1E2A4A"},
+        {"kod":"PD7NKHBB","x":44.6,"y":62.1,"ustawiony":true,"typ":"odziez","nazwa":"Koszula damska Style LS","rola":"Prezeska: damska koszula z długim rękawem, granat.","gdzie":"x≈51% y≈52%","karta":"karta-odziez.html?k=PD7NKHBB","zdjecie":"https://api.malfini.com/image/product/229/229_02_a~w800.jpg","kolor":"granatowy","barwa":"#1E2A4A"},
+        {"kod":"PDJPJ2VU","x":31.8,"y":62.1,"ustawiony":true,"typ":"odziez","nazwa":"Koszulka REGENT unisex 150 g","rola":"Stażysta: koszulka w kolorze moreli.","gdzie":"x≈42% y≈56%","karta":"karta-odziez.html?k=PDJPJ2VU","zdjecie":"https://cdn1.midocean.com/image/700X700/s11380-at.jpg","kolor":"Apricot","barwa":"#E56A1C"},
+        {"kod":"PDMHSSZE","x":17.5,"y":65.6,"ustawiony":true,"typ":"odziez","nazwa":"Damska koszula w jodełkę Brody","rola":"Partnerka kancelarii: damska koszula w jodełkę, błękit.","gdzie":"x≈30% y≈50%","karta":"karta-odziez.html?k=PDMHSSZE","zdjecie":"https://cdn1.midocean.com/image/700X700/s02103-sk.jpg","kolor":"Blekitny","barwa":"#1E2A4A"},
+        {"kod":"PDDU9QC3","x":85.4,"y":72.5,"ustawiony":true,"typ":"odziez","nazwa":"Męski kardigan w serek Golden","rola":"Księgowy: męski kardigan w serek, granat.","gdzie":"x≈72% y≈56%","karta":"karta-odziez.html?k=PDDU9QC3","zdjecie":"https://cdn1.midocean.com/image/700X700/s90011-ny.jpg","kolor":"Granatowy","barwa":"#1E2A4A"},
+        {"kod":"PDRR5Q3N","x":60.9,"y":43.8,"ustawiony":true,"typ":"gadzet","nazwa":"Ceramiczny kubek z powłoką soft touch","rola":"Kubek ceramiczny z powłoką soft touch, różowy z czarnym wnętrzem.","gdzie":"x≈46% y≈24%","karta":"produkt.html?k=PDRR5Q3N","zdjecie":"https://cdn1.midocean.com/image/700X700/mo2719-38.jpg","kolor":"Fuksja","barwa":"#D9478B"},
+        {"kod":"PDK9FKXH","x":49.5,"y":22.8,"ustawiony":true,"typ":"gadzet","nazwa":"Ceramiczny kubek 170 ml","rola":"Mały kubek z kamionki w bladym akwamarynie, z surowym dnem.","gdzie":"x≈52% y≈22%","karta":"produkt.html?k=PDK9FKXH","zdjecie":"https://cdn1.midocean.com/image/700X700/mo2493-20.jpg","kolor":"Petrol","barwa":"#1E2A4A"},
+        {"kod":"PDQ5KPZH","x":58.2,"y":51.8,"ustawiony":true,"typ":"gadzet","nazwa":"Kubek ceramiczny o pojemności 300 ml pokryty specjalną","rola":"Biały kubek 300 ml z szarym wnętrzem i uchem.","gdzie":"x≈57% y≈24%","karta":"produkt.html?k=PDQ5KPZH","zdjecie":"https://cdn1.midocean.com/image/700X700/mo8422-07.jpg","kolor":"Szary","barwa":"#7A7A7E"},
+        {"kod":"PDYUU3Z6","x":63.3,"y":17.3,"ustawiony":true,"typ":"gadzet","nazwa":"Kubek Tommy Classic","rola":"Błyszczący kubek w kobaltowym granacie.","gdzie":"x≈45% y≈34%","karta":"produkt.html?k=PDYUU3Z6","zdjecie":"https://api.maxim.com.pl/uploads/1683201615_5271_20_3626.jpg","kolor":"granatowy","barwa":"#1E2A4A"},
+        {"kod":"PDR5H2FF","x":54.2,"y":32.4,"ustawiony":true,"typ":"gadzet","nazwa":"Czarny, matowy kubek ceramiczny z błyszczącym wnętrzem","rola":"Czarny matowy kubek z czerwonym wnętrzem.","gdzie":"x≈51% y≈35%","karta":"produkt.html?k=PDR5H2FF","zdjecie":"https://cdn1.midocean.com/image/700X700/mo6840-05.jpg","kolor":"Czerwony","barwa":"#C8262C"},
+        {"kod":"PD6MHKN3","x":57.6,"y":21.9,"ustawiony":true,"typ":"gadzet","nazwa":"Kolorowy kubek ceramiczny","rola":"Czarny błyszczący kubek ceramiczny.","gdzie":"x≈56% y≈35%","karta":"produkt.html?k=PD6MHKN3","zdjecie":"https://cdn1.midocean.com/image/700X700/mo6208-03.jpg","kolor":"Czarny","barwa":"#1F1F21"},
+        {"kod":"PD4JJJX2","x":50.1,"y":43.8,"ustawiony":true,"typ":"gadzet","nazwa":"Kubek Mini Specta","rola":"Mały biały kubek Mini Specta.","gdzie":"x≈60% y≈30%","karta":"produkt.html?k=PD4JJJX2","zdjecie":"https://api.maxim.com.pl/uploads/1683200895_2231_20_1628.jpg","kolor":"biały","barwa":"#F7F7F5"}
+      ]
+    },
+    {
+      "id": "coworking",
+      "kolejnosc": 7,
+      "tytul": "Coworking · Hot desk",
+      "podpis": "Od miesiąca te dwie osoby przychodzą coraz wcześniej.",
+      "bohater": "gadzety",
+      "opis": "Handlowczyni i grafik w tej samej chwili rzucają torbę na laptopa i plecak na to samo krzesło przy oknie, z dwóch stron stołu; obie rzeczy wiszą w powietrzu nad siedziskiem. Grafik w drugiej ręce trzyma otwarte etui ze słuchawkami. Patrzą na siebie z udawanym oburzeniem. Community managerka w głębi, przy ekspresie, obserwuje to z kubkiem w ręce.",
+      "produkty": [
+        {"kod":"PDARTRF4","x":31.8,"y":48.3,"ustawiony":true,"typ":"odziez","nazwa":"Kurtka damska Pacific 3 in 1","rola":"Handlowczyni: kurtka damska 3 w 1 z kapturem i odpinanym polarem.","gdzie":"x≈38% y≈40%","karta":"karta-odziez.html?k=PDARTRF4","zdjecie":"https://api.malfini.com/image/product/534/534_36_a~w800.jpg","kolor":"stalowy","barwa":"#D4D4D6"},
+        {"kod":"PD5GKUZC","x":37.3,"y":42.8,"ustawiony":true,"typ":"odziez","nazwa":"Koszula damska Style","rola":"Pod kurtką: biała damska koszula z rękawem 3/4.","gdzie":"x≈38% y≈47%","karta":"karta-odziez.html?k=PD5GKUZC","zdjecie":"https://api.malfini.com/image/product/218/218_00_a~w800.jpg","kolor":"biały","barwa":"#F7F7F5"},
+        {"kod":"PD89S2YE","x":37.3,"y":84.2,"ustawiony":true,"typ":"gadzet","nazwa":"Torba na laptop 360D","rola":"Torba na laptopa z paskiem na ramię.","gdzie":"x≈46% y≈50%","karta":"produkt.html?k=PD89S2YE","zdjecie":"https://cdn1.midocean.com/image/700X700/mo8957-04.jpg","kolor":"Niebieski","barwa":"#2F6FB5"},
+        {"kod":"PDFHSH94","x":59,"y":41.4,"ustawiony":true,"typ":"odziez","nazwa":"Bluza unisex Crew","rola":"Grafik: bluza bez kaptura w butelkowej zieleni.","gdzie":"x≈62% y≈42%","karta":"karta-odziez.html?k=PDFHSH94","zdjecie":"https://api.malfini.com/image/product/426/426_06_a~w800.jpg","kolor":"zieleń butelkowa","barwa":"#D4D4D6"},
+        {"kod":"PD3BHNU4","x":56.3,"y":11,"ustawiony":true,"typ":"odziez","nazwa":"Czapka unisex 5P","rola":"Czapka z daszkiem z pięciu paneli, piaskowa.","gdzie":"x≈62% y≈30%","karta":"karta-odziez.html?k=PD3BHNU4","zdjecie":"https://api.malfini.com/image/product/307/307_08_a~w800.jpg","kolor":"piaskowy","barwa":"#9A6B43"},
+        {"kod":"PDKWSDUR","x":55.1,"y":69,"ustawiony":true,"typ":"gadzet","nazwa":"Plecak z filcu RPET","rola":"Filcowy plecak z rolowanym zamknięciem.","gdzie":"x≈54% y≈50%","karta":"produkt.html?k=PDKWSDUR","zdjecie":"https://cdn1.midocean.com/image/700X700/mo6456-15.jpg","kolor":"Kamienny Szary","barwa":"#7A7A7E"},
+        {"kod":"PDE3WPF3","x":62.1,"y":54.5,"ustawiony":true,"typ":"gadzet","nazwa":"Słuchawki bezprzewodowe NIDIO","rola":"Słuchawki bezprzewodowe w etui ładującym, w dłoni grafika.","gdzie":"x≈66% y≈52%","karta":"produkt.html?k=PDE3WPF3","zdjecie":"https://bluecollection.eu/assets/img/09136-01.jpg","kolor":"biały","barwa":"#F7F7F5"},
+        {"kod":"PD6JVSTX","x":73,"y":48.3,"ustawiony":true,"typ":"gadzet","nazwa":"Lampka biurowa VIDIA","rola":"Bezprzewodowa lampka na biurko, trzy poziomy jasności.","gdzie":"x≈30% y≈62%","karta":"produkt.html?k=PD6JVSTX","zdjecie":"https://bluecollection.eu/assets/img/09160-01.jpg","kolor":"biały","barwa":"#F7F7F5"},
+        {"kod":"PDJ6Z6AK","x":80,"y":86.3,"ustawiony":true,"typ":"gadzet","nazwa":"Korkowy notatnik A5","rola":"Notatnik A5 w korkowej okładce.","gdzie":"x≈40% y≈70%","karta":"produkt.html?k=PDJ6Z6AK","zdjecie":"https://cdn1.midocean.com/image/700X700/mo9860-13.jpg","kolor":"Bezowy","barwa":"#9A6B43"},
+        {"kod":"PD33VS82","x":76.1,"y":76.6,"ustawiony":true,"typ":"gadzet","nazwa":"Podstawka pod laptop COMAGO","rola":"Składana podstawka pod laptop.","gdzie":"x≈52% y≈68%","karta":"produkt.html?k=PD33VS82","zdjecie":"https://bluecollection.eu/assets/img/09162-02.jpg","kolor":"czarny","barwa":"#1F1F21"},
+        {"kod":"PDV32M6U","x":15.1,"y":24.8,"ustawiony":true,"typ":"odziez","nazwa":"Koszulka polo damska Urban","rola":"Community managerka: damskie polo z piki z lamówką.","gdzie":"x≈80% y≈30%","karta":"karta-odziez.html?k=PDV32M6U","zdjecie":"https://api.malfini.com/image/product/220/220_12_a~w800.jpg","kolor":"ciemnoszary melanż","barwa":"#7A7A7E"},
+        {"kod":"PDGJ23NV","x":20.4,"y":31.7,"ustawiony":true,"typ":"gadzet","nazwa":"Kubek ceramiczny 330 ml","rola":"Ceramiczny kubek z silikonową opaską i pokrywką.","gdzie":"x≈82% y≈38%","karta":"produkt.html?k=PDGJ23NV","zdjecie":"https://cdn1.midocean.com/image/700X700/mo2528-07.jpg","kolor":"Szary","barwa":"#7A7A7E"}
+      ]
+    },
+    {
+      "id": "po-godzinach",
+      "kolejnosc": 8,
+      "tytul": "Firma sprzątająca · Po godzinach",
+      "podpis": "Ekipa sprzątająca zaczyna wieczór od gabinetu zarządu. Na open space ściera kurz wokół zdjęcia psa i omija rzeżuchę, która od tygodnia nie chce wzejść.",
+      "bohater": "odziez",
+      "opis": "Sprzątacz przy panelu włączników gasi ostatni rząd lamp: dalsza połowa sali właśnie pociemniała, bliższa jest jeszcze jasna. Szefowa ekipy przeciera ściereczką biurko wokół bambusowej ramki ze zdjęciem psa; obok stoją butelka i doniczka z rzeżuchą, z której wyszło tylko kilka kiełków. Na oparciu krzesła wisi niebieski polar właścicielki biurka. Ochroniarz przechodzi z wyłączoną latarką i kiwa im głową. W ciemnej części świeci jedna zapomniana lampka. Malinowe polo ekipy i czarne bezrękawniki to najmocniejsze plamy w półciemnej sali.",
+      "godzina": "21:00",
+      "produkty": [
+        {"kod":"PDUMSGBD","x":40.4,"y":48.3,"ustawiony":true,"typ":"odziez","nazwa":"Koszulka polo damska Pique Polo","rola":"Szefowa ekipy sprzątającej: damskie polo z piki w malinowym kolorze, uniform ekipy.","gdzie":"x≈50% y≈44%","karta":"karta-odziez.html?k=PDUMSGBD","zdjecie":"https://api.malfini.com/image/product/210/210_40_a~w800.jpg","kolor":"czerwień purpurowa","barwa":"#D4D4D6"},
+        {"kod":"PD8WUCGY","x":48.1,"y":48.3,"ustawiony":true,"typ":"odziez","nazwa":"Kamizelka polarowa unisex Next","rola":"Kamizelka z polaru na wieczorne zmiany.","gdzie":"x≈50% y≈50%","karta":"karta-odziez.html?k=PD8WUCGY","zdjecie":"https://api.malfini.com/image/product/518/518_01_a~w800.jpg","kolor":"czarny","barwa":"#1F1F21"},
+        {"kod":"PDPUTDT3","x":47.4,"y":72.5,"ustawiony":true,"typ":"gadzet","nazwa":"Ściereczka czyszcząca RPET","rola":"Ściereczka z RPET z zawieszką.","gdzie":"x≈53% y≈64%","karta":"produkt.html?k=PDPUTDT3","zdjecie":"https://cdn1.midocean.com/image/700X700/mo2813-06.jpg","kolor":"Bialy","barwa":"#F7F7F5"},
+        {"kod":"PD64HTFU","x":54.3,"y":63.5,"ustawiony":true,"typ":"gadzet","nazwa":"Bambusowa ramka na zdjęcia","rola":"Bambusowa ramka na zdjęcie, tu ze zdjęciem psa.","gdzie":"x≈46% y≈62%","karta":"produkt.html?k=PD64HTFU","zdjecie":"https://cdn1.midocean.com/image/700X700/mo6653-40.jpg","kolor":"Drewna","barwa":"#9A6B43"},
+        {"kod":"PDE96ZNP","x":60,"y":64.9,"ustawiony":true,"typ":"gadzet","nazwa":"Butelka z pojedynczą 500ml","rola":"Butelka 500 ml ze stali z recyklingu, z karabińczykiem.","gdzie":"x≈58% y≈61%","karta":"produkt.html?k=PDE96ZNP","zdjecie":"https://cdn1.midocean.com/image/700X700/mo2403-16.jpg","kolor":"Srebrny Mat","barwa":"#B9BBBE"},
+        {"kod":"PDU2WTSS","x":64.1,"y":71.1,"ustawiony":true,"typ":"gadzet","nazwa":"Nasiona rzeżuchy w doniczce","rola":"Rzeżucha do wyhodowania w terakotowej doniczce.","gdzie":"x≈41% y≈65%","karta":"produkt.html?k=PDU2WTSS","zdjecie":"https://cdn1.midocean.com/image/700X700/mo2219-40.jpg","kolor":"Drewna","barwa":"#9A6B43"},
+        {"kod":"PDSV2V3A","x":73,"y":62.1,"ustawiony":true,"typ":"odziez","nazwa":"Micro polar damski Factor","rola":"Damski polar z dzianiny w niebieskim melanżu, na oparciu krzesła.","gdzie":"x≈36% y≈58%","karta":"karta-odziez.html?k=PDSV2V3A","zdjecie":"https://api.malfini.com/image/product/853/853_m2_a~w800.jpg","kolor":"ciemny denim melanż","barwa":"#D4D4D6"},
+        {"kod":"PDJ7Z6BE","x":59.4,"y":44.2,"ustawiony":true,"typ":"odziez","nazwa":"Koszulka polo męska Pique Polo","rola":"Sprzątacz: męskie polo z piki w malinowym kolorze, uniform ekipy.","gdzie":"x≈64% y≈40%","karta":"karta-odziez.html?k=PDJ7Z6BE","zdjecie":"https://api.malfini.com/image/product/203/203_40_a~w800.jpg","kolor":"czerwień purpurowa","barwa":"#D4D4D6"},
+        {"kod":"PD7DC4QF","x":27.2,"y":44.9,"ustawiony":true,"typ":"odziez","nazwa":"Bezrękawnik STREAM MEN","rola":"Ochroniarz: pikowany bezrękawnik męski.","gdzie":"x≈20% y≈45%","karta":"karta-odziez.html?k=PD7DC4QF","zdjecie":"https://cdn1.midocean.com/image/700X700/s04020-bk.jpg","kolor":"Czarny","barwa":"#1F1F21"},
+        {"kod":"PD8YCJK8","x":33.4,"y":41.4,"ustawiony":true,"typ":"odziez","nazwa":"Męska koszula popelinowa Bristol","rola":"Pod bezrękawnikiem: biała koszula z krótkim rękawem.","gdzie":"x≈20% y≈38%","karta":"karta-odziez.html?k=PD8YCJK8","zdjecie":"https://cdn1.midocean.com/image/700X700/s16050-wh.jpg","kolor":"Bialy","barwa":"#F7F7F5"},
+        {"kod":"PDGNFHFH","x":90.8,"y":48.3,"ustawiony":true,"typ":"gadzet","nazwa":"Lampa biurkowa z bezprzeowodową ładowarką o mocy 15","rola":"Lampka na biurko z ładowarką bezprzewodową w podstawie.","gdzie":"x≈66% y≈27%","karta":"produkt.html?k=PDGNFHFH","zdjecie":"https://cdn1.midocean.com/image/700X700/mo2124-06.jpg","kolor":"Bialy","barwa":"#F7F7F5"}
+      ]
+    }
+  ],
+  "sklep": {
+    "gadzety": [
+      "PD57FSZW", "PDBSKS4X", "PDSE9H8B", "PDAWT93Q", "PDXERC4Q", "PD9XDEFC", "PDMGFFX8", "PDJRYBKT", "PDSDZFC9", "PDQEJ68M",
+      "PD2HKGYN", "PDYBM4ZM", "PDBNW36D", "PDMEQDFY", "PDDBBSHH", "PDVWQMGD", "PDYYWR5A", "PD3DJHS2", "PDRDV6SH", "PDCDUK9E",
+      "PDZU9Z8R", "PD2HZD5X", "PDDZNJJF", "PD553QWJ", "PDWC9YC7", "PD2CE2H3", "PDH3Q985", "PDBHSCTN", "PDRR5Q3N", "PDK9FKXH",
+      "PDQ5KPZH", "PDYUU3Z6", "PDR5H2FF", "PD6MHKN3", "PD4JJJX2", "PD89S2YE", "PDKWSDUR", "PDE3WPF3", "PD6JVSTX", "PDJ6Z6AK",
+      "PD33VS82", "PDGJ23NV", "PDPUTDT3", "PD64HTFU", "PDE96ZNP", "PDU2WTSS", "PDGNFHFH", "PDEQKGYB", "PDRBM7XG", "PDWBZ49Y",
+      "PDNP6CNU", "PDUHVMNH", "PD3G7DJN", "PD4HH2FZ", "PDH5SWHW", "PD7E9CJH", "PDMY2VRH", "PDF6XEVN", "PDPGVGP9", "PD7ZSGSW",
+      "PDKSSVMM", "PD98FMQV", "PDJFTWNX", "PDVBT38H", "PDJKS3XM", "PDC3R8VR", "PDBB58FH", "PDAGEF7Q", "PDC6ST7S", "PD3ZZSD3",
+      "PDSZEDCF", "PD9M77G3", "PDD2YTGU", "PDXK9KHC", "PDCF7KKS", "PDGT77H6", "PDCQSGV4", "PDP2XUV9", "PDNZV9G7", "PD7EKHR9",
+      "PDYUTM3P", "PDP9Z375", "PDGQ7GK3", "PDQM5ZQU", "PD8S3NZH", "PDG28KTU", "PDATSXM4", "PDDZUTP2", "PD6QYUMX", "PDPKSHTN",
+      "PDZFGBVS", "PD9AWUM9", "PDZBF7BY", "PDP6G9T2", "PDVT9R9N", "PD5JFKED", "PD7HKBST", "PDH9HCJ9", "PDNK42WR", "PDBKJTXB",
+      "PDNUP7SW", "PDX677UE", "PDF2D8QK", "PDX24KA9", "PDN6QBKR", "PD7YYY6Y", "PDDB7A8U", "PDPBUXN2", "PDPMB3QB", "PDYQ3YNX",
+      "PD9KVBCC", "PDFRCAAA", "PDMKZJGR", "PDSZR9HY", "PD9C6D8Y", "PD4JQTNX", "PDZYJM4S", "PD9RZD74", "PDBV5M7A", "PD573VAB",
+      "PDSUBQMU", "PDMVAMYS", "PDA5KGQ8", "PDHWJVS3", "PDSDA3CZ", "PDGSR2MF", "PD4HACRY", "PDDPG9V4", "PDZSQDUG", "PDCPFXDE",
+      "PDDE6C92", "PDCB2KUR", "PDT2X6FH", "PD8ZQM25", "PDWXWGKA", "PD89P6BH", "PDDCAWZ3", "PDU75AW9", "PDA3ASPS", "PD3ZCYVG",
+      "PDZA5GR7", "PDB8466V", "PDABKT8X", "PDADVWJW", "PD83W9PA", "PDBRTXE8", "PD5C2SHZ", "PDAQ9QP3", "PDKNBZ67", "PDYFF75N",
+      "PD4RE7QR", "PDGAGKWS", "PDCXTN2B", "PDFUJZEQ", "PDJMNKR3", "PD4NSZKA", "PDTYJPWA", "PDPC9DUH", "PDFX6TDK", "PDSJZTF4",
+      "PDBA7KY8", "PDVQSYFM", "PDD9KF6U", "PDY7U6MU", "PDAATMSX", "PDDPT8AQ", "PDNVPB24", "PD2VM8TJ", "PDTK9X72", "PDBRK6SP",
+      "PDJ4CECY", "PDQMV545", "PDAE6M6T", "PD9V9WHE", "PD9QGKW7", "PDAW648B", "PDD7SPXT", "PDZ5Q4WY", "PD9FS9MW", "PDRKHKTC",
+      "PD9U34KY", "PDHJVPTZ", "PD68X2XD", "PD2M4T9G", "PDXPWXPX", "PD7QXB2D", "PDWNHVPE", "PDNCRYRH", "PDH5BMR6", "PDCEYUWU",
+      "PDGTU6US", "PDV49YBS", "PD73U93B", "PDGDD6H8", "PD5A2C36", "PD2SXM7W", "PDR9SJZC", "PDR483H7", "PDMZNCBE", "PDYHS8D2",
+      "PDHDBV2Y", "PD9SEDYY", "PDP54VKQ", "PDT77UD7", "PDCUK7C3", "PDRAMU3F", "PD9DNBX8", "PDHEYCEZ", "PDKDPNCE", "PDR9XP9Z",
+      "PDBCWMWY", "PDJV9PKS", "PD7G9R64", "PDTE7X52", "PDMC27KQ", "PDEEWBYG", "PDVNXT83", "PDGCCSPT", "PDNYGDEY", "PDYTFKBP",
+      "PDMQAMPH", "PD8ZSFMV", "PD8DEEE9", "PDQGTCPZ", "PDCGWEEM", "PDABY9W5", "PDVKY8AJ", "PDRCSB9E", "PDTAN3CW", "PDUKNACW",
+      "PDRT4N26", "PDKJJEZS", "PDRAT88G", "PDQ3GN5G", "PDAH2JSZ", "PD9TU5RU", "PDSHFKT7", "PDQYRQXY", "PD5Y2MZA", "PDMWQVH5",
+      "PDK7HJRP", "PD8Y66JA", "PDR4HJF5", "PDQE4MCG", "PDQRBR2E", "PDNFYFWN", "PDVDB9YX", "PDEV7NQA", "PDZVCB46", "PDHXBVH4",
+      "PDCERYN4", "PDRBUW4G", "PDWWYRNP", "PDQCH8RF", "PDPCGX8Z", "PDN8N398", "PDD2CE4Q", "PDE9HHTY", "PDUNFPJZ", "PD85ZWSH",
+      "PDDEEGW7", "PD9T4NQG", "PD6HW6VW", "PDYQAURZ", "PD7VJD6V", "PD8PX5VB", "PDCPBA2S", "PD85S7WM", "PDJ4KQ59", "PDWCKZYJ",
+      "PD74E768", "PDV9HY6E", "PDMS3K2Q", "PDZWBPSD", "PD4HMHSN", "PD59QWB2", "PDZA32XB", "PD53Q8KP", "PDGC4U6V", "PDXRQWW6",
+      "PD9AR35N", "PDWG64GN", "PD6BGP8D", "PDDXVHV6", "PD25F4FC", "PDMGWMM3", "PDVQDFYS", "PD3JEN5J", "PDHQM9RX", "PD7Y9W8Z",
+      "PDGS5B3Z", "PDD7JNEW", "PD4GZ4JV", "PDCCFSU6", "PD6WDH2U", "PD9CJGYE", "PDV8CDVD", "PD8T63WR", "PDNV5HPB", "PD3NH8RW",
+      "PDYHKFWD", "PD9896PQ", "PDFS2CDS", "PDDM99W8"
+    ],
+    "odziez": [
+      "PD66Z22P", "PDR38FK9", "PDDZWD32", "PDEG2F6E", "PD2QNVA2", "PDG7Z9DE", "PDEUSWK8", "PDHAPPRJ", "PDQURWAR", "PD5H2TFP",
+      "PDJMAUC9", "PD9RB7VU", "PD7G496S", "PDPWPC65", "PDHTRHEW", "PDMHSSZE", "PDEMQ8V3", "PDYFATTE", "PDDU9QC3", "PD8YCJK8",
+      "PDAEJ2YJ", "PD4379K4", "PDUMSGBD", "PDTZA4PG", "PDZNGPZP", "PDXA8KME", "PD7NKHBB", "PDJPJ2VU", "PDARTRF4", "PD5GKUZC",
+      "PDFHSH94", "PD3BHNU4", "PDV32M6U", "PD8WUCGY", "PDSV2V3A", "PDJ7Z6BE", "PD7DC4QF", "PDWYFSWS", "PDQFXQ46", "PDNB2KPT",
+      "PDXNV985", "PDXXHSBC", "PDZJUQ83", "PDU354HD", "PDG4DYZ2", "PDM56K76", "PDCBH7G8", "PDNUQD89", "PDEEQ69A", "PD2ZU9VG",
+      "PDER7DJD", "PDDK5CHM", "PDYYPF42", "PDEZ4QSV", "PDGXMJCQ", "PDPCKX7U", "PD4FDRBC", "PD5KE5T7", "PDDZW8VM", "PDFQMZSZ",
+      "PD2VRXFW", "PDJK3VUJ", "PD5A5Z4U", "PDUYJ9KK", "PDGTE7ZE", "PDN39PKM", "PD8H8NVB", "PDSHBDKR", "PD6XE376", "PD8Y8XSE",
+      "PDTTA4E8", "PDMA8GEU", "PDQZA79W", "PD5T3PAH", "PD63S6X6", "PDBUEGG7", "PD33TFEY", "PDUMBJB3", "PDXC539F", "PDZD6E44",
+      "PDK8ZW4W", "PDHYBSVK", "PDATKN37", "PD6X8Z29", "PDED6KAY", "PDQSAX6K", "PDK2753G", "PDYVWY6T", "PD5XW2GW", "PDSVQP8J",
+      "PDA5MW2M", "PD9K3S9V", "PDKBBP36", "PDNFGM25", "PD9HKMDX", "PDHK3TDY", "PDV44SGV", "PDYVR3RT", "PDTQ9ZEM", "PD876Z67",
+      "PD7V76MA", "PD65VXXN", "PDJZZ85J", "PDJNTXRU", "PDGZNTDQ", "PDCMFW53", "PDA7TQCC", "PDSQ363J", "PD6VTWWX", "PD6N542R",
+      "PDYHKK4V", "PDR2TF7V", "PD9DFUA9", "PDD2MJHF", "PDKEDA2Y", "PDTEF58A", "PD8J74R6", "PDNQ6E6J", "PD29SSXP", "PDAVHE3X",
+      "PDSAW22D", "PDHZ8PJ2", "PDZY6WKE", "PDS72549", "PDNWM5JM", "PDU6RYEB", "PDS3X5BE", "PD2DJBTY", "PDQ5NY4N", "PDSQCJ6A",
+      "PDQTZBU3", "PDYAXRSB", "PDB8ERH9", "PDA7HKT2", "PDRW9DB7", "PDA93K2R", "PD7WWJ44", "PD8AEAFC", "PDSX5KHD", "PDCNCKTJ",
+      "PDVFTAPQ", "PDJBQR52", "PDRNS6JC", "PDYXZNYW", "PDR38EMW", "PD3H9YT5", "PDZ8VYDZ", "PDG5ECEF", "PDNPRUMY", "PD86MXAN",
+      "PDHJ4JTP", "PDE9CA25", "PD8HTJ9N", "PDCX4R8J", "PDJ6557Q", "PD475FTU", "PDNP6XJ5", "PDBY8FK7", "PD4EQP8B", "PDVJ6CFR",
+      "PDTA5N5Q", "PDTH8WGF", "PDEFXPFJ", "PDPG49NQ", "PD2K89HU", "PDYXS6ZQ", "PDS4XWFY", "PDWDM8K3", "PD9RC4FW", "PDFT5AGH",
+      "PDX29GVN", "PD765EJK", "PD422XUN", "PDD82SDV", "PD3GZR22", "PDR4FUYQ", "PD6BEHMX", "PDJ8RPGT", "PDJCGDS8", "PDTF3MUN",
+      "PDVMJ99G", "PDXWM476", "PDEFKXFZ", "PDN5SG9R", "PDGCG9Z4"
+    ]
+  }
+}

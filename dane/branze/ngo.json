@@ -1,0 +1,252 @@
+{
+  "id": "ngo",
+  "nazwa": "Fundacje i NGO",
+  "idea": "Przypinki na pasku torby. Fundacja żyje akcjami: zbiórka żywności, sprzątanie lasu, sobotnie spacery z psami ze schroniska, festyn, obóz drużyny, koszykówka na wózkach, punkt pomocy przy PIT-cie w bibliotece i sobotni poranek pod drzwiami fundacji. Wolontariusze przywożą z każdej akcji okrągłą przypinkę i wpinają ją w uchwyt płóciennej torby, z którą przychodzą na następną. Strona robi to samo: przy brzegu ekranu wisi pasek surowego płótna, a każda scena zostawia na nim przypinkę z piktogramem swojej akcji. Po ostatniej scenie pasek jest pełny i wygląda jak życiorys wolontariusza. W tej samej scenie szesnastolatek pod drzwiami fundacji zarzuca na ramię torbę, której oba uchwyty są pełne przypinek. Odzież i gadżety pracują po równo: koszulki, polary, bluzy, sweter i żakiet dla ludzi, a do tego torby, przypinki, latawce, skakanka, gra w woreczki i koc w locie.",
+  "wersja": 3,
+  "schemat": 2,
+  "data": "2026-12-19",
+  "naglowek": "Ochotników przyszło więcej niż koszulek",
+  "podtytul": "Fundacja ma prezeskę na pół etatu i busa, który odpala za drugim razem. Wolontariusze stoją pod drzwiami w sobotę przed dziewiątą i pytają, co dziś nosimy.",
+  "wstepListy": "Kupujesz pod akcję i płacisz z grantu. Na koszulce muszą się więc zmieścić logo fundacji i logo grantodawcy, a często także logo programu, z którego grantodawca dostał pieniądze. Hasło akcji idzie na rękaw. Drugi rękaw czeka na następny grant.",
+  "zajawki": [
+    "Najbardziej doświadczony wolontariusz fundacji ma szesnaście lat i staż od czwartej klasy, kiedy nosił krzesła na festyn.",
+    "Koordynatorka robi na każdej akcji zdjęcia do sprawozdania. Sama występuje na jednym, w roli kciuka w rogu kadru.",
+    "Grafik wolontariuszy wisi przy drzwiach i jest pisany ołówkiem.",
+    "Dwie siostry z liceum malują na festynie twarze i mają najdłuższą kolejkę. W piątek ćwiczyły na młodszym bracie."
+  ],
+  "paleta": [
+    {
+      "hex": "#147A55",
+      "nazwa": "Zieleń liścia",
+      "rola": "kolor marki: znak, przyciski („Dorzuć do torby”, „Wyślij listę do wyceny”), hotspoty, przypinki na pasku torby; biały tekst na zieleni ma kontrast 5,3:1. Na płótnie tylko w dużych nagłówkach i ikonach (4,0:1), drobny tekst na płótnie zawsze w ciemnym mchu"
+    },
+    {
+      "hex": "#FF8FA3",
+      "nazwa": "Róż waty cukrowej",
+      "rola": "akcent: tło co drugiej przypinki, licznik na torbie, stan „dorzucone”; tekst i piktogramy na różu tylko w ciemnym mchu (6,9:1), nigdy białe (2,2:1) ani zielone (2,5:1)"
+    },
+    {
+      "hex": "#E8DFCB",
+      "nazwa": "Surowe płótno",
+      "rola": "pasek torby z przypinkami, tło listy produktów, kart hotspotów, paska kart pod zdjęciem i poradnika; tekst w ciemnym mchu (11,2:1)"
+    },
+    {
+      "hex": "#1C2B22",
+      "nazwa": "Mech nocą",
+      "rola": "wyłącznie kolor tekstu i cienkiej ramki przypiętej sceny. Mech nie wypełnia żadnej większej powierzchni: pasek kart, tło poradnika i przyciski są w zieleni liścia albo w płótnie (biały tekst na mchu 14,8:1 przydaje się tylko w podpisie ramki)"
+    },
+    {
+      "hex": "#FFFFFF",
+      "nazwa": "Biel",
+      "rola": "tło strony i białe piktogramy na zielonych przypinkach"
+    }
+  ],
+  "sceny": [
+    {
+      "id": "zbiorka",
+      "kolejnosc": 1,
+      "tytul": "Zbiórka",
+      "podpis": "Do południa uzbierała się cała paleta makaronu. Pani, która dokłada do torby słoik sosu, dostaje brawa od całego stołu.",
+      "bohater": "mix",
+      "opis": "Wolontariuszka strzepuje pustą oliwkową torbę, która rozkłada się w powietrzu nad stołem, i podaje ją przechodzącemu klientowi. Klientka oddaje przez stół pełną różową torbę ze słoikiem sosu na wierzchu. Koordynatorka bije jej brawo, emeryt w głębi odhacza dary w notesie, wolontariusz na wózku układa konserwy w skrzynce najbliżej kamery.",
+      "produkty": [
+        {"kod":"PDR2TF7V","x":50.5,"y":41.4,"ustawiony":true,"typ":"odziez","nazwa":"Titan koszulka 150gr","rola":"Bawełniana koszulka dla całej ekipy zbiórki, w zieleni fundacji, ze znakiem na piersi.","gdzie":"x≈50%, y≈30–48% · wolontariuszka za stołem (tę samą koszulkę ma koordynatorka)","karta":"karta-odziez.html?k=PDR2TF7V","zdjecie":"https://cdn1.midocean.com/image/700X700/s04728-sf.jpg","kolor":"Zielony 2","barwa":"#3E8A4A"},
+        {"kod":"PDV9HX32","x":51,"y":32.8,"ustawiony":true,"typ":"gadzet","nazwa":"Przypinka button","rola":"Przypinka z papierowym wkładem. Na zbiórce wpina się ją w koszulkę, po akcji w uchwyt torby.","gdzie":"x≈49%, y≈36% · pierś wolontariuszki","karta":"produkt.html?k=PDV9HX32","zdjecie":"https://cdn1.midocean.com/image/700X700/mo9330-16.jpg","kolor":"Srebrny Mat","barwa":"#B9BBBE"},
+        {"kod":"PDAQ9QP3","x":60.8,"y":55.2,"ustawiony":true,"typ":"gadzet","nazwa":"Płócienna torba 270 gr/m²","rola":"Gruba płócienna torba z długimi uchwytami. Przy wejściu do sklepu dostaje się ją pustą.","gdzie":"x≈50%, y≈42–60% · torba w powietrzu nad stołem, środek","karta":"produkt.html?k=PDAQ9QP3","zdjecie":"https://cdn1.midocean.com/image/700X700/mo6713-09.jpg","kolor":"Zielony","barwa":"#3E8A4A"},
+        {"kod":"PDTQV2T6","x":75.3,"y":60.7,"ustawiony":true,"typ":"gadzet","nazwa":"Torba na zakupy","rola":"Lekka bawełniana torba, która wraca do stołu zbiórki pełna.","gdzie":"x≈58%, y≈50–66% · klientka, tuż na prawo od środka","karta":"produkt.html?k=PDTQV2T6","zdjecie":"https://cdn1.midocean.com/image/700X700/mo9268-11.jpg","kolor":"Dziecięcy Róż","barwa":"#D9478B"},
+        {"kod":"PDED6KAY","x":34.2,"y":52.4,"ustawiony":true,"typ":"odziez","nazwa":"Bezrękawnik STREAM WOMEN","rola":"Pikowany bezrękawnik koordynatorki. Przy kasach ciągnie od drzwi.","gdzie":"x≈42%, y≈30–48% · koordynatorka, tuż na lewo od środka","karta":"karta-odziez.html?k=PDED6KAY","zdjecie":"https://cdn1.midocean.com/image/700X700/s04021-bk.jpg","kolor":"Czarny","barwa":"#1F1F21"},
+        {"kod":"PD6EWB7X","x":38.2,"y":41.4,"ustawiony":true,"typ":"gadzet","nazwa":"Smycz 20mm","rola":"Smycz z karabińczykiem i zapięciem bezpieczeństwa, na identyfikator wolontariusza.","gdzie":"x≈42%, y≈32–42% · szyja koordynatorki (druga na wolontariuszu na wózku)","karta":"produkt.html?k=PD6EWB7X","zdjecie":"https://cdn1.midocean.com/image/700X700/mo9354-09.jpg","kolor":"Zielony","barwa":"#3E8A4A"},
+        {"kod":"PDSVQP8J","x":69.9,"y":40,"ustawiony":true,"typ":"odziez","nazwa":"SPIDER Męska bluza 260g","rola":"Klasyczna bluza bez kaptura dla wolontariusza, który liczy dary przy stole.","gdzie":"x≈72%, y≈28–42% · emeryt w głębi, prawa tercja","karta":"karta-odziez.html?k=PDSVQP8J","zdjecie":"https://cdn1.midocean.com/image/700X700/s01168-bo.jpg","kolor":"Ciemno-Zielony","barwa":"#3E8A4A"},
+        {"kod":"PD8PX5VB","x":71,"y":48.7,"ustawiony":true,"typ":"gadzet","nazwa":"Notes A5 z recyklingu","rola":"Notes A5 w miękkiej okładce, z gumką i zakładką; tu na listę darów.","gdzie":"x≈71%, y≈42–46% · dłonie emeryta, prawa tercja","karta":"produkt.html?k=PD8PX5VB","zdjecie":"https://cdn1.midocean.com/image/700X700/mo2118-03.jpg","kolor":"Czarny","barwa":"#1F1F21"},
+        {"kod":"PDPJJNND","x":68.9,"y":45.2,"ustawiony":true,"typ":"gadzet","nazwa":"Przyciskany długopis, korpus z papieru recyklingu","rola":"Przyciskany, z korpusem z papieru z recyklingu i niebieskim wkładem.","gdzie":"x≈73%, y≈43% · dłoń emeryta","karta":"produkt.html?k=PDPJJNND","zdjecie":"https://cdn1.midocean.com/image/700X700/mo9830-10.jpg","kolor":"Pomaranczowy","barwa":"#E56A1C"},
+        {"kod":"PD2ZU9VG","x":16.7,"y":52.4,"ustawiony":true,"typ":"odziez","nazwa":"Męska koszulka polo SUMMER II 170 g","rola":"Polo z bawełnianej piki w kolorze piasku, dla wolontariusza przy sortowaniu.","gdzie":"x≈26%, y≈42–70% · wolontariusz na wózku najbliżej kamery, lewa tercja","karta":"karta-odziez.html?k=PD2ZU9VG","zdjecie":"https://cdn1.midocean.com/image/700X700/s11342-sa.jpg","kolor":"Sand","barwa":"#9A6B43"}
+      ]
+    },
+    {
+      "id": "las",
+      "kolejnosc": 2,
+      "tytul": "Sprzątanie lasu",
+      "podpis": "Sprzedaż i księgowość sprzątają las na wyścigi. Opona z rowu liczy się podwójnie. Handlowiec i księgowa wyciągają ją we dwoje spomiędzy paproci.",
+      "bohater": "odziez",
+      "opis": "Handlowiec i księgowa wyciągają razem starą oponę z rowu (oboje w roboczych rękawicach). Młody handlowiec trzyma otwarty worek na śmieci, analityczka podnosi butelkę szczypcami, magazynier niesie dwa pełne worki. Koordynatorka z kubkiem w ręce pokazuje następny odcinek.",
+      "produkty": [
+        {"kod":"PDNP6XJ5","x":47.7,"y":41.4,"ustawiony":true,"typ":"odziez","nazwa":"Koszulka męska Fit-T LS","rola":"Koszulka z długim rękawem w kolorze zespołu, na firmowy dzień wolontariatu.","gdzie":"x≈48%, y≈35–55% · handlowiec przy oponie (tę samą ma młody handlowiec)","karta":"karta-odziez.html?k=PDNP6XJ5","zdjecie":"https://api.malfini.com/image/product/119/119_04_a~w800.jpg","kolor":"żółty","barwa":"#E8C21E"},
+        {"kod":"PDXZN3M2","x":43.9,"y":44.2,"ustawiony":true,"typ":"odziez","nazwa":"RACE męski softshell","rola":"Softshell w oliwkowym kolorze, z polarem od środka, na mglisty poranek w lesie.","gdzie":"x≈47%, y≈32–58% · handlowiec, rozpięty","karta":"karta-odziez.html?k=PDXZN3M2","zdjecie":"https://cdn1.midocean.com/image/700X700/s01195-ar.jpg","kolor":"Army","barwa":"#3E8A4A"},
+        {"kod":"PD5H4XZK","x":62.1,"y":44.9,"ustawiony":true,"typ":"odziez","nazwa":"Koszulka damska Fit-T LS","rola":"Damska wersja tej samej koszulki z długim rękawem.","gdzie":"x≈56%, y≈38–58% · księgowa przy oponie","karta":"karta-odziez.html?k=PD5H4XZK","zdjecie":"https://api.malfini.com/image/product/169/169_04_a~w800.jpg","kolor":"żółty","barwa":"#E8C21E"},
+        {"kod":"PDFHWXER","x":59.2,"y":36.6,"ustawiony":true,"typ":"odziez","nazwa":"Chusta Twister","rola":"Bezszwowa chusta-komin z cienkiej dzianiny, w turkusie; nosi się ją na kilka sposobów.","gdzie":"x≈56%, y≈34–38% · szyja księgowej","karta":"karta-odziez.html?k=PDFHWXER","zdjecie":"https://api.malfini.com/image/product/328/328_44_b~w800.jpg","kolor":"turkus","barwa":"#2F6FB5"},
+        {"kod":"PD43G296","x":36.9,"y":26.9,"ustawiony":true,"typ":"odziez","nazwa":"Czapka unisex Sandwich 6P","rola":"Bawełniana czapka z daszkiem i kontrastowym paskiem.","gdzie":"x≈36%, y≈18–24% · głowa młodego handlowca","karta":"karta-odziez.html?k=PD43G296","zdjecie":"https://api.malfini.com/image/product/306/306_06_a~w800.jpg","kolor":"zieleń butelkowa","barwa":"#D4D4D6"},
+        {"kod":"PDPWPC65","x":69.9,"y":47.6,"ustawiony":true,"typ":"odziez","nazwa":"Kamizelka męska Everest","rola":"Pikowana kamizelka koordynatorki z fundacji.","gdzie":"x≈64%, y≈32–52% · koordynatorka, tuż na prawo od środka","karta":"karta-odziez.html?k=PDPWPC65","zdjecie":"https://api.malfini.com/image/product/553/553_a3_a~w800.jpg","kolor":"zieleń avocado","barwa":"#D4D4D6"},
+        {"kod":"PDKPCJV5","x":72,"y":40.4,"ustawiony":true,"typ":"gadzet","nazwa":"Kubek termiczny Moline 350 ml","rola":"Szczelny kubek termiczny na 350 ml, z blokadą przed wylaniem.","gdzie":"x≈62%, y≈42% · dłoń koordynatorki","karta":"produkt.html?k=PDKPCJV5","zdjecie":"https://www.par.com.pl/shared/zdjecia_katalog/full/R08426_51_b.png","kolor":"ciemny zielony","barwa":"#3E8A4A"},
+        {"kod":"PDAEJ2YJ","x":22.9,"y":38.6,"ustawiony":true,"typ":"odziez","nazwa":"Polar damski Jacket","rola":"Damski polar na zamek, w groszkowej zieleni.","gdzie":"x≈22%, y≈35–58% · analityczka, lewa tercja","karta":"karta-odziez.html?k=PDAEJ2YJ","zdjecie":"https://api.malfini.com/image/product/504/504_39_a~w800.jpg","kolor":"groszkowy","barwa":"#D4D4D6"},
+        {"kod":"PDWCTUZG","x":16,"y":57.3,"ustawiony":true,"typ":"gadzet","nazwa":"Bidon stalowy Camino 800 ml","rola":"Stalowy bidon na 800 ml, który w przerwie stoi na pniu.","gdzie":"x≈28%, y≈66–74% · pień, lewa tercja","karta":"produkt.html?k=PDWCTUZG","zdjecie":"https://www.par.com.pl/shared/zdjecia_katalog/full/R08109_05.png","kolor":"zielony","barwa":"#3E8A4A"},
+        {"kod":"PD6CWJ3T","x":10.7,"y":46.2,"ustawiony":true,"typ":"gadzet","nazwa":"Worek ze sznurkiem RPET","rola":"Worek ze sznurkiem na zapasowe rękawice i drugie śniadanie.","gdzie":"x≈14%, y≈30–42% · gałąź, lewa tercja","karta":"produkt.html?k=PD6CWJ3T","zdjecie":"https://cdn1.midocean.com/image/700X700/mo9440-38.jpg","kolor":"Fuksja","barwa":"#D9478B"},
+        {"kod":"PDYHKK4V","x":85.8,"y":38.6,"ustawiony":true,"typ":"odziez","nazwa":"Wiatrówka unisex SURF","rola":"Lekka wodoodporna wiatrówka z kapturem schowanym w kołnierzu.","gdzie":"x≈76%, y≈32–58% · magazynier z workami, prawa tercja","karta":"karta-odziez.html?k=PDYHKK4V","zdjecie":"https://cdn1.midocean.com/image/700X700/s32000-or.jpg","kolor":"Pomaranczowy","barwa":"#E56A1C"}
+      ]
+    },
+    {
+      "id": "psy",
+      "kolejnosc": 3,
+      "tytul": "Spacer z psami",
+      "podpis": "Zuza przychodzi do schroniska w soboty i zawsze bierze tego samego spokojnego psa. Kazika w pomarańczowej chustce prowadzi jej babcia i trzyma smycz oburącz.",
+      "bohater": "mix",
+      "opis": "Kazik, młody pręgowany kundel w pomarańczowej chustce, przeskakuje zwalony konar, a babcia Zuzy śmieje się i trzyma smycz oburącz. Zuza prowadzi spokojnego starszego psa. Wolontariusz kuca przy siwym psie, jedną ręką trzyma jego smycz, drugą podaje wodę w składanej misce. Przy furtce chłopiec ściska pluszowego pieska.",
+      "produkty": [
+        {"kod":"PDG7Z9DE","x":53.6,"y":31.1,"ustawiony":true,"typ":"odziez","nazwa":"Kurtka damska Everest","rola":"Pikowana kurtka na marcowe spacery po szronie.","gdzie":"x≈50%, y≈28–55% · babcia Zuzy, środek","karta":"karta-odziez.html?k=PDG7Z9DE","zdjecie":"https://api.malfini.com/image/product/551/551_02_a~w800.jpg","kolor":"granatowy","barwa":"#1E2A4A"},
+        {"kod":"PD88VC7F","x":53.2,"y":64.2,"ustawiony":true,"typ":"gadzet","nazwa":"Chusta wielofunkcyjna","rola":"Trójkątna chusta z polibawełny, tu jako apaszka psa na spacerze.","gdzie":"x≈49%, y≈62–68% · pies w skoku nad konarem, środek","karta":"produkt.html?k=PD88VC7F","zdjecie":"https://cdn1.midocean.com/image/700X700/mo6876-10.jpg","kolor":"Pomaranczowy","barwa":"#E56A1C"},
+        {"kod":"PD3HAW6Q","x":56.9,"y":48,"ustawiony":true,"typ":"gadzet","nazwa":"Kostka z woreczkami dla zwierząt INU","rola":"Etui w kształcie kosteczki, z piętnastoma woreczkami na psie sprawy i pętelką do przypięcia.","gdzie":"x≈53%, y≈52% · kieszeń kurtki babci Zuzy","karta":"produkt.html?k=PD3HAW6Q","zdjecie":"https://bluecollection.eu/assets/img/20037.jpg","kolor":"naturalny","barwa":"#F7F7F5"},
+        {"kod":"PDDK5CHM","x":41.5,"y":41.4,"ustawiony":true,"typ":"odziez","nazwa":"Nitro bluza z suwakiem","rola":"Mikropolar na zamek, z kieszeniami zapinanymi na suwak.","gdzie":"x≈38%, y≈32–55% · Zuza, tuż na lewo od środka","karta":"karta-odziez.html?k=PDDK5CHM","zdjecie":"https://cdn1.midocean.com/image/700X700/s04759-ro.jpg","kolor":"Rope","barwa":"#9A6B43"},
+        {"kod":"PDP86V9M","x":36.7,"y":35.5,"ustawiony":true,"typ":"gadzet","nazwa":"Torba biodrowa, nerka (cross body) z miękkiego PU","rola":"Nerka z miękkiego PU, noszona przez ramię, na smakołyki dla psów.","gdzie":"x≈38%, y≈46% · Zuza, na ukos przez tułów","karta":"produkt.html?k=PDP86V9M","zdjecie":"https://cdn1.midocean.com/image/700X700/mo2683-43.jpg","kolor":"Zgaszona Biel","barwa":"#F7F7F5"},
+        {"kod":"PDUUD3PN","x":67.7,"y":68.3,"ustawiony":true,"typ":"gadzet","nazwa":"Składana, przenośna silikonowa miska na jedzenie","rola":"Składana silikonowa miska z karabińczykiem, na wodę dla psa.","gdzie":"x≈62%, y≈74% · dłoń wolontariusza przy starym psie","karta":"produkt.html?k=PDUUD3PN","zdjecie":"https://cdn1.midocean.com/image/700X700/mo2566-03.jpg","kolor":"Czarny","barwa":"#1F1F21"},
+        {"kod":"PD6XE376","x":82.7,"y":49.7,"ustawiony":true,"typ":"odziez","nazwa":"Polar męski Jacket","rola":"Polar na zamek dla wolontariusza ze schroniska.","gdzie":"x≈64%, y≈40–64% · wolontariusz w kucki, tuż na prawo od środka","karta":"karta-odziez.html?k=PD6XE376","zdjecie":"https://api.malfini.com/image/product/501/501_16_a~w800.jpg","kolor":"zieleń trawy","barwa":"#D4D4D6"},
+        {"kod":"PDA93K2R","x":76.9,"y":30.4,"ustawiony":true,"typ":"odziez","nazwa":"Czapka polarowa unisex Practic","rola":"Polarowa czapka, która rozwinięta robi się kominem na szyję.","gdzie":"x≈64%, y≈32–36% · głowa wolontariusza","karta":"karta-odziez.html?k=PDA93K2R","zdjecie":"https://api.malfini.com/image/product/519/519_23_a~w800.jpg","kolor":"marlboro czerwony","barwa":"#C8262C"},
+        {"kod":"PD7NQNZ8","x":75.9,"y":48.3,"ustawiony":true,"typ":"gadzet","nazwa":"Ręcznik z mikrofibry wykonany w 90% z poliestru i 10%","rola":"Ręcznik z mikrofibry do wycierania łap po spacerze.","gdzie":"x≈66%, y≈42–48% · ramię wolontariusza","karta":"produkt.html?k=PD7NQNZ8","zdjecie":"https://cdn1.midocean.com/image/700X700/mo2760-07.jpg","kolor":"Szary","barwa":"#7A7A7E"},
+        {"kod":"PDQGCTEZ","x":19.8,"y":51.1,"ustawiony":true,"typ":"gadzet","nazwa":"Pluszowy piesek w bluzie","rola":"Jasnobrązowy pluszowy piesek w białej bluzie z kapturem; bluzę zadrukowuje się sublimacją.","gdzie":"x≈22%, y≈60–68% · chłopiec przy furtce, lewa tercja","karta":"produkt.html?k=PDQGCTEZ","zdjecie":"https://cdn1.midocean.com/image/700X700/mo6806-06.jpg","kolor":"Bialy","barwa":"#F7F7F5"}
+      ]
+    },
+    {
+      "id": "festyn",
+      "kolejnosc": 4,
+      "tytul": "Festyn",
+      "podpis": "Latawiec wreszcie łapie wiatr. Przy poprzednich rozbiegach mama tłumaczyła synowi wiatr, a syn mamie latawiec.",
+      "bohater": "gadzety",
+      "opis": "Niebieski latawiec delta łapie wiatr i wspina się nad łąką; chłopiec trzyma dwa uchwyty, mama biegnie obok i patrzy w górę. Wolontariuszka puszcza chmurę baniek dla maluchów. Wolontariusz rzuca woreczek do otworu w małej pochyłej planszy i woreczek wisi w powietrzu. Dziewczynka skacze na skakance na alejce, obok stoi jej tata. Druga dziewczynka rysuje kredą słońce, babcia pomaga wnukowi trzymać pomalowany latawiec.",
+      "produkty": [
+        {"kod":"PDB5Y7NE","x":60.9,"y":12.4,"ustawiony":true,"typ":"gadzet","nazwa":"Latawiec delta","rola":"Latawiec delta z ripstopu, sterowany dwoma uchwytami, pakowany w etui.","gdzie":"x≈52%, y≈10–30% · niebo nad środkiem","karta":"produkt.html?k=PDB5Y7NE","zdjecie":"https://cdn1.midocean.com/image/700X700/mo6233-37.jpg","kolor":"Niebieski","barwa":"#2F6FB5"},
+        {"kod":"PDCWR6SE","x":51.6,"y":50.4,"ustawiony":true,"typ":"odziez","nazwa":"REGENT Dziecięcy T-SHIRT","rola":"Dziecięca koszulka z bawełny, w tym samym kroju co dorosła wersja.","gdzie":"x≈50%, y≈48–62% · chłopiec z latawcem, środek","karta":"karta-odziez.html?k=PDCWR6SE","zdjecie":"https://cdn1.midocean.com/image/700X700/s11970-ag.jpg","kolor":"Apple Green","barwa":"#3E8A4A"},
+        {"kod":"PDFERVKJ","x":51.2,"y":38.3,"ustawiony":true,"typ":"odziez","nazwa":"Czapka dziecięca 6P Kids","rola":"Dziecięca czapka z daszkiem na czerwcowe słońce.","gdzie":"x≈50%, y≈40–44% · głowa chłopca","karta":"karta-odziez.html?k=PDFERVKJ","zdjecie":"https://api.malfini.com/image/product/303/303_04_a~w800.jpg","kolor":"żółty","barwa":"#E8C21E"},
+        {"kod":"PDGZNTDQ","x":32.5,"y":38,"ustawiony":true,"typ":"odziez","nazwa":"Koszulka damska Basic","rola":"Damska koszulka dla wolontariuszki festynu.","gdzie":"x≈38%, y≈40–60% · wolontariuszka z bańkami, tuż na lewo od środka","karta":"karta-odziez.html?k=PDGZNTDQ","zdjecie":"https://api.malfini.com/image/product/134/134_30_a~w800.jpg","kolor":"różowy","barwa":"#D9478B"},
+        {"kod":"PD5ZHVG3","x":36.3,"y":43.5,"ustawiony":true,"typ":"gadzet","nazwa":"Bańki mydlane BUBBLES, 30 ml","rola":"Bańki mydlane w smukłej tubie; kółko do dmuchania jest w nakrętce.","gdzie":"x≈40%, y≈52% · dłoń wolontariuszki","karta":"produkt.html?k=PD5ZHVG3","zdjecie":"https://bluecollection.eu/assets/img/15018-03.jpg","kolor":"niebieski","barwa":"#2F6FB5"},
+        {"kod":"PD4ZGUQ5","x":64.1,"y":64.9,"ustawiony":true,"typ":"gadzet","nazwa":"Gra w dwustronne rzucanie woreczkami z piaskiem","rola":"Mała plansza do rzucania woreczkami, około pół metra długości; na drugiej stronie jest kółko i krzyżyk.","gdzie":"x≈62%, y≈66–74% · mała plansza na trawie, tuż na prawo od środka (woreczek w powietrzu nad nią)","karta":"produkt.html?k=PD4ZGUQ5","zdjecie":"https://cdn1.midocean.com/image/700X700/mo6427-40.jpg","kolor":"Drewna","barwa":"#9A6B43"},
+        {"kod":"PDTTA4E8","x":71,"y":49,"ustawiony":true,"typ":"odziez","nazwa":"Koszulka męska PIONEER 175g","rola":"Koszulka z bawełny organicznej dla wolontariusza festynu.","gdzie":"x≈66%, y≈36–56% · wolontariusz przy desce, tuż na prawo od środka","karta":"karta-odziez.html?k=PDTTA4E8","zdjecie":"https://cdn1.midocean.com/image/700X700/s03565-fu.jpg","kolor":"Fuchsia","barwa":"#D9478B"},
+        {"kod":"PD8P86BD","x":50.9,"y":82.8,"ustawiony":true,"typ":"gadzet","nazwa":"Kreda 4 kolory","rola":"Cztery grube kredy chodnikowe w pudełku z papieru z recyklingu.","gdzie":"x≈55%, y≈86% · pudełko na alejce, dół kadru","karta":"produkt.html?k=PD8P86BD","zdjecie":"https://cdn1.midocean.com/image/700X700/mo8929-13.jpg","kolor":"Bezowy","barwa":"#9A6B43"},
+        {"kod":"PDRNWMRB","x":16.7,"y":62.1,"ustawiony":true,"typ":"gadzet","nazwa":"Latawiec dziecięcy","rola":"Dziecięcy latawiec do pokolorowania, z czterema mazakami w komplecie.","gdzie":"x≈22%, y≈40–55% · babcia z wnukiem, lewa tercja","karta":"produkt.html?k=PDRNWMRB","zdjecie":"https://cdn1.midocean.com/image/700X700/mo8925-04.jpg","kolor":"Niebieski","barwa":"#2F6FB5"},
+        {"kod":"PDSA8X6N","x":80,"y":26.6,"ustawiony":true,"typ":"gadzet","nazwa":"Bawełniana skakanka","rola":"Bawełniana skakanka z drewnianymi uchwytami, w bawełnianym woreczku.","gdzie":"x≈78%, y≈30–80% · dziewczynka na alejce, prawa tercja","karta":"produkt.html?k=PDSA8X6N","zdjecie":"https://cdn1.midocean.com/image/700X700/mo6140-13.jpg","kolor":"Bezowy","barwa":"#9A6B43"}
+      ]
+    },
+    {
+      "id": "oboz",
+      "kolejnosc": 5,
+      "tytul": "Obóz",
+      "podpis": "Wartę przy ognisku trzyma się parami i każda para dochodzi w końcu do dzika, który podobno co noc obchodzi obóz.",
+      "bohater": "gadzety",
+      "opis": "Drużynowa rozkłada koc, który zatrzymał się płasko w powietrzu nad trawą. Nastolatki siedzą na matach ze składanymi kubkami herbaty, dwoje ma zapalone latarki czołowe. Przyboczny na krześle stroi gitarę. Dziewczyna czyta w hamaku między sosnami.",
+      "produkty": [
+        {"kod":"PDNNYFTF","x":50.9,"y":55.9,"ustawiony":true,"typ":"gadzet","nazwa":"Koc","rola":"Polarowy koc; w komplecie wstążka i bilecik do nadruku, na obozie już bez nich.","gdzie":"x≈50%, y≈45–62% · koc w powietrzu, środek","karta":"produkt.html?k=PDNNYFTF","zdjecie":"https://cdn1.midocean.com/image/700X700/mo9088-13.jpg","kolor":"Bezowy","barwa":"#9A6B43"},
+        {"kod":"PDVFTAPQ","x":50.5,"y":41.4,"ustawiony":true,"typ":"odziez","nazwa":"Bluza Columbia unisex","rola":"Bluza z okrągłym dekoltem, z czesanym polarem od środka.","gdzie":"x≈50%, y≈28–45% · drużynowa, środek","karta":"karta-odziez.html?k=PDVFTAPQ","zdjecie":"https://cdn1.midocean.com/image/700X700/s03814-ci.jpg","kolor":"Creamy Green","barwa":"#3E8A4A"},
+        {"kod":"PD88VC7F","x":48.7,"y":33.8,"ustawiony":true,"typ":"gadzet","nazwa":"Chusta wielofunkcyjna","rola":"Ta sama trójkątna chusta, zwinięta i zawiązana pod szyją jak chusta drużyny.","gdzie":"x≈50%, y≈26% · szyja drużynowej (i kilkorga nastolatków)","karta":"produkt.html?k=PD88VC7F","zdjecie":"https://cdn1.midocean.com/image/700X700/mo6876-09.jpg","kolor":"Zielony","barwa":"#3E8A4A"},
+        {"kod":"PD5XXX7T","x":44.6,"y":71.8,"ustawiony":true,"typ":"gadzet","nazwa":"Składana mata do siedzenia","rola":"Składana mata do siedzenia przy ognisku.","gdzie":"x≈40–58%, y≈80–86% · krąg przy ognisku","karta":"produkt.html?k=PD5XXX7T","zdjecie":"https://cdn1.midocean.com/image/700X700/kc6375-05.jpg","kolor":"Czerwony","barwa":"#C8262C"},
+        {"kod":"PDXHQDBV","x":38.6,"y":69.7,"ustawiony":true,"typ":"gadzet","nazwa":"Kubek silikonowy Flexi 350 ml","rola":"Składany silikonowy kubek na 350 ml, z pokrywką i karabińczykiem; złożony mieści się w kieszeni.","gdzie":"x≈44%, y≈68% · dłonie nastolatków przy ognisku","karta":"produkt.html?k=PDXHQDBV","zdjecie":"https://www.par.com.pl/shared/zdjecia_katalog/full/R08258_04.png","kolor":"niebieski","barwa":"#2F6FB5"},
+        {"kod":"PD95HZS6","x":37.1,"y":51.4,"ustawiony":true,"typ":"gadzet","nazwa":"Latarka czołowa Illumine","rola":"Latarka czołowa z regulowanym paskiem i ruchomą głowicą.","gdzie":"x≈56%, y≈56% · czoła dwojga nastolatków","karta":"produkt.html?k=PD95HZS6","zdjecie":"https://www.par.com.pl/shared/zdjecia_katalog/full/R35687_04.png","kolor":"niebieski","barwa":"#2F6FB5"},
+        {"kod":"PDC6SGMP","x":36.9,"y":62.1,"ustawiony":true,"typ":"odziez","nazwa":"Koszulka SPRINT unisex 130 g","rola":"Lekka koszulka sportowa na obóz.","gdzie":"x≈42%, y≈60–72% · dziewczyna przy ognisku","karta":"karta-odziez.html?k=PDC6SGMP","zdjecie":"https://cdn1.midocean.com/image/700X700/s02995-pi.jpg","kolor":"Ribbon Pink","barwa":"#D9478B"},
+        {"kod":"PDRW9DB7","x":27.2,"y":65.6,"ustawiony":true,"typ":"odziez","nazwa":"Bluza unisex Zero","rola":"Bluza bez kaptura na sierpniowe wieczory w lesie.","gdzie":"x≈58%, y≈60–72% · chłopiec przy ognisku","karta":"karta-odziez.html?k=PDRW9DB7","zdjecie":"https://api.malfini.com/image/product/p41/p41_06_a~w800.jpg","kolor":"zieleń butelkowa","barwa":"#D4D4D6"},
+        {"kod":"PDR8PHCZ","x":73.2,"y":55.2,"ustawiony":true,"typ":"gadzet","nazwa":"Krzesło turystyczne","rola":"Składane krzesło turystyczne w pokrowcu.","gdzie":"x≈65%, y≈55–80% · przyboczny z gitarą, tuż na prawo od środka","karta":"produkt.html?k=PDR8PHCZ","zdjecie":"https://cdn1.midocean.com/image/700X700/kc6382-60.jpg","kolor":"Ciemnozielony","barwa":"#3E8A4A"},
+        {"kod":"PD4K8U9Z","x":18.6,"y":44.2,"ustawiony":true,"typ":"gadzet","nazwa":"Hamak","rola":"Nylonowy hamak z paskami i karabińczykami w komplecie.","gdzie":"x≈20%, y≈40–55% · między sosnami, lewa tercja","karta":"produkt.html?k=PD4K8U9Z","zdjecie":"https://cdn1.midocean.com/image/700X700/mo9467-37.jpg","kolor":"Niebieski","barwa":"#2F6FB5"}
+      ]
+    },
+    {
+      "id": "koszykowka",
+      "kolejnosc": 6,
+      "tytul": "Koszykówka na wózkach",
+      "podpis": "Pod koszem zderzają się dwa wózki. Trenerka nie przerywa gry i woła następną zagrywkę.",
+      "bohater": "odziez",
+      "opis": "Trzynastolatka na sportowym wózku rzuca do kosza, piłka zawisła w szczycie łuku. Dwóch chłopców zderza się kołami, wyciągając ręce do bloku. Trenerka z uniesioną ręką woła zagrywkę, obok asystent. Dziewczynka na sportowym wózku czeka przy linii na swoją zmianę, obok niej ławka z bidonami, ręcznikiem i torbą.",
+      "produkty": [
+        {"kod":"PDYWGRTB","x":42.7,"y":53.1,"ustawiony":true,"typ":"odziez","nazwa":"Koszulka dziecięca Edge","rola":"Dziecięca koszulka treningowa dla całej drużyny.","gdzie":"x≈48%, y≈42–58% · rzucająca w środku (i cała drużyna)","karta":"karta-odziez.html?k=PDYWGRTB","zdjecie":"https://api.malfini.com/image/product/815/815_16_a~w800.jpg","kolor":"zieleń trawy","barwa":"#D4D4D6"},
+        {"kod":"PDYJR85M","x":48.5,"y":69,"ustawiony":true,"typ":"odziez","nazwa":"Spodnie dresowe dziecięce Meadow","rola":"Dziecięce spodnie dresowe na trening.","gdzie":"x≈48%, y≈60–72% · rzucająca, nogi na podnóżku wózka","karta":"karta-odziez.html?k=PDYJR85M","zdjecie":"https://api.malfini.com/image/product/619/619_02_a~w800.jpg","kolor":"granatowy","barwa":"#1E2A4A"},
+        {"kod":"PD5JPTWY","x":41.7,"y":38.3,"ustawiony":true,"typ":"gadzet","nazwa":"Opaska na głowę z bawełny","rola":"Bawełniana opaska na głowę, ze znakiem z przodu.","gdzie":"x≈48%, y≈30% · czoło rzucającej","karta":"produkt.html?k=PD5JPTWY","zdjecie":"https://cdn1.midocean.com/image/700X700/mo2609-85.jpg","kolor":"Francuski Granat","barwa":"#1E2A4A"},
+        {"kod":"PDHYBSVK","x":76.3,"y":47.6,"ustawiony":true,"typ":"odziez","nazwa":"Koszulka polo damska Single J","rola":"Damskie polo trenerki, dopasowane, z guzikami w kolorze materiału.","gdzie":"x≈64%, y≈30–52% · trenerka, tuż na prawo od środka","karta":"karta-odziez.html?k=PDHYBSVK","zdjecie":"https://api.malfini.com/image/product/223/223_01_a~w800.jpg","kolor":"czarny","barwa":"#1F1F21"},
+        {"kod":"PDDZWD32","x":76.1,"y":35.5,"ustawiony":true,"typ":"odziez","nazwa":"Czapka unisex 6P","rola":"Bawełniana czapka z daszkiem na wrześniowe słońce nad boiskiem.","gdzie":"x≈64%, y≈20–26% · głowa trenerki","karta":"karta-odziez.html?k=PDDZWD32","zdjecie":"https://api.malfini.com/image/product/305/305_00_a~w800.jpg","kolor":"biały","barwa":"#F7F7F5"},
+        {"kod":"PDJK3VUJ","x":85.6,"y":48.3,"ustawiony":true,"typ":"odziez","nazwa":"Koszulka męska SPORTY","rola":"Sportowa koszulka asystenta trenera.","gdzie":"x≈69%, y≈30–52% · asystent obok trenerki","karta":"karta-odziez.html?k=PDJK3VUJ","zdjecie":"https://cdn1.midocean.com/image/700X700/s11939-np.jpg","kolor":"Neonowy Róż 2","barwa":"#D9478B"},
+        {"kod":"PDD2EP35","x":29.9,"y":56.6,"ustawiony":true,"typ":"odziez","nazwa":"SOL'S CONDOR KIDS, bluza 80% bawełna - 20% certyfikowany","rola":"Dziecięca bluza z kapturem na czekanie przy linii.","gdzie":"x≈34%, y≈42–60% · dziewczynka przy linii, tuż na lewo od środka","karta":"karta-odziez.html?k=PDD2EP35","zdjecie":"https://cdn1.midocean.com/image/700X700/s04238-cp.jpg","kolor":"Kremowy Róż","barwa":"#F7F7F5"},
+        {"kod":"PDVRM99K","x":16.3,"y":61.4,"ustawiony":true,"typ":"gadzet","nazwa":"Plastikowy bidon 700ml","rola":"Plastikowy bidon na 700 ml, po jednym dla każdej zawodniczki i każdego zawodnika.","gdzie":"x≈20%, y≈66–72% · rząd bidonów na ławce, lewa tercja","karta":"produkt.html?k=PDVRM99K","zdjecie":"https://cdn1.midocean.com/image/700X700/mo8933-06.jpg","kolor":"Bialy","barwa":"#F7F7F5"},
+        {"kod":"PDQ7W7TS","x":12.8,"y":67.3,"ustawiony":true,"typ":"gadzet","nazwa":"Ręcznik sportowy","rola":"Ręcznik sportowy na ławkę rezerwowych.","gdzie":"x≈24%, y≈72–76% · siedzisko ławki, lewa tercja","karta":"produkt.html?k=PDQ7W7TS","zdjecie":"https://cdn1.midocean.com/image/700X700/mo9024-37.jpg","kolor":"Niebieski","barwa":"#2F6FB5"},
+        {"kod":"PDV465N3","x":19.4,"y":72.8,"ustawiony":true,"typ":"gadzet","nazwa":"Torba sportowa i podróżna z zapinaną na zamek przegrodą","rola":"Torba sportowa z bawełny z recyklingu, z boczną kieszenią na zamek.","gdzie":"x≈28%, y≈68–84% · obok ławki, lewa tercja","karta":"produkt.html?k=PDV465N3","zdjecie":"https://cdn1.midocean.com/image/700X700/mo2550-39.jpg","kolor":"Khaki","barwa":"#3E8A4A"}
+      ]
+    },
+    {
+      "id": "pit",
+      "kolejnosc": 7,
+      "tytul": "PIT w telefonie",
+      "podpis": "Pan Józef przekazuje półtora procent podatku fundacji ze swojego osiedla i ma jej numer KRS w portfelu od stycznia.",
+      "bohater": "gadzety",
+      "opis": "Pan Józef siedzi przy biurku i stuka rysikiem w ekran telefonu, który krótką pętlą jest przypięty do jego lewego nadgarstka. Żona stoi tuż za jego krzesłem: w jednej ręce trzyma otwarty portfel męża z wystającą karteczką, w drugiej złożony parasol. Wolontariuszka po drugiej stronie biurka pochyla się i pokazuje palcem miejsce na ekranie. Na blacie jej telefon na bambusowej podstawce, filcowe etui na okulary i ściereczka w woreczku.",
+      "produkty": [
+        {"kod":"PD57FSZW","x":52.8,"y":64.9,"ustawiony":true,"typ":"gadzet","nazwa":"Długopis z rysikiem z recyklingowanego aluminium","rola":"Aluminiowy, z rysikiem na końcu: jedną stroną pisze, drugą stuka w ekran.","gdzie":"x≈52%, y≈44–50% · prawa dłoń pana Józefa, środek","karta":"produkt.html?k=PD57FSZW","zdjecie":"https://cdn1.midocean.com/image/700X700/mo2798-12.jpg","kolor":"Turkusowy","barwa":"#2F6FB5"},
+        {"kod":"PD6VFUUH","x":57.5,"y":77.3,"ustawiony":true,"typ":"gadzet","nazwa":"Smycz do telefonu typu crossbody na nadgarstek","rola":"Krótka pętla na nadgarstek z klipsem i płaską zawieszką pod etui; telefon zostaje przy dłoni.","gdzie":"x≈49%, y≈44–52% · lewy nadgarstek pana Józefa, nad środkiem biurka","karta":"produkt.html?k=PD6VFUUH","zdjecie":"https://cdn1.midocean.com/image/700X700/mo2122-03.jpg","kolor":"Czarny","barwa":"#1F1F21"},
+        {"kod":"PDFR9VHC","x":59.8,"y":38.6,"ustawiony":true,"typ":"odziez","nazwa":"Kurtka hybrydowa damska Cross","rola":"Damska kurtka hybrydowa: pikowany przód, rękawy z softshellu, stójka z zatrzaskiem.","gdzie":"x≈64%, y≈24–58% · żona pana Józefa za jego krzesłem, tuż na prawo od środka","karta":"karta-odziez.html?k=PDFR9VHC","zdjecie":"https://api.malfini.com/image/product/556/556_c5_a~w800.jpg","kolor":"cameo","barwa":"#D4D4D6"},
+        {"kod":"PD3ZZSD3","x":58.2,"y":62.8,"ustawiony":true,"typ":"gadzet","nazwa":"Składany parasol Moray","rola":"Składany parasol, otwierany i zamykany automatycznie, w wodoodpornym etui.","gdzie":"x≈68%, y≈56–70% · dłoń żony pana Józefa","karta":"produkt.html?k=PD3ZZSD3","zdjecie":"https://www.par.com.pl/shared/zdjecia_katalog/full/R17952_42.png","kolor":"granatowy","barwa":"#1E2A4A"},
+        {"kod":"PDDZW8VM","x":38.8,"y":56.6,"ustawiony":true,"typ":"odziez","nazwa":"NORWAY UNI CARDIGAN 320g","rola":"Polarowy bezrękawnik na zamek, ze stójką i trzema kieszeniami na suwak, dla wolontariuszki przy biurku pomocy.","gdzie":"x≈38%, y≈30–56% · wolontariuszka, tuż na lewo od środka","karta":"karta-odziez.html?k=PDDZW8VM","zdjecie":"https://cdn1.midocean.com/image/700X700/s51000-rb.jpg","kolor":"Niebieski","barwa":"#2F6FB5"},
+        {"kod":"PDW8BZWR","x":34.7,"y":77.3,"ustawiony":true,"typ":"gadzet","nazwa":"Podstawka na telefon","rola":"Bambusowa podstawka, na której telefon stoi pionowo przy czytaniu.","gdzie":"x≈44%, y≈58–66% · blat, tuż na lewo od środka","karta":"produkt.html?k=PDW8BZWR","zdjecie":"https://cdn1.midocean.com/image/700X700/mo9944-40.jpg","kolor":"Drewna","barwa":"#9A6B43"},
+        {"kod":"PDKNTUWR","x":44.6,"y":77.3,"ustawiony":true,"typ":"gadzet","nazwa":"Filcowe etui na okulary RPET","rola":"Filcowe etui na okulary.","gdzie":"x≈50%, y≈66–70% · blat, środek","karta":"produkt.html?k=PDKNTUWR","zdjecie":"https://cdn1.midocean.com/image/700X700/mo6425-15.jpg","kolor":"Kamienny Szary","barwa":"#7A7A7E"},
+        {"kod":"PDPUTDT3","x":48.5,"y":83.5,"ustawiony":true,"typ":"gadzet","nazwa":"Ściereczka czyszcząca RPET","rola":"Ściereczka do ekranu i okularów, w materiałowym woreczku z haczykiem.","gdzie":"x≈54%, y≈68–72% · blat, środek","karta":"produkt.html?k=PDPUTDT3","zdjecie":"https://cdn1.midocean.com/image/700X700/mo2813-03.jpg","kolor":"Czarny","barwa":"#1F1F21"}
+      ]
+    },
+    {
+      "id": "sobota",
+      "kolejnosc": 8,
+      "tytul": "Za pięć dziewiąta",
+      "podpis": "Właścicielka warsztatu, która naprawia fundacyjnego busa, czeka już na górnym stopniu. Podwija mankiet żakietu i widać smar pod paznokciami.",
+      "bohater": "odziez",
+      "opis": "Wolontariusze czekają, aż koordynatorka otworzy. Szesnastolatek odwraca się do drzwi i zarzuca na ramię płócienną torbę, której oba uchwyty są pełne przypinek. Za nim, na górnym stopniu, właścicielka warsztatu w żakiecie podwija rękaw i śmieje się z czegoś. Emeryt trzyma rower za kierownicę, student z protezą siedzi na murku i pije wodę, w drugim planie chłopiec zeskakuje z krawężnika na trawnik, trzymając tatę za rękę. Za szybą koordynatorka niesie skrzynkę. Nikt nie trzyma kluczy.",
+      "produkty": [
+        {"kod":"PDFQMZSZ","x":42.7,"y":55.2,"ustawiony":true,"typ":"odziez","nazwa":"STELLAR Bluza z kapturem","rola":"Bluza z kapturem z bawełny organicznej, w bladym różu.","gdzie":"x≈40–50%, y≈20–76% · szesnastolatek 3–4 m od obiektywu, tuż na lewo od środka","karta":"karta-odziez.html?k=PDFQMZSZ","zdjecie":"https://cdn1.midocean.com/image/700X700/s03568-pp.jpg","kolor":"Pale Pink","barwa":"#D9478B"},
+        {"kod":"PDRCGUAQ","x":34.9,"y":69.7,"ustawiony":true,"typ":"gadzet","nazwa":"Płócienna torba 270 gr / m²","rola":"Gruba płócienna torba z długimi uchwytami i płaskim dnem, w kolorze surowego płótna.","gdzie":"x≈34–48%, y≈30–60% · torba w zamachu na lewe ramię szesnastolatka","karta":"produkt.html?k=PDRCGUAQ","zdjecie":"https://cdn1.midocean.com/image/700X700/mo6159-13.jpg","kolor":"Bezowy","barwa":"#9A6B43"},
+        {"kod":"PDV9HX32","x":37.7,"y":46.9,"ustawiony":true,"typ":"gadzet","nazwa":"Przypinka button","rola":"Przypinka z papierowym wkładem. Po każdej akcji przybywa jedna na uchwycie torby.","gdzie":"x≈42–52%, y≈36–48% · przypinki na obu uchwytach, na wysokości piersi, środkowy pas","karta":"produkt.html?k=PDV9HX32","zdjecie":"https://cdn1.midocean.com/image/700X700/mo9330-16.jpg","kolor":"Srebrny Mat","barwa":"#B9BBBE"},
+        {"kod":"PDHAAG63","x":50.7,"y":51.1,"ustawiony":true,"typ":"odziez","nazwa":"Damski żakiet garniturowy Marius","rola":"Damski żakiet na jeden guzik, z kieszeniami z klapką.","gdzie":"x≈56%, y≈24–46% · właścicielka warsztatu na górnym stopniu, w osi za szesnastolatkiem","karta":"karta-odziez.html?k=PDHAAG63","zdjecie":"https://cdn1.midocean.com/image/700X700/n03165-db.jpg","kolor":"Deep Black","barwa":"#1F1F21"},
+        {"kod":"PDZNGPZP","x":53.3,"y":48.3,"ustawiony":true,"typ":"odziez","nazwa":"Koszula damska Dynamic","rola":"Damska koszula z bawełny z domieszką elastanu.","gdzie":"x≈56%, y≈26–34% · pod żakietem","karta":"karta-odziez.html?k=PDZNGPZP","zdjecie":"https://api.malfini.com/image/product/263/263_02_a~w800.jpg","kolor":"granatowy","barwa":"#1E2A4A"},
+        {"kod":"PD33TFEY","x":66,"y":52.4,"ustawiony":true,"typ":"odziez","nazwa":"Męski sweter w serek Glory","rola":"Męski sweter w serek z cienkiej dzianiny, dopasowany, ze ściągaczami.","gdzie":"x≈70%, y≈34–56% · emeryt z rowerem u stóp podjazdu","karta":"karta-odziez.html?k=PD33TFEY","zdjecie":"https://cdn1.midocean.com/image/700X700/s01710-fn.jpg","kolor":"French Navy","barwa":"#1E2A4A"},
+        {"kod":"PDPMGDH3","x":68.5,"y":85.8,"ustawiony":true,"typ":"gadzet","nazwa":"Opaska odblaskowa","rola":"Opaska odblaskowa, która sama zwija się wokół nogawki.","gdzie":"x≈71%, y≈78–82% · prawa kostka emeryta","karta":"produkt.html?k=PDPMGDH3","zdjecie":"https://cdn1.midocean.com/image/700X700/mo8282-14.jpg","kolor":"Srebrny","barwa":"#B9BBBE"},
+        {"kod":"PDEZ4QSV","x":19.8,"y":58.7,"ustawiony":true,"typ":"odziez","nazwa":"Męska koszulka IMPERIAL 190 g","rola":"Męska koszulka z grubszej bawełny, w butelkowej zieleni.","gdzie":"x≈18%, y≈44–62% · student na murku, lewa tercja","karta":"karta-odziez.html?k=PDEZ4QSV","zdjecie":"https://cdn1.midocean.com/image/700X700/s11500-bo.jpg","kolor":"Ciemno-Zielony","barwa":"#3E8A4A"},
+        {"kod":"PDFRCAAA","x":23.5,"y":52.6,"ustawiony":true,"typ":"gadzet","nazwa":"Butelka z pojedynczą 750ml","rola":"Butelka ze stali z recyklingu, na 750 ml, z karabińczykiem.","gdzie":"x≈20%, y≈38–46% · dłoń studenta, lewa tercja","karta":"produkt.html?k=PDFRCAAA","zdjecie":"https://cdn1.midocean.com/image/700X700/mo2404-06.jpg","kolor":"Bialy","barwa":"#F7F7F5"},
+        {"kod":"PDNB2KPT","x":79.2,"y":53.8,"ustawiony":true,"typ":"odziez","nazwa":"Męska koszulka polo PERFECT 180 g","rola":"Męskie polo z czesanej bawełnianej piki.","gdzie":"x≈82%, y≈40–58% · tata, prawa tercja (drugi plan)","karta":"karta-odziez.html?k=PDNB2KPT","zdjecie":"https://cdn1.midocean.com/image/700X700/s11346-dm.jpg","kolor":"Denim","barwa":"#1E2A4A"},
+        {"kod":"PDPR632M","x":89.7,"y":60.7,"ustawiony":true,"typ":"odziez","nazwa":"Koszulka dziecięca Pelican","rola":"Dziecięca koszulka z bawełny.","gdzie":"x≈78%, y≈56–66% · chłopiec w skoku z krawężnika, prawa tercja (drugi plan)","karta":"karta-odziez.html?k=PDPR632M","zdjecie":"https://api.malfini.com/image/product/p72/p72_04_a~w800.jpg","kolor":"żółty","barwa":"#E8C21E"}
+      ]
+    }
+  ],
+  "sklep": {
+    "gadzety": [
+      "PDV9HX32", "PDAQ9QP3", "PDTQV2T6", "PD6EWB7X", "PD8PX5VB", "PDPJJNND", "PDKPCJV5", "PDWCTUZG", "PD6CWJ3T", "PD88VC7F",
+      "PD3HAW6Q", "PDP86V9M", "PDUUD3PN", "PD7NQNZ8", "PDQGCTEZ", "PDB5Y7NE", "PD5ZHVG3", "PD4ZGUQ5", "PD8P86BD", "PDRNWMRB",
+      "PDSA8X6N", "PDNNYFTF", "PD5XXX7T", "PDXHQDBV", "PD95HZS6", "PDR8PHCZ", "PD4K8U9Z", "PD5JPTWY", "PDVRM99K", "PDQ7W7TS",
+      "PDV465N3", "PD57FSZW", "PD6VFUUH", "PD3ZZSD3", "PDW8BZWR", "PDKNTUWR", "PDPUTDT3", "PDRCGUAQ", "PDPMGDH3", "PDFRCAAA",
+      "PDRFDGCM", "PDVBT38H", "PDWBZ49Y", "PDR2GGDV", "PD8UMPP5", "PDFB2A32", "PD6QYU4S", "PDD26YMS", "PDEQKGYB", "PDCS5DN9",
+      "PDJFTWNX", "PDGT4TVN", "PD9YQNFP", "PDH9DTV2", "PDCN299J", "PDD8KUHE", "PDFR46P4", "PDC3R8VR", "PDCTXQGR", "PDRYHAQ7",
+      "PDYFF75N", "PDAGEF7Q", "PD9CT3DG", "PDS9CW36", "PD695PC2", "PDGER7HH", "PDE96ZNP", "PDR5P7T4", "PDBKJTXB", "PD3X32JY",
+      "PD3H8KTC", "PD94Y28N", "PD3RQV95", "PDPFH4WP", "PDV8Z7W2", "PDGT77H6", "PDXCC5HZ", "PDSDZFC9", "PDR6FBZ3", "PDJB7JB2",
+      "PD8UW556", "PDAXJUBA", "PDHN3TAD", "PDPKSHTN", "PDZ9M6CW", "PD9AWUM9", "PDBQAM4C", "PDP6G9T2", "PD573VAB", "PDHMJVEJ",
+      "PDCK4XPN", "PDGSR2MF", "PDBK323J", "PDNZEUSG", "PDA5KGQ8", "PDCQWKMB", "PD7BX5C7", "PDH9HCJ9", "PDTMND7V", "PD9KVBCC",
+      "PDSSVZU4", "PDDJ4VBU", "PDQ6GD88", "PD7NTSVA", "PDBSC4YZ", "PDREEGTU", "PDM7YFWX", "PDSZR9HY", "PDT2FGS6", "PDAW648B",
+      "PD4JQTNX", "PDP2KNWF", "PDUJYUEP", "PD9RZD74", "PD9N4TUE", "PD3ZCYVG", "PDJYSSK2", "PDFUJZEQ", "PD9SYRND", "PDMHVZD2",
+      "PDUH6KCH", "PDDBHX9Q", "PD4RE7QR", "PDDJJ4BJ", "PDHWJVS3", "PDVSDFDC", "PDAATMSX", "PD38MACA", "PD8Z6U5Z", "PDT5A83J",
+      "PD6SBU89", "PD8JEB6Q", "PDAT3JC7", "PDB8466V", "PDG9RQG4", "PDADVWJW", "PD9V9WHE", "PDDPT8AQ", "PDY38K77", "PD4JJJX2",
+      "PDV834R9", "PDJ4UQ79", "PDPXGDXG", "PDXZ5GQY", "PD33MSPE", "PDMBKCSA", "PD322U8H", "PDZ5Q4WY", "PDYJXS8K", "PDCEYUWU",
+      "PDA3RHGD", "PDVVRK75", "PDPT5X85", "PDPPZFHS", "PD9FGZTU", "PDPBCH9E", "PDFXY4XK", "PDYXNNW4", "PDB4VEU7", "PDBRK6SP",
+      "PDEZRBU8", "PDGTU6US", "PDHYMWGQ", "PDHDBV2Y", "PDBGP4EW", "PD38NUJD", "PD33U8QU", "PD5C6ZXC", "PDD7SPXT", "PD7UE3RP",
+      "PD7QHZEM", "PDMZNCBE", "PDJ2WVPC", "PDBCWMWY", "PD9TNZMT", "PD8TNQG9", "PD8G88R4", "PDQUKYGX", "PDJV9PKS", "PD8AYAS4",
+      "PDQ5KPZH", "PDQ6PP2V", "PDBS4W76", "PDREFS65", "PDRDM9F5", "PDVNXT83", "PDAATWKJ", "PD4J3V94", "PDPV2337", "PD9XSMGQ",
+      "PD2CE2H3", "PDYDYE4G", "PDQ3GN5G", "PDX9QTK4", "PDPD92DX", "PDCEDHE2", "PDGSTFD7", "PD9VFF63", "PDKJJEZS", "PDWU3CMK",
+      "PDYVHJYC", "PDAZQTAC", "PDEY2FNZ", "PDQK7HKS", "PDPJ9JBX", "PD86KY5A", "PDTZ4R9P", "PDWVWDFK", "PDCXWEXV", "PDYP57FU",
+      "PDPE34K5", "PDD6FKD3", "PDAH3XDK", "PDSZMTVK", "PD4HSNPN", "PDR6XWUD", "PDZAJ2EP", "PDEW5RMM", "PDUHSPSA", "PDWQGJKN",
+      "PDE6QDY5", "PDM4KRG3", "PD22MY34", "PDNC58DA", "PDK6KBPX", "PD9F5PRP", "PD74ZMQE", "PD7XV9K7"
+    ],
+    "odziez": [
+      "PDR2TF7V", "PDED6KAY", "PDSVQP8J", "PD2ZU9VG", "PDNP6XJ5", "PDXZN3M2", "PD5H4XZK", "PDFHWXER", "PD43G296", "PDPWPC65",
+      "PDAEJ2YJ", "PDYHKK4V", "PDG7Z9DE", "PDDK5CHM", "PD6XE376", "PDA93K2R", "PDCWR6SE", "PDFERVKJ", "PDGZNTDQ", "PDTTA4E8",
+      "PDVFTAPQ", "PDC6SGMP", "PDRW9DB7", "PDYWGRTB", "PDYJR85M", "PDHYBSVK", "PDDZWD32", "PDJK3VUJ", "PDD2EP35", "PDFR9VHC",
+      "PDDZW8VM", "PDFQMZSZ", "PDHAAG63", "PDZNGPZP", "PD33TFEY", "PDEZ4QSV", "PDNB2KPT", "PDPR632M", "PDJPJ2VU", "PD4379K4",
+      "PDE2FAPM", "PDXNV985", "PDHK3TDY", "PD5BKWMS", "PDXXHSBC", "PD7DC4QF", "PD44N6TQ", "PDZJUQ83", "PDU354HD", "PDQFXQ46",
+      "PDWYFSWS", "PDWKV2RD", "PDER7DJD", "PDZ8VYDZ", "PDKS6NYW", "PDYYPF42", "PDWF99PB", "PDGXMJCQ", "PDZ6CGPX", "PDEEQ69A",
+      "PDNUQD89", "PDMKJSEQ", "PD8J74R6", "PDVJ6CFR", "PDJ7Z6BE", "PD2VRXFW", "PDDXSEWJ", "PDU45ERU", "PDPCKX7U", "PDTZA4PG",
+      "PD83Q63A", "PD8AEAFC", "PDSHBDKR", "PDJ8RPGT", "PD8HT7NC", "PD8H8NVB", "PD8Y8XSE", "PDN39PKM", "PD7NKHBB", "PDNA3PDQ",
+      "PDXC539F", "PDNPRUMY", "PDCKD83N", "PDUMBJB3", "PDGCG9Z4", "PDUMSGBD", "PD8WUCGY", "PDQURWAR", "PDMA8GEU", "PD5A5Z4U",
+      "PDBUEGG7", "PD5YBM4W", "PDQSAX6K", "PDR4FUYQ", "PDHHP8C7", "PDATKN37", "PD4QH56Y", "PD6X8Z29", "PD3BHNU4", "PDQZA79W",
+      "PDK8ZW4W", "PDZD6E44", "PDEYPB86", "PD2MVANS", "PD5XW2GW", "PDA5MW2M", "PD9K3S9V", "PDTVV76T", "PDK2753G", "PDTQ9ZEM",
+      "PDWEB9US", "PDSAH3S6", "PDV32M6U", "PDV44SGV", "PDYVR3RT", "PDKBBP36", "PDK2ND32", "PDNFGM25", "PDPCW379", "PDQUBF4S",
+      "PDJZZ85J", "PD65VXXN", "PDJNTXRU", "PD876Z67", "PD5H2TFP", "PD8YAD6T", "PDT6GTMD", "PD6VTWWX", "PDSQ363J", "PD6N542R",
+      "PDCMFW53", "PDMCVGR7", "PDKEDA2Y", "PDSV2V3A", "PD9DFUA9", "PDNWM5JM", "PDVF496D", "PDSAW22D", "PDZY6WKE", "PD2DJBTY",
+      "PDNQ6E6J", "PDQ5NY4N", "PD6GP9KJ", "PDTEF58A", "PDU6RYEB", "PDYAXRSB", "PDXYG7WV", "PDHZ8PJ2", "PDSQCJ6A", "PD7EMHR9",
+      "PDS3X5BE", "PDYXZNYW", "PDS8Y8YX", "PDQTZBU3", "PDNFYYWD", "PDCX4R8J", "PDRZGPYS", "PDSJN6R3", "PDTA5N5Q", "PDJF3GTZ",
+      "PD2K89HU", "PDAQM3FS", "PD9RC4FW", "PD23BTXG", "PD422XUN", "PDJCGDS8", "PDM84CR5"
+    ]
+  }
+}

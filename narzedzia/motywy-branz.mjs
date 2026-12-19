@@ -233,6 +233,75 @@ export const MOTYWY = {
     lista: { nazwa: 'Kadra', znak: '', dopisz: 'Powołaj do kadry', usun: 'Skreśl z kadry', cta: 'Zgłoś kadrę do wyceny',
       pusta: 'Ławka pusta. Powołania rozdaje plusik, a wycenę z logo klubu dostaje cała kadra naraz.' },
   },
+  /* Pięć branż poniżej ma na razie tylko kolory i „dla”: przenikanie, kropki i teksty listy oraz trybu z motywu domyślnego
+     (nowe mikroteksty pisze copywriter z recenzją). Kolory ściśle według pól „rola” palet; uzasadnienia i kontrasty:
+     docs/marketing/sklepy-branzowe/raport-motywy-5-branz.md. */
+  ngo: {
+    // Strona w Bieli, kadr i pas kart pod sceną w Surowym płótnie, przyciski i hotspoty w Zieleni liścia z białym napisem.
+    // Mech nocą tylko jako tekst i cienkie linie (nie wypełnia płaszczyzn), więc podpisy hotspotów w trybie stoją na zieleni.
+    // Róż waty cukrowej (przypinki, licznik torby, stan „dorzucone”) czeka na własne przejście i style.
+    dla: 'fundacji i organizacji pozarządowych',
+    kolory: {
+      tlo: 'Surowe płótno', karta: ['Surowe płótno', 'Biel', 0.6], linia: ['Surowe płótno', 'Mech nocą', 0.6],
+      akcent: 'Zieleń liścia', naAkcencie: 'Biel', lista: 'Biel', tekst: 'Mech nocą',
+      deck: 'Surowe płótno', deckTekst: 'Mech nocą', licznikTlo: 'Zieleń liścia', licznikTekst: 'Biel',
+      tryb: 'Zieleń liścia', zajawka: 'Surowe płótno',
+    },
+  },
+  biuro: {
+    // Fuksja zakreślacza nigdy nie jest tekstem ani tłem przycisku z białym napisem, więc stoi tylko na hotspotach
+    // (akcentSceny, jak Turkus w transporcie). Przyciski grafitowe z białym napisem, kadr i pola zdjęć na Przekładce,
+    // linie w Szarym filcu, tryb w Grafit tonera (szara odbitka).
+    dla: 'biur i firm usługowych',
+    kolory: {
+      tlo: 'Przekładka', karta: 'Przekładka', linia: 'Szary filc',
+      akcent: 'Grafit tonera', naAkcencie: '#FFFFFF', lista: 'Biel ksero', tekst: 'Grafit tonera',
+      deck: 'Biel ksero', deckTekst: 'Grafit tonera', licznikTlo: 'Grafit tonera', licznikTekst: 'Biel ksero',
+      tryb: 'Grafit tonera', zajawka: 'Biel ksero',
+    },
+    akcentSceny: Object.fromEntries(['recepcja', 'kadry', 'kancelaria', 'magazynek', 'serwis-roslin', 'kuchnia', 'coworking', 'po-godzinach']
+      .map((s) => [s, 'Fuksja zakreślacza'])),
+  },
+  rolnictwo: {
+    // Ozimina nigdy nie jest tekstem (2,5:1 na Mleku), więc zostaje na hotspotach (akcentSceny; kropka ma białą obwódkę
+    // i cień, jak chce paleta). Przyciski w Chmurze burzowej z napisem w Mleku. Kadr na Mleku, bo figury hotspotów nie stoją
+    // na Mgle; Mgła to pola zdjęć produktów i pas kart pod sceną. Chaber (trójkąty gadżetów) wymaga własnego kształtu punktu.
+    dla: 'rolnictwa',
+    kolory: {
+      tlo: 'Mleko', karta: 'Mgła', linia: ['Mgła', 'Chmura burzowa', 0.5],
+      akcent: 'Chmura burzowa', naAkcencie: 'Mleko', lista: 'Mleko', tekst: 'Chmura burzowa',
+      deck: 'Mgła', deckTekst: 'Chmura burzowa', licznikTlo: 'Chmura burzowa', licznikTekst: 'Mleko',
+      tryb: 'Chmura burzowa', zajawka: 'Mleko',
+    },
+    akcentSceny: Object.fromEntries(['rosa', 'spiekota', 'burza-idzie', 'ulewa', 'babie-lato', 'tecza', 'mroz', 'sypie']
+      .map((s) => [s, 'Ozimina'])),
+  },
+  przemysl: {
+    // Niebieski drelichowy: przyciski z białym napisem i hotspoty. Seledyn obrabiarki tylko jako płaszczyzny: kadr i pas kart
+    // pod sceną („Tablica cieni”), na nim karty w Bieli hali z nutą Seledynu (pole zdjęcia w kolorze strony gubiło białe produkty).
+    // Linie rysunkowe i tryb w Granacie kombinezonu. Lazur lasera
+    // (głowica, kropki odbioru, fokus) nie bywa białym napisem ani drobnym tekstem; czeka na własne przejście.
+    dla: 'zakładów przemysłowych',
+    kolory: {
+      tlo: 'Seledyn obrabiarki', karta: ['Biel hali', 'Seledyn obrabiarki', 0.8], linia: 'Granat kombinezonu',
+      akcent: 'Niebieski drelichowy', naAkcencie: '#FFFFFF', lista: 'Biel hali', tekst: 'Granat kombinezonu',
+      deck: 'Seledyn obrabiarki', deckTekst: 'Granat kombinezonu', licznikTlo: 'Granat kombinezonu', licznikTekst: 'Biel hali',
+      tryb: 'Granat kombinezonu', zajawka: 'Biel hali',
+    },
+  },
+  motoryzacja: {
+    // Purpura lakieru: przyciski z białym napisem i hotspoty. Skóra fotela to tekst i ciemne tła, więc pas pod sceną jest ciemny
+    // jak deska rozdzielcza, a tryb ma jej odcień (karta w trybie „Sprzęgło”); purpurowy tryb zlewałby się z hotspotami.
+    // Pole zdjęć produktów: Szyba przyciemniona Skórą (sama Szyba = tło strony, białe produkty znikały).
+    // Zieleń, Bursztyn i Czerwień kontrolki występują wyłącznie na pasku kontrolek, którego bez własnego przejścia nie ma.
+    dla: 'branży motoryzacyjnej',
+    kolory: {
+      tlo: 'Szyba przednia', karta: ['Szyba przednia', 'Skóra fotela', 0.92], linia: ['Szyba przednia', 'Skóra fotela', 0.6],
+      akcent: 'Purpura lakieru', naAkcencie: '#FFFFFF', lista: 'Szyba przednia', tekst: 'Skóra fotela',
+      deck: 'Skóra fotela', deckTekst: 'Szyba przednia', licznikTlo: 'Skóra fotela', licznikTekst: 'Szyba przednia',
+      tryb: 'Skóra fotela', zajawka: 'Szyba przednia',
+    },
+  },
 };
 
 const DOMYSLNY = {

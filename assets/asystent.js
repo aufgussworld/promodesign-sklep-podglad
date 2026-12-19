@@ -18,7 +18,7 @@ export const PRZYKLADY = [
 export function pasekAsystenta() {
   return `<section class="kontener" aria-labelledby="h-asystent"><form class="pasek-asystenta" id="asystent" action="asystent.html">
   <div class="asystent-glowa"><span class="awatar" aria-hidden="true"></span><div><strong id="h-asystent">Wiesz, komu i za ile, ale nie wiesz co?</strong>
-    <span class="meta">Cztery kroki na kafelkach, mniej więcej minuta. Na końcu trzy gotowe warianty z cenami i jeden przycisk do koszyka.</span></div></div>
+    <span class="meta">Cztery kroki na kafelkach, kilka minut. Na końcu trzy gotowe warianty z cenami i jeden przycisk do koszyka.</span></div></div>
   <div class="pasek-start">
     <div class="pole"><label for="opis-akcji">Opisz akcję po swojemu <span class="meta">(nieobowiązkowo)</span></label>
       <input id="opis-akcji" name="opis" autocomplete="off" placeholder="np. 400 pakietów dla przedszkolaków"></div>

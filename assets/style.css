@@ -694,9 +694,14 @@ button.postep-pole:hover .postep-nazwa { text-decoration: underline; text-underl
 .pola-liczb { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; max-width: 720px; }
 .pola-liczb .pole p { margin: 6px 0 0; }
 .wywiad .pole input { font-size: 16px; }
-.krok-wejscie > .pole { margin-bottom: 36px; }
+.wywiad-krok > .pole { margin-bottom: 36px; }
 .wywiad .pole-data input { width: auto; min-width: 220px; }
-.blad { margin: 6px 0 0; min-height: 20px; font: 600 14px/1.4 var(--open); color: var(--czerwien-wcisnieta); } /* miejsce zarezerwowane: komunikat nie przesuwa formularza */
+.blad { margin: 6px 0 0; font: 600 14px/1.4 var(--open); color: var(--czerwien-wcisnieta); }
+.blad:empty { display: none; } /* pusty komunikat nie zostawia dziury między polami */
+.ostrzezenie-terminu:empty { display: none; }
+.rozbieznosc { margin: 0 0 24px; padding: 12px 16px; border-left: 2px solid var(--czerwien); background: var(--pole); border-radius: 0 4px 4px 0; font-size: 15px; line-height: 1.45; }
+.rozbieznosc p { margin: 0; }
+.rozbieznosc-przyciski { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 .wywiad input[aria-invalid="true"], .pole-z-jednostka:has(input[aria-invalid="true"]) { border-color: var(--czerwien); }
 .wznowienie { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; padding: 12px 16px; margin-bottom: 28px; background: var(--pole); border-radius: 4px; font-size: 15px; line-height: 1.45; }
 .wznowienie p { margin: 0; }
@@ -759,6 +764,10 @@ button.postep-pole:hover .postep-nazwa { text-decoration: underline; text-underl
 .budzet-pasek span { display: block; height: 100%; background: var(--grafit); }
 .budzet-pasek.ponad span { background: var(--czerwien); }
 .wariant-grupa { margin-top: 16px; }
+.wariant-grupa-pusta { margin: 0; }
+.wariant-dol { display: flex; flex-direction: column; }
+.status-zamiany { margin: 4px 0; padding-left: 10px; border-left: 2px solid var(--grafit); font: 600 14px/1.4 var(--open); }
+.status-zamiany:focus { outline: none; }
 .grupa-tytul { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 8px; font: 700 15px/1.35 var(--open); margin: 0; padding-bottom: 8px; border-bottom: 1px solid var(--linia); }
 .grupa-tytul .meta { font-weight: 400; }
 .zestaw-glowa, .uwaga-zestawu { margin: 8px 0; font-size: 14px; line-height: 1.45; }
@@ -792,6 +801,7 @@ button.postep-pole:hover .postep-nazwa { text-decoration: underline; text-underl
 .inne-nazwa { overflow-wrap: anywhere; }
 .przycisk.maly { min-height: 44px; padding: 0 12px; font-size: 14px; }
 .wariant-stopka { margin-top: auto; padding-top: 16px; font-size: 14px; line-height: 1.45; }
+.wariant-pusty .wariant-glowa { border-bottom: 0; }
 .wariant-stopka::before { content: ""; display: block; border-top: 2px solid var(--grafit); margin-bottom: 16px; }
 .termin { margin: 0; font-weight: 600; }
 .wariant-stopka .meta { margin: 4px 0 0; }
@@ -804,6 +814,13 @@ button.postep-pole:hover .postep-nazwa { text-decoration: underline; text-underl
 .z-asystenta { margin: 0 0 8px; padding-left: 18px; font-size: 14px; line-height: 1.5; }
 .z-asystenta li + li { margin-top: 2px; }
 @media (prefers-reduced-motion: reduce) { .krok-wejscie { animation: none; } .kafel, .pytanie-dodatkowe summary::before, .szczegoly-wariantu summary::before { transition: none; } }
+/* trzy karty obok siebie: nagłówek, grupy i dół każdej karty leżą na wspólnych wierszach siatki (subgrid),
+   więc „Pakiet” i pierwsza rzecz stoją na tej samej wysokości we wszystkich kartach */
+@media (min-width: 1200px) {
+  .warianty { row-gap: 0; }
+  .wariant { display: grid; grid-template-rows: subgrid; grid-row: span var(--wiersze, 3); align-content: start; }
+  .wariant > .wariant-dol { align-self: stretch; }
+}
 @media (max-width: 1199px) {
   .warianty { grid-template-columns: minmax(0, 1fr); max-width: 760px; }
   .wywiad-uklad { grid-template-columns: minmax(0, 1fr) 280px; gap: 32px; }

@@ -146,7 +146,7 @@ for (const p of katalog) {
   if (!c.ceny.some(Boolean)) continue;
   const tekst = `${d.nazwa} ${d.opis ?? ''} ${d.material ?? ''}`;
   PRODUKTY.set(p.kod, {
-    kod: p.kod, nazwaKatalog: p.nazwa, nazwa: czystaNazwa(p.kod, p.nazwa, d.opis), kategoria: p.kategoria, dzial: p.dzial,
+    kod: p.kod, nazwaKatalog: p.nazwa, wymiarySurowe: d.wymiary ?? '', nazwa: czystaNazwa(p.kod, p.nazwa, d.opis), kategoria: p.kategoria, dzial: p.dzial,
     bestseller: p.oznaczenia.includes('Bestseller'), pop: p.pop ?? 0, stanKolor: p.stanKolor ?? p.stan ?? 0,
     zdjecie: p.warianty.find((w) => w.zdjecie)?.zdjecie ?? null, barwa: p.warianty[0]?.barwa ?? null,
     material: null, materialSurowy: d.material, tekst, ...c,
@@ -161,8 +161,14 @@ const cena = (p, n, grawer = false) => {
 /* ── Cechy produktu potrzebne przeglądarce ─────────────────────────────────────────────────────────── */
 // k – kruche (szkło, ceramika, porcelana): nie do paczki kurierskiej; d – duże (plecak, walizka, koc, kosz): nie na stoisko;
 // e – materiał z recyklingu albo naturalny wg opisu producenta (nie „eko” – tego słowa bez certyfikatu nie używamy);
-// m – metal (do szablonów zdań, np. metalowy długopis); x – elektronika z baterią.
+// m – metal (do szablonów zdań, np. metalowy długopis); x – elektronika z baterią;
+// u – nie dla dzieci: przeglądarka odrzuca takie produkty przy dzieciach w każdej puli (także w „Pokaż inne”),
+// żeby notka nad wariantami („odpadło wszystko, co ma…”) mówiła prawdę.
+// Dzieci: bez elektroniki, magnesów, baterii, ostrych narzędzi, szkła, ceramiki i metalu (np. opaski zatrzaskowe mają w środku
+// stalową sprężynę). To filtr na opisie dostawcy – wiek i zgodność z normą zabawek potwierdza opiekun oferty.
+const DLA_DZIECI_ZAKAZ = /magnes|magnety|bateri|\bLED\b|USB|elektron|światł|lampk|latark|nóż|noż|ostrz|temperówk|szkł|szklan|ceramik|porcelan|zapalnicz|świec|metal|\bstal|aluminium|zatrzask/i;
 const cechy = (p) => [
+  DLA_DZIECI_ZAKAZ.test(p.tekst) || /ceramiczne|stalowe|metalowe|Szklanki/.test(p.kategoria) || /Powerbanki|Ładowarki|Głośniki|Słuchawki|Lampki/.test(p.kategoria) ? 'u' : '',
   /ceramik|porcelan|szkł|szklan|kieliszk|kufl/i.test(p.tekst) || /ceramiczne|Szklanki/.test(p.kategoria) ? 'k' : '',
   /Plecaki|Torby sportowe i podróżne|Koce|Piknik i grill|Torby na laptopa/.test(p.kategoria) || /walizk|kosz piknik|grill/i.test(p.nazwa) ? 'd' : '',
   /recykl|RPET|bambus|bawełn|korek|korkow|drewn|juta|jut\b|słom|len\b|lnian|filc|papier z rec/i.test(`${p.nazwa} ${p.material ?? ''}`) ? 'e' : '',
@@ -170,12 +176,30 @@ const cechy = (p) => [
   /Powerbanki|Ładowarki|Głośniki|Słuchawki|Lampki/.test(p.kategoria) ? 'x' : '',
 ].join('');
 
+/** Wymiary do pudełka: trzy boki w mm, od największego (miękkie rzeczy – po złożeniu). null = brak danych.
+ *  Formaty z eksportu: „38X9X42 CM”, „230.00 x 185.00 x 35.00” (mm), „Ø7X1 CM”, „Ø90 × 148 mm, 280 ml”, „280 ml”. */
+const ZLOZONE = { torba: [200, 150, 20], worek: [200, 150, 15], recznik: [250, 150, 60], koc: [300, 250, 60], kosmetyczka: [220, 120, 60] };
+function wymiary(p, r) {
+  if (ZLOZONE[r]) return ZLOZONE[r];
+  const t = String(p.wymiarySurowe).toUpperCase().replace(/,/g, '.');
+  const cm = /CM/.test(t) && !/MM/.test(t);
+  const liczby = [...t.matchAll(/(Ø|DIA|Φ)?\s*(\d+(?:\.\d+)?)(?!\s*ML)/g)].map((m) => ({ v: Number(m[2]) * (cm ? 10 : 1), sr: !!m[1] }));
+  const boki = liczby.filter((x) => x.v > 0).slice(0, 3);
+  if (!boki.length) return null;
+  // średnica liczy się podwójnie (szerokość i głębokość walca)
+  const w = boki.flatMap((x) => (x.sr && boki.length < 3 ? [x.v, x.v] : [x.v])).slice(0, 3);
+  while (w.length < 3) w.push(Math.min(...w));
+  return w.map(Math.round).sort((a, b) => b - a);
+}
+
 /** Rodzaj produktu: klucz do zdań „dlaczego to” w assets/asystent-teksty.js. */
 function rodzaj(p) {
   const k = p.kategoria, n = p.nazwa;
+  // pojedyncze ołówki (także stolarski z działu miarek) to nie długopisy: mają własne zdania
+  if (/ołów/i.test(n) && !/długopis|kolorow|kred/i.test(n)) return 'olowki';
   const r = [
-    [/Długopisy metalowe/, 'dl_metal'], [/Długopisy/, 'dl'], [/Pióra i zestawy/, 'pioro'], [/Ołówki, kredki/, /kred|kolorow|ołówk/i.test(n) ? 'kredki' : 'dl'],
-    [/Pióra i zestawy/, /ołówk/i.test(n) ? 'olowki' : 'pioro'], [/Notesy/, 'notes'], [/Teczki i organizery/, 'teczka'], [/Karteczki/, 'karteczki'],
+    [/Długopisy metalowe/, 'dl_metal'], [/Długopisy/, 'dl'], [/Pióra i zestawy/, 'pioro'], [/Ołówki, kredki/, /kred|kolorow/i.test(n) ? 'kredki' : 'dl'],
+    [/Notesy/, 'notes'], [/Teczki i organizery/, 'teczka'], [/Karteczki/, 'karteczki'],
     [/Torby na zakupy/, 'torba'], [/Worki ze sznurkiem/, 'worek'], [/Torby na laptopa|Plecaki/, /laptop/i.test(n) ? 'laptop' : 'plecak'],
     [/Torby sportowe i podróżne/, 'podroz'], [/Torby i kosze termiczne/, 'termotorba'], [/Kosmetyczki/, 'kosmetyczka'],
     [/Butelki i bidony/, 'bidon'], [/Butelki termiczne i termosy/, 'termos'], [/Kubki termiczne/, 'kubek_term'], [/Kubki/, 'kubek'], [/Lunchboxy/, 'lunchbox'],
@@ -184,7 +208,7 @@ function rodzaj(p) {
     [/Smycze|Identyfikatory/, 'smycz'], [/Odblaski/, 'odblask'], [/Parasole/, 'parasol'], [/Koce i termofory/, 'koc'], [/Ręczniki/, 'recznik'],
     [/Deski, podkładki/, 'deska'], [/Zestawy upominkowe/, 'zestaw'], [/Zegary/, 'zegar'], [/Opakowania/, 'pudelko'],
     [/Piknik i grill/, /grill/i.test(n) ? 'grill' : 'piknik'], [/Narzędzia warsztatowe|Scyzoryki/, 'narzedzia'], [/Latarki/, 'latarka'],
-    [/Breloki/, 'brelok'], [/Gry, łamigłówki/, 'gra'], [/Kolorowanki, zabawki/, /kred|kolorow|malow|rysow/i.test(n) ? 'kredki' : 'zabawka'],
+    [/Breloki/, 'brelok'], [/Gry, łamigłówki/, 'gra'], [/Pluszaki/, 'pluszak'], [/Kolorowanki, zabawki/, /kred|kolorow|malow|rysow/i.test(n) ? 'kredki' : 'zabawka'],
     [/Akcesoria podróżne/, 'podroz_akc'], [/Okulary przeciwsłoneczne/, 'okulary'], [/Szklanki, kufle/, 'szklanka'], [/Akcesoria samochodowe/, 'auto'], [/Kemping|Sport i fitness|Akcesoria rowerowe|Plaża/, 'sport'],
   ].find(([re]) => re.test(k));
   return r ? r[1] : 'inne';
@@ -196,9 +220,6 @@ const naz = (re) => (p) => re.test(p.nazwa);
 const tekst = (re) => (p) => re.test(p.tekst);
 const nie = (f) => (p) => !f(p);
 const i = (...f) => (p) => f.every((x) => x(p));
-// Dzieci: bez elektroniki, magnesów, baterii, ostrych narzędzi, szkła i metalu (np. opaski zatrzaskowe mają w środku stalową
-// sprężynę). To filtr na opisie dostawcy – wiek i zgodność z normą zabawek potwierdza opiekun oferty.
-const DLA_DZIECI_ZAKAZ = /magnes|bateri|\bLED\b|USB|elektron|światł|lampk|latark|nóż|noż|ostrz|temperówk|szkł|szklan|ceramik|porcelan|zapalnicz|świec|metal|\bstal|aluminium|zatrzask/i;
 const DZIECIECE = /dziec|szkoln|kids|junior|przedszkol/i;
 const dorosly = nie(naz(DZIECIECE));
 const dlaDzieci = nie(tekst(DLA_DZIECI_ZAKAZ));
@@ -215,7 +236,8 @@ const PULE = {
   dom: i(dorosly, kat(/Koce i termofory|Ręczniki|Deski, podkładki/)),
   premium: i(dorosly, kat(/Zestawy upominkowe|Pióra i zestawy piśmiennicze|Głośniki|Ładowarki|Teczki i organizery|Torby na laptopa|Koce i termofory|Zegary|Deski, podkładki|Butelki termiczne i termosy|Słuchawki|^Plecaki$|Torby sportowe i podróżne|Piknik i grill/)),
   dodatek: i(dorosly, kat(/Długopisy metalowe|Pióra i zestawy|Notesy i notatniki|Kubki termiczne|Butelki termiczne/), nie(naz(/zdrapyw/i))),
-  opakowanie: i(kat(/Opakowania i torby prezentowe/), naz(/pudełko/i), nie(naz(/wino|długopis|kubki|karty/i))),
+  // KAJERO ma piankę wyciętą pod notes A5 i długopis, więc do dowolnego zestawu się nie nadaje
+  opakowanie: i(kat(/Opakowania i torby prezentowe/), naz(/pudełko/i), nie(naz(/wino|długopis|kubki|karty|KAJERO/i))),
   jeden: i(dorosly, kat(/^Długopisy|Torby na zakupy|Worki ze sznurkiem|^Smycze$|Odblaski|Notesy|Butelki i bidony|Kubki|Breloki|Parasole|Powerbanki|Ładowarki|Głośniki|Akcesoria do telefonu|Karteczki i bloczki|Miarki|Latarki|Okulary przeciwsłoneczne/), nie(naz(/zdrapyw/i))),
   nagroda: i(dorosly, nie(kat(/Opakowania|Kolorowanki|Pluszaki|Gry, łamigłówki|Karteczki|Smycze|Identyfikatory|Statuetki|Odblaski|Worki|Długopisy (plastikowe|ekologiczne)|Breloki|Etui i wkłady|Pielęgnacja|Świece|Herbata/))),
   // dzieci
@@ -226,6 +248,8 @@ const PULE = {
   dz_sniadaniowka: i(kat(/Lunchboxy/), naz(/lunch|śniadan/i), nie(tekst(/sztućc|łyżk|widel|podgrzew/i)), dlaDzieci),
   dz_pisanie: i(kat(/Długopisy plastikowe|Długopisy ekologiczne|Ołówki, kredki/), dlaDzieci),
   dz_notes: i(kat(/Notesy i notatniki|Karteczki i bloczki/), nie(naz(/zdrapyw|długopis/i)), dlaDzieci),
+  // jeden gadżet albo nagroda dla dzieci: tylko kategorie z pul dziecięcych, po tym samym filtrze
+  dz_jeden: i(kat(/Worki ze sznurkiem|Kolorowanki, zabawki i szkoła|Ołówki, kredki|Odblaski|Butelki i bidony|Lunchboxy|Notesy i notatniki|Długopisy plastikowe|Długopisy ekologiczne|Gry, łamigłówki|Pluszaki/), nie(naz(/zdrapyw/i)), dlaDzieci),
   // zestawy nagród, gdy jednej rzeczy o wartości progu katalog nie ma
   z_walizka: i(kat(/Torby sportowe i podróżne/), naz(/walizk/i)),
   z_plecak: i(dorosly, kat(/^Plecaki$/)),
@@ -244,7 +268,7 @@ const PULE = {
 };
 // Ile kandydatów zostawić w puli: rozrzut po cenach (każdy próg cenowy reprezentowany), w każdym przedziale najpierw
 // bestsellery i produkty z dużym stanem. Szerokie pule (jeden gadżet, nagrody) dostają więcej miejsc.
-const ROZMIAR = { jeden: 120, nagroda: 150, premium: 72, napoj: 72, tech: 72, torba: 72, pisanie: 72, notes: 48, dz_pisanie: 36, dz_notes: 36 };
+const ROZMIAR = { jeden: 120, dz_jeden: 120, nagroda: 150, premium: 72, napoj: 72, tech: 72, torba: 72, pisanie: 72, notes: 48, dz_pisanie: 36, dz_notes: 36 };
 const ocena = (p) => (p.bestseller ? 3 : 0) + Math.log10(1 + p.pop) + Math.log10(1 + p.stanKolor) / 2;
 function pula(id) {
   const lista = [...PRODUKTY.values()].filter((p) => PULE[id](p) && cena(p, 500));
@@ -254,7 +278,12 @@ function pula(id) {
   const przedzialy = 12, wynik = [];
   for (let q = 0; q < przedzialy; q++) {
     const kawalek = lista.slice(Math.floor((q * lista.length) / przedzialy), Math.floor(((q + 1) * lista.length) / przedzialy));
-    wynik.push(...kawalek.sort((a, b) => ocena(b) - ocena(a)).slice(0, Math.ceil(ile / przedzialy)));
+    // w przedziale po kolei z każdego rodzaju (kubek, długopis, torba…), żeby szerokie pule nie były w połowie kubkami
+    const wgRodzaju = new Map();
+    for (const p of kawalek.sort((a, b) => ocena(b) - ocena(a))) { const r = rodzaj(p); if (!wgRodzaju.has(r)) wgRodzaju.set(r, []); wgRodzaju.get(r).push(p); }
+    const kolejka = [...wgRodzaju.values()], ile1 = Math.ceil(ile / przedzialy), wybrane = [];
+    while (wybrane.length < ile1 && kolejka.some((l) => l.length)) for (const l of kolejka) if (l.length && wybrane.length < ile1) wybrane.push(l.shift());
+    wynik.push(...wybrane);
   }
   return wynik;
 }
@@ -265,7 +294,7 @@ for (const id of Object.keys(PULE)) wynik.pule[id] = pula(id).map((p) => p.kod);
 for (const kod of new Set(Object.values(wynik.pule).flat())) {
   const p = PRODUKTY.get(kod);
   wynik.produkty[kod] = {
-    n: p.nazwa, k: p.kategoria, r: rodzaj(p), f: cechy(p), m: p.material, z: p.zdjecie, b: p.barwa,
+    n: p.nazwa, k: p.kategoria, r: rodzaj(p), f: cechy(p), w: wymiary(p, rodzaj(p)), m: p.material, z: p.zdjecie, b: p.barwa,
     s: p.stanKolor, p: Math.round(ocena(p) * 10) / 10, bs: p.bestseller ? 1 : 0,
     nk: p.naklady, c: p.ceny, t: p.techniki.map(nrTechniki), g: p.cenyGrawer,
   };

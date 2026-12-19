@@ -37,7 +37,7 @@ export function siatkaBranz({ naglowek = true, wKontenerze = true } = {}) {
     </a>`).join('');
   return `<section class="${wKontenerze ? 'kontener blok ' : ''}branze-glowna"${naglowek ? ' aria-labelledby="h-branze"' : ' aria-label="Branże"'}>
   ${naglowek ? `<div class="blok-glowa"><div><h2 class="h2" id="h-branze">Branżowe inspiracje i porady</h2>
-    <p class="meta">Na budowie przyda się coś innego niż w gabinecie. Do każdej branży: sceny z życia, gadżety, odzież i porady.</p></div></div>` : ''}
+    <p class="meta">Nie lubisz szukać wśród tysięcy produktów, wolisz wyselekcjonowaną grupę rzeczy, które już sprawdziły się u innych? Odwiedź nasze katalogi inspiracji i wybieraj spośród najlepiej wyselekcjonowanych produktów dla Twojej branży.</p></div></div>` : ''}
   <div class="siatka-branz">${przyciski}
   </div>
 </section>`;

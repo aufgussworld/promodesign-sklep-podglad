@@ -13,7 +13,7 @@
   },
   {
    "pytanie": "Czy dział bezpieczeństwa wpuści pendrive z logo do firmowych laptopów?",
-   "odpowiedz": "Pendrive z logo dla własnego zespołu staje się nośnikiem firmowym dopiero wtedy, gdy każdy egzemplarz dostanie unikalny numer lub kod QR i trafi do rejestru wydanych nośników [1]. Samo logo, identyczne na całej partii, nie odróżni jednego nośnika od drugiego. Według poradnika NASK z 2026 r. dane na każdym nośniku powinny być zaszyfrowane narzędziem systemu albo sprzętowo, na pendrivie z PIN-em. Żaden z 14 pendrive’ów na tej stronie nie ma w opisie szyfrowania sprzętowego.\n\nPendrive dla klientów to nośnik, który ich dział IT może zablokować albo przeskanować. Po infekcji z konferencyjnego pendrive’a jedna z firm zaczęła zatwierdzać i skanować w dziale IT każdy nowy nośnik oraz wyłączyła autoodtwarzanie na wszystkich komputerach [1].",
+   "odpowiedz": "Pendrive z logo dla własnego zespołu staje się nośnikiem firmowym dopiero wtedy, gdy każdy egzemplarz dostanie unikalny numer lub kod QR i trafi do rejestru wydanych nośników [1]. Samo logo, identyczne na całej partii, nie odróżni jednego nośnika od drugiego. Według poradnika NASK z 2026 r. dane na każdym nośniku powinny być zaszyfrowane narzędziem systemu albo sprzętowo, na pendrivie z PIN-em. Jeśli dział bezpieczeństwa wymaga szyfrowania sprzętowego, zapytaj nas o model z PIN-em.\n\nPendrive dla klientów to nośnik, który ich dział IT może zablokować albo przeskanować. Po infekcji z konferencyjnego pendrive’a jedna z firm zaczęła zatwierdzać i skanować w dziale IT każdy nowy nośnik oraz wyłączyła autoodtwarzanie na wszystkich komputerach [1].",
    "zrodla": [
     1
    ]
@@ -30,7 +30,7 @@
   },
   {
    "pytanie": "Czy podstawka pod laptop to obowiązek pracodawcy?",
-   "odpowiedz": "W biurze programista, który pracuje na laptopie co najmniej pół dnia, dostaje od pracodawcy osobną klawiaturę i mysz oraz podstawkę albo stacjonarny monitor [7]. Laptop musi być przeznaczony do pracy przy tym biurku, przy pełnym etacie przez 4 godziny lub dłużej [7]. Podstawka ma podnieść ekran tak, by jego górna krawędź była na wysokości oczu.\n\nW domu pracownik sam urządza stanowisko i dba przy tym o ergonomię [8]. Pracodawca ocenia jednak ryzyko pracy zdalnej, w tym jej wpływ na wzrok i układ ruchu [8]. Z przepisów wprost nie wynika, czy podstawka do domowego biurka jest narzędziem niezbędnym do pracy zdalnej. Składana podstawka do laptopów do 15 cali kosztuje od 28,20 zł, a klawiatury w tym dziale sklepu nie ma. Katalog nie zdradza, na jaką wysokość się rozkłada, więc przed zamówieniem dla całego zespołu sprawdź jeden egzemplarz.",
+   "odpowiedz": "W biurze programista, który pracuje na laptopie co najmniej pół dnia, dostaje od pracodawcy osobną klawiaturę i mysz oraz podstawkę albo stacjonarny monitor [7]. Laptop musi być przeznaczony do pracy przy tym biurku, przy pełnym etacie przez 4 godziny lub dłużej [7]. Podstawka ma podnieść ekran tak, by jego górna krawędź była na wysokości oczu.\n\nW domu pracownik sam urządza stanowisko i dba przy tym o ergonomię [8]. Pracodawca ocenia jednak ryzyko pracy zdalnej, w tym jej wpływ na wzrok i układ ruchu [8]. Z przepisów wprost nie wynika, czy podstawka do domowego biurka jest narzędziem niezbędnym do pracy zdalnej. Składana podstawka do laptopów do 15 cali kosztuje od 28,20 zł, a klawiatury w tym dziale sklepu nie ma. Przed zamówieniem dla całego zespołu sprawdź na jednym egzemplarzu, jak wysoko podnosi ekran.",
    "zrodla": [
     7,
     8
@@ -46,14 +46,14 @@
   },
   {
    "pytanie": "Czy słuchawki i myszy z logo muszą ładować się przez USB-C?",
-   "odpowiedz": "Tak, jeśli są bezprzewodowe i ładują się przewodem: od 28 grudnia 2024 r. takie słuchawki i myszy muszą mieć gniazdo USB typu C [10]. Bezprzewodowa mysz na dwie baterie AAA w ogóle nie ładuje się przewodem i gniazda mieć nie musi. Na liście urządzeń z obowiązkowym gniazdem typu C nie ma powerbanków [10]. Urządzenie z listy ładowane napięciem powyżej 5 V, prądem powyżej 3 A lub mocą powyżej 15 W musi też obsługiwać USB Power Delivery [10].\n\nKabel USB-C do USB-C, od 17,40 zł, przeniesie takie ładowanie do 100 W, a jego wyświetlacz mocy rozstrzygnie w open space spór o to, czyja ładowarka ładuje najszybciej. Na tej stronie 10 z 22 modeli słuchawek bezprzewodowych ma w opisie złącze lub kabel typu C, w tym douszne TWS z tabeli.",
+   "odpowiedz": "Tak, jeśli są bezprzewodowe i ładują się przewodem: od 28 grudnia 2024 r. takie słuchawki i myszy muszą mieć gniazdo USB typu C [10]. Bezprzewodowa mysz na dwie baterie AAA w ogóle nie ładuje się przewodem i gniazda mieć nie musi. Na liście urządzeń z obowiązkowym gniazdem typu C nie ma powerbanków [10]. Urządzenie z listy ładowane napięciem powyżej 5 V, prądem powyżej 3 A lub mocą powyżej 15 W musi też obsługiwać USB Power Delivery [10].\n\nKabel USB-C do USB-C, od 17,40 zł, przeniesie takie ładowanie do 100 W, a jego wyświetlacz mocy rozstrzygnie w open space spór o to, czyja ładowarka ładuje najszybciej. Na tej stronie 10 z 22 modeli słuchawek bezprzewodowych ma złącze albo kabel USB-C, w tym douszne TWS z tabeli.",
    "zrodla": [
     10
    ]
   },
   {
    "pytanie": "Czy zaślepka kamery ma sens przy firmowym laptopie?",
-   "odpowiedz": "Ma, choć przy MacBooku osłona kamery może według Apple uszkodzić wyświetlacz, gdy zamyka się pokrywę [11]. Przed zamknięciem MacBooka trzeba zdjąć każdą osłonę grubszą niż 0,1 mm, czyli od kartki papieru [11]. Zaślepka działa też wtedy, gdy kamerę laptopa przejmie złośliwe oprogramowanie. Zaklejanie kamerki to według NASK najprostsze zabezpieczenie laptopa [12]. Zestaw w etui z zaślepką kamery oraz blokerami danych i dźwięku kosztuje od 15,90 zł, ale jego opis nie podaje grubości zaślepki.",
+   "odpowiedz": "Ma, choć przy MacBooku osłona kamery może według Apple uszkodzić wyświetlacz, gdy zamyka się pokrywę [11]. Przed zamknięciem MacBooka trzeba zdjąć każdą osłonę grubszą niż 0,1 mm, czyli od kartki papieru [11]. Zaślepka działa też wtedy, gdy kamerę laptopa przejmie złośliwe oprogramowanie. Zaklejanie kamerki to według NASK najprostsze zabezpieczenie laptopa [12]. Zestaw w etui z zaślepką kamery oraz blokerami danych i dźwięku kosztuje od 15,90 zł. Jeśli zespół pracuje na MacBookach, zapytaj nas o grubość zaślepki.",
    "zrodla": [
     11,
     12

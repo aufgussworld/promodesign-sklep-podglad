@@ -2,7 +2,7 @@
  "id": "budownictwo",
  "tytul": "Gadżety i odzież reklamowa dla budownictwa",
  "dataAktualizacji": "2026-12-19",
- "odpowiedz": "Na budowie logo najlepiej widać na kamizelce ostrzegawczej i kasku. To sprzęt ochronny: nadruk nie może zabrać kamizelce tła potrzebnego do klasy [1], a CIOP-PIB odradza naklejki na skorupie kasku [2]. Kamizelka z EN ISO 20471 i pasami 2 klasy w opisie kosztuje od 15,04 zł, kask ochronny od 37,52 zł. Kurtkę softshell bez znakowania wyceniamy od 66,45 zł. Ceny są netto za sztukę przy 250 szt., z nadrukiem w 1 kolorze, o ile nie napisano inaczej (stan cen z 18.12.2026, stan prawny na 19.12.2026).",
+ "odpowiedz": "Na budowie logo najlepiej widać na kamizelce ostrzegawczej i kasku. To sprzęt ochronny: nadruk nie może zabrać kamizelce tła potrzebnego do klasy [1], a CIOP-PIB odradza naklejki na skorupie kasku [2]. Kamizelka z pasami 2 klasy, według producenta zgodna z EN ISO 20471, kosztuje od 15,04 zł, kask ochronny od 37,52 zł. Kurtkę softshell bez znakowania wyceniamy od 66,45 zł. Ceny są netto za sztukę przy 250 szt., z nadrukiem w 1 kolorze, o ile nie napisano inaczej (stan cen z 18.12.2026, stan prawny na 19.12.2026).",
  "pytania": [
   {
    "pytanie": "Czy bluza z logo firmy wystarczy, żeby wejść na budowę?",
@@ -17,7 +17,7 @@
   },
   {
    "pytanie": "Czy logo na kamizelce albo kurtce ostrzegawczej nie odbierze jej klasy?",
-   "odpowiedz": "Klasa ubrania ostrzegawczego zależy od powierzchni fluorescencyjnego tła i taśm odblaskowych, więc duże logo w złym miejscu może ją obniżyć [1]. Dla klasy 2, którą firmy z Porozumienia dla Bezpieczeństwa w Budownictwie wpisały do zasad wstępu na budowę [4], norma EN ISO 20471 wymaga co najmniej 0,50 m² tła i 0,13 m² taśm [7]. W artykule niemieckiego DGUV z 2022 r. czytamy, że odzieży ostrzegawczej nie wolno przerabiać, a pola do nadruku producent wyznacza zwykle już przy certyfikacji [1].\n\nNajtrudniej o minimum w małych rozmiarach [1]. Widać to w katalogu, gdzie przy jednym z ostrzegawczych softshelli klasa 2 obejmuje rozmiary M i L, klasa 3 zaczyna się od XL. W naszym wyborze 15 ubrań i kamizelek ma w opisie normę EN ISO 20471. Pozostałe to odzież reklamowa, a nie ostrzegawcza ani ochronna.",
+   "odpowiedz": "Klasa ubrania ostrzegawczego zależy od powierzchni fluorescencyjnego tła i taśm odblaskowych, więc duże logo w złym miejscu może ją obniżyć [1]. Dla klasy 2, którą firmy z Porozumienia dla Bezpieczeństwa w Budownictwie wpisały do zasad wstępu na budowę [4], norma EN ISO 20471 wymaga co najmniej 0,50 m² tła i 0,13 m² taśm [7]. W artykule niemieckiego DGUV z 2022 r. czytamy, że odzieży ostrzegawczej nie wolno przerabiać, a pola do nadruku producent wyznacza zwykle już przy certyfikacji [1].\n\nNajtrudniej o minimum w małych rozmiarach [1]. Jeden z ostrzegawczych softshelli w tym sklepie ma klasę 2 w rozmiarach M i L. Klasę 3 osiąga dopiero od XL. W naszym wyborze 15 ubrań i kamizelek według producenta spełnia EN ISO 20471. Pozostałe to odzież reklamowa, a nie ostrzegawcza ani ochronna.",
    "zrodla": [
     1,
     4,
@@ -26,7 +26,7 @@
   },
   {
    "pytanie": "Jak oznakować kask ochronny logo firmy?",
-   "odpowiedz": "Kask ochronny na budowę zamawiaj od razu z logo nadrukowanym w miejscu, które dopuszcza jego instrukcja. Według CIOP-PIB (hasło w unijnej encyklopedii BHP OSHwiki) na skorupę nic się nie nakleja i jej się nie maluje [2]. Logo nie dokleja się więc w kontenerze socjalnym.\n\nKask z ABS z tego zestawienia ma w opisie normę EN 397 i odpinany pasek podbródkowy. Katalog przewiduje na nim tampodruk z przodu, na polu 40 × 40 mm. Na daszku proponuje też naklejki, ale zamawiaj je tylko wtedy, gdy dopuszcza je instrukcja kasku. Jak tampodruk wypada na tle innych technik, opisujemy w [przewodniku po technikach znakowania](wiedza-znakowanie.html#tampodruk). Antystresowy kask z pianki nikogo nie chroni, więc logo możesz dać na dowolne z jego czterech pól znakowania.",
+   "odpowiedz": "Kask ochronny na budowę zamawiaj od razu z logo nadrukowanym w miejscu, które dopuszcza jego instrukcja. Według CIOP-PIB (hasło w unijnej encyklopedii BHP OSHwiki) na skorupę nic się nie nakleja i jej się nie maluje [2]. Logo nie dokleja się więc w kontenerze socjalnym.\n\nKask z ABS z tego zestawienia według producenta spełnia EN 397 i ma odpinany pasek podbródkowy. Ten kask znakujemy tampodrukiem z przodu, na polu 40 × 40 mm. Na daszku możliwe są też naklejki, ale zamawiaj je tylko wtedy, gdy dopuszcza je instrukcja kasku. Jak tampodruk wypada na tle innych technik, opisujemy w [przewodniku po technikach znakowania](wiedza-znakowanie.html#tampodruk). Antystresowy kask z pianki nikogo nie chroni, więc logo możesz dać na dowolne z jego czterech pól znakowania.",
    "zrodla": [
     2
    ]
@@ -78,17 +78,17 @@
   ],
   "wiersze": [
    [
-    "Kamizelka ostrzegawcza (w opisie EN ISO 20471, pasy 2 klasy)",
+    "Kamizelka ostrzegawcza (wg producenta EN ISO 20471, pasy 2 klasy)",
     "Nadruk tylko w polu uzgodnionym z producentem; numer normy i klasę sprawdź na metce",
     "od 15,04 zł"
    ],
    [
-    "Kamizelka o zwiększonej widzialności (w opisie EN 17353)",
+    "Kamizelka o zwiększonej widzialności (wg producenta EN 17353)",
     "Ta norma ma typy A, B i AB zamiast klas; czy wystarczy, zapytaj kierownictwo budowy",
     "od 11,79 zł"
    ],
    [
-    "Kask ochronny z ABS (w opisie EN 397, pasek podbródkowy)",
+    "Kask ochronny z ABS (wg producenta EN 397, pasek podbródkowy)",
     "Znakowanie tam, gdzie dopuszcza instrukcja kasku; CIOP-PIB odradza naklejki na skorupie",
     "od 37,52 zł"
    ],
@@ -171,7 +171,7 @@
   {
    "nr": 5,
    "tytul": "Ustawa z dnia 26 czerwca 1974 r. – Kodeks pracy, tekst jednolity (art. 208, 237⁷, 237⁸)",
-   "wydawca": "Sejm RP, Dz.U. 2026 poz. 1245 (PDF z API Sejmu; w ISAP: WDU20260001245)",
+   "wydawca": "Sejm RP, Dz.U. 2026 poz. 1245 (ISAP: WDU20260001245)",
    "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/1245/text.pdf",
    "dostep": "2026-12-19"
   },
@@ -192,14 +192,14 @@
   {
    "nr": 8,
    "tytul": "Rozporządzenie Rady Ministrów z dnia 28 maja 1996 r. w sprawie profilaktycznych posiłków i napojów (§ 4, § 6, § 8)",
-   "wydawca": "Dz.U. 1996 nr 60 poz. 279 (PDF z API Sejmu; w ISAP: WDU19960600279)",
+   "wydawca": "Dz.U. 1996 nr 60 poz. 279 (ISAP: WDU19960600279)",
    "url": "https://api.sejm.gov.pl/eli/acts/DU/1996/279/text.pdf",
    "dostep": "2026-12-19"
   },
   {
    "nr": 9,
    "tytul": "Rozporządzenie Ministra Rodziny, Pracy i Polityki Społecznej z dnia 9 lipca 2026 r. zmieniające rozporządzenie w sprawie ogólnych przepisów bezpieczeństwa i higieny pracy (§ 30a)",
-   "wydawca": "Dz.U. 2026 poz. 927 (PDF z API Sejmu; w ISAP: WDU20260000927)",
+   "wydawca": "Dz.U. 2026 poz. 927 (ISAP: WDU20260000927)",
    "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/927/text.pdf",
    "dostep": "2026-12-19"
   },

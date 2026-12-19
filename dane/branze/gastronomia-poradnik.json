@@ -33,7 +33,7 @@
   },
   {
    "pytanie": "Czy kawiarnia musi nalać kawę do kubka, który przyniósł klient?",
-   "odpowiedz": "Najpóźniej od 12 lutego 2027 r. musisz nalewać kawę na wynos także do kubków, które przynoszą klienci [1]. Możesz odmówić, gdy uznasz kubek za niehigieniczny. Kawa w kubku klientki nie może być droższa niż w jednorazowym ani sprzedawana na gorszych warunkach. Musisz o tym informować wyraźną tablicą albo znakiem przy ladzie. Za higienę kubka przyniesionego z domu nie odpowiadasz. Od 12 lutego 2028 r. musisz też oferować na wynos opakowania wielorazowe w systemie zwrotów, chyba że prowadzisz mikroprzedsiębiorstwo [1].\n\nDziś doliczasz klientce 20 groszy za jednorazowy kubek z tworzywa i 25 groszy za pojemnik na jedzenie [11]. Stawki w rozporządzeniu nie mają dopisku netto ani brutto. Pobrane opłaty wpłacasz marszałkowi województwa do 15 marca następnego roku i prowadzisz ewidencję wydanych kubków [12]. Kubek termiczny 440 ml z logo, od 34,62 zł, to reklama kawiarni, którą klientka sama przynosi do lady.",
+   "odpowiedz": "Najpóźniej od 12 lutego 2027 r. musisz nalewać kawę na wynos także do kubków, które przynoszą klienci [1]. Możesz odmówić, gdy uznasz kubek za niehigieniczny. Kawa w kubku klientki nie może być droższa niż w jednorazowym ani sprzedawana na gorszych warunkach. Musisz o tym informować wyraźną tablicą albo znakiem przy ladzie. Za higienę kubka przyniesionego z domu nie odpowiadasz. Od 12 lutego 2028 r. musisz też oferować na wynos opakowania wielorazowe w systemie zwrotów, chyba że prowadzisz mikroprzedsiębiorstwo [1].\n\nDziś doliczasz klientce 20 groszy za jednorazowy kubek z tworzywa i 25 groszy za pojemnik na jedzenie [11]. Stawki w rozporządzeniu nie mają dopisku netto ani brutto, więc to, czy doliczyć do nich VAT, ustal z księgową. Pobrane opłaty wpłacasz marszałkowi województwa do 15 marca następnego roku i prowadzisz ewidencję wydanych kubków [12]. Kubek termiczny 440 ml z logo, od 34,62 zł, to reklama kawiarni, którą klientka sama przynosi do lady.",
    "zrodla": [
     1,
     11,
@@ -58,14 +58,14 @@
   },
   {
    "pytanie": "Jaki plecak termiczny z logo wybrać do dowozu jedzenia?",
-   "odpowiedz": "Kurier potrzebuje plecaka z wnętrzem, które da się porządnie wyczyścić, a przy gorących albo chłodzonych daniach także z izolacją, która trzyma temperaturę [3]. Gdy temperatura ma znaczenie dla bezpieczeństwa dania, plecak musi też pozwalać ją sprawdzić. Plecak 11 l ma 13 mm pianki pod podszewką z tworzywa PEVA. W opisie plecaka nie ma termometru. Kurier nie wozi w nim niczego, co mogłoby zanieczyścić jedzenie. Parasol i mokra kurtka jadą więc osobno.",
+   "odpowiedz": "Kurier potrzebuje plecaka z wnętrzem, które da się porządnie wyczyścić, a przy gorących albo chłodzonych daniach także z izolacją, która trzyma temperaturę [3]. Gdy temperatura ma znaczenie dla bezpieczeństwa dania, plecak musi też pozwalać ją sprawdzić. Plecak 11 l ma 13 mm pianki pod podszewką z tworzywa PEVA. Czy da się w nim zmierzyć temperaturę dania, zapytaj nas. Kurier nie wozi w nim niczego, co mogłoby zanieczyścić jedzenie. Parasol i mokra kurtka jadą więc osobno.",
    "zrodla": [
     3
    ]
   },
   {
    "pytanie": "Czy rękawica kuchenna z logo piekarni nadaje się do pracy przy piecu?",
-   "odpowiedz": "Przy piecu piekarniczym, gdzie blachy mają dużo ponad 50 °C, rękawica musi mieć certyfikat badania typu UE. Rękawica bez badania w jednostce notyfikowanej może trafić do sprzedaży tylko jako ochrona przed powierzchniami do 50 °C [16].\n\nOpis bawełnianej rękawicy z gumą powołuje się na EN 407, normę ochrony przed wysoką temperaturą albo ogniem [17]. Numer certyfikatu badania typu UE, jeśli rękawica go ma, znajdziesz w deklaracji UE dołączonej do rękawicy albo pod adresem strony podanym w instrukcji [16]. Jedna z rękawic do grilla badanych w 2025 r. na zlecenie Inspekcji Handlowej nie wytrzymała kontaktu z powierzchnią o temperaturze 250 °C, bo stopił się na niej nadruk [17].",
+   "odpowiedz": "Przy piecu piekarniczym, gdzie blachy mają dużo ponad 50 °C, rękawica musi mieć certyfikat badania typu UE. Rękawica bez badania w jednostce notyfikowanej może trafić do sprzedaży tylko jako ochrona przed powierzchniami do 50 °C [16].\n\nBawełniana rękawica z gumą według producenta spełnia EN 407, normę ochrony przed wysoką temperaturą albo ogniem [17]. Numer certyfikatu badania typu UE, jeśli rękawica go ma, znajdziesz w deklaracji UE dołączonej do rękawicy albo pod adresem strony podanym w instrukcji [16]. Jedna z rękawic do grilla badanych w 2025 r. na zlecenie Inspekcji Handlowej nie wytrzymała kontaktu z powierzchnią o temperaturze 250 °C, bo stopił się na niej nadruk [17].",
    "zrodla": [
     16,
     17
@@ -82,7 +82,7 @@
    [
     "Męska bluza kucharska z poliestru z recyklingu (65%) i bawełny (35%), długi rękaw",
     "64,97 przy 50 szt., bez znakowania",
-    "Na wydawkę i linię, biała albo czarna, rozmiary XS–5XL. Rada BfR: tkanina odporna na gotowanie, brud widoczny po kolorze [5]; temperatury prania opis bluzy nie podaje."
+    "Na wydawkę i linię, biała albo czarna, rozmiary XS–5XL. Rada BfR: tkanina odporna na gotowanie, brud widoczny po kolorze [5]; o temperaturę prania tej bluzy zapytaj nas."
    ],
    [
     "Męska koszula z bawełnianej popeliny 125 g/m², długi rękaw",

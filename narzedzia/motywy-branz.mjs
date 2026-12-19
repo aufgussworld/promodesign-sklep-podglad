@@ -132,9 +132,9 @@ export const MOTYWY = {
     krojTekstu: '"Atkinson Hyperlegible Next", "Open Sans", system-ui, sans-serif',
     kolory: {
       // pasek pod sceną na Zieleni tablicy z tekstem jak kreda (rola z palety); karta: Kratka rozbielona Papierem
-      tlo: 'Papier zeszytu', karta: ['Kratka', 'Papier zeszytu', 0.3], linia: 'Kratka', akcent: 'Czerwień marginesu', naAkcencie: '#FFFFFF',
-      lista: 'Papier zeszytu', tekst: 'Granat galowy', deck: 'Zieleń tablicy', deckTekst: 'Papier zeszytu',
-      licznikTlo: 'Granat galowy', licznikTekst: 'Papier zeszytu', tryb: 'Granat galowy', drugi: 'Kratka', zajawka: 'Papier zeszytu',
+      tlo: 'Papier zeszytu', karta: ['Kratka', 'Papier zeszytu', 0.3], linia: 'Kratka', akcent: 'Zieleń tablicy', naAkcencie: '#FFFFFF',
+      lista: 'Papier zeszytu', tekst: 'Grafit ołówka', deck: 'Zieleń tablicy', deckTekst: 'Papier zeszytu',
+      licznikTlo: 'Grafit ołówka', licznikTekst: 'Papier zeszytu', tryb: 'Grafit ołówka', drugi: 'Kratka', zajawka: 'Papier zeszytu',
     },
     tryb: { typ: 'kalka', nazwa: 'Kalka', opis: 'Scena pod kalką, a przy każdym produkcie jego nazwa.' },
     lista: { nazwa: 'Piórnik', znak: '', dopisz: 'Wrzuć do piórnika', usun: 'Wyjmij z piórnika', cta: 'Przełóż piórnik do koszyka',

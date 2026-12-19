@@ -2,59 +2,59 @@
  "id": "medycyna",
  "tytul": "Gadżety i odzież reklamowa dla medycyny i ochrony zdrowia",
  "dataAktualizacji": "2026-12-19",
- "odpowiedz": "Do przychodni, szpitala, apteki i gabinetu pasują rzeczy, które personel nosi przy sobie albo daje pacjentom: długopis z logo od 1,64 zł, organizer na tabletki od 4,55 zł, pluszak dla małego pacjenta od 13,27 zł (ceny netto za sztukę przy 250 szt., z nadrukiem w 1 kolorze). Polo dla personelu kosztuje od 17,72 zł netto za sztukę przy 250 szt. bez znakowania, a cała lista liczy 376 gadżetów i 330 modeli odzieży. Przepisy wyznaczają dwie granice: upominek od przedstawiciela leków dla lekarza może być wart najwyżej 100 zł [1], a reklama apteki od 3.12.2026 nie może nagradzać zakupów [2] (stan prawny na 19.12.2026).",
+ "odpowiedz": "Według stanowiska Głównego Inspektora Sanitarnego z 5 maja 2026 r. personel szpitala, przychodni i gabinetu ma przy pacjencie przestrzegać zasady „Nic poniżej łokcia” [1]. Smycz z identyfikatorem i zegarek na nadgarstku odpadają, więc logo trafia raczej na uchwyt z klipsem i zegarek pielęgniarski przypinany do klapy. Upominek firmy farmaceutycznej dla lekarza musi wiązać się z praktyką i kosztować najwyżej 100 zł [2], a apteka od 3 grudnia 2026 r. nie może dawać gadżetu w nagrodę za zakup [3]. Ceny w odpowiedziach i w tabeli: netto za sztukę przy 250 szt., z nadrukiem w 1 kolorze, o ile nie napisano inaczej.",
  "pytania": [
   {
    "pytanie": "Kto pierze odzież z logo, w której personel pracuje przy pacjentach?",
-   "odpowiedz": "Pracodawca, jeśli placówka wydaje ją jako odzież roboczą. Kodeks pracy każe mu zapewnić pranie i odkażanie takiej odzieży. Ubrania skażonego materiałem biologicznie zakaźnym nie wolno dać pracownikowi do prania, a przechowuje się je tylko w miejscu wyznaczonym przez pracodawcę [3]. Na takich stanowiskach nie ma też opcji „własne ubranie za ekwiwalent” [3]. Polo z logo dla personelu wybieraj więc pod pranie, które organizuje placówka, a nie pod domową pralkę. Brytyjskie wytyczne NHS England zalecają prać odzież z dyżuru w najwyższej temperaturze, jaką znosi tkanina, bo 10 minut w 60 °C usuwa prawie wszystkie mikroorganizmy [4]. Sześć modeli odzieży z tej strony ma w opisie pranie w co najmniej 60 °C: trzy koszulki i dwa polo z niekurczliwej bawełny (białe do 95 °C) oraz bluza. Jak haft i nadruk znoszą gorące pranie, opisujemy w dziale Wiedza, w tekście „Która technika znakowania do czego”. Stan prawny na 19.12.2026.",
+   "odpowiedz": "Jeśli placówka wydaje odzież z logo jako roboczą, obowiązek jej prania i odkażania ma pracodawca [4]. Pracownikowi może zlecić pranie za ekwiwalentem tylko wtedy, gdy sam nie może go zapewnić, i nigdy przy ubraniu skażonym materiałem biologicznie zakaźnym [4]. Główny Inspektor Sanitarny w stanowisku z 2026 r. wskazuje, że bluzę roboczą zmienia się nie rzadziej niż po każdym dyżurze [1]. Licz więc tyle kompletów na osobę, ile dyżurów mija, zanim ubrania wrócą z pralni. Wytyczne Ministra Zdrowia z 2022 r. dla pralni obsługujących szpitale zalecają dezynfekować odzież personelu termicznie, jeśli tkanina znosi co najmniej 90 °C przez 5 minut [5]. Pięć modeli koszulek i polo na tej stronie można według producenta prać w 95 °C, ale tylko w bieli, bo wersje kolorowe znoszą 60 °C. Jeśli wasza pralnia dezynfekuje termicznie, zamawiaj białe. Jak haft i nadruk znoszą częste pranie, piszemy w [dziale o technikach znakowania](wiedza-znakowanie.html).",
    "zrodla": [
-    3,
-    4
+    1,
+    4,
+    5
    ]
   },
   {
    "pytanie": "Smycz czy klips: co personel może nosić przy łóżku pacjenta?",
-   "odpowiedz": "Przy łóżku pacjenta lepszy jest klips, bo wytyczne NHS England wpisują smycz na szyi na listę złych praktyk przy bezpośredniej opiece nad pacjentem [4]. Za złe praktyki uznaje też krawat, zegarek na nadgarstku i długopis w kieszeni na piersi. Polskie placówki mają własne procedury, sprawdź swoją. Zegarek pielęgniarski przypinany do klapy kosztuje od 27,76 zł, uchwyt na identyfikator z metalowym klipsem od 3,78 zł (netto za sztukę przy 250 szt., z nadrukiem w 1 kolorze). Smycze zostaw rejestracji i kongresom.",
+   "odpowiedz": "Do pracy przy łóżku pacjenta wybierz identyfikator na klipsie. Główny Inspektor Sanitarny wymienia w stanowisku z 2026 r. identyfikatory na długiej taśmie i zawieszki na szyję wśród rzeczy do wyeliminowania przy pacjencie [1]. Na tej samej liście są krawaty, naszyjniki i słuchawki lekarskie noszone na szyi. Ręce mają być wolne od ozdób, także od zegarka na nadgarstku [1]. Zegarek pielęgniarski przypinany do klapy kosztuje od 27,76 zł, uchwyt na identyfikator z metalowym klipsem od 3,78 zł. Smycze zostaw rejestracji i kongresom.",
    "zrodla": [
-    4
+    1
    ]
   },
   {
-   "pytanie": "Co oznacza napis „antybakteryjny” na długopisie z logo?",
-   "odpowiedz": "Że wyrobowi przypisano właściwości biobójcze, więc według GIS musi mieć oznakowanie z nazwą substancji czynnej, a przy nanomateriałach z dopiskiem „(nano)” [5]. W sklepie są dwa takie długopisy: z jonami srebra od 2,84 zł i z nanosrebrem od 2,88 zł (netto za sztukę przy 250 szt., z nadrukiem w 1 kolorze). Ten drugi powołuje się na normę ISO 22196, która mierzy działanie antybakteryjne tworzywa w laboratorium. Jej wynik opisuje warunki testu, nie zatłoczoną rejestrację w poniedziałek rano [6]. Zanim zamówisz pięćset sztuk, poproś o próbkę i przetrzyj ją środkiem, którego używacie w przychodni.",
+   "pytanie": "Długopis „antybakteryjny” w rejestracji przychodni: co oznacza ten napis?",
+   "odpowiedz": "Napis „antybakteryjny” znaczy, że długopisowi przypisano właściwości biobójcze. Taki wyrób według GIS musi mieć oznakowanie z nazwą substancji czynnej, przy nanomateriałach z dopiskiem „(nano)” [6]. Mamy trzy takie długopisy: z jonami srebra, z nanosrebrem i z rysikiem. Na normę ISO 22196, która mierzy działanie antybakteryjne tworzywa w laboratorium, powołują się dwa ostatnie. Wynik tej normy opisuje warunki testu, nie zatłoczoną rejestrację w poniedziałek rano [7]. Przed zamówieniem 250 sztuk poproś o próbkę i przetrzyj ją środkiem, którego używacie w przychodni.",
    "zrodla": [
-    5,
-    6
-   ]
-  },
-  {
-   "pytanie": "Jaki upominek z logo przedstawiciel medyczny może dać lekarzowi?",
-   "odpowiedz": "Przedmiot o wartości do 100 zł, związany z praktyką medyczną lub farmaceutyczną i oznaczony znakiem firmy albo produktu leczniczego. Tylko taki art. 58 ust. 3 Prawa farmaceutycznego wyłącza z zakazu reklamy leku polegającej na dawaniu prezentów osobom wystawiającym recepty lub prowadzącym obrót lekami [1]. Ustawa nie mówi, czy to kwota netto, czy brutto. Kodeks Dobrych Praktyk INFARMA, obowiązujący firmy-sygnatariuszy od 1 września 2026 r., jest surowszy. Zakazuje prezentów reklamowych w związku z reklamą leków i dopuszcza długopisy, notatniki, torby oraz teczki o znikomej wartości z logo firmy, do notatek na spotkaniach organizowanych wyłącznie przez tę firmę. Przedmioty do praktyki medycznej dopuszcza do 100 zł brutto, jeśli służą bezpośrednio edukacji i opiece nad pacjentami i nie zmniejszają rutynowych kosztów praktyki. Co do zasady mają nosić logo firmy, nie leku [7]. Nasze ceny są netto. Stan prawny na 19.12.2026. To nie jest porada prawna: o konkretnym upominku decyduje dział compliance twojej firmy.",
-   "zrodla": [
-    1,
+    6,
     7
    ]
   },
   {
-   "pytanie": "Czy apteka może rozdawać gadżety ze swoim logo?",
-   "odpowiedz": "Od 3 grudnia 2026 roku może, ale gadżet nie może być nagrodą za zakup [2]. Do tego dnia Prawo farmaceutyczne zakazywało reklamy aptek w ogóle [1]. Nowelizacja ją dopuściła i od razu postawiła granice. Reklama apteki nie może oferować, wprost ani pośrednio, żadnej korzyści w zamian za zakup, za skorzystanie z usługi ani za pokazanie dowodu zakupu. Nie może być kierowana do osób poniżej 18 lat ani zawierać elementów do nich kierowanych. Nie może też korzystać z wizerunku osób znanych ani osób z wykształceniem medycznym lub takich, które je sugerują [2]. Torba z logo „do zakupów powyżej 50 zł” odpada od razu. Jak traktować drobiazg, który dostaje każdy wchodzący, bez zakupu, przepis wprost nie mówi, więc to pytanie do prawnika. Za naruszenie wojewódzki inspektor farmaceutyczny może nałożyć karę do 1 000 000 zł, osobno za każdą aptekę [2]. Stan prawny na 19.12.2026.",
+   "pytanie": "Jaki upominek z logo przedstawiciel medyczny może dać lekarzowi?",
+   "odpowiedz": "Upominek od przedstawiciela medycznego musi być związany z praktyką medyczną lub farmaceutyczną, wart najwyżej 100 zł i oznaczony znakiem firmy albo leku [2]. Ustawa nie mówi, czy to kwota netto, czy brutto. Firmy, które podpisały Kodeks Dobrych Praktyk INFARMA w wersji od 1 września 2026 r., liczą te 100 zł brutto. Przedmiot do praktyki ma u nich służyć edukacji lekarza i opiece nad pacjentami i nie może obniżać rutynowych kosztów jego działalności [8]. Nasze ceny są netto, więc VAT doliczasz, zanim projekt upominku trafi do działu compliance. Logo leku może się na takim przedmiocie znaleźć tylko wtedy, gdy ma zasadnicze znaczenie dla korzystania z niego [8]. Inne prezenty reklamowe przy reklamie leków kodeks wyklucza, z wyjątkiem drobiazgów do notatek o znikomej wartości z logo firmy, wręczanych na spotkaniach, które firma organizuje sama [8]. Na takie spotkanie pasuje notes A6 z długopisem i logo firmy, bez nazwy leku.",
    "zrodla": [
-    1,
-    2
+    2,
+    8
    ]
   },
   {
-   "pytanie": "Jaki prezent dla dziecka w gabinecie będzie bezpieczny?",
-   "odpowiedz": "Zabawka z oznakowaniem CE, a jeśli jest z tkaniny i trafi do dziecka poniżej 36 miesięcy, także taka, którą da się uprać [8]. Miś z logo to dla przepisów co do zasady zabawka, bo rozporządzenie obejmuje każdy wyrób, który wyglądem lub cechami nadaje się do zabawy dla dzieci poniżej 14 lat [8]. Pluszaki z logo kosztują od 13,27 zł, miś w stroju pielęgniarki od 19,45 zł, kolorowanka wodna od 11,37 zł (netto za sztukę przy 250 szt., z nadrukiem w 1 kolorze). Apteki mają osobny przepis: od 3.12.2026 ich reklama nie może dawać korzyści za zakup ani być kierowana do niepełnoletnich [2]. Przed zamówieniem poproś o potwierdzenie oznakowania CE i przedziału wieku dla konkretnego modelu. Od 1 sierpnia 2030 r. będzie stosowane nowe unijne rozporządzenie o bezpieczeństwie zabawek 2025/2509, ale zabawki wprowadzone do obrotu wcześniej można sprzedawać dalej [9]. Stan prawny na 19.12.2026.",
+   "pytanie": "Czy apteka może rozdawać gadżety ze swoim logo?",
+   "odpowiedz": "Od 3 grudnia 2026 r. apteka może się reklamować, ale gadżet z jej logo nie może być nagrodą za zakup ani być kierowany do osób poniżej 18 lat [3]. Przepis nie mówi wprost, jak traktować drobiazg, który dostaje każdy wchodzący bez zakupu, więc tę decyzję zostaw prawnikowi. Do 2 grudnia 2026 r. Prawo farmaceutyczne zakazywało reklamy aptek [2]. Na gadżecie apteki nie może też być twarzy osoby znanej publicznie ani kogoś, kto ma lub sugeruje wykształcenie medyczne. Nie wolno go łączyć z informacją o produktach niezwiązanych z apteką [3]. Za złamanie tych zasad wojewódzki inspektor farmaceutyczny może nałożyć do 1 000 000 zł kary, osobno za każdą aptekę, także na firmę, która taką reklamę sfinansowała albo zorganizowała [3]. Zakaz nagradzania obejmuje zakup, skorzystanie z usługi i pokazanie dowodu skorzystania z oferty [3]. Torba z logo „do zakupów powyżej 50 zł” odpada więc od razu.",
    "zrodla": [
     2,
-    8,
+    3
+   ]
+  },
+  {
+   "pytanie": "Co dać dziecku po szczepieniu albo u dentysty, żeby prezent był bezpieczny?",
+   "odpowiedz": "Zabawka dla małego pacjenta musi mieć oznakowanie CE, a jeśli jest z tkaniny i przeznaczona dla dzieci poniżej 36 miesięcy, także dawać się uprać [9]. Miś z logo to dla przepisów co do zasady zabawka, bo rozporządzenie obejmuje każdy wyrób, który wyglądem lub cechami nadaje się do zabawy dla dzieci poniżej 14 lat [9]. Pluszaki z logo kosztują od 13,27 zł z nadrukiem w pełnym kolorze. Apteka niech się dwa razy zastanowi nad pluszakiem z logo, bo od 3 grudnia 2026 r. jej reklama nie może zawierać niczego, co jest skierowane do osób poniżej 18 lat [3]. Przed zamówieniem obejrzyj metkę i opakowanie wybranego misia: ostrzeżenie „Nieodpowiednie dla dzieci w wieku poniżej 36 miesięcy” oznacza, że niemowlę po szczepieniu musi dostać coś innego [9].",
+   "zrodla": [
+    3,
     9
    ]
   },
   {
    "pytanie": "Co rozdać pacjentom w Światowy Dzień Higieny Rąk albo Światowy Dzień Zdrowia?",
-   "odpowiedz": "Na 5 maja, Światowy Dzień Higieny Rąk [10], pasuje żel do mycia rąk z logo, na 7 kwietnia, Światowy Dzień Zdrowia [11], organizer na tabletki. Według GIS środek do dezynfekcji rąk to zwykle produkt biobójczy z pozwoleniem Prezesa URPL i wpisem do Wykazu Produktów Biobójczych [12]. Nasz żel 30 ml producent opisuje jako bezalkoholowy kosmetyk, więc na ulotce piszesz „do mycia”, nie „do dezynfekcji”. Organizer ma sens: według raportu WHO z 2003 r. chorzy przewlekle w krajach rozwiniętych stosują się do zaleceń średnio w 50% [13]. Żel kosztuje od 4,62 zł, organizer z sześcioma przegródkami od 4,55 zł, tygodniowy z porami dnia od 5,81 zł (netto za sztukę przy 250 szt., z nadrukiem w 1 kolorze). Przy mniejszej akcji sprawdź próg: 50 pudełek plastrów z logo to od 421 zł netto, 100 pudełek od 456 zł netto. Za 35 zł więcej masz dwa razy tyle.",
+   "odpowiedz": "Żel do mycia rąk z logo pasuje na Światowy Dzień Higieny Rąk (5 maja) [10], organizer na tabletki na Światowy Dzień Zdrowia (7 kwietnia) [11]. Jeśli środek do dezynfekcji rąk jest produktem biobójczym, wymaga pozwolenia i wpisu do Wykazu Produktów Biobójczych, który prowadzi prezes Urzędu Rejestracji Produktów Leczniczych, Wyrobów Medycznych i Produktów Biobójczych [12]. Nasz żel 30 ml producent opisuje jako bezalkoholowy kosmetyk, więc na ulotce piszesz „do mycia”, nie „do dezynfekcji”. Organizer odpowiada na znany problem: według raportu WHO z 2003 r. chorzy przewlekle w krajach rozwiniętych stosują się do zaleceń średnio w 50% [13].",
    "zrodla": [
     10,
     11,
@@ -64,8 +64,9 @@
   },
   {
    "pytanie": "Jak dobrać kroje odzieży dla pielęgniarek i położnych?",
-   "odpowiedz": "Przede wszystkim damskie, bo według GUS w 2024 r. kobiety stanowiły 96,8% pielęgniarek i 99,8% położnych z prawem wykonywania zawodu [14]. Polo w kroju męskim dla całej zmiany to prosta droga do szuflady pełnej nienoszonych koszulek. Spośród 330 modeli odzieży dobranych dla medycyny 102 mają krój damski, 105 opisano jako unisex, 121 to kroje męskie. Rozmiar XS lub mniejszy ma 132 modele, 4XL lub większy 91. Rozmiary zbieraj imiennie i porównuj z tabelą wymiarów konkretnego modelu.",
+   "odpowiedz": "Pielęgniarkom i położnym zamawiaj przede wszystkim kroje damskie, bo według GUS w 2024 r. kobiety stanowiły 96,8% pielęgniarek i 99,8% położnych z prawem wykonywania zawodu [14]. Polo w kroju męskim dla całej zmiany to prosta droga do szuflady pełnej nienoszonych koszulek. Do pracy przy pacjencie bierz krótki rękaw. Stanowisko GIS z 2026 r. przewiduje bluzę roboczą z rękawem powyżej łokcia [1]. Krój damski ma na tej stronie 102 modele, rozmiar XS lub mniejszy 132, 4XL lub większy 91. Przed zamówieniem zbierz rozmiary od całej zmiany, także od nocnej.",
    "zrodla": [
+    1,
     14
    ]
   }
@@ -74,128 +75,128 @@
   "naglowki": [
    "Produkt",
    "Technika zdobienia",
-   "Cena od (netto za sztukę przy 250 szt.)",
+   "Cena od (netto za sztukę przy 250 szt., z nadrukiem w 1 kolorze, o ile nie napisano inaczej)",
    "Dlaczego w medycynie"
   ],
   "wiersze": [
    [
     "Koszulka polo dla personelu",
     "haft",
-    "17,72 zł bez znakowania",
-    "Odzież roboczą skażoną materiałem biologicznie zakaźnym pierze pracodawca, nie pracownik [3]."
+    "17,72 zł bez znakowania (cena haftu do potwierdzenia)",
+    "Pranie odzieży roboczej należy do pracodawcy [4]. Według stanowiska GIS bluzę zmienia się co najmniej po każdym dyżurze [1]."
    ],
    [
     "Zegarek pielęgniarski przypinany do klapy",
     "tampodruk",
-    "27,76 zł z nadrukiem w 1 kolorze",
-    "NHS England odradza zegarek na nadgarstku przy opiece nad pacjentem [4]."
+    "27,76 zł",
+    "Przy pacjencie ręce bez ozdób i bez zegarka na nadgarstku [1]."
    ],
    [
     "Uchwyt na identyfikator z klipsem",
     "tampodruk",
-    "3,78 zł z nadrukiem w 1 kolorze",
-    "Smycz na szyi jest w wytycznych NHS England na liście złych praktyk przy łóżku pacjenta [4]."
+    "3,78 zł",
+    "Identyfikatory na długiej taśmie GIS wymienia wśród rzeczy do wyeliminowania przy opiece nad pacjentem [1]."
    ],
    [
     "Długopis antybakteryjny",
     "tampodruk",
-    "2,84 zł z nadrukiem w 1 kolorze",
-    "Deklarowane działanie biobójcze wymaga oznakowania z nazwą substancji czynnej [5]."
+    "2,84 zł (z jonami srebra), 2,88 zł (z nanosrebrem), 3,88 zł (z rysikiem)",
+    "Deklarowane działanie biobójcze wymaga oznakowania z nazwą substancji czynnej [6]."
    ],
    [
-    "Długopis i notatnik A6 na spotkanie z lekarzami",
+    "Długopis i notes A6 na spotkanie z lekarzami",
     "tampodruk",
-    "długopis 1,64 zł, notatnik 5,84 zł, z nadrukiem w 1 kolorze",
-    "Kodeks INFARMA dopuszcza je, o znikomej wartości, na spotkaniach organizowanych przez firmę [7]."
+    "długopis 1,64 zł, notes A6 z długopisem 5,84 zł",
+    "Kodeks INFARMA dopuszcza je, o znikomej wartości i z logo firmy, do notatek na spotkaniach organizowanych wyłącznie przez firmę [8]."
    ],
    [
     "Żel do mycia rąk 30 ml",
     "tampodruk",
-    "4,62 zł z nadrukiem w 1 kolorze",
-    "Kosmetyk do mycia; środek do dezynfekcji rąk potrzebuje pozwolenia Prezesa URPL [12]."
+    "4,62 zł",
+    "Opisany jako kosmetyk do mycia. Środek do dezynfekcji rąk, który jest produktem biobójczym, wymaga pozwolenia i wpisu do Wykazu Produktów Biobójczych [12]."
    ],
    [
     "Organizer na tabletki",
     "tampodruk",
-    "4,55 zł z nadrukiem w 1 kolorze",
+    "4,55 zł (6 przegródek), 5,81 zł (tygodniowy, z porami dnia)",
     "Chorzy przewlekle stosują się do zaleceń średnio w 50% (WHO, 2003) [13]."
    ],
    [
     "Plastry w pudełku",
     "tampodruk",
-    "3,58 zł z nadrukiem w 1 kolorze",
-    "Drobiazg na dzień profilaktyki; 100 pudełek kosztuje od 456 zł netto, 50 od 421 zł."
+    "3,58 zł; 50 pudełek od 421 zł netto, 100 od 456 zł netto (z nadrukiem w 1 kolorze)",
+    "Plaster przydaje się po pobraniu krwi albo szczepieniu. Pudełko z logo pacjent zabiera potem do domu."
    ],
    [
     "Pluszak dla małego pacjenta",
     "DTF albo sublimacja",
-    "13,27 zł z nadrukiem w 1 kolorze",
-    "Zabawka: oznakowanie CE, a z tkaniny dla dzieci poniżej 36 miesięcy musi dać się uprać [8]."
+    "13,27 zł z nadrukiem w pełnym kolorze (DTF)",
+    "To zabawka: musi mieć oznakowanie CE. Z tkaniny i dla dzieci poniżej 36 miesięcy musi też dawać się uprać [9]."
    ]
   ]
  },
  "zrodla": [
   {
    "nr": 1,
-   "tytul": "Ustawa – Prawo farmaceutyczne, tekst jednolity Dz.U. 2026 poz. 612 z późn. zm., art. 58 i art. 94a (stan prawny na 19.12.2026)",
+   "tytul": "Stanowisko Głównego Inspektora Sanitarnego w sprawie standardu higieny rąk personelu wykonującego czynności w obszarze opieki nad pacjentami (Warszawa, 5 maja 2026 r.)",
+   "wydawca": "Główny Inspektorat Sanitarny (gov.pl)",
+   "url": "https://www.gov.pl/attachment/03fe87d7-6150-4f6f-a682-8ec6ea4f204a",
+   "dostep": "2026-12-19"
+  },
+  {
+   "nr": 2,
+   "tytul": "Ustawa – Prawo farmaceutyczne, tekst jednolity Dz.U. 2026 poz. 612 z późn. zm., art. 58 i art. 94a",
    "wydawca": "Sejm RP, Dziennik Ustaw (ELI/ISAP)",
    "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/612/text/T/D20260612L.pdf",
    "dostep": "2026-12-19"
   },
   {
-   "nr": 2,
+   "nr": 3,
    "tytul": "Ustawa z dnia 22 października 2026 r. o zmianie ustawy – Prawo farmaceutyczne (Dz.U. 2026 poz. 1518)",
    "wydawca": "Sejm RP, Dziennik Ustaw (ELI/ISAP)",
    "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/1518/text.pdf",
    "dostep": "2026-12-19"
   },
   {
-   "nr": 3,
-   "tytul": "Ustawa z dnia 26 czerwca 1974 r. – Kodeks pracy, tekst jednolity Dz.U. 2026 poz. 1245 z późn. zm., art. 237⁷, 237⁹ i 237¹⁰ (stan prawny na 19.12.2026)",
+   "nr": 4,
+   "tytul": "Ustawa z dnia 26 czerwca 1974 r. – Kodeks pracy, tekst jednolity Dz.U. 2026 poz. 1245, art. 237⁷, 237⁹ i 237¹⁰",
    "wydawca": "Sejm RP, Dziennik Ustaw (ELI/ISAP)",
    "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/1245/text/T/D20261245L.pdf",
    "dostep": "2026-12-19"
   },
   {
-   "nr": 4,
-   "tytul": "Uniforms and workwear: guidance for NHS employers",
-   "wydawca": "NHS England i NHS Improvement (2.04.2020)",
-   "url": "https://www.england.nhs.uk/wp-content/uploads/2020/04/Uniforms-and-Workwear-Guidance-2-April-2020.pdf",
+   "nr": 5,
+   "tytul": "Wytyczne Ministra Zdrowia w zakresie wymogów prawidłowego funkcjonowania pralni dla podmiotów świadczących usługi pralnicze na rzecz podmiotów świadczących usługi lecznicze (szpitali) (Warszawa, 9 listopada 2022 r.)",
+   "wydawca": "Minister Zdrowia (dokument udostępniony na gov.pl przez PSSE w Proszowicach)",
+   "url": "https://www.gov.pl/attachment/0f6d517d-be70-4199-b6e2-3577507f6ee6",
    "dostep": "2026-12-19"
   },
   {
-   "nr": 5,
+   "nr": 6,
    "tytul": "Wyrób poddany działaniu produktów biobójczych",
    "wydawca": "Główny Inspektorat Sanitarny (gov.pl)",
    "url": "https://www.gov.pl/web/gis/wyrob-poddany-dzialaniu-produktow-biobojczych",
    "dostep": "2026-12-19"
   },
   {
-   "nr": 6,
+   "nr": 7,
    "tytul": "BS ISO 22196:2011 Measurement of antibacterial activity on plastics and other non-porous surfaces",
    "wydawca": "BSI Knowledge (British Standards Institution)",
-   "url": "http://knowledge.bsigroup.com/products/measurement-of-antibacterial-activity-on-plastics-and-other-non-porous-surfaces",
+   "url": "https://knowledge.bsigroup.com/products/measurement-of-antibacterial-activity-on-plastics-and-other-non-porous-surfaces",
    "dostep": "2026-12-19"
   },
   {
-   "nr": 7,
+   "nr": 8,
    "tytul": "Kodeks Dobrych Praktyk INFARMA, wersja obowiązująca od 1 września 2026 r. (wydanie drugie)",
    "wydawca": "Związek Pracodawców Innowacyjnych Firm Farmaceutycznych INFARMA",
    "url": "https://www.infarma.pl/assets/files/Kodeks_Dobrych_Praktyk_INFARMA_obowiazujacy_od_01.09.2026.pdf",
    "dostep": "2026-12-19"
   },
   {
-   "nr": 8,
-   "tytul": "Rozporządzenie Ministra Rozwoju i Finansów z dnia 20 października 2016 r. w sprawie wymagań dla zabawek, tekst jednolity Dz.U. 2023 poz. 1260 z późn. zm. (stan prawny na 19.12.2026)",
+   "nr": 9,
+   "tytul": "Rozporządzenie Ministra Rozwoju i Finansów z dnia 20 października 2016 r. w sprawie wymagań dla zabawek, tekst jednolity Dz.U. 2023 poz. 1260 z późn. zm.",
    "wydawca": "Sejm RP, Dziennik Ustaw (ELI/ISAP)",
    "url": "https://api.sejm.gov.pl/eli/acts/DU/2023/1260/text/O/D20231260.pdf",
-   "dostep": "2026-12-19"
-  },
-  {
-   "nr": 9,
-   "tytul": "EU Toy Safety Regulation (EU) 2025/2509 published",
-   "wydawca": "Bureau Veritas CPS (23.12.2025)",
-   "url": "https://www.cps.bureauveritas.com/newsroom/eu-toy-safety-regulation-20252509-published",
    "dostep": "2026-12-19"
   },
   {
@@ -214,9 +215,9 @@
   },
   {
    "nr": 12,
-   "tytul": "Produkty do dezynfekcji – produkty biobójcze",
-   "wydawca": "Główny Inspektorat Sanitarny (gov.pl)",
-   "url": "https://www.gov.pl/web/gis/produkty-do-dezynfekcji--produkty-biobojcze",
+   "tytul": "Ustawa z dnia 9 października 2015 r. o produktach biobójczych, tekst jednolity Dz.U. 2026 poz. 1502, art. 3, 5 i 7",
+   "wydawca": "Sejm RP, Dziennik Ustaw (ELI/ISAP)",
+   "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/1502/text/T/D20261502L.pdf",
    "dostep": "2026-12-19"
   },
   {

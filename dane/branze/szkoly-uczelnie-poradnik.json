@@ -1,0 +1,215 @@
+{
+ "id": "szkoly-uczelnie",
+ "tytul": "Gadżety i odzież reklamowa dla szkół, przedszkoli i uczelni",
+ "dataAktualizacji": "2026-12-19",
+ "odpowiedz": "Klasa zamawia na rodzinny dzień sportu dziecięce koszulki od 8,42 zł netto bez znakowania i tata wpisuje na listę swoje „4XL”. Dostanie koszulkę na dwunastolatkę o wzroście 142–152 cm. Ceny w tabeli pochodzą z cennika z 18 grudnia 2026 r. i dotyczą 250 sztuk, chyba że przy cenie podano 50 sztuk, a stan prawny sprawdziliśmy dzień później.",
+ "pytania": [
+  {
+   "pytanie": "Na kogo wystawić fakturę za koszulki na dzień sportu, które opłaca rada rodziców?",
+   "odpowiedz": "Gmina albo powiat prowadzący szkołę jest na fakturze nabywcą z własnym NIP-em, a szkoła odbiorcą [1]. Rada rodziców nie jest osobnym podatnikiem VAT i na fakturze jej nie ma [1]. Nie ma osobowości prawnej, więc dyrektor podpisuje umowę w imieniu szkoły [2].\n\nW wyjaśnieniach ministerstwa z 2018 r. przy odrębnym koncie rady przelew na konto szkoły musi poprzedzić umowę [2]. W KSeF szkoła dostaje w polu Podmiot3 rolę „JST odbiorca” [1]. Dopisek o zamówieniu rady zmieści się w polu DodatkowyOpis.",
+   "zrodla": [
+    1,
+    2
+   ]
+  },
+  {
+   "pytanie": "Czy nagrody na koniec roku z funduszu rady rodziców mogą dostać tylko dzieci, za które wpłacono składkę?",
+   "odpowiedz": "Brak składki nie odbiera dziecku szansy na nagrodę z pieniędzy rady, bo dopłata do nagród nie może zależeć od wcześniejszych wpłat, jak ministerstwo wyjaśniało w 2018 r. [2]. W tym ujęciu wpłaty tworzą jeden fundusz, nieprzypisany konkretnym rodzicom. Składki na radę są dobrowolne, a regulamin rady ustala zasady wydawania pieniędzy [3]. Rada może zachęcać do wpłat i mówić, na co zbiera, ale nie może ustalać obowiązkowych opłat [2]. Na świadectwie z paskiem nie ma rubryki na numer przelewu.",
+   "zrodla": [
+    2,
+    3
+   ]
+  },
+  {
+   "pytanie": "Czy producent soków albo napojów może ufundować przedszkolu bidony ze swoim logo?",
+   "odpowiedz": "Fundator, którego cała oferta to soki, woda źródlana albo napoje bez dodatku cukrów i substancji słodzących, może dać bidony z logo, bo te produkty są na liście ministra zdrowia [4]. Zakaz reklamy w przedszkolach i szkołach obejmuje żywność spoza 19 grup z tej listy oraz niespełniającą wymagań rozporządzenia [4][5]. Słodzona oranżada z butelki nie mieści się w żadnej z tych grup [4], więc jej producent ryzykuje karę. Marka, która obok soków sprzedaje też słodzone napoje, jest w szarej strefie, bo jej logo może reklamować także te napoje.\n\nPaństwowy wojewódzki inspektor sanitarny może nałożyć karę od 1000 do 5000 zł na każdego, kto w swojej działalności reklamuje lub promuje taką żywność w przedszkolu albo szkole [5]. Przepisy nie mówią, czy samo logo na bidonie jest taką reklamą, a jeśli jest, kara może spaść na fundatora. Zakaz nie dotyczy uczelni ani szkół dla dorosłych, branżowych II stopnia i policealnych [5].",
+   "zrodla": [
+    4,
+    5
+   ]
+  },
+  {
+   "pytanie": "Czy dyrektor może kazać uczniom nosić bluzy z logo szkoły?",
+   "odpowiedz": "Bluza z logo może być obowiązkowa na terenie szkoły jako jednolity strój, jeśli dyrektor wprowadzi go za zgodą rady rodziców i rady pedagogicznej [3]. Gdy pomysł nie wyszedł od samorządu uczniowskiego, potrzebna jest też jego opinia. Na wniosek którejś z rad działających w szkole albo samorządu uczniowskiego dyrektor odpowiada najpóźniej po 3 miesiącach [3]. Wniosek złożony w czerwcu może czekać na decyzję do września. Dopiero potem szkoła zbiera rozmiary i zamawia bluzy.\n\nRada rodziców ma też głos przy wzorze bluzy, a nauczyciele i uczniowie wydają o nim opinię. Przedszkole w tym przepisie się nie pojawia. Szkoła bez jednolitego stroju opisuje zasady ubierania się w statucie [3]. Bluza noszona pięć dni w tygodniu wraca z pralki częściej niż koszulka na dzień sportu. [W dziale Wiedza](wiedza-znakowanie.html) przy każdej technice znakowania podajemy jej trwałość.",
+   "zrodla": [
+    3
+   ]
+  },
+  {
+   "pytanie": "Jak zebrać rozmiary bluz dla ósmej klasy, w której jedni mają 150 cm wzrostu, a inni 180?",
+   "odpowiedz": "Każdy uczeń podaje wzrost w centymetrach, a rozmiar dobiera się dopiero z tabeli wymiarów danego modelu. W ogólnopolskim badaniu z lat 2007–2012 czternastoletni chłopcy mieli średnio 166,8 cm wzrostu, dziewczęta 162,3 cm [6]. Trzynastoletni chłopcy byli tam niżsi o 6,3 cm, dziewczęta o 3,2 cm, więc bluza zamówiona we wrześniu potrzebuje do czerwca około 5 cm zapasu u chłopców i 3 cm u dziewcząt [6].\n\nDziecięce rozmiary podane w centymetrach kończą się na tej stronie na 158 cm. Literowe dziecięce 5XL sięga według opisów w kartach 164 cm w polarze i 176 cm w wiatrówce, więc uczniowi ze 180 cm wzrostu zwykle zostaje model dorosły. Jedna z bluz z kapturem ma ten sam krój w wersji dziecięcej od 122 cm i dorosłej od XS, w 11 wspólnych kolorach. Spośród nich w 7 kolorach dorosła wersja dochodzi do 4XL, w reszcie kończy się na 2XL.",
+   "zrodla": [
+    6
+   ]
+  },
+  {
+   "pytanie": "Zdjęcie klasy w nowych bluzach na profilu szkoły: czy trzeba pytać rodziców o zgodę?",
+   "odpowiedz": "Szkoła potrzebuje odrębnej zgody rodziców albo pełnoletniego ucznia na publikację zdjęć w internecie, a zgoda ma określać, jakie zdjęcia i w jakim celu szkoła pokaże [7]. Rodzice muszą też wiedzieć, gdzie zdjęcie się ukaże, np. na profilu szkoły w mediach społecznościowych, i jak mogą wycofać zgodę [8]. Ogólna i bezterminowa zgoda zebrana we wrześniu tego nie załatwia. Obok wymogu zgody biuletyn UODO z 2026 r. wymienia dobre praktyki, takie jak ujęcia z daleka i kadry skupione na pracy uczniów [8].\n\nBez zgody da się pokazać zdjęcie z zabawy szkolnej albo wycieczki, na którym uczeń jest tylko szczegółem całości, o ile nie narusza ono dóbr osobistych ani prywatności osób na zdjęciu [7]. Pozowane zdjęcie klasy w nowych bluzach nie jest ani zabawą, ani wycieczką z przykładów poradnika UODO z 2018 r., dlatego ten wyjątek nie daje przy nim pewności [7].",
+   "zrodla": [
+    7,
+    8
+   ]
+  },
+  {
+   "pytanie": "Czy szkoła może sprzedawać uczniom bluzy z logo i zatrzymać pieniądze?",
+   "odpowiedz": "Jako jednostka budżetowa szkoła oddaje pieniądze ze sprzedaży bluz do budżetu gminy, powiatu albo województwa, które ją prowadzi [9]. Zostają one w szkole tylko wtedy, gdy radni w uchwale dopiszą taką sprzedaż do źródeł dochodów wydzielonego rachunku szkoły [9]. Z tego rachunku szkoła wydaje najwyżej tyle, ile zebrała, nie płaci z niego pensji i do 5 stycznia oddaje do budżetu to, co zostało 31 grudnia [9].\n\nSpółdzielnia uczniowska, opisana w Prawie oświatowym od 1 września 2026 r., może prowadzić handel na rzecz szkoły i uczniów [10]. Dla Prawa przedsiębiorców ten handel nie jest działalnością gospodarczą. Co najmniej pięcioro uczniów w wieku od 13 lat może założyć spółdzielnię za zgodą dyrektora i pod opieką nauczyciela. Niepełnoletni założyciele potrzebują pisemnej zgody rodziców. Pieniądze ze sprzedaży zostają w spółdzielni i nie trafiają do kieszeni członków, bo nadwyżka idzie na jej cele statutowe [10].",
+   "zrodla": [
+    9,
+    10
+   ]
+  },
+  {
+   "pytanie": "Juwenalia w maju: z jakich pieniędzy samorząd studencki kupuje koszulki i kto to rozlicza?",
+   "odpowiedz": "Pieniądze pochodzą z puli, którą uczelnia przeznacza na sprawy studenckie, i samorząd studencki sam decyduje, ile z niej pójdzie np. na koszulki [11]. Co najmniej raz w roku akademickim publikuje w BIP uczelni sprawozdanie z rozdziału tych pieniędzy i ich rozliczenie. Rektor uchyla akty samorządu studenckiego, gdy łamią prawo, statut uczelni, regulamin studiów albo regulamin samorządu [11]. Pula z uczelni to jednak nie jedyne pieniądze na juwenalia, bo w Rzeszowie edycję z 7 i 8 maja 2027 r. organizuje spółka, która sprzedaje na nią bilety [12].",
+   "zrodla": [
+    11,
+    12
+   ]
+  }
+ ],
+ "tabela": {
+  "naglowki": [
+   "Co i na jaką okazję",
+   "Cena od, zł (netto za sztukę przy 250 szt., z nadrukiem w 1 kolorze, o ile nie napisano inaczej; odzież w najtańszym kolorze i rozmiarze)",
+   "Znakowanie, rozmiary, małe zamówienie"
+  ],
+  "wiersze": [
+   [
+    "Dziecięca koszulka z bawełny 150 g/m² na dzień sportu w podstawówce",
+    "8,42 bez znakowania",
+    "Rozmiary M–4XL, czyli od 2 do 12 lat. Haft, sitodruk albo transfer z przodu na polu do 200 × 220 mm. Przy 50 szt. od 10,52 zł bez znakowania"
+   ],
+   [
+    "Bidon 400 ml ze słomką od fundatora przedszkola",
+    "11,87",
+    "Tampodruk albo nadruk UV na polu 205 × 90 mm"
+   ],
+   [
+    "Komplet 12 kredek w pudełku na pasowanie pierwszoklasistów",
+    "3,48",
+    "Tampodruk na polu 60 × 40 mm. Przy 50 szt. od 8,32 zł"
+   ],
+   [
+    "Polo dziecięce z dzianiny piqué na jednolity strój w podstawówce",
+    "25,77 bez znakowania",
+    "Rozmiary od 110 do 158 cm. Przy 50 szt. od 29,46 zł bez znakowania"
+   ],
+   [
+    "Bluza dziecięca z kapturem bez sznurka, 280 g/m², dla młodszych klas",
+    "46,42 bez znakowania",
+    "Rozmiary 122, 134, 146 i 158 cm, czyli co 12 cm, w 12 kolorach. Wersja dla dorosłych ma 11 z nich"
+   ],
+   [
+    "Dorosła wersja tej bluzy dla ósmej klasy i nauczycieli",
+    "64,99 bez znakowania",
+    "Przy 50 szt. od 72,79 zł bez znakowania"
+   ],
+   [
+    "Medal 5 cm z grawerem na awersie na dzień sportu",
+    "11,55 z grawerem",
+    "Pole graweru 20 × 20 mm. Pudełko można zadrukować sitodrukiem na polu 60 × 115 mm"
+   ],
+   [
+    "Pamięć USB 16 GB z grawerem na dzień otwarty w technikum",
+    "12,85 z grawerem",
+    "Grawer z przodu na polu 26 × 15 mm i z tyłu na polu 25 × 13 mm"
+   ],
+   [
+    "Worek ze sznurkiem z RPET na immatrykulację",
+    "6,02",
+    "Sitodruk z przodu i z tyłu, na każdej stronie pole 300 × 260 mm. Przy 50 szt. od 11,84 zł"
+   ],
+   [
+    "Koszulka unisex 150 g/m² dla obsługi juwenaliów",
+    "10,22 bez znakowania",
+    "Rozmiary od XXS do 5XL. Nadruk z przodu albo z tyłu na polu do 280 × 400 mm"
+   ]
+  ]
+ },
+ "zrodla": [
+  {
+   "nr": 1,
+   "tytul": "Opodatkowanie podatkiem VAT działalności rad rodziców w szkołach (18.09.2026)",
+   "wydawca": "Ministerstwo Finansów, Krajowa Administracja Skarbowa (podatki.gov.pl)",
+   "url": "https://www.podatki.gov.pl/aktualnosci/opodatkowanie-podatkiem-vat-dzialalnosci-rad-rodzicow-w-szkolach",
+   "dostep": "2026-12-19"
+  },
+  {
+   "nr": 2,
+   "tytul": "Rady Rodziców (tekst z 28.08.2018, strona zmodyfikowana 14.12.2023)",
+   "wydawca": "Ministerstwo Edukacji Narodowej (gov.pl)",
+   "url": "https://www.gov.pl/web/edukacja/rady-rodzicow",
+   "dostep": "2026-12-19"
+  },
+  {
+   "nr": 3,
+   "tytul": "Ustawa z dnia 14 grudnia 2016 r. – Prawo oświatowe, tekst jednolity Dz.U. 2026 poz. 820 z późn. zm. (art. 84, 100)",
+   "wydawca": "Sejm RP, Dziennik Ustaw (ELI)",
+   "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/820/text/T/D20260820L.pdf",
+   "dostep": "2026-12-19"
+  },
+  {
+   "nr": 4,
+   "tytul": "Rozporządzenie Ministra Zdrowia z dnia 16 lutego 2026 r. w sprawie grup środków spożywczych przeznaczonych do sprzedaży dzieciom i młodzieży w jednostkach systemu oświaty oraz wymagań, jakie muszą spełniać środki spożywcze stosowane w ramach żywienia zbiorowego dzieci i młodzieży w tych jednostkach (Dz.U. 2026 poz. 197)",
+   "wydawca": "Minister Zdrowia, Dziennik Ustaw (ELI)",
+   "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/197/text.pdf",
+   "dostep": "2026-12-19"
+  },
+  {
+   "nr": 5,
+   "tytul": "Ustawa z dnia 25 sierpnia 2006 r. o bezpieczeństwie żywności i żywienia, tekst jednolity Dz.U. 2026 poz. 1399 (art. 1 ust. 3, 52c, 103, 104)",
+   "wydawca": "Sejm RP, Dziennik Ustaw (ELI)",
+   "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/1399/text/T/D20261399L.pdf",
+   "dostep": "2026-12-19"
+  },
+  {
+   "nr": 6,
+   "tytul": "Z. Kułaga i in., Siatki centylowe dla oceny wzrastania i stanu odżywienia polskich dzieci i młodzieży od urodzenia do 18 roku życia, Standardy Medyczne/Pediatria 2015, t. 12, s. 119–135",
+   "wydawca": "Instytut „Pomnik – Centrum Zdrowia Dziecka” (repozytorium nauka.czd.pl)",
+   "url": "https://nauka.czd.pl/wp-content/uploads/2025/08/Siatki_centylowe_standardy_medyczne_6_2014.pdf",
+   "dostep": "2026-12-19"
+  },
+  {
+   "nr": 7,
+   "tytul": "Ochrona danych osobowych w szkołach i placówkach oświatowych. Poradnik RODO (sierpień 2018, we współpracy z MEN)",
+   "wydawca": "Urząd Ochrony Danych Osobowych",
+   "url": "https://uodo.gov.pl/file/1388",
+   "dostep": "2026-12-19"
+  },
+  {
+   "nr": 8,
+   "tytul": "Ochrona wizerunku uczniów w placówkach oświatowych – dobre praktyki w cyfrowej rzeczywistości (31.05.2026)",
+   "wydawca": "Urząd Ochrony Danych Osobowych, biuletyn UODO",
+   "url": "https://nowybiuletyn.uodo.gov.pl/ochrona-wizerunku-uczniow-w-placowkach-oswiatowych-dobre-praktyki-w-cyfrowej-rzeczywistosci/",
+   "dostep": "2026-12-19"
+  },
+  {
+   "nr": 9,
+   "tytul": "Ustawa z dnia 27 sierpnia 2009 r. o finansach publicznych, tekst jednolity Dz.U. 2026 poz. 1447 z późn. zm. (art. 11, 223)",
+   "wydawca": "Sejm RP, Dziennik Ustaw (ELI)",
+   "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/1447/text/T/D20261447L.pdf",
+   "dostep": "2026-12-19"
+  },
+  {
+   "nr": 10,
+   "tytul": "Ustawa z dnia 29 maja 2026 r. o zmianie ustawy – Prawo oświatowe (Dz.U. 2026 poz. 904), spółdzielnie uczniowskie",
+   "wydawca": "Sejm RP, Dziennik Ustaw (ELI)",
+   "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/904/text.pdf",
+   "dostep": "2026-12-19"
+  },
+  {
+   "nr": 11,
+   "tytul": "Ustawa z dnia 20 lipca 2018 r. – Prawo o szkolnictwie wyższym i nauce, tekst jednolity Dz.U. 2026 poz. 1362 (art. 110)",
+   "wydawca": "Sejm RP, Dziennik Ustaw (ELI)",
+   "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/1362/text/T/D20261362L.pdf",
+   "dostep": "2026-12-19"
+  },
+  {
+   "nr": 12,
+   "tytul": "Regulamin sprzedaży biletów i karnetów – Rzeszowskie Juwenalia 2027",
+   "wydawca": "Brend Group sp. z o.o. (organizator), dokument opublikowany w serwisie sprzedaży biletów",
+   "url": "https://www.ebilet.pl/media/cms/media/sbxbd4ip/regulamin-sprzedaz-y-bileto-w-i-karneto-w-2027docx.pdf",
+   "dostep": "2026-12-19"
+  }
+ ]
+}

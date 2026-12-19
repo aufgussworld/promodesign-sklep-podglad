@@ -41,7 +41,7 @@ const produktow = (n) => `${n} ${odmiana(n, 'produkt', 'produkty', 'produktów')
    do czasu nowego planu Kamila. ───────────────────────────────────────────────────────────────────────── */
 document.getElementById('tresc').innerHTML = `
 <div id="scena"></div>
-${swiat === 'gadzety' ? siatkaBranz() : ''}
+${siatkaBranz()}
 <div id="wyroznione"></div>
 <section class="kontener" id="katalog" aria-labelledby="h-katalog">
   <div class="pasek-listy"><div><h2 class="h2" id="h-katalog" tabindex="-1">${t.tytul}</h2><p class="meta" id="wynik" role="status"></p></div>
@@ -111,7 +111,7 @@ const wyroznione = rzadWyroznionych(document.getElementById('wyroznione'), {
 });
 let kol = kolumny();
 addEventListener('resize', () => { if (kolumny() !== kol) { kol = kolumny(); wyroznione.rysuj(); } });
-if (swiat === 'gadzety') ozywPrzyciski(document.querySelector('.branze-glowna'));
+ozywPrzyciski(document.querySelector('.branze-glowna'));
 
 scena(document.getElementById('scena'), swiat);
 if (szukane) { document.querySelector('.szukaj input').value = szukane; requestAnimationFrame(() => document.getElementById('katalog').scrollIntoView()); }

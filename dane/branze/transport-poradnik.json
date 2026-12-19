@@ -1,0 +1,327 @@
+{
+ "id": "transport",
+ "tytul": "Gadżety i odzież reklamowa dla transportu i logistyki",
+ "dataAktualizacji": "2026-12-19",
+ "odpowiedz": "W Polsce ciężarówka bez ładunku ADR nie musi wozić kamizelki [1][2], ale kierowca, który po zmierzchu idzie postawić trójkąt 30–50 m za nią poza terenem zabudowanym, jest pieszym i musi mieć na sobie elementy odblaskowe [3].\n\nCeny w tabeli dotyczą 250 sztuk, są netto i pochodzą z katalogu z 18.12.2026. Gadżety, w tym kamizelkę XL za 12,66 zł, wyceniamy z jednokolorowym logo, a ubrania w rozmiarach bez znakowania. Stan prawny na 19.12.2026.",
+ "pytania": [
+  {
+   "pytanie": "Czy ciężarówka na polskich numerach musi wozić w Niemczech apteczkę i kamizelkę?",
+   "odpowiedz": "Z brzmienia przepisów wynika, że nie: Niemcy wymagają apteczki i kamizelki, a powyżej 3,5 tony także lampy ostrzegawczej, od samochodów zarejestrowanych u siebie [4][5]. W paragrafie o pojazdach z zagranicy tych rzeczy nie ma [6]. Polska ciężarówka jeździ tam czasowo na krajowym dowodzie rejestracyjnym, jeśli nie stacjonuje w Niemczech na stałe i jest sprawna technicznie [7].\n\nWedług konwencji wiedeńskiej z 1968 r. Niemcy mogą żądać od zagranicznego auta trójkąta ostrzegawczego lub podobnego urządzenia, obowiązkowego zresztą także w Polsce [8][1]. Nie znaleźliśmy w tej sprawie stanowiska niemieckich organów kontroli ani Inspekcji Transportu Drogowego, więc to tylko wykładnia brzmienia przepisów. Unijny portal Your Europe wymienia apteczkę i kamizelkę wśród obowiązkowego wyposażenia samochodu w Niemczech, bez podziału na kraj rejestracji, więc przy kontroli prościej mieć je w kabinie [9]. Kamizelka bywa też obowiązkowa w przewozie ADR i dla kierowcy poza kabiną w Porcie Gdańsk [2][10].",
+   "zrodla": [
+    1,
+    2,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "pytanie": "Jaką latarkę i kamizelkę musi mieć kierowca, który wiezie towary niebezpieczne (ADR)?",
+   "odpowiedz": "Przenośna latarka kierowcy w przewozie ADR nie powinna mieć metalowych powierzchni, które mogą skrzesać iskrę [2]. Każdy członek załogi ma mieć własną latarkę, kamizelkę ostrzegawczą, na przykład według EN ISO 20471, parę rękawic ochronnych i ochronę oczu. Przy podwójnej obsadzie to dwa komplety. Jednostka transportowa wozi m.in. dwa stojące znaki ostrzegawcze i klin pod koła dla każdego pojazdu, czyli dwa w zestawie z naczepą [2].\n\nPrzy małych ilościach towaru w sztukach przesyłki, do progów z pkt 1.1.3.6, komplet dla załogi przestaje być obowiązkowy. Jeśli kierowca ma wtedy latarkę, ta dalej nie powinna mieć metalowych powierzchni [11]. Przy części ładunków łatwopalnych nie wolno wejść do zamkniętej skrzyni z lampą, której konstrukcja nie wyklucza zapalenia par i gazów [2]. Obudowa z ABS jeszcze nie oznacza takiej konstrukcji. Na tej stronie 11 z 17 latarek ma elementy z metalu. U pozostałych sześciu obejrzyj na próbce klips i pierścień.",
+   "zrodla": [
+    2,
+    11
+   ]
+  },
+  {
+   "pytanie": "Czy kierowca może spędzić weekend w kabinie, jeśli dostał od firmy koc i poduszkę?",
+   "odpowiedz": "Kierowca nie spędzi w kabinie regularnego odpoczynku tygodniowego ani odpoczynku ponad 45 godzin, którym odbiera wcześniejsze skrócone odpoczynki, nawet z najlepszym kocem z logo firmy [12]. Firma płaci wtedy za nocleg poza pojazdem, z łóżkiem i łazienką, dostosowany do płci kierowcy. W kabinie pod kocem kierowca może za to spędzić odpoczynek dobowy i skrócony tygodniowy, trwający od 24 do niespełna 45 godzin [12].",
+   "zrodla": [
+    12
+   ]
+  },
+  {
+   "pytanie": "Jak wręczyć świąteczny upominek kierowcom, którzy są w bazie raz na kilka tygodni?",
+   "odpowiedz": "Zacznij rozdawać upominki miesiąc przed świętami, bo firma ma umożliwić kierowcy powrót do bazy albo do domu w każdym okresie czterech kolejnych tygodni [12]. Kierowca sam wybiera, czy wraca do bazy, czy do domu, a gdy tego nie zrobi, może zdecydować pracodawca [13].\n\nW 2026 r. ostatnim dniem roboczym przed świętami jest środa 23 grudnia, bo Wigilia jest od 2025 r. dniem wolnym od pracy [14]. Ciężarówki powyżej 12 t mogą jednak w Wigilię jechać po polskich drogach i muszą stanąć dopiero 25 i 26 grudnia od 8 do 22, chyba że łapią się na wyjątek [15]. Kto zjeżdża prosto do domu, dostanie paczkę z kocem i latarką czołową kurierem albo przy następnym kursie.",
+   "zrodla": [
+    12,
+    13,
+    14,
+    15
+   ]
+  },
+  {
+   "pytanie": "Czy magazynier albo kierowca płaci PIT od bluzy ostrzegawczej z logo, którą dostał do pracy?",
+   "odpowiedz": "Bluza wydana do pracy jako odzież robocza albo środek ochrony indywidualnej na podstawie przepisów BHP jest zwolniona z podatku [16]. Zostaje przy tym własnością pracodawcy, więc odchodzący kierowca nie zabiera jej na pamiątkę [17]. Świąteczny polar z logo jest przychodem magazyniera, jeśli przyjął go dobrowolnie, we własnym interesie i z wymierną korzyścią przypisaną właśnie jemu [18]. Pracownicy są przy tym wyłączeni ze zwolnienia dla gadżetów reklamowych do 200 zł [16]. KIS w 2026 r. nie uznała za przychód rzeczy z logo dawanych pracownikom dla wizerunku firmy, niezależnie od wyników pracy [19][20]. Interpretacje chronią jednak tylko firmy, które o nie wystąpiły.\n\nSklep, który kupuje kamizelki ostrzegawcze, nadrukowuje na nich logo i sprzedaje je dalej, odpowiada za nie jak producent, o ile nadruk może wpłynąć na spełnienie wymagań unijnego rozporządzenia 2016/425 [21]. Pracodawca ma z kolei obowiązek dawać pracownikom środki ochrony spełniające wymagania sprawdzone przed wprowadzeniem ich na rynek, nawet jeśli logo nanosił ktoś inny [17].",
+   "zrodla": [
+    16,
+    17,
+    18,
+    19,
+    20,
+    21
+   ]
+  },
+  {
+   "pytanie": "Kto daje kamizelki i buty pracownikom z agencji na szczyt paczkowy w sortowni?",
+   "odpowiedz": "Magazyn jako pracodawca użytkownik, a nie agencja, wydaje kamizelki i obuwie robocze pracownikom tymczasowym, czyli osobom zatrudnionym przez agencję na umowę o pracę [22]. Prowadzi też dla nich szkolenie BHP i ocenia ryzyko zawodowe. Osoby skierowane przez agencję na zlecenie albo inną umowę cywilnoprawną nie są pracownikami tymczasowymi, więc te obowiązki ich nie obejmują [22]. Magazyn musi im jednak zapewnić bezpieczne i higieniczne warunki pracy na swoim terenie [17]. Najlepiej zapisać w umowie z agencją, kto da im kamizelki. Za niewykonanie obowiązków ustalonych z agencją na piśmie, choćby brak odzieży roboczej dla pracownika tymczasowego, magazynowi grozi grzywna od 1000 do 30 000 zł [22].",
+   "zrodla": [
+    17,
+    22
+   ]
+  },
+  {
+   "pytanie": "Czy kierowca może w czasie jazdy rozmawiać z dyspozytorem przez słuchawkę z mikrofonem?",
+   "odpowiedz": "W czasie jazdy po Polsce zakazane jest tylko korzystanie z telefonu, który wymaga trzymania słuchawki lub mikrofonu w ręku [3]. Słuchawki z mikrofonem i zestaw głośnomówiący są więc dozwolone. Francja podała w 2024 r. na portalu UE, że kierowca rozmawia tam tylko przez zestaw głośnomówiący i nie używa słuchawek nawet do muzyki [23]. Z dziewięciu modeli słuchawek na tej stronie siedem ma mikrofon do rozmów.",
+   "zrodla": [
+    3,
+    23
+   ]
+  },
+  {
+   "pytanie": "Co musi mieć na sobie kierowca, który wysiada z kabiny w Porcie Gdańsk?",
+   "odpowiedz": "Na terenach zarządzanych przez Zarząd Morskiego Portu Gdańsk każdy, kto chodzi pieszo, także kierowca poza kabiną, powinien mieć odzież ostrzegawczą i hełm albo inną ochronę głowy [10]. Do tego dochodzi obuwie robocze. Chodzi o odzież „w kolorze ostrzegawczym z elementami odblaskowymi II kategorii widzialności”. Firmy z zewnątrz, czyli usługodawcy i kontrahenci, podlegają tym samym zasadom. Terminale i inne obiekty z własnym zarządcą mają osobne reguły.\n\nPrzy przeładunku dochodzą rękawice II kategorii ochronnej i hełm z paskiem co najmniej trzypunktowym [10]. Przed pierwszym kursem na terminal poproś jego operatora o zasady BHP.",
+   "zrodla": [
+    10
+   ]
+  }
+ ],
+ "tabela": {
+  "naglowki": [
+   "Produkt (norma i klasa podane przez producenta), technika znakowania",
+   "Cena od, zł netto (250 szt., gadżety i kamizelka XL z logo w 1 kolorze, ubrania w rozmiarach bez znakowania)",
+   "Gdzie na trasie ładunku i po co"
+  ],
+  "wiersze": [
+   [
+    "Kamizelka ostrzegawcza XL (70 × 66 cm), EN ISO 20471, sitodruk",
+    "12,66",
+    "Pola nadruku: pierś 10 × 10 cm i plecy 25 × 25 cm, DTF od 12,38 zł. Niemiecka DGUV (2025) zaleca omówić logo z producentem: nadruk na tle lub taśmach może odebrać kamizelce klasę z normy [24]."
+   ],
+   [
+    "Kamizelka ostrzegawcza klasy 2, poliester 120 g/m², zapięcie na rzep",
+    "17,33, bez znakowania",
+    "Tylko M na wzrost 160–176 cm i 2XL na 184–192 cm. Dla wzrostu 177–183 cm producent rozmiaru nie podaje."
+   ],
+   [
+    "Kask ochronny z ABS, EN 397, pasek podbródkowy, tampodruk",
+    "37,52",
+    "Producent nie podaje, ile punktów ma pasek, a przy przeładunku w porcie wymagany jest co najmniej trzypunktowy [10]."
+   ],
+   [
+    "Ładowana latarka czołowa z obudową z ABS, tampodruk",
+    "14,10",
+    "Wolne ręce przy plombie i naczepie."
+   ],
+   [
+    "Aluminiowa latarka z sześcioma trybami światła, grawer",
+    "35,19",
+    "Prezent dla kierowcy, który nie wozi ładunków ADR."
+   ],
+   [
+    "Apteczka samochodowa, 40 elementów, nadruk DTF",
+    "36,87",
+    "Auto dostawcze na ostatniej mili."
+   ],
+   [
+    "Koc polarowy 180 g/m², 150 × 120 cm, sitodruk",
+    "22,50",
+    "Nocny postój na MOP-ie."
+   ],
+   [
+    "Flanelowy koc składany w poduszkę, 220 g/m², sitodruk",
+    "42,08",
+    "Jeden przedmiot zamiast dwóch w ciasnej kabinie."
+   ],
+   [
+    "Uchwyt na telefon do kratki wentylacyjnej, z magnesem, tampodruk",
+    "7,44",
+    "Adres następnej dostawy na wysokości wzroku kuriera."
+   ],
+   [
+    "Uchwyt grawitacyjny z ładowarką indukcyjną 15 W, tampodruk",
+    "38,17",
+    "Telefon z nawigacją ładuje się w trasie bez kabla."
+   ],
+   [
+    "Bluza ostrzegawcza klasy 3, poliester 300 g/m²",
+    "74,88, bez znakowania",
+    "Rampa zimą i nocna zmiana w sortowni."
+   ],
+   [
+    "Koszulka ostrzegawcza klasy 2, 55% bawełny",
+    "37,43, bez znakowania",
+    "Na rampę i do sortowni w ciepłe miesiące."
+   ],
+   [
+    "Szelki odblaskowe, EN 17353, tampodruk",
+    "15,33",
+    "Upominek na rower i bieganie po zmroku. Producent przeznacza je do użytku nieprofesjonalnego."
+   ]
+  ]
+ },
+ "zrodla": [
+  {
+   "nr": 1,
+   "tytul": "Rozporządzenie Ministra Infrastruktury z dnia 31 grudnia 2002 r. w sprawie warunków technicznych pojazdów oraz zakresu ich niezbędnego wyposażenia, tekst jednolity Dz.U. 2024 poz. 502 z późn. zm., § 11 ust. 1 pkt 13 i 14",
+   "wydawca": "Sejm RP, Dziennik Ustaw (ELI/ISAP)",
+   "url": "https://api.sejm.gov.pl/eli/acts/DU/2024/502/text.pdf",
+   "dostep": "2026-12-19"
+  },
+  {
+   "nr": 2,
+   "tytul": "Oświadczenie rządowe z dnia 6 marca 2025 r. w sprawie wejścia w życie zmian do załączników A i B do Umowy dotyczącej międzynarodowego przewozu drogowego towarów niebezpiecznych (ADR), Dz.U. 2025 poz. 642, załącznik B, pkt 8.1.5, 8.3.4 i przepis szczególny S2 (część 27 pliku)",
+   "wydawca": "Sejm RP, Dziennik Ustaw (ELI/ISAP)",
+   "url": "https://api.sejm.gov.pl/eli/acts/DU/2025/642/text/I/D20250642-27.pdf",
+   "dostep": "2026-12-19"
+  },
+  {
+   "nr": 3,
+   "tytul": "Ustawa z dnia 20 czerwca 1997 r. – Prawo o ruchu drogowym, tekst jednolity Dz.U. 2024 poz. 1251 z późn. zm., art. 2 pkt 18, art. 11 ust. 4a, art. 45 ust. 2 pkt 1 i art. 50 ust. 2",
+   "wydawca": "Sejm RP, Dziennik Ustaw (ELI/ISAP)",
+   "url": "https://api.sejm.gov.pl/eli/acts/DU/2024/1251/text/T/D20241251L.pdf",
+   "dostep": "2026-12-19"
+  },
+  {
+   "nr": 4,
+   "tytul": "Straßenverkehrs-Zulassungs-Ordnung (StVZO), § 53a Warndreieck, Warnleuchte, Warnblinkanlage, Warnweste (rozporządzenie ostatnio zmienione 10.06.2024)",
+   "wydawca": "Bundesministerium der Justiz, Gesetze im Internet (tekst nieurzędowy)",
+   "url": "https://www.gesetze-im-internet.de/stvzo_2012/__53a.html",
+   "dostep": "2026-12-19"
+  },
+  {
+   "nr": 5,
+   "tytul": "Straßenverkehrs-Zulassungs-Ordnung (StVZO), § 35h Erste-Hilfe-Material in Kraftfahrzeugen",
+   "wydawca": "Bundesministerium der Justiz, Gesetze im Internet (tekst nieurzędowy)",
+   "url": "https://www.gesetze-im-internet.de/stvzo_2012/__35h.html",
+   "dostep": "2026-12-19"
+  },
+  {
+   "nr": 6,
+   "tytul": "Straßenverkehrs-Zulassungs-Ordnung (StVZO), § 31d Gewichte, Abmessungen und Beschaffenheit ausländischer Fahrzeuge",
+   "wydawca": "Bundesministerium der Justiz, Gesetze im Internet (tekst nieurzędowy)",
+   "url": "https://www.gesetze-im-internet.de/stvzo_2012/__31d.html",
+   "dostep": "2026-12-19"
+  },
+  {
+   "nr": 7,
+   "tytul": "Fahrzeug-Zulassungsverordnung (FZV 2023), § 46 Vorübergehende Teilnahme am Straßenverkehr in der Bundesrepublik Deutschland",
+   "wydawca": "Bundesministerium der Justiz, Gesetze im Internet (tekst nieurzędowy)",
+   "url": "https://www.gesetze-im-internet.de/fzv_2023/__46.html",
+   "dostep": "2026-12-19"
+  },
+  {
+   "nr": 8,
+   "tytul": "Konwencja o ruchu drogowym, sporządzona w Wiedniu dnia 8 listopada 1968 r. (Dz.U. 1988 nr 5 poz. 40, status w ELI: obowiązujący), art. 3 ust. 3, załącznik 1 pkt 6 i 7, załącznik 5 pkt 56 – angielski tekst skonsolidowany",
+   "wydawca": "Uniwersytet w Oslo, Wydział Prawa, zbiór traktatów (tekst nieurzędowy; polski tekst w Dz.U. dostępny tylko jako skan)",
+   "url": "https://www.jus.uio.no/english/services/library/treaties/07/7-02/road-traffic-consolidated.html",
+   "dostep": "2026-12-19"
+  },
+  {
+   "nr": 9,
+   "tytul": "Zasady i bezpieczeństwo ruchu drogowego – Niemcy (ostatnio sprawdzono 01.07.2025)",
+   "wydawca": "Komisja Europejska, portal Your Europe (europa.eu), informacje przekazane przez państwa członkowskie",
+   "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/germany/index_pl.htm",
+   "dostep": "2026-12-19"
+  },
+  {
+   "nr": 10,
+   "tytul": "Regulamin Portowy Bezpieczeństwa i Higieny Pracy (załącznik nr 1 do zarządzenia nr 22/2025 z 18.06.2025)",
+   "wydawca": "Zarząd Morskiego Portu Gdańsk S.A. (podmiot zarządzający portem)",
+   "url": "https://www.portgdansk.pl/zjed-content/uploads/2025/06/regulamin-portowy-bhp-18.06.2025.pdf",
+   "dostep": "2026-12-19"
+  },
+  {
+   "nr": 11,
+   "tytul": "Oświadczenie rządowe z dnia 6 marca 2025 r. w sprawie wejścia w życie zmian do załączników A i B do Umowy ADR, Dz.U. 2025 poz. 642, załącznik A, pkt 1.1.3.6 (część 01 pliku)",
+   "wydawca": "Sejm RP, Dziennik Ustaw (ELI/ISAP)",
+   "url": "https://api.sejm.gov.pl/eli/acts/DU/2025/642/text/I/D20250642-01.pdf",
+   "dostep": "2026-12-19"
+  },
+  {
+   "nr": 12,
+   "tytul": "Czas dojazdu na odpoczynek tygodniowy (art. 12) i wykorzystanie dwóch skróconych odpoczynków tygodniowych oraz rekompensat (art. 8 rozporządzenia 561/2006) – najczęściej zadawane pytania",
+   "wydawca": "Główny Inspektorat Transportu Drogowego (gov.pl)",
+   "url": "https://www.gov.pl/web/gitd/odpoczynek-tygodniowy-pakiet-mob",
+   "dostep": "2026-12-19"
+  },
+  {
+   "nr": 13,
+   "tytul": "Zatrudnianie pracowników transportu drogowego: czas prowadzenia pojazdu i okresy odpoczynku (ostatnio sprawdzono 12.07.2026)",
+   "wydawca": "Komisja Europejska, portal Your Europe (europa.eu)",
+   "url": "https://europa.eu/youreurope/business/hiring-managing-staff/transport-sector-workers/road-transportation-workers/index_pl.htm",
+   "dostep": "2026-12-19"
+  },
+  {
+   "nr": 14,
+   "tytul": "Ustawa z dnia 18 stycznia 1951 r. o dniach wolnych od pracy, tekst jednolity Dz.U. 2025 poz. 296, art. 1",
+   "wydawca": "Sejm RP, Dziennik Ustaw (ELI/ISAP)",
+   "url": "https://api.sejm.gov.pl/eli/acts/DU/2025/296/text.pdf",
+   "dostep": "2026-12-19"
+  },
+  {
+   "nr": 15,
+   "tytul": "Rozporządzenie Ministra Transportu z dnia 31 lipca 2007 r. w sprawie okresowych ograniczeń oraz zakazu ruchu niektórych rodzajów pojazdów na drogach, tekst jednolity Dz.U. 2023 poz. 2423 z późn. zm., § 1–3",
+   "wydawca": "Sejm RP, Dziennik Ustaw (ELI/ISAP)",
+   "url": "https://api.sejm.gov.pl/eli/acts/DU/2023/2423/text.pdf",
+   "dostep": "2026-12-19"
+  },
+  {
+   "nr": 16,
+   "tytul": "Ustawa z dnia 26 lipca 1991 r. o podatku dochodowym od osób fizycznych, tekst jednolity Dz.U. 2026 poz. 592 z późn. zm., art. 12 ust. 1 i art. 21 ust. 1 pkt 11 i 68a",
+   "wydawca": "Sejm RP, Dziennik Ustaw (ELI/ISAP)",
+   "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/592/text/T/D20260592L.pdf",
+   "dostep": "2026-12-19"
+  },
+  {
+   "nr": 17,
+   "tytul": "Ustawa z dnia 26 czerwca 1974 r. – Kodeks pracy, tekst jednolity Dz.U. 2026 poz. 1245 z późn. zm., art. 237⁶ § 3, art. 237⁸ § 2 i art. 304 § 1",
+   "wydawca": "Sejm RP, Dziennik Ustaw (ELI/ISAP)",
+   "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/1245/text/T/D20261245L.pdf",
+   "dostep": "2026-12-19"
+  },
+  {
+   "nr": 18,
+   "tytul": "Wyrok Trybunału Konstytucyjnego z 8 lipca 2014 r., sygn. akt K 7/13 (OTK ZU 7/A/2014, poz. 69)",
+   "wydawca": "Trybunał Konstytucyjny, Orzecznictwo Trybunału Konstytucyjnego – Zbiór Urzędowy",
+   "url": "https://otkzu.trybunal.gov.pl/downloadOrzeczenieDoc?dok=44635",
+   "dostep": "2026-12-19"
+  },
+  {
+   "nr": 19,
+   "tytul": "Interpretacja indywidualna Dyrektora Krajowej Informacji Skarbowej z 23 września 2026 r., sygn. 0114-KDIP3-2.4011.754.2026.2.JM (zestawy powitalne dla nowych pracowników)",
+   "wydawca": "Krajowa Informacja Skarbowa, baza EUREKA Ministerstwa Finansów",
+   "url": "https://eureka.mf.gov.pl/informacje/podglad/711652",
+   "dostep": "2026-12-19"
+  },
+  {
+   "nr": 20,
+   "tytul": "Interpretacja indywidualna Dyrektora Krajowej Informacji Skarbowej z 12 listopada 2026 r., sygn. 0115-KDIT2.4011.572.2026.2.ENB (nagrody z logo w programie aktywności fizycznej pracowników)",
+   "wydawca": "Krajowa Informacja Skarbowa, baza EUREKA Ministerstwa Finansów",
+   "url": "https://eureka.mf.gov.pl/informacje/podglad/720233",
+   "dostep": "2026-12-19"
+  },
+  {
+   "nr": 21,
+   "tytul": "Rozporządzenie Parlamentu Europejskiego i Rady (UE) 2016/425 z dnia 9 marca 2016 r. w sprawie środków ochrony indywidualnej oraz uchylenia dyrektywy Rady 89/686/EWG, art. 12 (Dz.Urz. UE L 81 z 31.3.2016)",
+   "wydawca": "Urząd Publikacji Unii Europejskiej (repozytorium Cellar, wersja polska)",
+   "url": "https://publications.europa.eu/resource/cellar/eb5411ef-f714-11e5-abb1-01aa75ed71a1.0018.03/DOC_1",
+   "dostep": "2026-12-19"
+  },
+  {
+   "nr": 22,
+   "tytul": "Ustawa z dnia 9 lipca 2003 r. o zatrudnianiu pracowników tymczasowych, tekst jednolity Dz.U. 2025 poz. 236, art. 2 pkt 2, art. 9 ust. 2a, art. 25a ust. 1 i art. 27 ust. 2",
+   "wydawca": "Sejm RP, Dziennik Ustaw (ELI/ISAP)",
+   "url": "https://api.sejm.gov.pl/eli/acts/DU/2025/236/text.pdf",
+   "dostep": "2026-12-19"
+  },
+  {
+   "nr": 23,
+   "tytul": "Zasady i bezpieczeństwo ruchu drogowego – Francja (dział „Prowadzenie pojazdu za granicą”, ostatnio sprawdzono 18.09.2024)",
+   "wydawca": "Komisja Europejska, portal Your Europe (europa.eu), informacje przekazane przez państwa członkowskie",
+   "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/france/index_pl.htm",
+   "dostep": "2026-12-19"
+  },
+  {
+   "nr": 24,
+   "tytul": "DGUV Information 212-016 „Warnkleidung”, wydanie z listopada 2025 r., pkt 4.7 „Unzulässige Veränderungen”",
+   "wydawca": "Deutsche Gesetzliche Unfallversicherung (DGUV), zrzeszenie niemieckich ustawowych ubezpieczycieli wypadkowych; publikacja informacyjna z serii „DGUV Information” (Sachgebiet Schutzkleidung), nie przepis",
+   "url": "https://publikationen.dguv.de/regelwerk/dguv-informationen/841/warnkleidung",
+   "dostep": "2026-12-19"
+  }
+ ]
+}

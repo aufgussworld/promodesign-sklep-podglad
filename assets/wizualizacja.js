@@ -4,9 +4,9 @@
 import { osadz, esc, kolor } from './sklep.js';
 import { GRAFIKI } from './grafiki-klienta.js';
 
-const ZIELEN = { nazwa: 'PANTONE 349 C', hex: '#046A38', opis: 'dobrany do koloru z Twojego logo, różnica niewidoczna dla oka' };
+const ZIELEN = { nazwa: 'T514 (numer przykładowy)', hex: '#096738', opis: 'praktycznie ten sam kolor co w Twoim pliku' };
 const BIEL = { nazwa: 'Biały kryjący', hex: '#FFFFFF', opis: 'na czarnym materiale' };
-const CMYK = { nazwa: 'Pełny kolor (CMYK)', hex: 'linear-gradient(90deg,#00a0e0,#e6007e,#ffe500,#1d1d1b)', opis: 'kolory jak w Twoim pliku, bez numerów Pantone' };
+const CMYK = { nazwa: 'Pełny kolor (CMYK)', hex: 'linear-gradient(90deg,#00a0e0,#e6007e,#ffe500,#1d1d1b)', opis: 'kolory z Twojego pliku, bez numerów farb. Bardzo jaskrawe mogą wyjść spokojniej niż na ekranie' };
 
 // ---------- Przypadki ----------
 const PRZYPADKI = {

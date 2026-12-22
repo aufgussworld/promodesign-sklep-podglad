@@ -42,7 +42,7 @@ STRONY.splice(STRONY.findIndex(([h]) => h === 'odziez.html') + 1, 0, ['branze.ht
 /** Licznik przy koszyku: pozycje wariantu z asystenta (pamięć karty) albo przykładowego koszyka makiety (dane/koszyk-nadruki.json: 5). */
 function licznikKoszyka() {
   try { const a = JSON.parse(sessionStorage.getItem('pd-koszyk-asystent') || 'null'); if (a?.grupy) return a.grupy.reduce((t, g) => t + g.pozycje.length, 0); } catch { /* uszkodzony zapis */ }
-  try { return 5 - (JSON.parse(sessionStorage.getItem('pd-nadruki-2'))?.usuniete?.length ?? 0); } catch { return 5; }
+  try { return 5 - (JSON.parse(sessionStorage.getItem('pd-nadruki-3'))?.usuniete?.length ?? 0); } catch { return 5; }
 }
 /** Po dodaniu albo usunięciu produktu; przy pustym koszyku licznik znika. */
 export function odswiezLicznik() { const el = document.querySelector('.do-koszyka .licznik'), n = licznikKoszyka(); if (el) { el.textContent = n; el.hidden = !n; } }
@@ -65,11 +65,12 @@ export function naglowek(swiat) {
 export function stopka() {
   return `<footer class="stopka"><div class="kontener">
     <div><strong>Agencja Reklamowa PromoDesign</strong><br>Słupsk, <a href="https://promodesign.pl">promodesign.pl</a></div>
-    <div>Sprzedaż wyłącznie dla firm. Ceny netto, faktura VAT.<br>Makieta – nie składa zamówień.</div>
+    <div>Sprzedaż wyłącznie dla firm. Ceny netto, faktura&nbsp;VAT.<br>Makieta – nie składa zamówień.</div>
   </div></footer>`;
 }
 
-/** Notka makiety przy przycisku, który w sklepie coś zrobi: zawsze na dole ekranu, przy miejscu kliknięcia. */
+/** Notka makiety przy przycisku, który w sklepie coś zrobi: zawsze na dole ekranu, przy miejscu kliknięcia.
+    akcja: [napis, fn, wroc?]. Z `wroc` klawiatura staje od razu na przycisku akcji (np. „Cofnij” po usunięciu), a gdy notka znika, idzie tam, gdzie wskaże `wroc`. */
 export function notkaMakiety(tekst, link = null, akcja = null) {
   let n = document.getElementById('notka-makiety');
   if (!n) {
@@ -78,12 +79,16 @@ export function notkaMakiety(tekst, link = null, akcja = null) {
     document.body.append(n);
   }
   n.innerHTML = `<span>${esc(tekst)}</span>${link ? `<a href="${link[0]}">${esc(link[1])}</a>` : ''}${akcja ? `<button type="button" class="toast-akcja">${esc(akcja[0])}</button>` : ''}<button type="button" aria-label="Zamknij">×</button>`;
-  n.querySelector('[aria-label="Zamknij"]').onclick = () => n.classList.remove('widoczna');
+  const schowaj = () => { const tu = n.contains(document.activeElement); n.classList.remove('widoczna'); if (tu) akcja?.[2]?.(); };
+  n.querySelector('[aria-label="Zamknij"]').onclick = schowaj;
   if (akcja) n.querySelector('.toast-akcja').onclick = () => { n.classList.remove('widoczna'); akcja[1](); };
   n.classList.add('widoczna');
+  if (akcja?.[2]) n.querySelector('.toast-akcja').focus({ preventScroll: true });
   // zwykła wiadomość schodzi z drogi przy następnej czynności; ta z cofnięciem czeka
   if (!akcja) setTimeout(() => document.addEventListener('pointerdown', (e) => { if (!n.contains(e.target)) n.classList.remove('widoczna'); }, { once: true, capture: true }), 0);
-  clearTimeout(n._t); n._t = setTimeout(() => n.classList.remove('widoczna'), akcja ? 12000 : 7000); // na cofnięcie dajemy więcej czasu
+  // na cofnięcie dajemy więcej czasu, a dopóki klawiatura stoi na notce, notka nie znika
+  const pora = () => { if (n.querySelector(':focus-visible')) n._t = setTimeout(pora, 2000); else schowaj(); };
+  clearTimeout(n._t); n._t = setTimeout(pora, akcja ? 12000 : 7000);
 }
 
 export function osadz(swiat) {

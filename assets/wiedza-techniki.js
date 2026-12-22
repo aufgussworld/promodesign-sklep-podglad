@@ -23,13 +23,13 @@ export const TECHNIKI = [
     nazwa: "Sitodruk",
     krotko: "Sito to drobna siatka z szablonem logo. Farba przechodzi tylko przez otwarte oczka, więc kolor wychodzi gruby, równy i mocno kryjący. Tak znakuje się koszulki, bluzy, torby bawełniane i parasole.",
     naCzym: "Koszulki, bluzy, torby bawełniane, parasole; na okrągło także butelki",
-    kolory: "Kolory Pantone, także fluo, złoto i srebro",
+    kolory: "Kolory Pantone",
     przygotowanie: "Sito na każdy kolor",
     trwalosc: "Znosi pranie zgodne z metką, wilgoć i słońce",
     tresc: [
       "Sitodruk to farba przeciśnięta przez siatkę prosto w materiał. Bawełniana torba, koszulka, bluza i czasza parasola przyjmują ją najlepiej, dlatego do tekstyliów sięgamy po niego najczęściej.",
       "Na ciemnej tkaninie kolory kładzie się na białym podkładzie. Bez niego firmowa czerwień na granatowej koszulce wyjdzie jak wiśnia w kompocie.",
-      "Przy 5000 torbach koszt sita prawie znika, a przy 50 każda torba płaci za nie solidny kawałek. W zamian sitodruk daje farby, których drukarka nie zrobi: fluo, złoto i srebro.",
+      "Przy 5000 torbach koszt sita prawie znika, a przy 50 każda torba płaci za nie solidny kawałek. W zamian dostajesz farbę zmieszaną pod Twój numer Pantone. Złota, srebra i neonów na razie nie drukujemy.",
       "Parasol drukuje się klin po klinie. Logo na dwóch klinach to dwa osobne nadruki.",
       "Butelkę albo kubek termiczny sito też obejmie, bo przedmiot obraca się pod nim. Ta odmiana to sitodruk na okrągło. Czy jest dostępna, zobaczysz na karcie produktu."
     ],
@@ -47,7 +47,7 @@ export const TECHNIKI = [
       "W środku to zwykła drukarka atramentowa, tylko zamiast kartki ma pod głowicą długopis, brelok albo pendrive’a. Wszystkie kolory składa z czterech farb, więc gradient i zdjęcie drukuje tak samo jak napis.",
       "Na ciemnych i przezroczystych przedmiotach najpierw kładzie biały podkład. Bez niego kolory zlałyby się z tłem."
     ],
-    uwaga: "Cztery farby nie odtworzą każdego odcienia. Bardzo jaskrawe i metaliczne kolory wychodzą w przybliżeniu, więc gdy numer Pantone jest nienaruszalny, lepszy będzie tampodruk albo sitodruk."
+    uwaga: "Cztery farby nie odtworzą każdego odcienia. Bardzo jaskrawe kolory wychodzą w przybliżeniu, więc gdy numer Pantone jest nienaruszalny, lepszy będzie tampodruk albo sitodruk."
   },
   {
     id: "dookola",
@@ -83,11 +83,11 @@ export const TECHNIKI = [
     nazwa: "Kalka i nadruk wypalany",
     krotko: "Logo drukuje się na kalce ceramicznej, nakłada na kubek i wypala w piecu. Farba stapia się ze szkliwem i zostaje na nim na stałe. Nadruk wypalany to ta sama farba położona prosto na kubek, bez kalki.",
     naCzym: "Ceramika, porcelana, szkło",
-    kolory: "Pantone albo pełny kolor, imitacja złota i srebra",
+    kolory: "Pantone albo pełny kolor",
     przygotowanie: "Druk arkuszy kalek",
     trwalosc: "Na ceramice zmywarka jej nie szkodzi",
     tresc: [
-      "Kalkę nakłada się ręcznie, więc da się ozdobić także ucho, rant i wnętrze kubka. Do wyboru są kolory Pantone, pełny kolor i imitacja złota albo srebra.",
+      "Kalkę nakłada się ręcznie, więc da się ozdobić także ucho, rant i wnętrze kubka. Do wyboru są kolory Pantone i pełny kolor.",
       "Nadruk wypalany to farba ceramiczna położona prosto na kubek, bez kalki. Potem też idzie do pieca, więc ze zmywarką radzi sobie tak samo dobrze.",
       "Piec swoje trwa, więc to nie jest technika na „pilne, na wczoraj”. Za to na ceramice daje najtrwalszy kolorowy nadruk, jaki znamy.",
       "Przy każdym kubku w sklepie piszemy, czy jego nadruk jest wypalany. Nadruk bez wypału oznaczamy na karcie jako nie do zmywarki.",

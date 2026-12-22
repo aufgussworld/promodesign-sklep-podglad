@@ -48,26 +48,40 @@ function koszykAsystenta(a) {
   document.getElementById('przykladowy').addEventListener('click', () => { sessionStorage.removeItem('pd-koszyk-asystent'); location.reload(); });
 }
 
-/* ── Koszyk z nadrukami (projekt B1, etap 3) ─────────────────────────────────────────────────────
+/* ── Koszyk z nadrukami (projekt B1, etapy 3 i 4) ───────────────────────────────────────────────
    Dane: dane/koszyk-nadruki.json (ceny z silnika). Stan nadruków w pamięci karty, wspólny z edytorem (assets/nadruk.js).
-   ?stan=pierwszy | strona | cudzy – pozostałe sytuacje do obejrzenia w makiecie. */
+   Farby przy pliku i pytania o kolor rysuje assets/karta-farb.js, ten sam moduł co w edytorze.
+   ?stan=… – sytuacje do obejrzenia w makiecie, lista STANY niżej. */
 async function koszykZNadrukami() {
-const N = await import('./nadruk.js');
-const { D, ZNAK, WZORY, mmk, ileKolorow, numery, nakladNr, czesci, wynik, ceny, kadr, miniatura, opisPliku, wstawWszedzie, prop, wypalany } = N;
+const N = await import('./nadruk.js'), { kartaFarb, naKoszyk, adresElementu } = await import('./karta-farb.js');
+const { D, ZNAK, WZORY, nazwaPliku, mmk, numery, nakladNr, czesci, wynik, ceny, kadr, miniatura, opisPliku, wstawWszedzie, prop, wypalany } = N;
 const STANY = [['praca', 'Koszyk w trakcie'], ['pierwszy', 'Pierwsze wejście, bez logo'], ['strona', 'Logo ze strony www'], ['cudzy', 'Link do cudzego koszyka']];
+/** Etap 4: sytuacje z kolorami i podpowiedź, co w nich obejrzeć (tylko w makiecie). */
+const KOLORY = [
+  ['roznica', 'Farba wyraźnie inna', 'Limonkowy liść nie ma dobrej farby. Kliknij „Zdecyduj” przy pliku i sprawdź, co można zrobić.'],
+  ['para', 'Dwa kolory, jedna farba', 'Rdzawy i pomarańczowy mają tę samą najbliższą farbę. Kliknij „Zdecyduj” i zobacz, ile zostaje w koszyku.'],
+  ['numer', 'Farba zapisana w pliku', 'W starym pliku została farba sprzed zmiany koloru. Kliknij „Zdecyduj” i wybierz, która ma rację.'],
+  ['mniej', 'Za dużo farb', 'Logo ma trzy kolory, a kubek i folia przyjmą jeden. Otwórz „Popraw” przy kubku i wybierz wersję jedną farbą.'],
+  ['biel', 'Białe logo i białe części', 'Białe logo na białej butelce ma blokadę. Otwórz „Popraw”: pomoże ciemniejsza farba albo inny kolor butelki.'],
+  ['tlo', 'Logo z białym tłem', 'Oba pliki mają białe tło. Kliknij „Zdecyduj” i porównaj wersje na produkcie.'],
+  ['brak', 'Bez wzornika farb', 'Tak wygląda sklep przed zakupem licencji. Logo i ceny działają, na farby z numerami trzeba poczekać.'],
+  ['awaria', 'Wzornik chwilowo nie działa', 'Poczekaj ok. 12 sekund. Farby dopiszą się same, bez odświeżania strony.'],
+];
 const zadany = new URLSearchParams(location.search).get('stan');
 let S = N.wczytaj();
-if (zadany && STANY.some(([k]) => k === zadany)) {
-  S = N.stanPoczatkowy(zadany === 'strona' || zadany === 'pierwszy' ? 'pierwszy' : 'praca'); N.zapisz(S);
-  if (zadany !== 'cudzy' && zadany !== 'strona') history.replaceState(null, '', 'koszyk.html');
+if (zadany && [...STANY, ...KOLORY].some(([k]) => k === zadany)) {
+  S = N.stanPoczatkowy({ strona: 'pierwszy', cudzy: 'praca' }[zadany] ?? zadany); N.zapisz(S);
+  if (zadany !== 'cudzy') history.replaceState(null, '', 'koszyk.html');
 }
 const tryb = zadany ?? S.tryb;
 const gr = (x) => zl(x / 100);
 const plusMinus = (x) => `${x > 0 ? '+' : '−'}${gr(Math.abs(x))}`;
-const malaLitera = (x) => x[0].toLowerCase() + x.slice(1);
+const malaLitera = (x) => x[0].toLowerCase() + x.slice(1), wielka = (x) => x[0].toUpperCase() + x.slice(1);
+const ileFarba = (n) => (n === 1 ? '1 farbą' : `najwyżej ${n} farbami`);
 const nadrukow = (n) => `${n} ${odmiana(n, 'nadruku', 'nadrukach', 'nadrukach')}`;
 const PDF = 'W sklepie od razu dostaniesz ofertę PDF z datą, do której ceny są ważne. Znajdziesz w niej też wszystkie uwagi ze sprawdzenia koszyka. Kopia trafi do opiekuna w agencji.';
-const wybor = `<nav class="wz-przypadki" aria-label="Sytuacje do obejrzenia (tylko w makiecie)">${STANY.map(([k, t]) => `<a href="koszyk.html?stan=${k}"${k === tryb ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav>`;
+const chipy = (lista) => lista.map(([k, t]) => `<a href="koszyk.html?stan=${k}"${k === tryb ? ' aria-current="page"' : ''}>${t}</a>`).join(''), podpowiedz = KOLORY.find(([k]) => k === tryb)?.[2];
+const wybor = `<nav class="wz-przypadki" aria-label="Sytuacje do obejrzenia (tylko w makiecie)">${chipy(STANY)}</nav><nav class="wz-przypadki fk-przypadki" aria-label="Sytuacje z kolorami (tylko w makiecie)"><span>Kolory:</span>${chipy(KOLORY)}</nav>${podpowiedz ? `<p class="fk-podpowiedz"><strong>Co tu obejrzeć:</strong> ${podpowiedz}</p>` : ''}`;
 if (zadany === 'cudzy') { cudzyKoszyk(); return; }
 
 // Progi wartości koszyka (sprzedaż netto), od których spada cena wszystkich pozycji. PRZYKŁADOWE – do decyzji, czy pokazywać kwoty.
@@ -88,8 +102,35 @@ document.getElementById('tresc').innerHTML = `${N.FILTR}<div class="kontener nd-
 </div>
 <div class="dolny-pasek" id="pasek"></div>`;
 document.body.classList.add('z-paskiem');
-document.getElementById('do-mojego')?.addEventListener('click', () => { S = JSON.parse(sessionStorage.getItem('pd-moj-koszyk')); sessionStorage.removeItem('pd-moj-koszyk'); N.zapisz(S); N.zostawNotke('To znowu Twój koszyk. Tamten otworzysz z linku.'); location.href = 'koszyk.html'; });
+document.getElementById('do-mojego')?.addEventListener('click', () => { S = N.ubierz(JSON.parse(sessionStorage.getItem('pd-moj-koszyk'))); sessionStorage.removeItem('pd-moj-koszyk'); N.zapisz(S); N.zostawNotke('To znowu Twój koszyk. Tamten otworzysz z linku.'); location.href = 'koszyk.html'; });
 document.getElementById('kopiuj').addEventListener('click', () => notkaMakiety('W sklepie link trafi do schowka. Kto go ma, może zmieniać ten koszyk, więc wysyłaj go tylko swoim.'));
+
+// ── Farby: wspólny moduł z edytorem ─────────────────────
+const FK = kartaFarb({
+  S: () => S, nr: null, naKolei: (id) => naKolei().q?.id === id,
+  zmien: (tekst, fn, skup) => { const bylo = ceny(S).suma; bezSkoku(skup, () => zCofnieciem(() => { const r = ceny(S).suma - bylo; return `${tekst()}${r ? ` ${wielka(naKoszyk(r))}.` : ''}`; }, () => fn(S), skup)); skupNa(skup); },
+  odswiez: (skup, doNiej = false) => { const g = () => (doNiej ? null : document.querySelector(skup)?.getBoundingClientRect().top), przed = g(); loga(); const po = g(), el = document.querySelector(skup); if (przed != null && po != null) scrollBy({ top: po - przed, behavior: 'instant' }); if (doNiej) (el?.closest('.fk-kolor') ?? el)?.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' }); skupNa(skup); },
+});
+/** Najbliższa sprawa w koszyku. Tylko ona dostaje ciemny przycisk: przy samym nadruku albo pliku i drugi raz w podsumowaniu. Pytania o logo idą pierwsze, bo jedna odpowiedź załatwia kilka nadruków. */
+function naKolei() {
+  const w = numery(S), stan = (nr) => wynik(S, nr).stan, z = N.coZostalo(S), znajdz = (typ, nr) => (nr ? { typ, nr } : null);
+  if (!S.kolejnosc.length) return { typ: 'logo' };
+  if (z.pytania.length) return { typ: 'pytanie', q: z.pytania[0], ile: z.pytania.length };
+  return znajdz('nadruk', w.find((nr) => stan(nr) === 'zle') ?? w.find((nr) => !ustawiony(stan(nr)))) ?? znajdz('zmywarka', w.find((nr) => { const y = N.zmywarka(S, nr); return y && !y.recznie; })) ?? znajdz('niepewne', z.niepewne[0]) ?? (z.czeka.length ? { typ: 'wzornik' } : { typ: 'gotowe' });
+}
+/* Wzornik wrócił: dopisujemy farby, a klient nie traci wpisanego adresu, otwartych wyjaśnień, miejsca klawiatury ani „Cofnij”. */
+if (S.zrodlo === 'awaria') setTimeout(() => {
+  const url = document.getElementById('url').value, q = adresElementu(document.activeElement), otwarte = [...document.querySelectorAll('.nd-zmywarka[open]')].map((x) => x.id), notka = document.getElementById('notka-makiety');
+  N.wzornikWrocil(S); N.zapisz(S);
+  bezSkoku(q ?? '#pozycje', () => { wszystko(); document.getElementById('url').value = url; for (const x of otwarte) document.getElementById(x)?.setAttribute('open', ''); });
+  if (q) document.querySelector(q)?.focus({ preventScroll: true });
+  if (!(notka?.classList.contains('widoczna') && notka.querySelector('.toast-akcja'))) notkaMakiety('Farby już dobrane. Ceny bez zmian.');
+}, 12000);
+
+/** Klawiatura zostaje tam, gdzie klient pracował; gdy tego miejsca już nie ma – przy nagłówku półki. */
+function skupNa(q) { (document.querySelector(q) ?? document.getElementById('t-loga'))?.focus({ preventScroll: true }); }
+// Wstecz w przeglądarce odtwarza starą stronę z pamięci, a w edytorze mogło się już wszystko zmienić.
+addEventListener('pageshow', (e) => { if (e.persisted) location.reload(); });
 
 // ── Półka z logo ────────────────────────────────────────
 let szukanie = null; // { komunikat, propozycje } albo { trwa }
@@ -98,13 +139,13 @@ const uzyte = (id) => numery(S).filter((nr) => S.nadruki[nr].plik === id).length
 function polka(id) {
   const p = S.pliki[id], u = uzyte(id);
   if (pytanie === id) return `<li class="nd-pytanie">${miniatura(p)}<div><strong>Usunąć ten plik?</strong><span class="meta">Jest w ${nadrukow(u)}. Zostaną bez logo.</span><span class="nd-tak-nie"><button type="button" class="nd-maly mocny" data-tak="${id}">Usuń</button><button type="button" class="nd-maly" id="zostaw">Zostaw</button></span></div></li>`;
-  return `<li>${miniatura(p)}<div><strong>${esc(p.nazwa)}</strong><span class="meta">${opisPliku(p)}</span><span class="meta">${u ? `w ${nadrukow(u)}` : 'jeszcze nieużyty'}</span></div><button type="button" class="nd-usun" data-usun="${id}" aria-label="Usuń plik ${esc(p.nazwa)}">${ZNAK.zle}</button></li>`;
+  return `<li>${miniatura(p)}<div><strong>${nazwaPliku(p.nazwa)}</strong><span class="meta">${opisPliku(p)}</span><span class="meta">${u ? `w ${nadrukow(u)}` : 'jeszcze nieużyty'}</span></div>${FK.przyPliku(id)}<button type="button" class="nd-usun" data-usun="${id}" aria-label="Usuń plik ${esc(p.nazwa)}">${ZNAK.zle}</button></li>${FK.U.plik === id ? `<li class="nd-karta">${FK.karta()}</li>` : ''}`;
 }
 function loga() {
   const pusto = !S.kolejnosc.length;
-  document.getElementById('loga').innerHTML = `<h2 class="h2" id="t-loga">${pusto ? 'Zacznij od logo' : 'Twoje logo'}</h2>
+  document.getElementById('loga').innerHTML = `<h2 class="h2" id="t-loga" tabindex="-1">${pusto ? 'Zacznij od logo' : 'Twoje logo'}</h2>
     <p class="meta">${pusto ? 'Dodaj je raz. Samo wskoczy na wszystkie produkty w koszyku, na środek pola i w rozsądnym rozmiarze. Potem poprawisz, co zechcesz.' : 'Nowe logo dodamy od razu do produktów, które jeszcze żadnego nie mają.'}</p>
-    ${pusto ? '' : `<ul class="nd-polka">${S.kolejnosc.map(polka).join('')}</ul>`}
+    ${pusto ? '' : `<ul class="nd-polka">${S.kolejnosc.map(polka).join('')}</ul>${FK.brakWzornika()}${FK.stopka()}`}
     <div class="nd-dodawanie">
       <label class="nd-zrzut" id="zrzut">${ZNAK.plus}<span><strong>Wybierz plik z logo</strong><span class="meta"><span class="nd-mysz">albo upuść go tutaj. </span>SVG do 5 MB, PNG lub JPG do 25 MB. Masz PDF, AI albo CDR? Prześlij opiekunowi, pomoże.</span></span><input type="file" class="ukryte" accept=".svg,.png,.jpg,.jpeg" id="plik"></label>
       <form class="nd-adres" id="adres"><label for="url">Nie masz pliku? Podaj adres strony firmy</label><div><input id="url" type="text" inputmode="url" autocomplete="url" maxlength="2048" placeholder="np. twojafirma.pl"><button class="przycisk drugi" type="submit">Znajdź logo</button></div><span class="meta">Zajrzymy tam i pokażemy, co znajdziemy. Link prosto do pliku też zadziała.</span></form>
@@ -118,7 +159,7 @@ function loga() {
   document.querySelectorAll('[data-usun]').forEach((b) => b.addEventListener('click', () => { const id = b.dataset.usun; if (uzyte(id)) { pytanie = id; loga(); document.querySelector('[data-tak]').focus(); } else usun(id); }));
   document.querySelector('[data-tak]')?.addEventListener('click', (e) => usun(e.target.dataset.tak));
   document.getElementById('zostaw')?.addEventListener('click', () => { const id = pytanie; pytanie = null; loga(); document.querySelector(`[data-usun="${id}"]`).focus(); });
-  document.querySelectorAll('[data-propozycja]').forEach((b) => b.addEventListener('click', () => { const id = b.dataset.propozycja; szukanie = null; dodaj(id, { ...WZORY[id] }); }));
+  document.querySelectorAll('[data-propozycja]').forEach((b) => b.addEventListener('click', () => { const id = b.dataset.propozycja; szukanie = null; if (S.pliki[id]) juzJest(id); else dodaj(id, { ...WZORY[id] }); }));
   document.getElementById('zamknij-szukanie')?.addEventListener('click', () => { szukanie = null; loga(); });
 }
 function szukanieHtml() {
@@ -140,27 +181,31 @@ async function przyjmij(f) {
   if (!f) return;
   try { const p = await N.wczytajPlik(f); dodaj(`moj${Date.now()}`, p); } catch (b) { szukanie = { blad: b.message }; loga(); }
 }
+/** Ta sama grafika wybrana drugi raz: zostaje plik z półki razem z farbami klienta. */
+function juzJest(id) { const ile = wstawWszedzie(S, id); N.zapisz(S); wszystko(); skupNa('#t-loga'); notkaMakiety(`To logo już masz, Twoje farby zostają.${ile ? ` Dodaliśmy je do ${ile} ${odmiana(ile, 'nadruku', 'nadruków', 'nadruków')}, które były bez logo.` : ''}`); }
 function dodaj(id, p) {
   const bylo = ceny(S).suma;
-  S.pliki[id] = p; if (!S.kolejnosc.includes(id)) S.kolejnosc.push(id);
+  N.dodajPlik(S, id, p);
   const ile = wstawWszedzie(S, id), roznica = ceny(S).suma - bylo;
   if (!N.zapisz(S)) { delete S.pliki[id]; S = N.wczytaj(); wszystko(); notkaMakiety('Makieta nie ma już miejsca na kolejne pliki. Usuń któryś i spróbuj ponownie.'); return; }
   wszystko();
-  notkaMakiety(!ile ? 'Logo dodane. Wybierzesz je w edytorze nadruku.' : `Logo jest już w ${nadrukow(ile)}.${roznica ? ` Koszyk: ${plusMinus(roznica)} netto${p.kolory?.length > 1 ? `, bo logo ma ${ileKolorow(p.kolory.length)}` : ''}.` : ''} Zajrzyj do każdego przed zamówieniem.`);
+  notkaMakiety(!ile ? 'Logo dodane. Wybierzesz je w edytorze nadruku.' : `Logo jest już w ${nadrukow(ile)}.${roznica ? ` ${wielka(naKoszyk(roznica))} netto${p.kolory?.length > 1 ? `, bo logo ma ${N.ileKolorow(p.kolory.length)}` : ''}.` : ''} Zajrzyj do każdego przed zamówieniem.`);
 }
-/** Zmiana, którą da się cofnąć z notki. */
-function zCofnieciem(tekst, zmien) {
+/** Zmiana, którą da się cofnąć z notki. `wroc` – gdy zmiana zabiera miejsce, w którym stała klawiatura: staje ona na „Cofnij”, a potem wraca tam, gdzie wskaże `wroc`. */
+function zCofnieciem(tekst, zmien, skup = null, wroc = null) {
   const kopia = JSON.stringify(S);
   zmien(); N.zapisz(S); wszystko();
-  notkaMakiety(tekst(), null, ['Cofnij', () => { S = JSON.parse(kopia); N.zapisz(S); wszystko(); }]);
+  notkaMakiety(tekst(), null, ['Cofnij', () => { S = N.doCofniecia(S, kopia); N.zapisz(S); wszystko(); if (skup) skupNa(skup); else wroc?.(); }, ...(wroc ? [wroc] : [])]);
 }
+/** Zmiana bez „Cofnij”: starsza notka znika, bo cofnięcie zabrałoby i tę zmianę. */
+function bezCofania() { N.zapisz(S); document.getElementById('notka-makiety')?.classList.remove('widoczna'); wszystko(); }
 function usun(id) {
   const u = uzyte(id); pytanie = null;
   zCofnieciem(() => (u ? `Plik usunięty. Nadruki bez logo: ${u}.` : 'Plik usunięty.'), () => {
     S.kolejnosc = S.kolejnosc.filter((x) => x !== id);
-    for (const n of Object.values(S.nadruki)) if (n.plik === id) Object.assign(n, { plik: null, stan: 'brak' });
-    delete S.pliki[id];
-  });
+    for (const n of Object.values(S.nadruki)) if (n.plik === id) { Object.assign(n, { plik: null, stan: 'brak' }); delete n.wyjatek; delete n.ksztalt; delete n.biel; }
+    delete S.pliki[id]; if (FK.U.plik === id) FK.U.plik = null;
+  }, '#t-loga'); skupNa('#t-loga');
 }
 
 /** Bez logo albo z plikiem do poprawki cena jest „od”: liczymy ją na razie dla 1 koloru. */
@@ -173,24 +218,28 @@ function zmywarkaHtml(nr, wLiscie = false) {
   const w = z.inny;
   if (z.recznie) return wLiscie ? '' : `<p class="znacznik-sprawdzenia">${ZNAK.ok}<span>Wybrane: mycie ręczne. <button type="button" class="link-przycisk" data-recznie="${nr}" data-wybor="nie">Zmień decyzję</button></span></p>`;
   const srodek = `<div class="nd-dalej">${w ? `<div class="nd-rada"><button type="button" class="nd-maly" data-wypalany="${nr}">Zmień na nadruk do zmywarki</button><span>${esc(w.technika)}, ${esc(malaLitera(w.miejsce))}: ${w.roznica ? `${plusMinus(w.roznica)}/szt., cały koszyk ${plusMinus(w.razem)}` : 'w tej samej cenie'}</span></div>` : ''}<button type="button" class="nd-maly" data-recznie="${nr}">Zostawiam, będzie mycie ręczne</button></div>`;
-  return wLiscie ? srodek : `<details class="nd-zmywarka" id="zmywarka-${nr}"><summary>${ZNAK.ryzyko}<span>Nadruk nie do zmywarki. Zdecyduj</span></summary><p>${esc(z.tekst)}</p>${srodek}</details>`;
+  return wLiscie ? srodek : `<details class="nd-zmywarka" id="zmywarka-${nr}"><summary>${ZNAK.ryzyko}<span>Nadruk nie do zmywarki</span><b class="nd-maly">Zdecyduj</b></summary><p>${esc(z.tekst)}</p>${srodek}</details>`;
 }
 function podepnijZmywarke(el) {
   const lista = el.id === 'sprawdzenie'; // decyzja podjęta na liście zostawia klienta na liście
   el.querySelectorAll('[data-wypalany]').forEach((b) => b.addEventListener('click', () => { const nr = b.dataset.wypalany, w = wypalany(S, nr), cel = lista ? '#t-sprawdzenie' : `#n-${nr}`; bezSkoku(cel, () => zCofnieciem(() => `Zmienione: ${malaLitera(w.technika)}, ${malaLitera(w.miejsce)}.`, () => Object.assign(S.nadruki[nr], w.zmiana, S.nadruki[nr].plik ? { stan: 'auto' } : {}))); document.querySelector(lista ? cel : `${cel} .nd-maly`).focus({ preventScroll: true }); }));
-  el.querySelectorAll('[data-recznie]').forEach((b) => b.addEventListener('click', () => { const nr = b.dataset.recznie; if (b.dataset.wybor) delete S.nadruki[nr].recznie; else S.nadruki[nr].recznie = S.nadruki[nr].t; N.zapisz(S); bezSkoku(lista ? `#sp-${nr}` : `#n-${nr}`, wszystko); if (lista) document.querySelector(`#sp-${nr} button`).focus({ preventScroll: true }); else if (b.dataset.wybor) { const d = document.getElementById(`zmywarka-${nr}`); d.open = true; d.querySelector('summary').focus({ preventScroll: true }); } else document.querySelector(`#pozycje [data-recznie="${nr}"]`)?.focus({ preventScroll: true }); }));
+  el.querySelectorAll('[data-recznie]').forEach((b) => b.addEventListener('click', () => { const nr = b.dataset.recznie; if (b.dataset.wybor) delete S.nadruki[nr].recznie; else S.nadruki[nr].recznie = S.nadruki[nr].t; bezSkoku(lista ? `#sp-${nr}` : `#n-${nr}`, bezCofania); if (lista) document.querySelector(`#sp-${nr} button`).focus({ preventScroll: true }); else if (b.dataset.wybor) { const d = document.getElementById(`zmywarka-${nr}`); d.open = true; d.querySelector('summary').focus({ preventScroll: true }); } else document.querySelector(`#pozycje [data-recznie="${nr}"]`)?.focus({ preventScroll: true }); }));
 }
 // ── Pozycje ─────────────────────────────────────────────
 const OPIS = { gotowy: ['ok', 'Ustawiony'], ryzyko: ['ryzyko', 'Ustawiony, ale '], auto: ['', 'Do ustawienia'], zle: ['zle', ''], brak: ['', 'Bez logo'] };
 function nadruk(nr) {
-  const { n, p, m, t, o, stan } = wynik(S, nr), { poz } = czesci(nr), [znak, opis] = OPIS[stan];
-  const farby = t.klasa === 'bezFarby' ? '' : t.maxKolory === 0 || t.klasa === 'pelnyKolor' ? ', pełny kolor' : `, ${ileKolorow(o.kolory)}`;
-  const tekst = stan === 'zle' ? ({ technika: 'Ten plik to zwykły obrazek, a tu potrzebny jest SVG', kolory: 'Za dużo kolorów w logo na tę technikę', rozmiar: 'W tym rozmiarze wyjdzie nieostro', plik: 'Plik wymaga poprawki' })[o.zle[0].kod] : stan === 'ryzyko' ? opis + o.ryzyko[0].krotko : stan === 'auto' && o.ryzyko.length ? `${opis}: ${o.ryzyko[0].krotko}` : opis;
+  const { n, p, m, t, o, r, stan } = wynik(S, nr), { poz } = czesci(nr), [znak, opis] = OPIS[stan], q = N.pytanieNadruku(S, nr);
+  const farby = r.nic || (r.z === 'numery' && !r.mapa) ? '' : N.opisFarb(r, o.kolory), probki = r.farby.map((f) => `<i style="background:${f.hex}"></i>`).join('');
+  const tekst = stan === 'zle' ? ({ technika: 'Ten plik to zwykły obrazek, a tu potrzebny jest SVG', kolory: r.z === 'folia' ? `Folia ma jeden kolor, a logo ${p?.kolory?.length}` : p?.farbaNie ? (m.maPelny ? 'To logo wejdzie tylko w pełnym kolorze' : { przejscie: 'Logo ma przejście kolorów, a farba go nie odda', przezrocze: 'Logo ma półprzezroczyste części, a farba kryje' }[p.farbaNie] ?? 'Logo ma za dużo kolorów na farbę') : `Ta technika drukuje ${ileFarba(t.maxKolory)}, a logo potrzebuje ${o.kolory}`, bialy: 'Biały nadruk na białym produkcie', nic: 'W tej wersji nic się nie wydrukuje', rozmiar: 'W tym rozmiarze wyjdzie nieostro', plik: 'Plik wymaga poprawki' })[o.zle[0].kod] : stan === 'ryzyko' ? opis + o.ryzyko[0].krotko : stan === 'auto' && o.ryzyko.length ? `${opis}: ${o.ryzyko[0].krotko}` : opis;
+  // jeden stan na nadruk, od najważniejszego: błąd, decyzja klienta, brak sprzedaży, ryzyko; reszta jest w edytorze i w „Sprawdzeniu koszyka”
+  const czeka = N.czekaNaNumer(S, nr), [ikonaStanu, slowo] = stan === 'zle' ? [ZNAK.zle, tekst] : q ? [ZNAK.ryzyko, 'Czeka na Twoją decyzję: '] : r.z === 'niepewne' ? [ZNAK.uwaga, 'Tego nadruku jeszcze nie zamówisz'] : czeka && S.zrodlo === 'brak' ? [ZNAK.uwaga, `${ustawiony(stan) ? 'Ustawiony, ale zamówisz go dopiero' : 'Zamówisz dopiero'}, gdy będzie wzornik farb`] : [znak || o.ryzyko.length ? ZNAK[znak || 'ryzyko'] : '', tekst];
   const akcja = stan === 'gotowy' || stan === 'ryzyko' ? 'Zmień' : stan === 'zle' ? 'Popraw' : 'Ustaw nadruk';
   return `<li class="nd-wiersz s-${stan}" id="n-${nr}"><a class="nd-obraz" href="edytor.html?n=${nr}" tabindex="-1" aria-hidden="true">${kadr(poz, m, { n: p ? n : null, p, t, ramka: !p, zblizenie: 1.7 })}</a>
-    <div><strong>${esc(m.nazwa)}</strong><span class="meta">${esc(t.nazwa)}${farby}${p ? `, logo <span class="liczba">${mmk(n.szer)} × ${mmk(n.szer / prop(p))} mm</span>` : ''}</span>
-      <span class="nd-stan">${znak || o.ryzyko.length ? ZNAK[znak || 'ryzyko'] : ''}<span>${esc(tekst)}</span></span></div>
-    <a class="nd-maly${akcja === 'Zmień' ? '' : ' mocny'}" href="edytor.html?n=${nr}" aria-label="${akcja === 'Ustaw nadruk' ? akcja : `${akcja} nadruk`}: ${esc(poz.nazwa)}, ${esc(m.nazwa)}">${akcja}</a></li>`;
+    <div><strong>${esc(m.nazwa)}</strong><span class="meta">${esc(t.nazwa)}${p ? `, logo <span class="liczba">${mmk(n.szer)} × ${mmk(n.szer / prop(p))} mm</span>` : ''}</span>
+      ${farby && p ? `<span class="fk-druk">${probki ? `<span class="fk-kropki" aria-hidden="true">${probki}</span>` : ''}<span class="liczba">${esc(farby)}</span></span>` : ''}
+      <span class="nd-stan">${ikonaStanu}<span>${esc(slowo)}${stan !== 'zle' && q ? `<button type="button" class="link-przycisk" data-fk="otworz" data-id="${q.id}" data-hex="${q.hex ?? ''}">${esc(FK.temat(q))}</button>` : ''}</span></span>${czeka && S.zrodlo === 'brak' && stan !== 'zle' && !q && FK.dzisFarba(nr) ? `<a class="fk-dzis" href="edytor.html?n=${nr}&wersje=1" aria-label="Nie chcesz czekać? Wydrukuj logo jedną ${FK.dzisFarba(nr)}: ${esc(poz.nazwa)}, ${esc(m.nazwa)}">Nie chcesz czekać? Wydrukuj logo jedną ${FK.dzisFarba(nr)}</a>` : ''}
+      ${czeka && S.zrodlo === 'awaria' ? '<span class="fk-czeka">Dobieramy farby</span>' : ''}</div>
+    <a class="nd-maly${naKolei().nr === nr && akcja !== 'Zmień' ? ' mocny' : ''}" href="edytor.html?n=${nr}" aria-label="${akcja === 'Ustaw nadruk' ? akcja : `${akcja} nadruk`}: ${esc(poz.nazwa)}, ${esc(m.nazwa)}">${akcja}</a>${stan === 'zle' ? '' : FK.biel(nr)}</li>`;
 }
 function pozycje(c) {
   const el = document.getElementById('pozycje');
@@ -209,10 +258,10 @@ function pozycje(c) {
   el.querySelectorAll('[data-ile]').forEach((x) => x.addEventListener('change', () => {
     const i = Number(x.dataset.ile);
     if (x.value === 'inna') { x.value = nakladNr(S, i); notkaMakiety('W sklepie wpiszesz dowolną liczbę sztuk. Makieta ma ceny policzone dla czterech.'); return; }
-    S.naklady[i] = Number(x.value); N.zapisz(S); wszystko(); document.getElementById(x.id).focus();
+    S.naklady[i] = Number(x.value); bezCofania(); document.getElementById(x.id).focus();
   }));
   podepnijZmywarke(el);
-  el.querySelectorAll('[data-zabierz]').forEach((b) => b.addEventListener('click', () => { const i = Number(b.dataset.zabierz); zCofnieciem(() => `${D.pozycje[i].nazwa}: usunięte z koszyka.`, () => S.usuniete.push(i)); }));
+  el.querySelectorAll('[data-zabierz]').forEach((b) => b.addEventListener('click', () => { const i = Number(b.dataset.zabierz); zCofnieciem(() => `${D.pozycje[i].nazwa}: usunięte z koszyka.`, () => S.usuniete.push(i), null, () => { const x = document.querySelector(`[data-zabierz="${i}"]`) ?? document.querySelector('[data-zabierz], .nd-pusty a'); x?.focus({ preventScroll: true }); }); }));
 }
 
 // ── Podsumowanie ────────────────────────────────────────
@@ -224,10 +273,18 @@ function suma(c) {
   document.getElementById('pasek').classList.toggle('schowany', widacSume);
   const N_ = numery(S), zlote = c.suma / 100, poziom = PROGI.filter((p) => zlote >= p).length - 1, brakuje = PROGI[poziom + 1] ? PROGI[poziom + 1] - zlote : 0;
   const stany = N_.map((nr) => wynik(S, nr).stan), ile = (f) => stany.filter(f).length, gotowe = ile(ustawiony), zle = ile((x) => x === 'zle'), bez = ile((x) => x === 'brak'), od = bez || zle;
-  const nast = N_.find((nr, k) => stany[k] === 'zle') ?? N_.find((nr, k) => !ustawiony(stany[k])), zostalo = N_.length - gotowe, mycie = N_.find((nr) => { const z = N.zmywarka(S, nr); return z && !z.recznie; });
+  const zostalo = N_.length - gotowe, mycie = N_.find((nr) => { const z = N.zmywarka(S, nr); return z && !z.recznie; }), { pytania, niepewne, czeka } = N.coZostalo(S), kolej = naKolei(), oLogo = `${pytania.length} ${odmiana(pytania.length, 'pytanie', 'pytania', 'pytań')} o logo`;
+  const otworz = (klasa, napis) => `<button type="button" class="${klasa}" data-fk="otworz" data-id="${kolej.q.id}" data-hex="${kolej.q.hex ?? ''}">${napis}</button>`;
+  const dalej = { logo: () => '<a class="nd-maly mocny" href="#loga">Dodaj logo</a>', pytanie: () => otworz('nd-maly mocny', `Zdecyduj: ${esc(FK.temat(kolej.q))}`), nadruk: () => `<a class="nd-maly mocny" href="edytor.html?n=${kolej.nr}">${wynik(S, kolej.nr).stan === 'zle' ? 'Popraw nadruk' : 'Ustaw następny'}</a>`, zmywarka: () => `<a class="nd-maly mocny nd-decyzja-p" href="#zmywarka-${kolej.nr}">Zdecyduj: mycie w zmywarce</a>`, niepewne: () => `<a class="nd-maly mocny" href="edytor.html?n=${kolej.nr}">Zmień technikę</a>`, wzornik: () => '', gotowe: () => '<button type="button" class="nd-maly mocny" data-makieta="W sklepie zobaczysz tu swoje nadruki. Makieta pokazuje gotowy przykład na butelce." data-link="wizualizacja.html|Otwórz przykład">Zobacz wizualizację do akceptacji</button>' }[kolej.typ]();
+  // reszta spraw po tej, która ma przycisk: każda jest linkiem do swojego miejsca
+  const zly = N_.filter((nr) => wynik(S, nr).stan === 'zle'), nieust = N_.filter((nr) => ['auto', 'brak'].includes(wynik(S, nr).stan)), poKolei = (a) => (kolej.typ === 'nadruk' && a.includes(kolej.nr) ? a.filter((x) => x !== kolej.nr) : a);
+  const potem = kolej.typ === 'logo' ? [] : [
+    ...pytania.slice(1).map((q) => `<button type="button" class="link-przycisk" data-fk="otworz" data-id="${q.id}" data-hex="${q.hex ?? ''}">${esc(FK.temat(q))}</button>`),
+    ...[[poKolei(zly), 'do poprawki'], [poKolei(nieust), 'do ustawienia']].filter(([a]) => a.length).map(([a, co]) => `<a href="edytor.html?n=${a[0]}">${a.length} ${odmiana(a.length, 'nadruk', 'nadruki', 'nadruków')} ${co}</a>`),
+    ...(mycie && kolej.typ !== 'zmywarka' ? [`<a class="nd-decyzja-p" href="#zmywarka-${mycie}">mycie w zmywarce</a>`] : [])];
   document.getElementById('suma').innerHTML = `<h2 id="t-suma" class="meta" style="font-weight:600;color:var(--grafit)">Razem netto</h2>
     <div class="suma liczba">${od ? '<span class="nd-od">od</span> ' : ''}${gr(c.suma)}</div>
-    ${od ? `<p class="meta nd-dopoki">${bez ? 'Dopóki nie ma logo, liczymy nadruk w 1 kolorze. Po jego dodaniu cena może się zmienić.' : 'Nadruk do poprawki liczymy na razie w 1 kolorze. Z właściwym plikiem cena może się zmienić.'}</p>` : ''}
+    ${od ? `<p class="meta nd-dopoki">${bez ? 'Dopóki nie ma logo, liczymy nadruk jedną farbą. Po jego dodaniu cena może się zmienić.' : 'Gdy poprawisz nadruk, cena może się jeszcze zmienić.'}</p>` : ''}
     <div class="meta">${D.transport ? `Dostawa: ${gr(D.transport)}. Przygotowanie druku jest w cenie.` : 'Dostawa i przygotowanie druku są w cenie.'} Z VAT 23%: ${od ? 'od ' : ''}<span class="liczba">${gr(Math.round(c.suma * 1.23))}</span>.</div>
     ${c.osobno > c.suma ? `<div class="uwaga" style="margin-top:16px"><strong>Razem taniej o ${gr(c.osobno - c.suma)}</strong> niż te same pozycje kupione osobno.</div>` : ''}
     <div class="skala" aria-label="Poziom cenowy koszyka">
@@ -237,13 +294,14 @@ function suma(c) {
     </div>
     <p class="meta">${brakuje ? `Dołóż jeszcze <strong class="liczba" style="color:var(--grafit)">${zl(brakuje)}</strong>, a spadną ceny wszystkich pozycji.` : 'Masz już najniższe ceny.'}</p>
     ${N_.length ? `<div class="nd-postep"><div class="nd-kreski" aria-hidden="true">${stany.map((x) => `<i class="s-${x}"></i>`).join('')}</div>
-      <p><strong>${zostalo ? `Nadruki ustawione: ${gotowe} z ${N_.length}` : 'Wszystkie nadruki ustawione'}</strong>${zle ? `<span class="nd-nie">${zle} ${odmiana(zle, 'wymaga', 'wymagają', 'wymaga')} poprawki</span>` : ''}${mycie ? `<a class="nd-decyzja" href="#zmywarka-${mycie}">Do decyzji: mycie w zmywarce</a>` : ''}</p>
-      ${zostalo ? `<a class="nd-maly mocny" href="${S.kolejnosc.length ? `edytor.html?n=${nast}` : '#loga'}">${S.kolejnosc.length ? 'Ustaw następny' : 'Dodaj logo'}</a>` : '<button type="button" class="nd-maly" data-makieta="W sklepie zobaczysz tu swoje nadruki. Makieta pokazuje gotowy przykład na butelce." data-link="wizualizacja.html|Otwórz przykład">Zobacz wizualizację do akceptacji</button>'}</div>` : ''}
+      <p><strong>${zostalo ? `Nadruki ustawione: ${gotowe} z ${N_.length}` : kolej.typ === 'gotowe' ? 'Wszystkie nadruki ustawione' : 'Logo jest już ustawione na wszystkich produktach'}</strong>${kolej.typ === 'gotowe' || kolej.typ === 'wzornik' ? '' : '<span>Zanim zatwierdzisz projekt:</span>'}</p>
+      ${dalej}
+      <p>${potem.length ? `<span class="nd-potem">Potem: ${potem.join(', ')}</span>` : ''}${niepewne.length ? `<span>${niepewne.length} ${odmiana(niepewne.length, 'nadruku', 'nadruków', 'nadruków')} na razie nie zamówisz</span>` : ''}${czeka.length ? `<span class="fk-czeka">${S.zrodlo === 'brak' ? `${czeka.length} ${odmiana(czeka.length, 'nadruk', 'nadruki', 'nadruków')} zamówisz dopiero, gdy będzie wzornik farb` : 'Dobieramy farby'}</span>` : ''}</p></div>` : ''}
     <button class="przycisk" type="button" style="width:100%;margin-top:16px" data-makieta="${esc(PDF)}">Poproś o ofertę PDF</button>
     <p class="meta" style="margin:8px 0 0">To jeszcze nie zamówienie. ${zostalo ? 'Ofertę dostaniesz także teraz, a nadruki dokończysz później.' : 'Dostaniesz PDF z cenami, a zamówienie potwierdzisz osobno.'}</p>
     <button class="link-przycisk nd-sprawdz" type="button" id="sprawdz" aria-expanded="false" aria-controls="sprawdzenie">Sprawdź i zoptymalizuj mój koszyk</button>
     <div class="opiekun"><span class="awatar" aria-hidden="true" style="width:40px;height:40px"></span><span>Nietypowe zamówienie? <button type="button" class="link-przycisk" data-makieta="W sklepie otworzy się krótka wiadomość do opiekuna, z dołączonym tym koszykiem.">Napisz do opiekuna</button></span></div>`;
-  document.getElementById('pasek').innerHTML = `<div class="nd-pasek"><span class="cena liczba">${od ? 'od ' : ''}${gr(c.suma)}</span><span class="meta">netto, ${zostalo ? `<a href="${S.kolejnosc.length ? `edytor.html?n=${nast}` : '#loga'}">${S.kolejnosc.length ? `ustawione ${gotowe} z ${N_.length}` : 'dodaj logo'}</a>` : 'nadruki ustawione'}</span></div><a class="przycisk" href="#t-suma" data-makieta="${esc(PDF)}">Poproś o ofertę</a>`;
+  document.getElementById('pasek').innerHTML = `<div class="nd-pasek"><span class="cena liczba">${od ? 'od ' : ''}${gr(c.suma)}</span><span class="meta">netto, ${kolej.typ === 'logo' ? '<a href="#loga">dodaj logo</a>' : kolej.typ === 'pytanie' ? otworz('link-przycisk', oLogo) : kolej.typ === 'nadruk' ? `<a href="edytor.html?n=${kolej.nr}">ustawione ${gotowe} z ${N_.length}</a>` : 'nadruki ustawione'}</span></div><a class="przycisk" href="#t-suma" data-makieta="${esc(PDF)}">Poproś o ofertę</a>`;
   document.getElementById('sprawdz').addEventListener('click', () => pokazSprawdzenie(true));
 }
 /** Na telefonie pasek z ceną znika, gdy widać podsumowanie: dwa przyciski „Poproś o ofertę” naraz tylko mylą. */
@@ -252,22 +310,29 @@ new IntersectionObserver(([e]) => { widacSume = e.isIntersecting; document.getEl
 function wszystko() { const c = ceny(S); odswiezLicznik(); loga(); pozycje(c); suma(c); if (!document.getElementById('sprawdzenie').hidden) pokazSprawdzenie(false); }
 
 /* ── Sprawdź i zoptymalizuj: wszystko, co klient powinien wiedzieć przed zamówieniem (to samo trafia do oferty PDF) ── */
-const ikona = (poziom) => `<span class="znak-${poziom}" aria-hidden="true">${{ uwaga: '!', czeka: '?', info: '+', ok: '✓' }[poziom]}</span>`;
+/* uwaga – błąd, którego nie da się wydrukować (czerwień); decyzja – czeka na klienta albo wymaga jego zgody (pomarańczowy) */
+const ikona = (poziom) => `<span class="znak-${poziom}" aria-hidden="true">${{ uwaga: '!', decyzja: '!', czeka: '?', info: '+', ok: '✓' }[poziom]}</span>`;
 function sprawdzenie() {
-  const pkt = [], zlote = ceny(S).suma / 100, prog = PROGI.find((x) => x > zlote), stan = (x) => numery(S).filter((nr) => wynik(S, nr).stan === x), bez = stan('brak'), auto = stan('auto');
-  if (bez.length) pkt.push({ poziom: 'uwaga', tytul: `${bez.length} ${odmiana(bez.length, 'nadruk nie ma', 'nadruki nie mają', 'nadruków nie ma')} logo`, tresc: 'Bez niego nie ruszymy z drukiem, a cena jest orientacyjna.', dalej: `<a class="nd-maly mocny" href="${S.kolejnosc.length ? `edytor.html?n=${bez[0]}` : '#loga'}">${S.kolejnosc.length ? 'Wybierz logo' : 'Dodaj logo'}</a>` });
-  if (auto.length) pkt.push({ poziom: 'czeka', tytul: `${auto.length} ${odmiana(auto.length, 'nadruk', 'nadruki', 'nadruków')} do ustawienia`, tresc: 'Logo ustawiliśmy na środku pola. Zobacz, czy stoi tam, gdzie chcesz, i zapisz.', dalej: `<a class="nd-maly" href="edytor.html?n=${auto[0]}">Ustaw po kolei</a>` });
+  const pkt = [], stan = (x) => numery(S).filter((nr) => wynik(S, nr).stan === x), bez = stan('brak'), auto = stan('auto');
+  for (const q of N.coZostalo(S).pytania) pkt.push({ poziom: 'decyzja', tytul: `Potrzebna Twoja decyzja: ${FK.temat(q)}`, tresc: `${FK.trescPytania(q)} ${FK.wyjscia(q)} Bez odpowiedzi nie zatwierdzisz projektu.`, dalej: `<button type="button" class="nd-maly mocny" data-fk="otworz" data-id="${q.id}" data-hex="${q.hex ?? ''}">Zdecyduj</button>` });
+  for (const nr of stan('zle')) pkt.push({ poziom: 'uwaga', tytul: `${czesci(nr).poz.nazwa}, ${wynik(S, nr).m.nazwa.toLowerCase()}`, tresc: `${wynik(S, nr).o.zle[0].kod === 'bialy' ? 'Biały nadruk na białym produkcie. ' : ''}${wynik(S, nr).o.zle[0].tekst}`, dalej: `<a class="nd-maly mocny" href="edytor.html?n=${nr}">Popraw nadruk</a>` });
+  if (bez.length) pkt.push({ poziom: 'decyzja', tytul: `${bez.length} ${odmiana(bez.length, 'nadruk nie ma', 'nadruki nie mają', 'nadruków nie ma')} logo`, tresc: 'Bez niego nie ruszymy z drukiem, a cena jest orientacyjna.', dalej: `<a class="nd-maly mocny" href="${S.kolejnosc.length ? `edytor.html?n=${bez[0]}` : '#loga'}">${S.kolejnosc.length ? 'Wybierz logo' : 'Dodaj logo'}</a>` });
+  if (auto.length) pkt.push({ poziom: 'czeka', tytul: `${auto.length} ${odmiana(auto.length, 'nadruk', 'nadruki', 'nadruków')} do ustawienia`, tresc: 'Logo ustawiliśmy na środku pola. Zobacz, czy stoi tam, gdzie chcesz, i zapisz.', dalej: `<a class="nd-maly mocny" href="edytor.html?n=${auto[0]}">Ustaw po kolei</a>` });
+  for (const d of S.kolejnosc.filter(uzyte).flatMap((id) => N.decyzje(S, id))) pkt.push({ poziom: 'ok', tytul: d.typ === 'tlo' ? `${S.pliki[d.id].nazwa}: ${{ zostaw: 'białe tło zostaje', bezTla: 'białe tło usunięte', samoTlo: 'białe tło usunięte', bezBieli: 'cała biel usunięta' }[S.pliki[d.id].oTlo]}` : `Kolor ${S.pliki[d.id].kolory.find((k) => k.hex === d.hex).nazwa}: farba ${N.farbaKodu(d.f.kod).nazwa}`, tresc: `Taka jest Twoja decyzja${d.typ === 'farba' && d.f.d >= 2 ? ` (${d.f.zgoda.opis})` : ''}. Dopiszemy ją do oferty.`, dalej: `<button type="button" class="link-przycisk" data-fk="${d.typ === 'tlo' ? 'tlo-zmien' : 'otworz'}" data-id="${d.id}" data-hex="${d.hex ?? ''}">Zmień decyzję</button>` });
+  if (numery(S).some((nr) => N.czekaNaNumer(S, nr))) pkt.push({ poziom: 'czeka', tytul: S.zrodlo === 'brak' ? 'Nadruki czekające na wzornik farb' : 'Dobieramy farby', tresc: S.zrodlo === 'brak' ? FK.CZEKAMY : FK.PRZERWA });
   for (const nr of numery(S)) {
-    const { i, poz } = czesci(nr), { o, t, m, stan } = wynik(S, nr), gdzie = `${poz.nazwa}, ${m.nazwa.toLowerCase()}`;
-    if (stan === 'zle') pkt.push({ poziom: 'uwaga', tytul: gdzie, tresc: o.zle[0].tekst, dalej: `<a class="nd-maly mocny" href="edytor.html?n=${nr}">Popraw nadruk</a>` });
-    else for (const x of o.ryzyko) pkt.push({ poziom: 'uwaga', tytul: gdzie, tresc: x.tekst, dalej: `<a class="nd-maly" href="edytor.html?n=${nr}">Otwórz nadruk</a>` });
+    const { i, poz } = czesci(nr), { o, t, m, r, stan } = wynik(S, nr), gdzie = `${poz.nazwa}, ${m.nazwa.toLowerCase()}`;
+    if (stan !== 'zle') for (const x of o.ryzyko) pkt.push({ poziom: 'decyzja', tytul: gdzie, tresc: x.tekst, dalej: `<a class="nd-maly" href="edytor.html?n=${nr}">Otwórz nadruk</a>` });
+    if (r.z === 'niepewne') pkt.push({ poziom: 'decyzja', tytul: gdzie, tresc: FK.zdania(nr)[0], dalej: `<a class="nd-maly" href="edytor.html?n=${nr}">Zmień technikę</a>` });
     const z = N.zmywarka(S, nr);
-    if (z) pkt.push(z.recznie ? { poziom: 'ok', id: nr, tytul: `${poz.nazwa}: mycie ręczne`, tresc: 'Taka jest Twoja decyzja. Dopiszemy ją do oferty.', dalej: `<button type="button" class="link-przycisk" data-recznie="${nr}" data-wybor="nie">Zmień decyzję</button>` } : { poziom: 'uwaga', id: nr, tytul: `${poz.nazwa}: nadruk nie do zmywarki`, tresc: z.tekst, dalej: zmywarkaHtml(nr, true) });
+    if (z) pkt.push(z.recznie ? { poziom: 'ok', id: nr, tytul: `${poz.nazwa}: mycie ręczne`, tresc: 'Taka jest Twoja decyzja. Dopiszemy ją do oferty.', dalej: `<button type="button" class="link-przycisk" data-recznie="${nr}" data-wybor="nie">Zmień decyzję</button>` } : { poziom: 'decyzja', id: nr, tytul: `${poz.nazwa}: nadruk nie do zmywarki`, tresc: z.tekst, dalej: zmywarkaHtml(nr, true) });
   }
-  if (prog) pkt.push({ poziom: 'info', tytul: `Do niższych cen brakuje ${zl(prog - zlote)}`, tresc: 'Po dołożeniu tej kwoty stanieją wszystkie pozycje, także te, które już tu są.' });
+  let pierwszy = true; for (const x of pkt) x.dalej = x.dalej?.replace(' mocny', () => { const y = pierwszy ? ' mocny' : ''; pierwszy = false; return y; }); // jeden ciemny przycisk na liście: pierwsza sprawa
   return pkt;
 }
-/** Najwyżej trzy konkretne oszczędności: większy nakład, gdy dodatkowe sztuki są dużo tańsze, albo tańsza technika, którą ten plik przejdzie bez uwag. */
+/** „farba T390”, „czarna farba”, a bez wzornika „farba brązowa”. */
+const farbaSlowem = (f) => (/^T\d/.test(f.nazwa) ? `farba ${f.nazwa}` : `${f.nazwa.replace(/y$/, 'a').replace(/([kg])i$/, '$1a')} farba`);
+/** Najwyżej trzy konkretne oszczędności: większy nakład, gdy dodatkowe sztuki są dużo tańsze, mniej farb albo tańsza technika, którą ten plik przejdzie bez uwag. */
 function oszczednosci() {
   const c = ceny(S), wynikowe = [];
   D.pozycje.forEach((poz, i) => {
@@ -277,14 +342,18 @@ function oszczednosci() {
       const doplata = ceny({ ...S, naklady: { ...S.naklady, [i]: wiecej } }).suma - c.suma, kazda = Math.round(doplata / (wiecej - q));
       if (doplata > 0 && kazda < c.szt[i] * 0.6) naj.push({ zysk: (c.szt[i] - kazda) * (wiecej - q), tytul: `${poz.nazwa}: ${szt(wiecej)} zamiast ${q}`, tresc: `Do całego koszyka dopłacasz ${gr(doplata)}. Wychodzi ${gr(kazda)} za każdą dodatkową sztukę, a teraz płacisz ${gr(c.szt[i])}.`, napis: `Zmień na ${szt(wiecej)}`, zmien: () => { S.naklady[i] = wiecej; } });
     }
+    for (const [s] of poz.sloty.entries()) {
+      const nr = `${i}-${s}`, { n, p, t, m, r } = wynik(S, nr), j = r.farby.length > 1 && !N.pytanieNadruku(S, nr) ? N.jednaFarba(p, t, m, n) : null, zysk = j ? c.suma - ceny({ ...S, nadruki: { ...S.nadruki, [nr]: { ...n, wyjatek: j.wyjatek } } }).suma : 0;
+      if (zysk >= 2000) naj.push({ zysk: zysk * 0.9, tytul: `${poz.nazwa}: jedna farba, taniej o ${gr(zysk)}`, tresc: `${m.nazwa}: ${j.wersja.krotko}, ${farbaSlowem(j.farba)}. Teraz ${r.farby.length} farby.`, obraz: kadr(poz, m, { n: { ...n, wyjatek: j.wyjatek }, p, t, zblizenie: 1.4, aspekt: 1.2 }), napis: 'Wydrukuj jedną farbą', zmien: () => { S.nadruki[nr].wyjatek = j.wyjatek; if (n.stan === 'gotowy') n.stan = 'auto'; } });
+    }
     if (poz.sloty.length === 1) {
       const nr = `${i}-0`, { p, t } = wynik(S, nr), n = S.nadruki[nr];
       for (const [k, m] of poz.miejsca.entries()) for (const x of m.techniki) {
-        if (x.nazwa === t.nazwa || (t.ostrz?.some((o) => o.poziom === 'info') && x.ostrz?.some((o) => o.poziom === 'uwaga'))) continue;
-        const zaDuzo = p.kolory?.length > 1 && x.maxKolory === 1 && x.klasa === 'farby', kol = zaDuzo ? p.kolory.find((y) => !N.slabeKolory(p, x, m).includes(y)) : null, p2 = kol ? N.jednymKolorem(p, kol) : p, id = kol ? `${n.plik}-${kol.hex.slice(1)}` : n.plik;
-        const zm = { m: k, t: x.id, plik: id, ...N.wstaw(p2, m, 0, x) }, o = N.sprawdz(p2, x, m, zm.szer); if (o.zle.length || o.ryzyko.length) continue;
-        const zysk = c.suma - ceny({ ...S, pliki: { ...S.pliki, [id]: p2 } }, { [nr]: zm }).suma;
-        if (zysk >= 5000 && zysk >= c.szt[i] * q * 0.1) naj.push({ zysk, tytul: `${poz.nazwa}: taniej o ${gr(zysk)}`, tresc: `${x.nazwa}, ${malaLitera(m.nazwa)}, zamiast: ${malaLitera(t.nazwa)}.${kol ? ` Logo wydrukujemy wtedy w jednym kolorze: ${kol.nazwa}.` : x.klasa === 'bezFarby' ? ' Logo będzie w kolorze materiału, bez farby.' : ''}${zm.szer < n.szer * 0.8 ? ` Będzie też mniejsze: ${mmk(zm.szer)} mm szerokości, a teraz ma ${mmk(n.szer)} mm.` : ''}`, napis: 'Zmień technikę', zmien: () => { if (!S.pliki[id]) { S.pliki[id] = p2; S.kolejnosc.push(id); } Object.assign(S.nadruki[nr], zm, { stan: 'auto' }); } });
+        if (x.nazwa === t.nazwa || N.zasada(x) === 'niepewne' || (S.zrodlo === 'brak' && N.czekaTechnika(S, p, x, m)) || (t.ostrz?.some((o) => o.poziom === 'info') && x.ostrz?.some((o) => o.poziom === 'uwaga'))) continue;
+        const zm = { ...n, m: k, t: x.id, ...N.wstaw(p, m, 0, x) }, j = N.sprawdz(p, x, m, zm).zle.some((y) => y.kod === 'kolory') ? N.jednaFarba(p, x, m, zm) : null; if (j) zm.wyjatek = j.wyjatek;
+        const o = N.sprawdz(p, x, m, zm); if (o.zle.length || o.ryzyko.length) continue;
+        const zysk = c.suma - ceny(S, { [nr]: zm }).suma;
+        if (zysk >= 5000 && zysk >= c.szt[i] * q * 0.1) naj.push({ zysk, tytul: `${poz.nazwa}: taniej o ${gr(zysk)}`, tresc: `${x.nazwa}, ${malaLitera(m.nazwa)}, zamiast: ${malaLitera(t.nazwa)}.${j ? ` Logo wydrukujemy wtedy jedną farbą (${farbaSlowem(j.farba)}, ${j.wersja.krotko}).` : x.klasa === 'bezFarby' ? ' Logo będzie w kolorze materiału, bez farby.' : ''}${zm.szer < n.szer * 0.8 ? ` Będzie też mniejsze: ${mmk(zm.szer)} mm szerokości, a teraz ma ${mmk(n.szer)} mm.` : ''}`, obraz: kadr(poz, m, { n: zm, p, t: x, zblizenie: 1.4, aspekt: 1.2 }), napis: 'Zmień technikę', zmien: () => { Object.assign(S.nadruki[nr], zm, { stan: 'auto' }); } });
       }
     }
     if (naj.length) wynikowe.push(naj.sort((a, b) => b.zysk - a.zysk)[0]);
@@ -292,12 +361,12 @@ function oszczednosci() {
   return wynikowe.sort((a, b) => b.zysk - a.zysk).slice(0, 3);
 }
 function pokazSprawdzenie(skup) {
-  const el = document.getElementById('sprawdzenie'), pkt = sprawdzenie(), taniej = oszczednosci(), uwag = pkt.filter((x) => ['uwaga', 'czeka'].includes(x.poziom)).length;
+  const el = document.getElementById('sprawdzenie'), pkt = sprawdzenie(), taniej = oszczednosci(), zlote = ceny(S).suma / 100, prog = PROGI.find((x) => x > zlote), uwag = pkt.filter((x) => ['uwaga', 'decyzja', 'czeka'].includes(x.poziom)).length;
   el.innerHTML = `<h2 class="h2" id="t-sprawdzenie" tabindex="-1">Sprawdzenie koszyka</h2>
     <p class="meta">${uwag ? 'Zanim zamówisz, przejdź te punkty. Trafią też do oferty PDF.' : 'Wszystko gotowe. Te ustalenia dopiszemy do oferty PDF.'}</p>
     <ul class="sprawdzenie-lista">${pkt.map((x) => `<li class="punkt-${x.poziom}"${x.id ? ` id="sp-${x.id}"` : ''}>${ikona(x.poziom)}<div><strong>${esc(x.tytul)}</strong><p>${esc(x.tresc)}</p>${x.dalej ? `<div class="nd-dalej">${x.dalej}</div>` : ''}</div></li>`).join('')}</ul>
-    ${taniej.length ? `<h3 class="h3 nd-taniej">Co może się opłacić</h3><ul class="sprawdzenie-lista">${taniej.map((x, k) => `<li class="punkt-info">${ikona('info')}<div><strong>${esc(x.tytul)}</strong><p>${esc(x.tresc)}</p><div class="nd-dalej"><button type="button" class="nd-maly" data-taniej="${k}">${x.napis}</button></div></div></li>`).join('')}</ul>` : ''}`;
-  el.querySelectorAll('[data-taniej]').forEach((b) => b.addEventListener('click', () => { const x = taniej[b.dataset.taniej]; bezSkoku('#t-sprawdzenie', () => zCofnieciem(() => `${x.napis === 'Zmień technikę' ? 'Technika zmieniona' : 'Liczba sztuk zmieniona'}. Koszyk po zmianie: ${gr(ceny(S).suma)} netto.`, x.zmien)); document.getElementById('t-sprawdzenie').focus({ preventScroll: true }); }));
+    ${taniej.length || prog ? `<h3 class="h3 nd-taniej">Co może się opłacić</h3><ul class="sprawdzenie-lista">${prog ? `<li class="punkt-info">${ikona('info')}<div><strong>Do niższych cen brakuje ${zl(prog - zlote)}</strong><p>Po dołożeniu tej kwoty stanieją wszystkie pozycje, także te, które już tu są.</p></div></li>` : ''}${taniej.map((x, k) => `<li class="punkt-info">${ikona('info')}<div${x.obraz ? ' class="fk-z-obrazem"' : ''}><strong>${esc(x.tytul)}</strong><p>${esc(x.tresc)}</p>${x.obraz ?? ''}<div class="nd-dalej"><button type="button" class="nd-maly" data-taniej="${k}">${x.napis}</button></div></div></li>`).join('')}</ul>` : ''}`;
+  el.querySelectorAll('[data-taniej]').forEach((b) => b.addEventListener('click', () => { const x = taniej[b.dataset.taniej]; bezSkoku('#t-sprawdzenie', () => zCofnieciem(() => `${{ 'Zmień technikę': 'Technika zmieniona', 'Wydrukuj jedną farbą': 'Teraz jedna farba' }[x.napis] ?? 'Liczba sztuk zmieniona'}. Koszyk po zmianie: ${gr(ceny(S).suma)} netto.`, x.zmien)); document.getElementById('t-sprawdzenie').focus({ preventScroll: true }); }));
   el.hidden = false;
   document.getElementById('sprawdz').setAttribute('aria-expanded', 'true');
   podepnijZmywarke(el);
@@ -326,6 +395,6 @@ if (location.hash.startsWith('#n-')) {
   const wysokosc = new ResizeObserver(cel); wysokosc.observe(document.getElementById('tresc')); setTimeout(() => wysokosc.disconnect(), 5000);
 }
 // otwarcie decyzji o zmywarce z podsumowania
-document.addEventListener('click', (e) => { const a = e.target.closest('.nd-decyzja'); if (!a) return; e.preventDefault(); const d = document.querySelector(a.hash); d.open = true; d.scrollIntoView({ block: 'center' }); d.querySelector('summary').focus({ preventScroll: true }); });
+document.addEventListener('click', (e) => { const a = e.target.closest('.nd-decyzja, .nd-decyzja-p'); if (!a) return; e.preventDefault(); const d = document.querySelector(a.hash); d.open = true; d.scrollIntoView({ block: 'center' }); d.querySelector('summary').focus({ preventScroll: true }); });
 N.pokazNotke();
 }

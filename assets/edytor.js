@@ -1,0 +1,387 @@
+/* Makieta: edytor nadruku (projekt B1, etap 3). Adres: edytor.html?n=<pozycja>-<nadruk>.
+   Pole w milimetrach, jedna skala logo, przesuwanie palcem albo myszą (na polu i na zdjęciu), a każda czynność ma też przycisk i pole liczbowe.
+   Każda zmiana zapisuje się od razu jako „do ustawienia”; „Zapisz” ją potwierdza.
+   Kolory i numery Pantone (etap 4), akceptacja (etap 5) i PDF (etap 6) są tu tylko zapowiedziane notką makiety. */
+import { osadz, esc, zl, szt, odmiana, notkaMakiety } from './sklep.js';
+import {
+  D, FILTR, ZNAK, mm, mmk, liczba, ileKolorow, numery, nakladNr, wczytaj, zapisz, czesci, miejsceNr, wynik, wstaw, domiesc, najwieksza, obrys, rogi, skalujOdRogu,
+  prop, dookola, sprawdz, pasuje, ceny, kadr, logoWPolu, miniatura, opisPliku, wczytajPlik, zostawNotke, pokazNotke, zostawZmiane, poprzedniaZmiana, zmywarka, zJednejStrony,
+} from './nadruk.js';
+import { TECHNIKI } from './wiedza-techniki.js';
+
+const S = wczytaj();
+const NUMERY = numery(S);
+if (!NUMERY.length) location.replace('koszyk.html');
+const zadany = new URLSearchParams(location.search).get('n');
+const NR = NUMERY.includes(zadany) ? zadany : NUMERY[0];
+const { i: I, poz } = czesci(NR);
+const N = S.nadruki[NR], NAKLAD = nakladNr(S, I);
+const bylo = ceny(S).szt[I]; // cena, z którą klient tu wszedł
+const waski = matchMedia('(max-width: 767px)'), jednaKolumna = matchMedia('(max-width: 1023px)');
+let widok = 'produkt', wzorzec = !waski.matches || Math.max(miejsceNr(S, NR).W, miejsceNr(S, NR).H) <= 90, // na telefonie karta przy dużym polu zmniejszyłaby logo do kropki
+  opisyTechnik = false, przyciaga = { x: false, y: false }, ciagnie = null;
+const $ = (q) => document.querySelector(q);
+const gr = (x) => zl(x / 100);
+const plusMinus = (x) => `${x > 0 ? '+' : '−'}${gr(Math.abs(x))}`;
+const zmianaCeny = (x) => (x ? `${plusMinus(x)}/szt.` : 'w tej samej cenie');
+
+// Nadruk bez logo, a w koszyku jest już jakieś: wstawiamy je od razu.
+if (!N.plik && S.kolejnosc.length) { Object.assign(N, { plik: S.kolejnosc[0], stan: 'auto', ...wstaw(S.pliki[S.kolejnosc[0]], miejsceNr(S, NR)) }); zapisz(S); }
+
+// Stan sprzed zmian: do cofnięcia, gdy klient wyjdzie bez „Zapisz”.
+const PRZED = poprzedniaZmiana(NR) ?? structuredClone(N);
+let zapisane = false;
+addEventListener('pagehide', () => {
+  const inne = ['m', 't', 'plik', 'szer', 'cx', 'cy', 'kat'].some((k) => (PRZED[k] ?? 0) !== (N[k] ?? 0));
+  if (zapisane || !inne) { zostawZmiane(null); return; }
+  const r = ceny(S).szt[I] - ceny(S, { [NR]: PRZED }).szt[I];
+  zostawZmiane({ nr: NR, przed: PRZED, tekst: `${poz.nazwa}: zmiana została${r ? `, ${plusMinus(r)}/szt.` : '.'} Nadruk jest nadal do ustawienia.` });
+});
+
+document.getElementById('tresc').innerHTML = `${FILTR}<div class="kontener nd">
+  <nav class="okruchy nd-okruchy" aria-label="Gdzie jesteś"><a href="koszyk.html#n-${NR}">Koszyk ofertowy</a><span aria-hidden="true">/</span><span aria-current="page">Nadruk ${NUMERY.indexOf(NR) + 1} z ${NUMERY.length}</span></nav>
+  <header class="nd-glowa"><div><h1>${esc(poz.nazwa)}</h1><p class="meta">${esc(poz.kolor)}, <span class="liczba">${szt(NAKLAD)}</span></p></div>
+    <nav class="nd-skok" aria-label="Pozostałe nadruki">${skok(-1)}${skok(1)}</nav></header>
+  <div class="nd-uklad">
+    <section class="nd-stol" aria-labelledby="t-stol">
+      <h2 class="ukryte" id="t-stol">Ustawienie logo</h2>
+      <div class="nd-przelacz" role="group" aria-label="Widok"><button type="button" data-widok="produkt" aria-pressed="true">Na produkcie</button><button type="button" data-widok="pole" aria-pressed="false">Pole nadruku</button></div>
+      <div class="nd-ekrany"><div class="nd-plotno" id="plotno"></div><figure class="nd-produkt" id="produkt"></figure></div>
+      <div class="nd-ster" id="ster"></div>
+      <details class="nd-dokladnie" id="dokladnie"${jednaKolumna.matches ? '' : ' open'}></details>
+    </section>
+    <div class="nd-panel"><section id="alarm" aria-live="polite" tabindex="-1"></section><div class="nd-wybory" id="panel"></div><section id="kontrola"></section></div>
+  </div>
+</div>
+<div class="nd-dol" id="pasek-dol"><p class="nd-powiedz" id="powiedz" role="status"></p><div id="dol"></div></div>`;
+/** Krótka wiadomość nad ceną: nie zasłania logo, zostaje do następnej zmiany. */
+function powiedz(tekst = '') { const el = $('#powiedz'); if (el.textContent !== tekst) el.textContent = tekst; }
+document.body.classList.add('nd-strona');
+osadz('gadzety');
+
+function skok(o) {
+  const nr = NUMERY[NUMERY.indexOf(NR) + o];
+  if (!nr) return `<span class="nd-strzalka" aria-hidden="true">${o < 0 ? '‹' : '›'}</span>`;
+  const c = czesci(nr);
+  return `<a class="nd-strzalka" href="edytor.html?n=${nr}" aria-label="${o < 0 ? 'Poprzedni' : 'Następny'} nadruk: ${esc(c.poz.nazwa)}, ${esc(miejsceNr(S, nr).nazwa)}">${o < 0 ? '‹' : '›'}</a>`;
+}
+
+// ── Płótno: pole w mm z linijkami ───────────────────────
+const LIN = 30, MAR = 14; // linijka i margines w px
+const jasnosc = (hex) => { const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)); return (r * 299 + g * 587 + b * 114) / 1000; };
+let K = 1; // px na mm
+function wzorzecDla(m) {
+  return Math.max(m.W, m.H) <= 90 ? { w: 23, h: 23, opis: 'Moneta 1 zł' } : { w: 85.6, h: 54, opis: 'Karta płatnicza' };
+}
+function plotno() {
+  const el = $('#plotno'), m = miejsceNr(S, NR), p = S.pliki[N.plik], { t } = wynik(S, NR);
+  if (!el.clientWidth) { el.innerHTML = ''; return; } // na telefonie widać naraz jeden widok
+  const wz = wzorzec ? wzorzecDla(m) : null, obok = wz ? wz.w + 6 : 0;
+  const cs = getComputedStyle(el), szer = el.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), wysMax = waski.matches ? 215 : Math.min(440, Math.max(260, innerHeight - (m.W / m.H > 1.8 ? 620 : 420)));
+  K = Math.min((szer - LIN - MAR) / (m.W + obok), (wysMax - LIN - MAR) / Math.max(m.H, wz?.h ?? 0));
+  const W = m.W * K, H = m.H * K, jasne = jasnosc(m.tlo) > 140;
+  const kroki = [1, 2, 5, 10, 20, 50, 100], maly = kroki.find((k) => k * K >= 5) ?? 100, duzy = kroki.find((k) => k >= maly && k * K >= 38 && k % maly === 0) ?? 100;
+  let lin = '', siatka = '';
+  for (let v = 0; v <= m.W + 0.01; v += maly) { const d = v % duzy === 0; lin += `<path d="M${LIN + v * K} ${LIN - 4}v${d ? -9 : -5}"/>`; if (d) lin += `<text x="${LIN + v * K}" y="11" text-anchor="${v === 0 ? 'start' : 'middle'}">${v}</text>`; if (d && v > 0 && v < m.W) siatka += `<path d="M${v * K} 0v${H}"/>`; }
+  for (let v = 0; v <= m.H + 0.01; v += maly) { const d = v % duzy === 0; lin += `<path d="M${LIN - 4} ${LIN + v * K}h${d ? -9 : -5}"/>`; if (d && v > 0) lin += `<text x="13" y="${LIN + v * K + 4}" text-anchor="end">${v}</text>`; if (d && v > 0 && v < m.H) siatka += `<path d="M0 ${v * K}h${W}"/>`; }
+  const ksztalt = (a) => (m.ksztalt === 'elipsa' ? `<ellipse cx="${W / 2}" cy="${H / 2}" rx="${W / 2}" ry="${H / 2}" ${a}/>` : `<rect width="${W}" height="${H}" ${a}/>`);
+  const suma = Math.max(H, (wz?.h ?? 0) * K);
+  const dy = (suma - H) / 2;
+  const widoki = dookola(m) ? [1, 2].map((x) => `<path class="nd-widok-linia" d="M${W * x / 3} 0v${H}"/>`).join('') : '';
+  el.innerHTML = `<svg id="svg" width="${Math.ceil(LIN + (m.W + obok) * K + MAR)}" height="${Math.ceil(LIN + suma + MAR)}" role="group" aria-label="Pole nadruku ${mmk(m.W)} × ${mmk(m.H)} mm">
+    <defs><clipPath id="nd-klip">${ksztalt('')}</clipPath></defs>
+    <g transform="translate(0 ${dy})"><g class="nd-linijka">${lin}</g>
+    <g transform="translate(${LIN} ${LIN})">${ksztalt(`fill="${m.tlo}"`)}<g class="nd-siatka ${jasne ? '' : 'na-ciemnym'}" clip-path="url(#nd-klip)">${siatka}${widoki}</g>
+      ${ksztalt(`class="nd-ramka ${jasne ? '' : 'na-ciemnym'}"`)}<g id="logo"></g></g></g>
+    ${wz ? wzorzecSvg(wz, LIN + (m.W + 6) * K, LIN + suma / 2) : ''}</svg>`;
+  if (p) logo(p, t);
+}
+function wzorzecSvg(w, x, y) {
+  const r = w.w / 2 * K;
+  if (w.w === 23) return `<g class="nd-wzorzec" transform="translate(${x + r} ${y})"><circle r="${r}"/><circle r="${r * 0.86}" class="wew"/><text class="nominal" y="${r * 0.22}" font-size="${r * 0.95}">1</text><text y="${r * 0.58}" font-size="${Math.max(10, r * 0.26)}">złoty</text></g>`;
+  const b = w.w * K, h = w.h * K;
+  return `<g class="nd-wzorzec" transform="translate(${x} ${y - h / 2})"><rect width="${b}" height="${h}" rx="${3.2 * K}"/><rect class="pasek" y="${h * 0.14}" width="${b}" height="${h * 0.18}"/><text x="${b / 2}" y="${h * 0.68}" font-size="12">karta</text></g>`;
+}
+function logo(p, t) {
+  const g = $('#logo');
+  if (!g) return;
+  const m = miejsceNr(S, NR), W = m.W * K, H = m.H * K, R = rogi(N, p).map((q) => [q.x * K, q.y * K]);
+  const { zle, ryzyko } = sprawdz(p, t, m, N.szer);
+  // `focus` musi przetrwać przerysowanie, dlatego uchwyt logo jest stały, a zmienia się jego wnętrze
+  if (!g.firstChild) {
+    g.innerHTML = `<g id="tresc-logo"></g><g id="prowadnice"></g><polygon id="chwyt" tabindex="0" role="button" aria-label="Logo. Strzałki przesuwają o 1 milimetr, z klawiszem Shift o 0,1. Plus i minus zmieniają rozmiar."/><g id="rogi">${[0, 1, 2, 3].map((r) => `<g data-rog="${r}"><circle class="cel" r="22"/><rect x="-6" y="-6" width="12" height="12"/></g>`).join('')}</g>`;
+    podepnij();
+  }
+  $('#tresc-logo').innerHTML = `<g transform="scale(${K})">${logoWPolu(N, p, t.klasa === 'bezFarby')}</g>`;
+  $('#prowadnice').innerHTML = `${przyciaga.x ? `<path d="M${W / 2} 0v${H}"/>` : ''}${przyciaga.y ? `<path d="M0 ${H / 2}h${W}"/>` : ''}`;
+  $('#chwyt').setAttribute('points', R.map((q) => q.join(',')).join(' '));
+  $('#logo').classList.toggle('zle', zle.length > 0); $('#logo').classList.toggle('ryzyko', !zle.length && ryzyko.length > 0);
+  // przy małym logo uchwyty odsuwają się na zewnątrz, żeby go nie zasłaniać
+  const a = Math.hypot(R[1][0] - R[0][0], R[1][1] - R[0][1]), b = Math.hypot(R[2][0] - R[1][0], R[2][1] - R[1][1]), dal = Math.min(14, Math.max(0, (64 - Math.min(a, b)) / 2));
+  const u = [(R[1][0] - R[0][0]) / a, (R[1][1] - R[0][1]) / a], v = [(R[2][0] - R[1][0]) / b, (R[2][1] - R[1][1]) / b];
+  $('#rogi').querySelectorAll('[data-rog]').forEach((el, i) => { const [s, w] = [[-1, -1], [1, -1], [1, 1], [-1, 1]][i]; el.setAttribute('transform', `translate(${R[i][0] + (s * u[0] + w * v[0]) * dal},${R[i][1] + (s * u[1] + w * v[1]) * dal})`); });
+}
+function podepnij() {
+  const g = $('#logo'), svg = $('#svg');
+  const naMm = (e) => { const r = $('#logo').getScreenCTM(); return { x: (e.clientX - r.e) / r.a / K, y: (e.clientY - r.f) / r.d / K }; };
+  g.addEventListener('pointerdown', (e) => {
+    const rog = e.target.closest('[data-rog]'); e.preventDefault(); e.stopPropagation();
+    $('#chwyt').focus({ preventScroll: true });
+    svg.setPointerCapture(e.pointerId);
+    const nrRogu = rog ? Number(rog.dataset.rog) : null, od = naMm(e), R = nrRogu === null ? null : rogi(N, S.pliki[N.plik])[nrRogu];
+    ciagnie = { rog: nrRogu, od, n: { ...N }, obok: R && { x: R.x - od.x, y: R.y - od.y } }; // palec rzadko trafia dokładnie w róg
+  });
+  svg.addEventListener('pointermove', (e) => {
+    if (!ciagnie) return;
+    const p = S.pliki[N.plik], m = miejsceNr(S, NR), q = naMm(e), prog = 6 / K;
+    if (ciagnie.rog !== null) Object.assign(N, skalujOdRogu(ciagnie.n, p, m, ciagnie.rog, { x: q.x + ciagnie.obok.x, y: q.y + ciagnie.obok.y }));
+    else przeciagnij(q, prog);
+    odswiez();
+  });
+  svg.addEventListener('pointerup', koniec); svg.addEventListener('pointercancel', koniec);
+  $('#chwyt').addEventListener('keydown', (e) => {
+    const k = e.shiftKey ? 0.1 : 1, ruch = { ArrowLeft: [-k, 0], ArrowRight: [k, 0], ArrowUp: [0, -k], ArrowDown: [0, k] }[e.key];
+    if (ruch) { e.preventDefault(); przesun(ruch[0], ruch[1]); } else if (e.key === '+' || e.key === '=') { e.preventDefault(); rozmiar(N.szer + k); } else if (e.key === '-') { e.preventDefault(); rozmiar(N.szer - k); }
+  });
+}
+
+/** Przesunięcie logo do punktu q (mm), z przyciąganiem do środka pola. */
+function przeciagnij(q, prog) {
+  const p = S.pliki[N.plik], m = miejsceNr(S, NR);
+  let cx = ciagnie.n.cx + q.x - ciagnie.od.x, cy = ciagnie.n.cy + q.y - ciagnie.od.y;
+  przyciaga = { x: Math.abs(cx - m.W / 2) < prog, y: Math.abs(cy - m.H / 2) < prog };
+  if (przyciaga.x) cx = m.W / 2; if (przyciaga.y) cy = m.H / 2;
+  Object.assign(N, domiesc({ ...N, cx, cy }, p, m));
+}
+function koniec() { if (!ciagnie) return; const ruszone = ciagnie.n.cx !== N.cx || ciagnie.n.cy !== N.cy || ciagnie.n.szer !== N.szer; ciagnie = null; przyciaga = { x: false, y: false }; if (ruszone) { zaokraglij(); zmieniono(); } else odswiez(); }
+/** To samo przeciąganie na zdjęciu produktu; układ współrzędnych (także obrócony) bierzemy z samego nadruku. */
+{
+  const el = $('#produkt');
+  const naMm = (e) => { const g = el.querySelector('.nd-naklad-logo').parentNode, q = new DOMPoint(e.clientX, e.clientY).matrixTransform(g.getScreenCTM().inverse()); return { x: q.x, y: q.y }; };
+  el.addEventListener('pointerdown', (e) => { if (!e.target.closest('.nd-naklad-logo')) return; e.preventDefault(); el.setPointerCapture(e.pointerId); ciagnie = { zdjecie: true, rog: null, od: naMm(e), n: { ...N } }; });
+  el.addEventListener('pointermove', (e) => { if (!ciagnie?.zdjecie) return; const g = el.querySelector('.nd-naklad-logo').parentNode.getScreenCTM(); przeciagnij(naMm(e), 6 / Math.hypot(g.a, g.b)); odswiez(); });
+  el.addEventListener('pointerup', koniec); el.addEventListener('pointercancel', koniec);
+}
+
+// ── Zmiany ──────────────────────────────────────────────
+const dolG = (x) => Math.round(x * 10) / 10;
+/** Po przeciągnięciu: szerokość i położenie obrysu do 0,1 mm, a środek pola zostaje dokładnie środkiem. */
+function zaokraglij() {
+  const p = S.pliki[N.plik], m = miejsceNr(S, NR), sx = Math.abs(N.cx - m.W / 2) < 0.05, sy = Math.abs(N.cy - m.H / 2) < 0.05;
+  N.szer = dolG(N.szer);
+  const o = obrys(N, p);
+  N.cx = sx ? m.W / 2 : dolG(o.x) + o.w / 2; N.cy = sy ? m.H / 2 : dolG(o.y) + o.h / 2;
+  Object.assign(N, domiesc(N, p, m));
+}
+/** Zmiana zapisuje się od razu, ale czeka na potwierdzenie przyciskiem „Zapisz”. */
+function zmieniono() { N.stan = 'auto'; zapisz(S); powiedz(); odswiez(); }
+function przesun(dx, dy) { Object.assign(N, domiesc({ ...N, cx: N.cx + dx, cy: N.cy + dy }, S.pliki[N.plik], miejsceNr(S, NR))); zmieniono(); }
+function rozmiar(szer) { Object.assign(N, domiesc({ ...N, szer: dolG(Math.max(3, szer)) }, S.pliki[N.plik], miejsceNr(S, NR))); zmieniono(); }
+function obroc(kat) { Object.assign(N, domiesc({ ...N, kat: ((Math.round(kat) % 360) + 360) % 360 }, S.pliki[N.plik], miejsceNr(S, NR))); zmieniono(); }
+function polozenie(os, v) {
+  const o = obrys(N, S.pliki[N.plik]);
+  przesun(os === 'x' ? v - o.x : 0, os === 'y' ? v - o.y : 0);
+}
+
+// ── Sterowanie pod polem ────────────────────────────────
+function ster() {
+  const p = S.pliki[N.plik], m = miejsceNr(S, NR), wz = wzorzecDla(m);
+  $('#dokladnie').hidden = !p;
+  $('#ster').innerHTML = p ? `
+    <div class="nd-skala"><button type="button" class="nd-kw" data-rob="mniej" aria-label="Mniejsze logo o 1 mm">−</button>
+      <input type="range" id="suwak" min="0" max="1000" aria-label="Rozmiar logo"><button type="button" class="nd-kw" data-rob="wiecej" aria-label="Większe logo o 1 mm">+</button>
+      <button type="button" class="nd-maly" data-rob="max">Powiększ do maksimum i wyśrodkuj</button></div>` : `<label class="nd-zrzut" for="nowy">${ZNAK.plus}<span><strong>Dodaj logo</strong><span class="meta">Wskoczy na środek pola, a Ty zdecydujesz, co dalej. SVG, PNG lub JPG</span></span></label>`;
+  $('#dokladnie').innerHTML = p ? `<summary>Ustaw dokładnie, w milimetrach</summary>
+    <div class="nd-liczby">
+      <fieldset><legend>Rozmiar w mm</legend><div class="nd-para"><label><span>szerokość</span><input data-l="szer" inputmode="decimal"></label><span class="nd-spiecie" aria-hidden="true"></span><label><span>wysokość</span><input data-l="wys" inputmode="decimal"></label></div></fieldset>
+      <fieldset><legend>Od krawędzi pola w mm</legend><div class="nd-para"><label><span>od lewej</span><input data-l="x" inputmode="decimal"></label><label><span>od góry</span><input data-l="y" inputmode="decimal"></label></div></fieldset>
+      <fieldset><legend>Obrót w stopniach</legend><div class="nd-para"><label><span class="ukryte">obrót</span><input data-l="kat" inputmode="numeric"></label><button type="button" class="nd-maly" data-rob="obrot">Obróć o 90°</button></div></fieldset>
+      <fieldset><legend>Wyśrodkuj</legend><div class="nd-para"><button type="button" class="nd-maly" data-rob="sx">w poziomie</button><button type="button" class="nd-maly" data-rob="sy">w pionie</button></div></fieldset>
+    </div>
+    <div class="nd-podst"><p class="meta">Zmień szerokość albo wysokość, druga pójdzie za nią. Logo się nie rozciągnie, nawet na wyraźną prośbę.</p>
+      <label class="nd-ptaszek"><input type="checkbox" id="wzorzec"${wzorzec ? ' checked' : ''}><span>${wz.opis} dla porównania</span></label></div>` : '';
+  if (!p) return;
+  $('#suwak').addEventListener('input', (e) => { const mx = najwieksza(p, m, N.kat); rozmiar(3 + (mx - 3) * e.target.value / 1000); });
+  $('#wzorzec').addEventListener('change', (e) => { wzorzec = e.target.checked; plotno(); });
+  const wpisany = (v, wys) => { const mx = najwieksza(p, m, N.kat); rozmiar(v); if (v > mx + 0.05) powiedz(wys ? `Największa wysokość tutaj: ${mmk(mx / prop(p))} mm. Tyle ustawiliśmy.` : `Największa szerokość tutaj: ${mmk(mx)} mm. Tyle ustawiliśmy.`); };
+  $('#dokladnie').querySelectorAll('[data-l]').forEach((x) => {
+    const wez = () => { const v = liczba(x.value); if (v === null) { odswiez(); return; } ({ szer: () => wpisany(v), wys: () => wpisany(v * prop(p), true), x: () => polozenie('x', v), y: () => polozenie('y', v), kat: () => obroc(v) })[x.dataset.l](); };
+    x.addEventListener('change', wez); x.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); x.blur(); } });
+  });
+}
+const maksimum = () => { const m = miejsceNr(S, NR); Object.assign(N, { cx: m.W / 2, cy: m.H / 2, szer: najwieksza(S.pliki[N.plik], m, N.kat) }); zmieniono(); };
+$('.nd-stol').addEventListener('click', (e) => {
+  const r = e.target.closest('[data-rob]')?.dataset.rob, p = S.pliki[N.plik], m = miejsceNr(S, NR);
+  if (!r) return;
+  ({ mniej: () => rozmiar(N.szer - 1), wiecej: () => rozmiar(N.szer + 1), obrot: () => obroc(N.kat + 90),
+    max: maksimum,
+    sx: () => { Object.assign(N, domiesc({ ...N, cx: m.W / 2 }, p, m)); zmieniono(); }, sy: () => { Object.assign(N, domiesc({ ...N, cy: m.H / 2 }, p, m)); zmieniono(); } })[r]();
+});
+
+// ── Panel wyborów ───────────────────────────────────────
+function cenaPo(zmiana) { return ceny(S, { [NR]: zmiana }).szt[I]; }
+function panel() {
+  const { m, p, t } = wynik(S, NR), jedno = poz.sloty.length === 1;
+  const miejsca = jedno ? poz.miejsca : poz.sloty.map((_, k) => poz.miejsca[S.nadruki[`${I}-${k}`].m]);
+  const inne = jedno ? innePola(m) : [];
+  $('#panel').innerHTML = `
+  <section><h2 class="h3">${jedno ? 'Miejsce' : 'Nadruki na tym produkcie'}</h2><div class="nd-miejsca">${miejsca.map((x, k) => {
+    const tu = x === m, w = jedno ? null : wynik(S, `${I}-${k}`), ust = tu ? N : jedno ? null : S.nadruki[`${I}-${k}`];
+    return `<${jedno ? `button type="button" data-miejsce="${k}" aria-pressed="${tu}"` : `a href="edytor.html?n=${I}-${k}"${tu ? ' aria-current="true"' : ''}`} class="nd-miejsce">${kadr(poz, x, { ramka: true, aspekt: 1.25, n: !jedno && ust?.plik ? ust : null, p: !jedno && ust ? S.pliki[ust.plik] : null, t: w?.t })}<strong>${esc(x.nazwa)}</strong><span class="liczba">${mmk(x.W)} × ${mmk(x.H)} mm</span></${jedno ? 'button' : 'a'}>`; }).join('')}</div></section>
+  <section><h2 class="h3">Technika</h2><div class="nd-techniki" role="radiogroup" aria-label="Technika nadruku">${m.techniki.map((x) => {
+    const zle = p && !pasuje(p, x, m, N.szer);
+    return `<label class="nd-technika"><input type="radio" name="technika" value="${esc(x.id)}"${x === t ? ' checked' : ''}><span><strong>${esc(x.nazwa)}</strong><small>${x.klasa === 'bezFarby' ? 'ślad w materiale, bez koloru' : x.maxKolory === 0 || x.klasa === 'pelnyKolor' ? 'pełny kolor' : `do ${x.maxKolory} ${x.maxKolory === 1 ? 'koloru' : 'kolorów'}`}${zle ? ', <span class="nd-nie">nie dla tego pliku</span>' : ''}</small></span><b class="liczba"><span data-cena="${esc(x.id)}">${gr(cenaPo({ t: x.id }))}</span><small>za szt.</small></b></label>`; }).join('')}
+    ${inne.length ? `<p class="nd-inne">W innym polu tego produktu</p>${inne.map(({ k, x, mm_ }) => `<label class="nd-technika"><input type="radio" name="technika" value="${esc(x.id)}" data-pole="${k}"><span><strong>${esc(x.nazwa)}</strong><small>${esc(malaLitera(mm_.nazwa))}${p && !pasuje(p, x, mm_, 20) ? ', <span class="nd-nie">nie dla tego pliku</span>' : ''}</small></span><b class="liczba">${gr(cenaPo({ m: k, t: x.id, ...(p ? wstaw(p, mm_) : {}) }))}<small>za szt.</small></b></label>`).join('')}` : ''}</div>
+    ${opisTechnik(m)}</section>
+  <section id="logo-panel"><h2 class="h3">Logo</h2><div class="nd-pliki">${S.kolejnosc.map((id) => `<button type="button" class="nd-plik" data-plik="${id}" aria-pressed="${id === N.plik}">${miniatura(S.pliki[id])}<span>${esc(S.pliki[id].nazwa)}</span><small>${opisPliku(S.pliki[id])}</small></button>`).join('')}
+    <label class="nd-plik nd-dodaj">${ZNAK.plus}<span>${S.kolejnosc.length ? 'Dodaj inne' : 'Dodaj logo'}</span><small>SVG, PNG, JPG</small><input type="file" accept=".svg,.png,.jpg,.jpeg" class="ukryte" id="nowy"></label></div>
+    ${p?.kolory && t.klasa !== 'bezFarby' ? `<div class="nd-kolory"><span class="meta">Kolory w pliku</span>${p.kolory.map((k) => `<span class="nd-kolor"><i style="background:${k.hex}"></i>${esc(k.nazwa)}</span>`).join('')}${t.klasa === 'farby' ? '<button type="button" class="link-przycisk" data-makieta="W sklepie wybierzesz tu numery farb Pantone, a jeśli chcesz, także wersję logo w mniejszej liczbie kolorów.">Dobierz farby</button>' : ''}</div>` : ''}</section>`;
+  $('#opisy').addEventListener('toggle', (e) => { opisyTechnik = e.target.open; });
+  $('#panel').querySelectorAll('[data-miejsce]').forEach((b) => b.addEventListener('click', () => {
+    const nowe = poz.miejsca[b.dataset.miejsce];
+    if (nowe === miejsceNr(S, NR)) return;
+    N.m = Number(b.dataset.miejsce);
+    const plik = S.pliki[N.plik];
+    if (!nowe.techniki.some((x) => x.id === N.t)) N.t = (nowe.techniki.find((x) => plik && pasuje(plik, x, nowe, 20)) ?? nowe.techniki.find((x) => x.klasa === t.klasa) ?? nowe.techniki[0]).id;
+    if (plik) Object.assign(N, wstaw(plik, nowe), { stan: 'auto' });
+    zapisz(S); powiedz(); wszystko(`[data-miejsce="${b.dataset.miejsce}"]`);
+  }));
+  $('#panel').querySelectorAll('[name="technika"]').forEach((r) => r.addEventListener('change', () => { if (r.dataset.pole) { zmienPole(Number(r.dataset.pole), r.value); return; } N.t = r.value; if (N.plik) N.stan = 'auto'; zapisz(S); powiedz(); wszystko(`[name="technika"][value="${CSS.escape(r.value)}"]`); }));
+  $('#panel').querySelectorAll('[data-plik]').forEach((b) => b.addEventListener('click', () => { if (b.dataset.plik !== N.plik) zmienPlik(b.dataset.plik); wszystko(`[data-plik="${b.dataset.plik}"]`); }));
+  $('#nowy').addEventListener('change', async (e) => {
+    try {
+      const f = await wczytajPlik(e.target.files[0]), id = `moj${Date.now()}`, kopia = { ...N };
+      S.pliki[id] = f; S.kolejnosc.push(id); zmienPlik(id);
+      if (!zapisz(S)) { delete S.pliki[id]; S.kolejnosc.pop(); Object.assign(N, kopia); wszystko(); throw new Error('Makieta nie ma już miejsca na kolejne pliki. Usuń któryś w koszyku.'); }
+      wszystko();
+    } catch (b) { notkaMakiety(b.message); }
+  });
+}
+/** Techniki, których nie ma w tym polu, a są w innym polu tego samego produktu (najchętniej po tej samej stronie). */
+function innePola(m) {
+  const mam = new Set(m.techniki.map((x) => x.nazwa)), w = new Map(), strona = m.nazwa.split(/[ ,]/)[0];
+  poz.miejsca.forEach((mm_, k) => { if (mm_ !== m) for (const x of mm_.techniki) if (!mam.has(x.nazwa)) { const tu = mm_.nazwa.startsWith(strona), byl = w.get(x.nazwa); if (!byl || (tu && !byl.tu)) w.set(x.nazwa, { k, x, mm_, tu }); } });
+  return [...w.values()];
+}
+function zmienPole(k, t) {
+  const m = poz.miejsca[k], plik = S.pliki[N.plik];
+  Object.assign(N, { m: k, t }, plik ? { ...wstaw(plik, m), stan: 'auto' } : {}); zapisz(S);
+  powiedz(`Nowe miejsce: ${malaLitera(m.nazwa)}. Logo stoi na środku pola.`); wszystko(`[name="technika"][value="${CSS.escape(t)}"]`);
+}
+/** Inny plik w tym nadruku. Gdy zmienia się przez to cena, mówimy o ile i dlaczego. */
+function zmienPlik(id) {
+  const stary = S.pliki[N.plik], nowy = S.pliki[id], m = miejsceNr(S, NR), przed = ceny(S).szt[I], kol = wynik(S, NR).o.kolory;
+  // to samo logo w innej wersji zostaje na swoim miejscu; inne proporcje – wstawiamy od nowa
+  if (stary && Math.abs(prop(stary) - prop(nowy)) < 0.01) N.plik = id; else Object.assign(N, { plik: id, ...wstaw(nowy, m, N.kat ?? 0) });
+  N.stan = 'auto'; zapisz(S);
+  const w = wynik(S, NR), r = ceny(S).szt[I] - przed;
+  powiedz(r && w.o.kolory !== kol && !w.o.zle.length ? `${plusMinus(r)}/szt., bo to logo ma ${ileKolorow(w.o.kolory)}.` : '');
+}
+const malaLitera = (x) => x[0].toLowerCase() + x.slice(1);
+const OPISY = { 'Sitodruk na okrągło': 'sitodruk', 'Kalka ceramiczna': 'kalka', 'Nadruk cyfrowy dookoła': 'dookola', 'Grawer laserowy': 'grawer', Sitotransfer: 'transfer', 'Transfer cyfrowy': 'transfer', 'Transfer odblaskowy': 'transfer', Haft: 'haft', Tampodruk: 'tampodruk', Sitodruk: 'sitodruk' };
+/** Krótko o technikach z tej listy, bez wychodzenia z edytora. */
+function opisTechnik(m) {
+  const grupy = Map.groupBy(m.techniki, (x) => OPISY[x.nazwa]);
+  return `<details class="nd-opisy" id="opisy"${opisyTechnik ? ' open' : ''}><summary>${m.techniki.length > 1 ? 'Czym się różnią te techniki?' : 'Na czym polega ta technika?'}</summary>
+    <dl>${[...grupy].map(([id, x]) => { const o = TECHNIKI.find((k) => k.id === id); return o ? `<dt>${esc(x.map((k) => k.nazwa).join(', '))}</dt><dd>${esc(o.krotko)}</dd>` : ''; }).join('')}</dl>
+    <a href="wiedza-znakowanie.html" target="_blank" rel="noopener">Więcej w dziale Wiedza (nowa karta)</a></details>`;
+}
+/** Co zrobić z plikiem, którego ta technika nie przyjmie: inna technika tutaj, a jeśli żadna – inne miejsce. */
+function rady(p, m, t) {
+  const jedno = poz.sloty.length === 1, teraz = ceny(S).szt[I];
+  const szukaj = (k) => { const mm_ = poz.miejsca[k]; return mm_.techniki.filter((x) => x.id !== t.id).map((x) => { // ta sama technika po drugiej stronie niczego nie naprawi
+    const w = mm_ === m ? { cx: N.cx, cy: N.cy, szer: N.szer, kat: N.kat } : wstaw(p, mm_), dpi = sprawdz(p, x, mm_, w.szer).dpiMaks;
+    if (dpi && x.klasa === 'pelnyKolor' && w.szer > dpi) w.szer = dpi;
+    const o = sprawdz(p, x, mm_, w.szer);
+    if (o.zle.length || o.ryzyko.length || w.szer < 10) return null;
+    const zmiana = { m: k, t: x.id, ...w };
+    return { zmiana, technika: x.nazwa, miejsce: mm_ === m ? '' : malaLitera(mm_.nazwa), r: cenaPo(zmiana) - teraz, mniejsze: w.szer < (mm_ === m ? N.szer : wstaw(p, mm_).szer) - 0.05 ? w.szer : null }; }).filter(Boolean); };
+  const tu = szukaj(poz.miejsca.indexOf(m));
+  const gdzie = tu.length || !jedno ? tu : poz.miejsca.flatMap((x, k) => (x === m ? [] : szukaj(k)));
+  return gdzie.sort((a, b) => a.r - b.r).slice(0, 1);
+}
+const NAGLOWKI = { plik: 'Ten plik wymaga poprawki', technika: 'Ten plik nie pasuje do tej techniki', rozmiar: 'W tym rozmiarze wyjdzie nieostro', kontrast: 'Logo będzie słabo widać', linia: 'Najcieńsze linie mogą zniknąć', male: 'Logo jest bardzo małe' };
+/** Ramka przy podglądzie: co jest nie tak i jednym kliknięciem wyjście z sytuacji. */
+function alarm() {
+  const { o, p, t, m } = wynik(S, NR), el = $('#alarm'), co = o.zle.length ? o.zle : o.ryzyko;
+  const klasa = !p || !co.length ? '' : o.zle.length ? 'blad' : 'ryzyko';
+  const czyste = (id) => { const w = sprawdz(S.pliki[id], t, m, N.szer); return !w.zle.length && !w.ryzyko.some((x) => x.kod === 'kontrast'); };
+  const pliki = klasa && ['plik', 'technika', 'rozmiar', 'kontrast'].includes(co[0].kod) ? S.kolejnosc.filter((id) => id !== N.plik && czyste(id)).slice(0, 1) : [];
+  const R = klasa === 'blad' && co[0].kod !== 'plik' ? rady(p, m, t) : [], mx = p ? najwieksza(p, m, N.kat) : 0;
+  const html = !klasa ? '' : `<h2 class="h3">${ZNAK[klasa === 'blad' ? 'zle' : 'ryzyko']}<span>${NAGLOWKI[co[0].kod]}</span></h2>${co.map((x) => `<p>${esc(x.tekst)}</p>`).join('')}<div class="nd-wyjscia">${[
+    ...(o.dpiMaks >= 10 && t.klasa === 'pelnyKolor' ? [`<button type="button" class="nd-maly mocny" data-zmniejsz="${o.dpiMaks}">Zmniejsz do ${mmk(o.dpiMaks)} × ${mmk(o.dpiMaks / prop(p))} mm</button>`] : []),
+    ...pliki.map((id) => `<button type="button" class="nd-maly" data-uzyj="${id}">Użyj pliku ${esc(S.pliki[id].nazwa)}</button>`),
+    ...(klasa === 'ryzyko' && ['linia', 'male'].includes(co.at(-1).kod) && mx > N.szer + 0.5 ? ['<button type="button" class="nd-maly" data-powieksz>Powiększ do maksimum</button>'] : []),
+    ...(klasa === 'blad' && p.rodzaj === 'raster' ? ['<button type="button" class="nd-maly" data-makieta="W sklepie przerysujemy logo automatycznie i pokażemy Ci wynik do akceptacji. Gdyby się nie udało, zajmie się nim grafik.">Nie mam lepszego pliku, przerysujcie logo</button>'] : []),
+    ...R.map((r, k) => `<div class="nd-rada"><button type="button" class="nd-maly" data-rada="${k}">Zmień technikę</button><span><strong>${esc(r.technika)}</strong>${r.miejsce ? `, ${esc(r.miejsce)}` : ''}. ${r.mniejsze ? `Logo najwyżej ${mmk(r.mniejsze / 10)} cm szerokości, ` : ''}${zmianaCeny(r.r)}</span></div>`),
+  ].join('')}</div>`;
+  if (el._html === html) return; // czytnik ekranu nie powtarza tego samego przy każdym ruchu suwaka
+  el._html = html; el.className = klasa ? `nd-alarm s-${klasa}` : ''; el.innerHTML = html;
+  el.querySelector('[data-uzyj]')?.addEventListener('click', (e) => { zmienPlik(e.target.dataset.uzyj); wszystko(`[data-plik="${e.target.dataset.uzyj}"]`); });
+  el.querySelector('[data-zmniejsz]')?.addEventListener('click', (e) => rozmiar(Number(e.target.dataset.zmniejsz)));
+  el.querySelector('[data-powieksz]')?.addEventListener('click', maksimum);
+  el.querySelector('[data-rada]')?.addEventListener('click', () => { const r = R[0]; Object.assign(N, r.zmiana, { stan: 'auto' }); zapisz(S); powiedz(r.mniejsze ? `Logo ma teraz ${mmk(r.mniejsze / 10)} cm szerokości, żeby wyszło ostro.` : ''); wszystko(`[name="technika"][value="${CSS.escape(N.t)}"]`); });
+}
+function kontrola() {
+  const { o, p, t, m } = wynik(S, NR), z = zmywarka(S, NR), w = z?.inny, bok = zJednejStrony(N, p, m);
+  const rada = (id, napis, opis) => `<span class="nd-rada"><button type="button" class="nd-maly" id="${id}">${napis}</button>${opis ? `<span>${opis}</span>` : ''}</span>`;
+  const uwagi = [
+    ...(bok ? [['uwaga', `Z jednej strony widać naraz ok. ${bok} mm nadruku, a logo jest szersze. Nikt nie zobaczy go w całości bez obracania.`, rada('zmiesc', 'Zmieść na jednej stronie')]] : []),
+    ...(z ? [z.recznie ? ['ok', 'Mycie ręczne, tak wybrano.', rada('mycie-zmien', 'Zmień decyzję')] : ['uwaga', z.tekst, `${w ? rada('wypalany', 'Zmień na nadruk do zmywarki', `<strong>${esc(w.technika)}</strong>, ${esc(malaLitera(w.miejsce))}, ${zmianaCeny(w.roznica)}`) : ''}${rada('mycie', 'Zostawiam, będzie mycie ręczne')}`]] : []),
+    ...(t.ostrz ?? []).filter((x) => x.poziom !== 'uwaga').map((x) => ['ok', x.tekst]), ...o.uwagi.map((x) => ['uwaga', x]), ...(o.zle.length ? [] : o.dobrze.map((x) => ['ok', x]))];
+  $('#kontrola').innerHTML = !p || !uwagi.length ? '' : `<h2 class="h3">Sprawdzenie nadruku</h2><ul class="nd-spr">${uwagi.map(([k, x, w]) => `<li>${ZNAK[k]}<span>${esc(x)}${w ?? ''}</span></li>`).join('')}</ul>`;
+  $('#zmiesc')?.addEventListener('click', () => { Object.assign(N, domiesc({ ...N, szer: dolG(m.W / 3 * N.szer / obrys(N, p).w - 0.05), cx: m.W / 2 }, p, m)); zmieniono(); });
+  for (const [id, v] of [['mycie', t.id], ['mycie-zmien', undefined]]) $(`#${id}`)?.addEventListener('click', () => { N.recznie = v; zapisz(S); odswiez(); $(v ? '#mycie-zmien' : '#mycie').focus({ preventScroll: true }); });
+  $('#wypalany')?.addEventListener('click', () => { Object.assign(N, w.zmiana, { stan: 'auto' }); zapisz(S); powiedz('Zmienione na nadruk wypalany. Logo stoi teraz w nowym miejscu, więc sprawdź jego położenie.'); wszystko(`[name="technika"][value="${CSS.escape(N.t)}"]`); });
+}
+
+// ── Cena i zapis ────────────────────────────────────────
+function dol() {
+  const c = ceny(S).szt[I], r = c - bylo, w = wynik(S, NR), zle = w.o.zle.length > 0 || !N.plik, z = zmywarka(S, NR);
+  const wazne = !N.plik ? ['Dodaj logo, żeby zapisać', '#logo-panel'] : zle ? ['Zobacz, co poprawić, żeby zapisać', '#alarm'] : w.o.ryzyko.length ? [`Uwaga: ${w.o.ryzyko[0].krotko}`, '#alarm'] : zJednejStrony(N, w.p, w.m) ? ['Uwaga: logo nie zmieści się na jednej stronie', '#kontrola'] : z && !z.recznie ? ['Uwaga: nadruk nie do zmywarki', '#kontrola'] : null;
+  const doZrobienia = NUMERY.filter((x) => x !== NR && !['gotowy', 'ryzyko'].includes(wynik(S, x).stan)), k = NUMERY.indexOf(NR);
+  const dalej = doZrobienia.find((x) => NUMERY.indexOf(x) > k) ?? doZrobienia[0] ?? null;
+  $('#dol').innerHTML = `<div class="kontener"><div class="nd-cena"><strong class="cena liczba">${zle ? '<span class="nd-od">od</span> ' : ''}${gr(c)}</strong><span class="meta">za szt., razem <span class="liczba">${gr(c * NAKLAD)}</span> netto</span>${r ? `<span class="nd-roznica liczba">${plusMinus(r)} na sztuce</span>` : ''}${wazne ? `<button type="button" class="nd-czemu${zle ? ' s-zle' : ''}" data-cel="${wazne[1]}">${wazne[0]}</button>` : ''}</div>
+    <div class="nd-akcje">
+      ${dalej ? `<button type="button" class="przycisk drugi" data-zapis="koszyk"${zle ? ' disabled' : ''}>Zapisz i wróć</button><button type="button" class="przycisk" data-zapis="${dalej}"${zle ? ' disabled' : ''}>Zapisz i ustaw następny</button>` : `<button type="button" class="przycisk" data-zapis="koszyk"${zle ? ' disabled' : ''}>Zapisz i wróć do koszyka</button>`}</div></div>`;
+  $('#dol')._zostalo = doZrobienia.length;
+  document.body.style.setProperty('--wys-dol', `${$('#pasek-dol').offsetHeight}px`); // notka staje nad paskiem z ceną
+}
+$('#dol').addEventListener('click', (e) => {
+  if (e.target.closest('.nd-czemu')) { const el = $(e.target.closest('.nd-czemu').dataset.cel); const podglad = $('.nd-ekrany'), przyklejony = getComputedStyle(podglad).position === 'sticky'; el.style.scrollMarginTop = przyklejony ? `calc(var(--wys-naglowka, 64px) + ${podglad.offsetHeight + 12}px)` : ''; el.scrollIntoView({ block: przyklejony ? 'start' : 'center' }); if (N.plik) el.focus({ preventScroll: true }); else $('#nowy').focus({ preventScroll: true }); return; }
+  const z = e.target.closest('[data-zapis]')?.dataset.zapis;
+  if (!z) return;
+  N.stan = 'gotowy'; zapisz(S); zapisane = true;
+  const ile = $('#dol')._zostalo;
+  zostawNotke(ile ? `Nadruk zapisany. ${odmiana(ile, 'Został', 'Zostały', 'Zostało')} jeszcze ${ile} do ustawienia.` : 'Nadruk zapisany. To był ostatni, wszystkie są ustawione.');
+  location.href = z === 'koszyk' ? `koszyk.html#n-${NR}` : `edytor.html?n=${z}`;
+});
+
+// ── Odświeżanie ─────────────────────────────────────────
+function odswiez() {
+  const { p, t, m } = wynik(S, NR);
+  if (p) {
+    logo(p, t);
+    const o = obrys(N, p), mx = najwieksza(p, m, N.kat), v = { szer: mm(N.szer), wys: mm(o.wys), x: mm(o.x), y: mm(o.y), kat: String(N.kat) };
+    for (const x of document.querySelectorAll('#dokladnie [data-l]')) x.value = v[x.dataset.l];
+    const s = $('#suwak'); if (s) { if (document.activeElement !== s || ciagnie) s.value = Math.round((N.szer - 3) / Math.max(0.1, mx - 3) * 1000); s.setAttribute('aria-valuetext', `${mm(N.szer)} na ${mm(o.wys)} mm`); s.style.setProperty('--ile', `${(N.szer - 3) / Math.max(0.1, mx - 3) * 100}%`); }
+  }
+  const naturalny = m.W / m.H > 1.8 && m.wym ? Math.min(6, Math.max(1, m.wym[0] / m.wym[1])) : 1, dlugi = naturalny > 3 && waski.matches, aspekt = dlugi ? 2.6 : waski.matches ? Math.max(1.8, naturalny) : naturalny, wym = p ? `${mmk(N.szer)} × ${mmk(obrys(N, p).wys)} mm. ` : '';
+  $('#produkt').classList.toggle('pas', aspekt > 3);
+  $('#produkt').innerHTML = `${kadr(poz, m, { n: p ? N : null, p, t, ramka: true, aspekt, zblizenie: dlugi ? 1.3 : 3.2, alt: `${poz.nazwa}, ${m.nazwa}, podgląd nadruku` })}<figcaption class="meta">${waski.matches ? `${wym}${p ? 'Logo przesuniesz palcem. ' : ''}Kolor na żywo może się trochę różnić.` : `${dookola(m) && m.wym && m.wym[0] / m.wym[1] > 1.2 ? 'Ten sam kubek z trzech stron. ' : ''}${p ? 'Logo ma ' : ''}${wym}Kolor na żywo może wyjść trochę inaczej.`}</figcaption>`;
+  // przy cenie liczonej od powierzchni każda zmiana rozmiaru zmienia też ceny pozostałych technik
+  document.querySelectorAll('#panel [data-cena]').forEach((b) => { b.textContent = gr(cenaPo({ t: b.dataset.cena })); });
+  alarm(); if (!ciagnie) kontrola(); dol();
+}
+function wszystko(skup = null) { const m = miejsceNr(S, NR); $('.nd-ekrany').classList.toggle('szerokie', m.W / m.H > 1.8); panel(); ster(); plotno(); odswiez(); if (skup) $(skup)?.focus({ preventScroll: true }); }
+document.querySelectorAll('[data-widok]').forEach((b) => b.addEventListener('click', () => {
+  widok = b.dataset.widok;
+  document.querySelectorAll('[data-widok]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+  $('.nd-ekrany').dataset.widok = widok; if (widok === 'pole') plotno();
+}));
+$('.nd-ekrany').dataset.widok = widok;
+wszystko();
+pokazNotke(NR, powiedz);
+let szerokosc = innerWidth;
+addEventListener('resize', () => { if (innerWidth !== szerokosc) { szerokosc = innerWidth; plotno(); } });
+document.fonts?.ready.then(() => { plotno(); });

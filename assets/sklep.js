@@ -34,16 +34,18 @@ const IKONA = {
 };
 export const ikona = (n) => IKONA[n];
 
-const STRONY = [['index.html', 'Gadżety'], ['odziez.html', 'Odzież'], ['karta.html?p=parasol', 'Karta: parasol'], ['karta.html?p=butelka', 'Karta: butelka'], ['karta.html?p=parasol-raczka', 'Karta: parasol z rączką'], ['karta-odziez.html', 'Karta odzieży'], ['koszyk.html', 'Koszyk ofertowy'], ['wizualizacja.html', 'Wizualizacja'], ['wiedza.html', 'Wiedza']];
+const STRONY = [['index.html', 'Gadżety'], ['odziez.html', 'Odzież'], ['karta.html?p=parasol', 'Karta: parasol'], ['karta.html?p=butelka', 'Karta: butelka'], ['karta.html?p=parasol-raczka', 'Karta: parasol z rączką'], ['karta-odziez.html', 'Karta odzieży'], ['koszyk.html', 'Koszyk ofertowy'], ['edytor.html', 'Edytor nadruku'], ['wizualizacja.html', 'Wizualizacja'], ['wiedza.html', 'Wiedza']];
 
 // Sklepy branżowe (strony inspiracji): w pasku makiety jeden link do spisu branż (branze.html, generuje narzedzia/buduj-branze.mjs).
 STRONY.splice(STRONY.findIndex(([h]) => h === 'odziez.html') + 1, 0, ['branze.html', 'Branże']);
 
-/** Licznik przy koszyku: pozycje wariantu z asystenta (pamięć karty) albo przykładowego koszyka makiety (dane/koszyk.json: 4). */
+/** Licznik przy koszyku: pozycje wariantu z asystenta (pamięć karty) albo przykładowego koszyka makiety (dane/koszyk-nadruki.json: 5). */
 function licznikKoszyka() {
   try { const a = JSON.parse(sessionStorage.getItem('pd-koszyk-asystent') || 'null'); if (a?.grupy) return a.grupy.reduce((t, g) => t + g.pozycje.length, 0); } catch { /* uszkodzony zapis */ }
-  return 4;
+  try { return 5 - (JSON.parse(sessionStorage.getItem('pd-nadruki-2'))?.usuniete?.length ?? 0); } catch { return 5; }
 }
+/** Po dodaniu albo usunięciu produktu; przy pustym koszyku licznik znika. */
+export function odswiezLicznik() { const el = document.querySelector('.do-koszyka .licznik'), n = licznikKoszyka(); if (el) { el.textContent = n; el.hidden = !n; } }
 
 /** Nagłówek z przełącznikiem światów. swiat: 'gadzety' | 'odziez' | null */
 export function naglowek(swiat) {
@@ -56,7 +58,7 @@ export function naglowek(swiat) {
     <nav class="swiaty" aria-label="Dział sklepu">${s('gadzety', 'index.html', 'Gadżety')}${s('odziez', 'odziez.html', 'Odzież')}</nav>
     <label class="szukaj">${ikona('szukaj')}<span class="ukryte">Szukaj produktu</span><input type="search" placeholder="Szukaj: kubek, długopis, kod PD…"></label>
     <a class="link-wiedzy" href="wiedza.html"${tu.startsWith('wiedza') ? ' aria-current="page"' : ''}>${ikona('ksiazka')}<span>Wiedza</span></a>
-    <a class="do-koszyka" href="koszyk.html">${ikona('koszyk')}<span>Koszyk ofertowy</span><span class="licznik liczba">${licznikKoszyka()}</span></a>
+    <a class="do-koszyka" href="koszyk.html">${ikona('koszyk')}<span>Koszyk ofertowy</span><span class="licznik liczba"${licznikKoszyka() ? '' : ' hidden'}>${licznikKoszyka()}</span></a>
   </div></header>`;
 }
 
@@ -68,17 +70,20 @@ export function stopka() {
 }
 
 /** Notka makiety przy przycisku, który w sklepie coś zrobi: zawsze na dole ekranu, przy miejscu kliknięcia. */
-export function notkaMakiety(tekst, link = null) {
+export function notkaMakiety(tekst, link = null, akcja = null) {
   let n = document.getElementById('notka-makiety');
   if (!n) {
     n = document.createElement('div');
     n.id = 'notka-makiety'; n.className = 'toast'; n.setAttribute('role', 'status');
     document.body.append(n);
   }
-  n.innerHTML = `<span>${esc(tekst)}</span>${link ? `<a href="${link[0]}">${esc(link[1])}</a>` : ''}<button type="button" aria-label="Zamknij">×</button>`;
-  n.querySelector('button').onclick = () => n.classList.remove('widoczna');
+  n.innerHTML = `<span>${esc(tekst)}</span>${link ? `<a href="${link[0]}">${esc(link[1])}</a>` : ''}${akcja ? `<button type="button" class="toast-akcja">${esc(akcja[0])}</button>` : ''}<button type="button" aria-label="Zamknij">×</button>`;
+  n.querySelector('[aria-label="Zamknij"]').onclick = () => n.classList.remove('widoczna');
+  if (akcja) n.querySelector('.toast-akcja').onclick = () => { n.classList.remove('widoczna'); akcja[1](); };
   n.classList.add('widoczna');
-  clearTimeout(n._t); n._t = setTimeout(() => n.classList.remove('widoczna'), 7000);
+  // zwykła wiadomość schodzi z drogi przy następnej czynności; ta z cofnięciem czeka
+  if (!akcja) setTimeout(() => document.addEventListener('pointerdown', (e) => { if (!n.contains(e.target)) n.classList.remove('widoczna'); }, { once: true, capture: true }), 0);
+  clearTimeout(n._t); n._t = setTimeout(() => n.classList.remove('widoczna'), akcja ? 12000 : 7000); // na cofnięcie dajemy więcej czasu
 }
 
 export function osadz(swiat) {

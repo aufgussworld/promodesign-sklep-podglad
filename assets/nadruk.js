@@ -28,8 +28,11 @@ export const WZORY = {
 function wnetrze(p, plaski) {
   const g = p.adres ? `<image href="${p.adres}" width="${p.w}" height="${p.h}" preserveAspectRatio="xMidYMid meet"/>`
     : `${p.tlo && p.grafika !== 'opaska' ? `<rect width="${p.w}" height="${p.h}" fill="#fff"/>` : ''}${GRAFIKI[p.grafika].svg(p.barwa ?? '#046A38')}`;
+  if (p.jeden && !plaski) return `<filter id="nd-j${p.jeden.slice(1)}" color-interpolation-filters="sRGB"><feFlood flood-color="${p.jeden}"/><feComposite in2="SourceAlpha" operator="in"/></filter><g filter="url(#nd-j${p.jeden.slice(1)})">${g}</g>`;
   return plaski ? `<g filter="url(#nd-grawer)">${g}</g>` : g;
 }
+/** To samo logo w jednym wybranym kolorze; kształt i proporcje bez zmian. */
+export const jednymKolorem = (p, k) => ({ ...p, nazwa: `${p.nazwa}, tylko ${k.nazwa}`, kolory: [k], ...(p.adres ? { jeden: k.hex } : { grafika: 'logo', barwa: k.hex }) });
 /** Kolor graweru: ślad lasera w materiale, jaśniejszy albo ciemniejszy od produktu. */
 export const FILTR = `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="nd-grawer" color-interpolation-filters="sRGB"><feColorMatrix values="0 0 0 0 .55  0 0 0 0 .55  0 0 0 0 .57  0 0 0 1 0"/></filter></svg>`;
 export const miniatura = (p) => `<svg class="nd-mini-logo${p.kolory?.every((k) => k.bialy) ? ' ciemne' : ''}" viewBox="0 0 ${p.w} ${p.h}" role="img" aria-label="Logo z pliku ${esc(p.nazwa)}">${wnetrze(p)}</svg>`;
@@ -59,11 +62,18 @@ export function najwieksza(p, m, kat = 0) {
   const max = Math.hypot(m.W, m.H) * 2;
   return Math.max(0.1, dol01(max * polow((t) => wPolu({ cx: m.W / 2, cy: m.H / 2, szer: Math.max(0.01, max * t), kat }, p, m))));
 }
-export const dookola = (m) => /^Dookoła/.test(m.nazwa) && m.W / m.H > 1.8;
-/** Wstawienie: środek pola, największy rozmiar. Pole dookoła: na szerokość jednego widoku, żeby logo nie owinęło kubka. */
-export function wstaw(p, m, kat = 0) {
-  const max = najwieksza(p, m, kat);
-  return { cx: m.W / 2, cy: m.H / 2, szer: dookola(m) ? Math.min(max, dol01(m.W * 0.3)) : max, kat };
+/** Zdjęcie pokazuje naczynie z trzech stron. `sylw` = wiersze [y, brzegi trzech widoków] w px zdjęcia. */
+export const dookola = (m) => Boolean(m.sylw);
+/** Ile mm nadruku widać naraz z jednej strony: ćwierć szerokości zdjęcia z trzema widokami (zmierzone: 80 mm na kubku, 63–83 mm na stożku). */
+export const jednaStrona = (m) => (m.sylw ? dol01(m.wym[0] / 4 * m.W / m.px.szer) : null);
+/** Największa szerokość logo widocznego w całości z jednej strony, z małym zapasem. */
+export function naJednaStrone(p, m, kat = 0) { const o = obrys({ cx: 0, cy: 0, szer: 100, kat }, p); return Math.min(najwieksza(p, m, kat), dol01(jednaStrona(m) * 0.95 * 100 / o.w)); }
+/** Granice widoków na polu w mm, do linii na siatce. */
+export const graniceWidokow = (m) => (m.sylw ? [[2, 3], [4, 5]].map(([a, b]) => ((m.sylw[0][a] + m.sylw[0][b]) / 2 - m.px.x) * m.W / m.px.szer).filter((x) => x > 0 && x < m.W) : []);
+/** Wstawienie: środek pola, największy rozmiar. Dookoła: tyle, ile widać z jednej strony. Zwykły obrazek w pełnym kolorze: tyle, ile wyjdzie ostro. */
+export function wstaw(p, m, kat = 0, t = null) {
+  const max = dookola(m) ? naJednaStrone(p, m, kat) : najwieksza(p, m, kat), ostro = t && t.klasa === 'pelnyKolor' && p.rodzaj === 'raster' ? Math.max(5, dol01(p.px[0] / 300 * 25.4)) : Infinity;
+  return { cx: m.W / 2, cy: m.H / 2, szer: Math.min(max, ostro), kat };
 }
 /** Ta sama wielkość, najbliższe miejsce, w którym logo mieści się w polu; za duże logo – zmniejszone. */
 export function domiesc(n, p, m) {
@@ -112,9 +122,10 @@ export function sprawdz(p, t, m, szer) {
     if (p.linia == null) { uwagi.push('Obejrzyj drobne elementy na podglądzie. Bardzo cienkie linie potrafią zniknąć w druku.'); return; }
     const l = p.linia * szer / p.w;
     if (l < MIN_LINIA - 1e-6) ryzyko.push({ kod: 'linia', krotko: 'logo jest bardzo małe', tekst: `Najcieńsza linia w logo będzie miała ${l < 0.1 ? 'mniej niż 0,1' : mmk(l)} mm. Tak cienkie linie potrafią zniknąć, więc powiększ logo, jeśli się da.` });
-    else dobrze.push(`Najcieńsza linia po wydruku: ${mmk(l)} mm. Wystarczy, bo granica to ${mmk2(MIN_LINIA)} mm`);
+    else dobrze.push(`Cienkie linie wyjdą wyraźnie, najcieńsza będzie miała ${mmk2(l)} mm`);
   };
   if (wys < 3 || szer < 5) ryzyko.push({ kod: 'male', krotko: 'logo jest bardzo małe', tekst: `Logo ma tylko ${mmk(szer)} × ${mmk(wys)} mm. Z daleka nikt go nie przeczyta.` });
+  else { const mx = najwieksza(p, m); if (mx >= 60 && szer < mx * 0.2) ryzyko.push({ kod: 'drobne', krotko: 'logo bardzo małe jak na to miejsce', tekst: `Logo ma ${mmk(szer / 10)} cm szerokości, a zmieści się tu do ${mmk(Math.floor(mx / 10))} cm. Z kilku kroków trudno będzie je przeczytać.` }); }
   if (t.klasa === 'farby') {
     if (raster) blad('technika', `${jaki} Ta technika nakłada każdy kolor osobną farbą i potrzebuje pliku wektorowego (SVG), czyli takiego, który po powiększeniu zostaje ostry. Zwykle ma go grafik, który projektował logo.`);
     else wektor();
@@ -127,7 +138,8 @@ export function sprawdz(p, t, m, szer) {
       const dpi = p.px[0] / (szer / 25.4), maks = p.px[0] / 300 * 25.4;
       if (dpi < 300 - 1e-6) blad('rozmiar', `Na ${mmk(szer)} × ${mmk(wys)} mm ten plik ma za mało pikseli. Ostro wydrukujemy go najwyżej w rozmiarze ${mmk(dol01(maks))} × ${mmk(dol01(maks / prop(p)))} mm.`);
       else dobrze.push(`Plik wystarczy na ostry wydruk w tym rozmiarze (${Math.floor(dpi)} dpi, potrzeba 300)`);
-      if (p.tlo) uwagi.push('Plik nie ma przezroczystego tła, więc na kolorowym produkcie logo wyjdzie w prostokącie. Bez tła będzie w SVG albo w PNG z przezroczystością.');
+      if (p.tlo && m.tlo && kontrast('#FFFFFF', m.tlo) > 1.5) ryzyko.push({ kod: 'prostokat', krotko: 'logo w białym prostokącie', tekst: 'Plik nie ma przezroczystego tła, więc logo wyjdzie w białym prostokącie. Bez tła będzie w SVG albo w PNG z przezroczystością.' });
+      else if (p.tlo) uwagi.push('Plik nie ma przezroczystego tła, więc na kolorowym produkcie logo wyjdzie w prostokącie. Bez tła będzie w SVG albo w PNG z przezroczystością.');
     } else dobrze.push('Plik wektorowy, ostry w każdym rozmiarze');
   } else uwagi.push('Przy tej technice plik sprawdza człowiek. Szczegóły potwierdzimy z Tobą przed realizacją.');
   const slabe = slabeKolory(p, t, m).map((k) => k.nazwa);
@@ -135,16 +147,21 @@ export function sprawdz(p, t, m, szer) {
     const anonim = slabe.some((x) => x.startsWith('#')), kto = anonim ? (slabe.length > 1 ? 'Niektóre kolory logo będą' : 'Jeden z kolorów logo będzie') : slabe.length > 1 ? `Kolory ${lista(slabe)} będą` : `Kolor ${slabe[0]} będzie`;
     ryzyko.unshift({ kod: 'kontrast', krotko: 'słabo widać logo na tym kolorze', tekst: `${kto} słabo widać na tym produkcie. Wybierz inną wersję logo.` });
   }
-  if (!raster && wys >= 3 && wys < 10) uwagi.push(`Logo będzie miało ${mmk(wys)} mm wysokości. Jeśli jest w nim drobny napis, porównaj go z monetą obok pola.`);
+  if (!raster && wys >= 3 && wys < 10) uwagi.push(`Logo będzie miało ${mmk(wys)} mm wysokości. Jeśli jest w nim drobny napis, porównaj go z monetą na rysunku pola.`);
   const kolory = t.klasa === 'bezFarby' || t.maxKolory === 0 ? 1 : p.kolory?.length ?? 1;
   if (t.klasa !== 'bezFarby' && t.maxKolory > 0 && p.kolory) {
-    if (p.kolory.length > t.maxKolory) blad('technika', `Ta technika przyjmie najwyżej ${ileKolorow(t.maxKolory)}, a logo ma ${ileKolorow(p.kolory.length)}. Wybierz wersję logo w mniejszej liczbie kolorów.`);
+    if (p.kolory.length > t.maxKolory) blad('kolory', `Ta technika przyjmie najwyżej ${ileKolorow(t.maxKolory)}, a logo ma ${ileKolorow(p.kolory.length)}. ${t.maxKolory === 1 ? 'Możesz wydrukować je w jednym kolorze albo zmienić technikę.' : 'Wybierz wersję logo w mniejszej liczbie kolorów.'}`);
     else dobrze.push(`Kolory w logo: ${p.kolory.length}, limit tej techniki: ${t.maxKolory}`);
   }
   if (!zle.length) dobrze.push('Logo mieści się w polu, proporcje bez zmian');
   return { zle, ryzyko, uwagi, dobrze, kolory, dpiMaks: raster ? dol01(p.px[0] / 300 * 25.4) : null };
 }
 /** Czy technika w ogóle przyjmie ten plik (za mały rozmiar w pikselach da się naprawić zmniejszeniem). */
+/** Krótki powód przy technice, która nie przyjmie pliku; null = przyjmie. */
+export function czemuNie(p, t, m, szer) {
+  const z = p && sprawdz(p, t, m, szer).zle.find((x) => x.kod !== 'rozmiar');
+  return z ? { kolory: `najwyżej ${ileKolorow(t.maxKolory)}, a logo ma ${p.kolory?.length}`, plik: 'plik wymaga poprawki' }[z.kod] ?? 'potrzebny plik SVG' : null;
+}
 export const pasuje = (p, t, m, szer) => sprawdz(p, t, m, szer).zle.every((z) => z.kod === 'rozmiar');
 
 // ── Stan makiety (pamięć karty przeglądarki) ────────────
@@ -229,7 +246,8 @@ export function wypalany(S, nr) {
     if (!t.ostrz?.some((o) => o.poziom === 'info')) continue;
     const zmiana = { m: k, t: t.id, ...(p ? wstaw(p, m) : {}) };
     if (p && sprawdz(p, t, m, zmiana.szer).zle.length) continue;
-    return { zmiana, technika: t.nazwa, miejsce: m.nazwa, roznica: ceny(S, { [nr]: zmiana }).szt[i] - ceny(S).szt[i] };
+    const po = ceny(S, { [nr]: zmiana }), przed = ceny(S);
+    return { zmiana, technika: t.nazwa, miejsce: m.nazwa, roznica: po.szt[i] - przed.szt[i], razem: po.suma - przed.suma };
   }
   return null;
 }
@@ -238,30 +256,39 @@ export function zmywarka(S, nr) {
   const t = technikaNr(S, nr), x = t.ostrz?.find((o) => o.poziom === 'uwaga');
   return x ? { tekst: bezRady(x.tekst), inny: wypalany(S, nr), recznie: S.nadruki[nr].recznie === t.id } : null;
 }
-/** Ile mm logo widać naraz z jednej strony naczynia; zdjęcie dzieli obwód na trzy widoki. null = całe logo się mieści. */
-export function zJednejStrony(n, p, m) { return p && dookola(m) && obrys(n, p).w > m.W / 3 + 0.05 ? Math.floor(m.W / 3) : null; }
+/** Ile mm logo widać naraz z jednej strony naczynia. null = całe logo się mieści. */
+export function zJednejStrony(n, p, m) { return p && dookola(m) && obrys(n, p).w > jednaStrona(m) + 0.05 ? Math.floor(jednaStrona(m)) : null; }
 /** „Do zmywarki” bez rady, którą i tak zastępuje przycisk. */
 export const bezRady = (x) => x.replace(/ Jeśli produkty.*$/, '');
 
 // ── Rysowanie ───────────────────────────────────────────
 /** Logo w układzie pola (mm). */
 export const logoWPolu = (n, p, plaski) => { const k = n.szer / p.w; return `<g transform="translate(${n.cx} ${n.cy}) rotate(${n.kat}) scale(${k}) translate(${-p.w / 2} ${-p.h / 2})">${wnetrze(p, plaski)}</g>`; };
+let nrKlipu = 0;
+/** Trzy sylwetki naczynia w mm pola: logo nie wisi w pustce między widokami. */
+function klip(m, id) {
+  const mmX = (x) => (x - m.px.x) * m.W / m.px.szer, mmY = (y) => (y - m.px.y) * m.H / m.px.wys, s = m.sylw;
+  return `<clipPath id="${id}">${[1, 3, 5].map((k) => `<polygon points="${[...s.map((w) => [w[k], w[0]]), ...[...s].reverse().map((w) => [w[k + 1], w[0]])].map(([x, y]) => `${mmX(x).toFixed(2)},${mmY(y).toFixed(2)}`).join(' ')}"/>`).join('')}</clipPath>`;
+}
 /** Pole z logo na zdjęciu produktu, jedna skala (meet); `ramka` rysuje też obrys pola. */
 function naklad(m, n, p, t, ramka) {
   const { W, H, obrot: r } = m, [iw, ih] = m.wym, q = m.px;
   const vb = r % 180 ? `0 0 ${H} ${W}` : `0 0 ${W} ${H}`;
   const rot = r === 90 ? `translate(${H} 0) rotate(90)` : r === 270 ? `translate(0 ${W}) rotate(270)` : r === 180 ? `translate(${W} ${H}) rotate(180)` : '';
   const ksztalt = m.ksztalt === 'elipsa' ? `<ellipse cx="${W / 2}" cy="${H / 2}" rx="${W / 2}" ry="${H / 2}"/>` : `<rect width="${W}" height="${H}"/>`;
-  const o = n && p ? obrys(n, p) : null;
-  return `<svg class="wz-naklad${dookola(m) ? ' dookola' : ''}" viewBox="${vb}" style="left:${q.x / iw * 100}%;top:${q.y / ih * 100}%;width:${q.szer / iw * 100}%;height:${q.wys / ih * 100}%"><g transform="${rot}">${ramka ? `<g class="nd-ramka-zdj">${ksztalt}</g>` : ''}${o ? `<g class="nd-naklad-logo">${logoWPolu(n, p, t.klasa === 'bezFarby')}<rect class="nd-lap" x="${o.x}" y="${o.y}" width="${o.w}" height="${o.h}"/></g>` : ''}</g></svg>`;
+  const o = n && p ? obrys(n, p) : null, id = o && m.sylw ? `nd-s${nrKlipu++}` : null;
+  return `<svg class="wz-naklad${dookola(m) ? ' dookola' : ''}" viewBox="${vb}" style="left:${q.x / iw * 100}%;top:${q.y / ih * 100}%;width:${q.szer / iw * 100}%;height:${q.wys / ih * 100}%"><g transform="${rot}">${ramka ? `<g class="nd-ramka-zdj">${ksztalt}</g>` : ''}${id ? klip(m, id) : ''}${o ? `<g class="nd-naklad-logo"${id ? ` clip-path="url(#${id})"` : ''}>${logoWPolu(n, p, t.klasa === 'bezFarby')}<rect class="nd-lap" x="${o.x}" y="${o.y}" width="${o.w}" height="${o.h}"/></g>` : ''}</g></svg>`;
 }
 /** Kadr zdjęcia wokół pola (małe pole = zbliżenie), `aspekt` = szerokość / wysokość kadru. Zdjęcie zachowuje proporcje. */
-export function kadr(poz, m, { n = null, p = null, t = null, ramka = false, zblizenie = 2.4, aspekt = 1, alt = '' } = {}) {
+export function kadr(poz, m, { n = null, p = null, t = null, ramka = false, zblizenie = 2.4, aspekt = 1, alt = '', trzyStrony = false } = {}) {
   if (!m.obraz || !m.px) return `<div class="nd-kadr" style="aspect-ratio:${aspekt}"><img class="nd-cale" src="${esc(poz.zdjecie)}" alt="${esc(alt)}"></div>`;
-  const [w, H] = m.wym, h = m.dol ?? H, q = m.px, bw = Math.min(Math.max(q.szer, q.wys * aspekt) * zblizenie, Math.max(w, h * aspekt)), bh = bw / aspekt;
+  const [w, H] = m.wym, h = m.dol ?? H, q = m.px;
+  // miniatura naczynia z trzema widokami: tylko ta strona, na której stoi logo
+  const gr = m.sylw && !trzyStrony ? [0, (m.sylw[0][2] + m.sylw[0][3]) / 2, (m.sylw[0][4] + m.sylw[0][5]) / 2, w] : null, sx = q.x + (n ? n.cx / m.W : 0.5) * q.szer, v = gr ? (sx < gr[1] ? 0 : sx < gr[2] ? 1 : 2) : 0;
+  const bw = gr ? Math.max(gr[v + 1] - gr[v], Math.min(h, q.wys * 1.5) * aspekt) : Math.min(Math.max(q.szer, q.wys * aspekt) * zblizenie, Math.max(w, h * aspekt)), bh = bw / aspekt;
   const os = (srodek, dl, bok) => (dl <= bok ? (dl - bok) / 2 : Math.min(Math.max(srodek - bok / 2, 0), dl - bok));
-  const x = os(q.x + q.szer / 2, w, bw), y = os(q.y + q.wys / 2, h, bh);
-  return `<div class="nd-kadr" style="aspect-ratio:${aspekt}"><div class="nd-zdjecie" style="width:${w / bw * 100}%;aspect-ratio:${w}/${H};left:${-x / bw * 100}%;top:${-y / bh * 100}%"><img src="${esc(m.obraz)}" alt="${esc(alt)}" draggable="false"${m.dol ? ` style="clip-path:inset(0 0 ${(1 - m.dol / H) * 100}% 0)"` : ''}>${naklad(m, n, p, t, ramka)}</div></div>`;
+  const x = gr ? (gr[v] + gr[v + 1] - bw) / 2 : os(q.x + q.szer / 2, w, bw), y = os(q.y + q.wys / 2, h, bh);
+  return `<div class="nd-kadr" style="aspect-ratio:${aspekt}"><div class="nd-zdjecie" style="width:${w / bw * 100}%;aspect-ratio:${w}/${H};left:${-x / bw * 100}%;top:${-y / bh * 100}%${gr ? `;clip-path:inset(0 ${(w - gr[v + 1]) / w * 100}% 0 ${gr[v] / w * 100}%)` : ''}"><img src="${esc(m.obraz)}" alt="${esc(alt)}" draggable="false"${m.dol ? ` style="clip-path:inset(0 0 ${(1 - m.dol / H) * 100}% 0)"` : ''}>${naklad(m, n, p, t, ramka)}</div></div>`;
 }
 export const ZNAK = {
   ok: '<svg class="nd-znak ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',

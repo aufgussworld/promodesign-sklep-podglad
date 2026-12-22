@@ -342,7 +342,7 @@ h1, h2, h3 { margin: 0; }
 #tresc { min-height: 80vh; }
 .wachlarz .w-etykieta { overflow-wrap: anywhere; hyphens: auto; }
 /* notka makiety */
-.toast { position: fixed; left: 50%; bottom: 24px; z-index: 50; transform: translate(-50%, 16px); opacity: 0; pointer-events: none; width: min(560px, calc(100% - 32px)); display: grid; grid-template-columns: 1fr auto; column-gap: 8px; row-gap: 4px; align-items: center; background: var(--grafit); color: var(--biel); padding: 12px 8px 12px 16px; border-radius: 4px; box-shadow: var(--cien); font-size: 14px; line-height: 1.4; transition: opacity 160ms, transform 160ms; }
+.toast { position: fixed; left: 50%; bottom: 24px; z-index: 50; transform: translate(-50%, 16px); opacity: 0; pointer-events: none; width: min(560px, calc(100% - 32px)); display: grid; grid-template-columns: 1fr auto; column-gap: 8px; row-gap: 4px; align-items: center; background: var(--grafit); color: var(--biel); padding: 12px 8px 12px 16px; border-radius: 4px; box-shadow: var(--cien); outline: 1px solid rgb(255 255 255 / .4); font-size: 14px; line-height: 1.4; transition: opacity 160ms, transform 160ms; }
 .toast.widoczna { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
 .toast span { grid-column: 1; }
 .toast a { grid-column: 1; justify-self: start; }
@@ -1024,15 +1024,15 @@ span.nd-strzalka { color: var(--tint-3); border-color: var(--linia); }
 .nd-produkt .nd-kadr { border: 1px solid var(--linia); border-radius: 4px; }
 .nd-produkt .nd-lap { cursor: move; touch-action: none; }
 .nd-produkt figcaption { font-size: 13px; }
-.nd-ekrany.szerokie .nd-produkt { grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: 16px; align-items: end; }
 .nd-ekrany.szerokie .nd-produkt.pas { grid-template-columns: minmax(0, 1fr); gap: 8px; }
 .nd-ster { margin-top: 16px; }
-@media (min-width: 1024px) { /* szerokie pole: suwak zaraz pod polem, zdjęcie niżej */
-  .nd-stol:has(.szerokie) { display: grid; grid-template-columns: minmax(0, 1fr); }
-  .nd-stol:has(.szerokie) .nd-ekrany { display: contents; }
-  .nd-stol:has(.szerokie) .nd-ster { order: 1; }
-  .nd-stol:has(.szerokie) .nd-produkt { order: 2; margin-top: 16px; }
-  .nd-stol:has(.szerokie) .nd-dokladnie { order: 3; margin-top: 16px; }
+@media (min-width: 1024px) { /* szerokie pole: zdjęcie obok, a przy bardzo długim (długopis) pod suwakiem */
+  .nd-ekrany.szerokie:not(:has(.pas)) { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); }
+  .nd-stol:has(.szerokie .pas) { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .nd-stol:has(.szerokie .pas) .nd-ekrany { display: contents; }
+  .nd-stol:has(.szerokie .pas) .nd-ster { order: 1; }
+  .nd-stol:has(.szerokie .pas) .nd-produkt { order: 2; margin-top: 16px; }
+  .nd-stol:has(.szerokie .pas) .nd-dokladnie { order: 3; margin-top: 16px; }
 }
 .nd-skala { display: flex; align-items: center; gap: 12px; }
 .nd-skala input { flex: 1; min-width: 60px; }
@@ -1205,6 +1205,15 @@ span.nd-strzalka { color: var(--tint-3); border-color: var(--linia); }
 .nd-pozycja h2 a { text-decoration: none; }
 .nd-pozycja h2 a:hover { text-decoration: underline; }
 .nd-goscie { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin: 0 0 24px; padding: 12px 16px; background: var(--pole); border-radius: 4px; }
+.nd-powod { display: block; color: var(--grafit); font-weight: 600; }
+.nd-panel .h3 > .meta { font: 400 13px/1.3 var(--open); margin-left: 6px; }
+.nd-jeden { display: grid; gap: 8px; }
+.nd-jeden > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.nd-jeden .nd-maly { display: grid; justify-items: center; gap: 4px; }
+.nd-jeden .nd-mini-logo { height: 40px; max-width: 100%; }
+.nd-lacznik { stroke: var(--grafit); stroke-width: 1; fill: none; }
+.nd-czynnosci [data-zabierz] { margin-left: auto; }
+.nd-taniej { margin-top: 28px; }
 .nd-inne { margin: 0; padding: 14px 0 6px; font-size: 14px; font-weight: 600; border-bottom: 1px solid var(--linia); }
 .nd-cena .nd-czemu { flex: 1 0 100%; color: var(--grafit); min-height: 28px; }
 .nd-cena .nd-czemu.s-zle { color: var(--czerwien-wcisnieta); }

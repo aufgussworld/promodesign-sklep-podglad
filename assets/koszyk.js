@@ -103,10 +103,10 @@ function polka(id) {
 function loga() {
   const pusto = !S.kolejnosc.length;
   document.getElementById('loga').innerHTML = `<h2 class="h2" id="t-loga">${pusto ? 'Zacznij od logo' : 'Twoje logo'}</h2>
-    <p class="meta">${pusto ? 'Dodaj je raz. Samo wskoczy na wszystkie produkty w koszyku, na środek pola i w rozsądnym rozmiarze. Potem poprawisz, co zechcesz.' : 'Nowe logo samo wskakuje na produkty, które jeszcze żadnego nie mają.'}</p>
+    <p class="meta">${pusto ? 'Dodaj je raz. Samo wskoczy na wszystkie produkty w koszyku, na środek pola i w rozsądnym rozmiarze. Potem poprawisz, co zechcesz.' : 'Nowe logo dodamy od razu do produktów, które jeszcze żadnego nie mają.'}</p>
     ${pusto ? '' : `<ul class="nd-polka">${S.kolejnosc.map(polka).join('')}</ul>`}
     <div class="nd-dodawanie">
-      <label class="nd-zrzut" id="zrzut">${ZNAK.plus}<span><strong>Wybierz plik z logo</strong><span class="meta"><span class="nd-mysz">albo upuść go tutaj. </span>SVG do 5 MB, PNG lub JPG do 25 MB</span></span><input type="file" class="ukryte" accept=".svg,.png,.jpg,.jpeg" id="plik"></label>
+      <label class="nd-zrzut" id="zrzut">${ZNAK.plus}<span><strong>Wybierz plik z logo</strong><span class="meta"><span class="nd-mysz">albo upuść go tutaj. </span>SVG do 5 MB, PNG lub JPG do 25 MB. Masz PDF, AI albo CDR? Prześlij opiekunowi, pomoże.</span></span><input type="file" class="ukryte" accept=".svg,.png,.jpg,.jpeg" id="plik"></label>
       <form class="nd-adres" id="adres"><label for="url">Nie masz pliku? Podaj adres strony firmy</label><div><input id="url" type="text" inputmode="url" autocomplete="url" maxlength="2048" placeholder="np. twojafirma.pl"><button class="przycisk drugi" type="submit">Znajdź logo</button></div><span class="meta">Zajrzymy tam i pokażemy, co znajdziemy. Link prosto do pliku też zadziała.</span></form>
     </div>
     <div id="szukanie" aria-live="polite">${szukanieHtml()}</div>`;
@@ -165,33 +165,36 @@ function usun(id) {
 
 /** Bez logo albo z plikiem do poprawki cena jest „od”: liczymy ją na razie dla 1 koloru. */
 const niepewna = (i) => D.pozycje[i].sloty.some((_, s) => ['brak', 'zle'].includes(wynik(S, `${i}-${s}`).stan));
+/** Zmiana, po której element `q` zostaje na ekranie tam, gdzie był. */
+function bezSkoku(q, zmien) { const g = () => document.querySelector(q)?.getBoundingClientRect().top, przed = g(); zmien(); const po = g(); if (przed !== undefined && po !== undefined) scrollBy({ top: po - przed, behavior: 'instant' }); }
 /** Zmywarka: wyjaśnienie i obie decyzje przy samym produkcie. */
 function zmywarkaHtml(nr, wLiscie = false) {
   const z = N.zmywarka(S, nr); if (!z) return '';
-  const w = z.inny, ile = nakladNr(S, czesci(nr).i);
-  if (z.recznie) return wLiscie ? '' : `<p class="znacznik-sprawdzenia">${ZNAK.ok}<span>Mycie ręczne, tak wybrano. <button type="button" class="link-przycisk" data-recznie="${nr}" data-wybor="nie">Zmień decyzję</button></span></p>`;
-  const srodek = `<div class="nd-dalej">${w ? `<div class="nd-rada"><button type="button" class="nd-maly" data-wypalany="${nr}">Zmień na nadruk do zmywarki</button><span>${esc(w.technika)}, ${esc(malaLitera(w.miejsce))}: ${w.roznica ? `${plusMinus(w.roznica)}/szt., razem ${plusMinus(w.roznica * ile)}` : 'w tej samej cenie'}</span></div>` : ''}<button type="button" class="nd-maly" data-recznie="${nr}">Zostawiam, będzie mycie ręczne</button></div>`;
+  const w = z.inny;
+  if (z.recznie) return wLiscie ? '' : `<p class="znacznik-sprawdzenia">${ZNAK.ok}<span>Wybrane: mycie ręczne. <button type="button" class="link-przycisk" data-recznie="${nr}" data-wybor="nie">Zmień decyzję</button></span></p>`;
+  const srodek = `<div class="nd-dalej">${w ? `<div class="nd-rada"><button type="button" class="nd-maly" data-wypalany="${nr}">Zmień na nadruk do zmywarki</button><span>${esc(w.technika)}, ${esc(malaLitera(w.miejsce))}: ${w.roznica ? `${plusMinus(w.roznica)}/szt., cały koszyk ${plusMinus(w.razem)}` : 'w tej samej cenie'}</span></div>` : ''}<button type="button" class="nd-maly" data-recznie="${nr}">Zostawiam, będzie mycie ręczne</button></div>`;
   return wLiscie ? srodek : `<details class="nd-zmywarka" id="zmywarka-${nr}"><summary>${ZNAK.ryzyko}<span>Nadruk nie do zmywarki. Zdecyduj</span></summary><p>${esc(z.tekst)}</p>${srodek}</details>`;
 }
 function podepnijZmywarke(el) {
-  el.querySelectorAll('[data-wypalany]').forEach((b) => b.addEventListener('click', () => { const nr = b.dataset.wypalany, w = wypalany(S, nr); zCofnieciem(() => `Zmienione: ${malaLitera(w.technika)}, ${malaLitera(w.miejsce)}.`, () => Object.assign(S.nadruki[nr], w.zmiana, S.nadruki[nr].plik ? { stan: 'auto' } : {})); }));
-  el.querySelectorAll('[data-recznie]').forEach((b) => b.addEventListener('click', () => { const nr = b.dataset.recznie; if (b.dataset.wybor) delete S.nadruki[nr].recznie; else S.nadruki[nr].recznie = S.nadruki[nr].t; N.zapisz(S); wszystko(); if (b.dataset.wybor) { const d = document.getElementById(`zmywarka-${nr}`); d.open = true; d.querySelector('summary').focus(); } else document.querySelector(`[data-recznie="${nr}"]`)?.focus(); }));
+  const lista = el.id === 'sprawdzenie'; // decyzja podjęta na liście zostawia klienta na liście
+  el.querySelectorAll('[data-wypalany]').forEach((b) => b.addEventListener('click', () => { const nr = b.dataset.wypalany, w = wypalany(S, nr), cel = lista ? '#t-sprawdzenie' : `#n-${nr}`; bezSkoku(cel, () => zCofnieciem(() => `Zmienione: ${malaLitera(w.technika)}, ${malaLitera(w.miejsce)}.`, () => Object.assign(S.nadruki[nr], w.zmiana, S.nadruki[nr].plik ? { stan: 'auto' } : {}))); document.querySelector(lista ? cel : `${cel} .nd-maly`).focus({ preventScroll: true }); }));
+  el.querySelectorAll('[data-recznie]').forEach((b) => b.addEventListener('click', () => { const nr = b.dataset.recznie; if (b.dataset.wybor) delete S.nadruki[nr].recznie; else S.nadruki[nr].recznie = S.nadruki[nr].t; N.zapisz(S); bezSkoku(lista ? `#sp-${nr}` : `#n-${nr}`, wszystko); if (lista) document.querySelector(`#sp-${nr} button`).focus({ preventScroll: true }); else if (b.dataset.wybor) { const d = document.getElementById(`zmywarka-${nr}`); d.open = true; d.querySelector('summary').focus({ preventScroll: true }); } else document.querySelector(`#pozycje [data-recznie="${nr}"]`)?.focus({ preventScroll: true }); }));
 }
 // ── Pozycje ─────────────────────────────────────────────
 const OPIS = { gotowy: ['ok', 'Ustawiony'], ryzyko: ['ryzyko', 'Ustawiony, ale '], auto: ['', 'Do ustawienia'], zle: ['zle', ''], brak: ['', 'Bez logo'] };
 function nadruk(nr) {
   const { n, p, m, t, o, stan } = wynik(S, nr), { poz } = czesci(nr), [znak, opis] = OPIS[stan];
   const farby = t.klasa === 'bezFarby' ? '' : t.maxKolory === 0 || t.klasa === 'pelnyKolor' ? ', pełny kolor' : `, ${ileKolorow(o.kolory)}`;
-  const tekst = stan === 'zle' ? ({ technika: p.rodzaj === 'raster' ? 'Ten plik to zwykły obrazek, a tu potrzebny jest SVG' : 'Za dużo kolorów w logo na tę technikę', rozmiar: 'W tym rozmiarze wyjdzie nieostro', plik: 'Plik wymaga poprawki' })[o.zle[0].kod] : stan === 'ryzyko' ? opis + o.ryzyko[0].krotko : stan === 'auto' && o.ryzyko.length ? `${opis}: ${o.ryzyko[0].krotko}` : opis;
+  const tekst = stan === 'zle' ? ({ technika: 'Ten plik to zwykły obrazek, a tu potrzebny jest SVG', kolory: 'Za dużo kolorów w logo na tę technikę', rozmiar: 'W tym rozmiarze wyjdzie nieostro', plik: 'Plik wymaga poprawki' })[o.zle[0].kod] : stan === 'ryzyko' ? opis + o.ryzyko[0].krotko : stan === 'auto' && o.ryzyko.length ? `${opis}: ${o.ryzyko[0].krotko}` : opis;
   const akcja = stan === 'gotowy' || stan === 'ryzyko' ? 'Zmień' : stan === 'zle' ? 'Popraw' : 'Ustaw nadruk';
   return `<li class="nd-wiersz s-${stan}" id="n-${nr}"><a class="nd-obraz" href="edytor.html?n=${nr}" tabindex="-1" aria-hidden="true">${kadr(poz, m, { n: p ? n : null, p, t, ramka: !p, zblizenie: 1.7 })}</a>
-    <div><strong>${esc(m.nazwa)}</strong><span class="meta">${esc(t.nazwa)}${farby}${p ? `, <span class="liczba">${mmk(n.szer)} × ${mmk(n.szer / prop(p))} mm</span>` : ''}</span>
+    <div><strong>${esc(m.nazwa)}</strong><span class="meta">${esc(t.nazwa)}${farby}${p ? `, logo <span class="liczba">${mmk(n.szer)} × ${mmk(n.szer / prop(p))} mm</span>` : ''}</span>
       <span class="nd-stan">${znak || o.ryzyko.length ? ZNAK[znak || 'ryzyko'] : ''}<span>${esc(tekst)}</span></span></div>
     <a class="nd-maly${akcja === 'Zmień' ? '' : ' mocny'}" href="edytor.html?n=${nr}" aria-label="${akcja === 'Ustaw nadruk' ? akcja : `${akcja} nadruk`}: ${esc(poz.nazwa)}, ${esc(m.nazwa)}">${akcja}</a></li>`;
 }
 function pozycje(c) {
   const el = document.getElementById('pozycje');
-  if (S.usuniete.length === D.pozycje.length) { el.innerHTML = '<div class="nd-pusty"><h2 class="h2">Koszyk jest pusty</h2><p>Twoje logo zostaje. Wskoczy na pierwszy produkt, który tu dodasz.</p><a class="przycisk" href="index.html">Wybierz produkty</a></div>'; return; }
+  if (S.usuniete.length === D.pozycje.length) { el.innerHTML = '<div class="nd-pusty"><h2 class="h2">Koszyk jest pusty</h2><p>Twoje logo zostaje. Dodamy je do pierwszego produktu, który tu trafi.</p><a class="przycisk" href="index.html">Wybierz produkty</a></div>'; return; }
   el.innerHTML = D.pozycje.map((p, i) => { if (S.usuniete.includes(i)) return ''; const q = nakladNr(S, i), r = c.sama[i] - c.szt[i]; return `<article class="pozycja nd-pozycja">
       <div class="mini"><img src="${esc(p.zdjecie)}" alt="" width="112" height="112"><span style="background:${p.barwa}"></span></div>
       <div><span class="kod">${esc(p.kod)}</span><h2>${p.kod.startsWith(KARTA) ? `<a href="karta.html?p=kubek">${esc(p.nazwa)}</a>` : esc(p.nazwa)}</h2>
@@ -232,12 +235,12 @@ function suma(c) {
         <i class="kropla" style="left:calc(${(poziom + (PROGI[poziom + 1] ? Math.min(0.9, Math.max(0.1, (zlote - PROGI[poziom]) / (PROGI[poziom + 1] - PROGI[poziom]))) : 0.5)) * 20}% - 8px)" aria-hidden="true"></i></div>
       <div class="skala-podpisy liczba">${PROGI.map((p) => `<span>${p ? new Intl.NumberFormat('pl-PL').format(p / 1000) + ' tys.' : 'start'}</span>`).join('')}</div>
     </div>
-    <p class="meta">${brakuje ? `Dołóż jeszcze <strong class="liczba" style="color:var(--grafit)">${zl(brakuje)}</strong>, a spadną ceny wszystkich pozycji.` : 'Masz już ceny z najniższego progu.'}</p>
+    <p class="meta">${brakuje ? `Dołóż jeszcze <strong class="liczba" style="color:var(--grafit)">${zl(brakuje)}</strong>, a spadną ceny wszystkich pozycji.` : 'Masz już najniższe ceny.'}</p>
     ${N_.length ? `<div class="nd-postep"><div class="nd-kreski" aria-hidden="true">${stany.map((x) => `<i class="s-${x}"></i>`).join('')}</div>
       <p><strong>${zostalo ? `Nadruki ustawione: ${gotowe} z ${N_.length}` : 'Wszystkie nadruki ustawione'}</strong>${zle ? `<span class="nd-nie">${zle} ${odmiana(zle, 'wymaga', 'wymagają', 'wymaga')} poprawki</span>` : ''}${mycie ? `<a class="nd-decyzja" href="#zmywarka-${mycie}">Do decyzji: mycie w zmywarce</a>` : ''}</p>
       ${zostalo ? `<a class="nd-maly mocny" href="${S.kolejnosc.length ? `edytor.html?n=${nast}` : '#loga'}">${S.kolejnosc.length ? 'Ustaw następny' : 'Dodaj logo'}</a>` : '<button type="button" class="nd-maly" data-makieta="W sklepie zobaczysz tu swoje nadruki. Makieta pokazuje gotowy przykład na butelce." data-link="wizualizacja.html|Otwórz przykład">Zobacz wizualizację do akceptacji</button>'}</div>` : ''}
     <button class="przycisk" type="button" style="width:100%;margin-top:16px" data-makieta="${esc(PDF)}">Poproś o ofertę PDF</button>
-    ${zostalo ? '<p class="meta" style="margin:8px 0 0">Ofertę dostaniesz także teraz. Nadruki dokończysz później.</p>' : ''}
+    <p class="meta" style="margin:8px 0 0">To jeszcze nie zamówienie. ${zostalo ? 'Ofertę dostaniesz także teraz, a nadruki dokończysz później.' : 'Dostaniesz PDF z cenami, a zamówienie potwierdzisz osobno.'}</p>
     <button class="link-przycisk nd-sprawdz" type="button" id="sprawdz" aria-expanded="false" aria-controls="sprawdzenie">Sprawdź i zoptymalizuj mój koszyk</button>
     <div class="opiekun"><span class="awatar" aria-hidden="true" style="width:40px;height:40px"></span><span>Nietypowe zamówienie? <button type="button" class="link-przycisk" data-makieta="W sklepie otworzy się krótka wiadomość do opiekuna, z dołączonym tym koszykiem.">Napisz do opiekuna</button></span></div>`;
   document.getElementById('pasek').innerHTML = `<div class="nd-pasek"><span class="cena liczba">${od ? 'od ' : ''}${gr(c.suma)}</span><span class="meta">netto, ${zostalo ? `<a href="${S.kolejnosc.length ? `edytor.html?n=${nast}` : '#loga'}">${S.kolejnosc.length ? `ustawione ${gotowe} z ${N_.length}` : 'dodaj logo'}</a>` : 'nadruki ustawione'}</span></div><a class="przycisk" href="#t-suma" data-makieta="${esc(PDF)}">Poproś o ofertę</a>`;
@@ -253,22 +256,48 @@ const ikona = (poziom) => `<span class="znak-${poziom}" aria-hidden="true">${{ u
 function sprawdzenie() {
   const pkt = [], zlote = ceny(S).suma / 100, prog = PROGI.find((x) => x > zlote), stan = (x) => numery(S).filter((nr) => wynik(S, nr).stan === x), bez = stan('brak'), auto = stan('auto');
   if (bez.length) pkt.push({ poziom: 'uwaga', tytul: `${bez.length} ${odmiana(bez.length, 'nadruk nie ma', 'nadruki nie mają', 'nadruków nie ma')} logo`, tresc: 'Bez niego nie ruszymy z drukiem, a cena jest orientacyjna.', dalej: `<a class="nd-maly mocny" href="${S.kolejnosc.length ? `edytor.html?n=${bez[0]}` : '#loga'}">${S.kolejnosc.length ? 'Wybierz logo' : 'Dodaj logo'}</a>` });
-  if (auto.length) pkt.push({ poziom: 'czeka', tytul: `${auto.length} ${odmiana(auto.length, 'nadruk', 'nadruki', 'nadruków')} do ustawienia`, tresc: 'Logo wskoczyło na produkt samo. Zobacz, czy stoi tam, gdzie chcesz, i zapisz.', dalej: `<a class="nd-maly" href="edytor.html?n=${auto[0]}">Ustaw po kolei</a>` });
+  if (auto.length) pkt.push({ poziom: 'czeka', tytul: `${auto.length} ${odmiana(auto.length, 'nadruk', 'nadruki', 'nadruków')} do ustawienia`, tresc: 'Logo ustawiliśmy na środku pola. Zobacz, czy stoi tam, gdzie chcesz, i zapisz.', dalej: `<a class="nd-maly" href="edytor.html?n=${auto[0]}">Ustaw po kolei</a>` });
   for (const nr of numery(S)) {
     const { i, poz } = czesci(nr), { o, t, m, stan } = wynik(S, nr), gdzie = `${poz.nazwa}, ${m.nazwa.toLowerCase()}`;
     if (stan === 'zle') pkt.push({ poziom: 'uwaga', tytul: gdzie, tresc: o.zle[0].tekst, dalej: `<a class="nd-maly mocny" href="edytor.html?n=${nr}">Popraw nadruk</a>` });
     else for (const x of o.ryzyko) pkt.push({ poziom: 'uwaga', tytul: gdzie, tresc: x.tekst, dalej: `<a class="nd-maly" href="edytor.html?n=${nr}">Otwórz nadruk</a>` });
     const z = N.zmywarka(S, nr);
-    if (z) pkt.push(z.recznie ? { poziom: 'ok', tytul: `${poz.nazwa}: mycie ręczne`, tresc: 'Taka jest Twoja decyzja. Dopiszemy ją do oferty.' } : { poziom: 'uwaga', tytul: `${poz.nazwa}: nadruk nie do zmywarki`, tresc: z.tekst, dalej: zmywarkaHtml(nr, true) });
+    if (z) pkt.push(z.recznie ? { poziom: 'ok', id: nr, tytul: `${poz.nazwa}: mycie ręczne`, tresc: 'Taka jest Twoja decyzja. Dopiszemy ją do oferty.', dalej: `<button type="button" class="link-przycisk" data-recznie="${nr}" data-wybor="nie">Zmień decyzję</button>` } : { poziom: 'uwaga', id: nr, tytul: `${poz.nazwa}: nadruk nie do zmywarki`, tresc: z.tekst, dalej: zmywarkaHtml(nr, true) });
   }
   if (prog) pkt.push({ poziom: 'info', tytul: `Do niższych cen brakuje ${zl(prog - zlote)}`, tresc: 'Po dołożeniu tej kwoty stanieją wszystkie pozycje, także te, które już tu są.' });
   return pkt;
 }
+/** Najwyżej trzy konkretne oszczędności: większy nakład, gdy dodatkowe sztuki są dużo tańsze, albo tańsza technika, którą ten plik przejdzie bez uwag. */
+function oszczednosci() {
+  const c = ceny(S), wynikowe = [];
+  D.pozycje.forEach((poz, i) => {
+    if (S.usuniete.includes(i) || niepewna(i)) return;
+    const q = nakladNr(S, i), wiecej = poz.naklady[poz.naklady.indexOf(q) + 1], naj = [];
+    if (wiecej) {
+      const doplata = ceny({ ...S, naklady: { ...S.naklady, [i]: wiecej } }).suma - c.suma, kazda = Math.round(doplata / (wiecej - q));
+      if (doplata > 0 && kazda < c.szt[i] * 0.6) naj.push({ zysk: (c.szt[i] - kazda) * (wiecej - q), tytul: `${poz.nazwa}: ${szt(wiecej)} zamiast ${q}`, tresc: `Do całego koszyka dopłacasz ${gr(doplata)}. Wychodzi ${gr(kazda)} za każdą dodatkową sztukę, a teraz płacisz ${gr(c.szt[i])}.`, napis: `Zmień na ${szt(wiecej)}`, zmien: () => { S.naklady[i] = wiecej; } });
+    }
+    if (poz.sloty.length === 1) {
+      const nr = `${i}-0`, { p, t } = wynik(S, nr), n = S.nadruki[nr];
+      for (const [k, m] of poz.miejsca.entries()) for (const x of m.techniki) {
+        if (x.nazwa === t.nazwa || (t.ostrz?.some((o) => o.poziom === 'info') && x.ostrz?.some((o) => o.poziom === 'uwaga'))) continue;
+        const zaDuzo = p.kolory?.length > 1 && x.maxKolory === 1 && x.klasa === 'farby', kol = zaDuzo ? p.kolory.find((y) => !N.slabeKolory(p, x, m).includes(y)) : null, p2 = kol ? N.jednymKolorem(p, kol) : p, id = kol ? `${n.plik}-${kol.hex.slice(1)}` : n.plik;
+        const zm = { m: k, t: x.id, plik: id, ...N.wstaw(p2, m, 0, x) }, o = N.sprawdz(p2, x, m, zm.szer); if (o.zle.length || o.ryzyko.length) continue;
+        const zysk = c.suma - ceny({ ...S, pliki: { ...S.pliki, [id]: p2 } }, { [nr]: zm }).suma;
+        if (zysk >= 5000 && zysk >= c.szt[i] * q * 0.1) naj.push({ zysk, tytul: `${poz.nazwa}: taniej o ${gr(zysk)}`, tresc: `${x.nazwa}, ${malaLitera(m.nazwa)}, zamiast: ${malaLitera(t.nazwa)}.${kol ? ` Logo wydrukujemy wtedy w jednym kolorze: ${kol.nazwa}.` : x.klasa === 'bezFarby' ? ' Logo będzie w kolorze materiału, bez farby.' : ''}${zm.szer < n.szer * 0.8 ? ` Będzie też mniejsze: ${mmk(zm.szer)} mm szerokości, a teraz ma ${mmk(n.szer)} mm.` : ''}`, napis: 'Zmień technikę', zmien: () => { if (!S.pliki[id]) { S.pliki[id] = p2; S.kolejnosc.push(id); } Object.assign(S.nadruki[nr], zm, { stan: 'auto' }); } });
+      }
+    }
+    if (naj.length) wynikowe.push(naj.sort((a, b) => b.zysk - a.zysk)[0]);
+  });
+  return wynikowe.sort((a, b) => b.zysk - a.zysk).slice(0, 3);
+}
 function pokazSprawdzenie(skup) {
-  const el = document.getElementById('sprawdzenie'), pkt = sprawdzenie(), uwag = pkt.filter((x) => ['uwaga', 'czeka'].includes(x.poziom)).length;
+  const el = document.getElementById('sprawdzenie'), pkt = sprawdzenie(), taniej = oszczednosci(), uwag = pkt.filter((x) => ['uwaga', 'czeka'].includes(x.poziom)).length;
   el.innerHTML = `<h2 class="h2" id="t-sprawdzenie" tabindex="-1">Sprawdzenie koszyka</h2>
-    <p class="meta">${uwag ? 'Zanim zamówisz, przejdź te punkty.' : 'Nic nie wymaga Twojej decyzji.'} Trafią też do oferty PDF.</p>
-    <ul class="sprawdzenie-lista">${pkt.map((x) => `<li class="punkt-${x.poziom}">${ikona(x.poziom)}<div><strong>${esc(x.tytul)}</strong><p>${esc(x.tresc)}</p>${x.dalej ? `<div class="nd-dalej">${x.dalej}</div>` : ''}</div></li>`).join('')}</ul>`;
+    <p class="meta">${uwag ? 'Zanim zamówisz, przejdź te punkty. Trafią też do oferty PDF.' : 'Wszystko gotowe. Te ustalenia dopiszemy do oferty PDF.'}</p>
+    <ul class="sprawdzenie-lista">${pkt.map((x) => `<li class="punkt-${x.poziom}"${x.id ? ` id="sp-${x.id}"` : ''}>${ikona(x.poziom)}<div><strong>${esc(x.tytul)}</strong><p>${esc(x.tresc)}</p>${x.dalej ? `<div class="nd-dalej">${x.dalej}</div>` : ''}</div></li>`).join('')}</ul>
+    ${taniej.length ? `<h3 class="h3 nd-taniej">Co może się opłacić</h3><ul class="sprawdzenie-lista">${taniej.map((x, k) => `<li class="punkt-info">${ikona('info')}<div><strong>${esc(x.tytul)}</strong><p>${esc(x.tresc)}</p><div class="nd-dalej"><button type="button" class="nd-maly" data-taniej="${k}">${x.napis}</button></div></div></li>`).join('')}</ul>` : ''}`;
+  el.querySelectorAll('[data-taniej]').forEach((b) => b.addEventListener('click', () => { const x = taniej[b.dataset.taniej]; bezSkoku('#t-sprawdzenie', () => zCofnieciem(() => `${x.napis === 'Zmień technikę' ? 'Technika zmieniona' : 'Liczba sztuk zmieniona'}. Koszyk po zmianie: ${gr(ceny(S).suma)} netto.`, x.zmien)); document.getElementById('t-sprawdzenie').focus({ preventScroll: true }); }));
   el.hidden = false;
   document.getElementById('sprawdz').setAttribute('aria-expanded', 'true');
   podepnijZmywarke(el);
@@ -292,8 +321,9 @@ if (location.hash.startsWith('#n-')) {
   // kroje i zdjęcia dochodzą po chwili i przesuwają stronę, więc celujemy ponownie, dopóki klient sam nie ruszy
   history.scrollRestoration = 'manual';
   let ruszyl = false; for (const z of ['wheel', 'touchstart', 'keydown', 'pointerdown']) addEventListener(z, () => { ruszyl = true; }, { once: true, passive: true });
-  const cel = () => { if (!ruszyl) document.querySelector(location.hash)?.scrollIntoView({ block: 'center' }); };
+  const cel = () => { if (!ruszyl) document.querySelector(location.hash)?.scrollIntoView({ block: 'center', behavior: 'instant' }); };
   cel(); document.fonts?.ready.then(cel); addEventListener('load', () => { cel(); setTimeout(cel, 300); });
+  const wysokosc = new ResizeObserver(cel); wysokosc.observe(document.getElementById('tresc')); setTimeout(() => wysokosc.disconnect(), 5000);
 }
 // otwarcie decyzji o zmywarce z podsumowania
 document.addEventListener('click', (e) => { const a = e.target.closest('.nd-decyzja'); if (!a) return; e.preventDefault(); const d = document.querySelector(a.hash); d.open = true; d.scrollIntoView({ block: 'center' }); d.querySelector('summary').focus({ preventScroll: true }); });

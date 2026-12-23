@@ -1,7 +1,7 @@
 // Karta dowolnego produktu z katalogu: dane/p/<kod>.json (eksport silnika). Jedno miejsce nadruku, technika, kolory, nakład.
 // Pełny kalkulator wielu miejsc naraz mają w makiecie karty przykładowe (karta.html); sklep policzy go dla każdego produktu.
 import { osadz, zl, szt, esc, kolor, odmiana } from './sklep.js';
-import { modulWiedzy } from './wiedza-techniki.js';
+import { modulWiedzy, blizniak, podpowiedzBlizniaka, odswiezCenyPar } from './wiedza-techniki.js';
 import { etykietyPl } from './miejsca-pl.js';
 
 osadz('gadzety');
@@ -15,6 +15,9 @@ if (!odp?.ok) {
 const k = await odp.json();
 document.title = `${k.nazwa} (makieta)`;
 etykietyPl(k.miejsca);
+// Bliźniak = ten sam kształt naczynia w wersji do innej techniki (kubek do sublimacji ↔ kubek z nadrukiem wypalanym).
+const drugi = blizniak(k.kod);
+const inny = drugi ? await fetch(`dane/p/${drugi.kod}.json`).then((r) => (r.ok ? r.json() : null)).catch(() => null) : null;
 
 const zlGr = (g) => zl(g ? g / 100 : null);
 const wymiary = String(k.wymiary ?? '').replace(/\s*[xX]\s*/g, ' × ').replace(/\s*CM$/i, ' cm').replace(/\s*MM$/i, ' mm');
@@ -41,7 +44,7 @@ $('tresc').innerHTML = `
       <p class="meta">${k.minNaklad ? `Minimalny nakład: ${szt(k.minNaklad)}. ` : ''}Produkcja na zamówienie. Cenę z nadrukiem podamy w ofercie.</p>
       <button class="przycisk glowny" type="button" data-makieta="W sklepie zapytanie trafi do agencji razem z produktem. Odpowiedź z ceną przyjdzie w ofercie.">Zapytaj o wycenę</button></div>` : `
     <div class="wybor"><span>Miejsce nadruku</span><div class="opcje" id="miejsca"></div></div>
-    <div class="wybor"><span>Technika</span><div class="opcje" id="techniki"></div></div>
+    <div class="wybor"><span>Technika</span><div class="opcje" id="techniki"></div>${inny ? '<p class="meta podpowiedz-blizniak" id="blizniak"></p>' : ''}</div>
     <div class="wybor"><span>Liczba kolorów w logo</span><div id="kolory"></div></div>
     <div class="wybor"><span>Nakład</span><div class="opcje" id="naklady"></div>
       <label class="pole inny-naklad"><span>Inny nakład (szt.)</span><input id="inny-naklad" type="number" inputmode="numeric" min="1" step="1" placeholder="np. 300"></label>
@@ -61,7 +64,7 @@ $('tresc').innerHTML = `
   <div><h2 class="h2">O produkcie</h2><p>${esc(k.opis)}</p>
     <dl>${wymiary ? `<dt>Wymiary</dt><dd>${esc(wymiary)}</dd>` : ''}${k.material ? `<dt>Materiał</dt><dd>${esc(k.material)}</dd>` : ''}<dt>Kolory</dt><dd>${k.warianty.length}</dd><dt>Kod</dt><dd class="kod">${esc(k.kod)}</dd></dl></div>
 </section>
-${modulWiedzy(k.miejsca.flatMap((m) => m.techniki.map((t) => t.nazwa)))}</div>
+${modulWiedzy(k.miejsca.flatMap((m) => m.techniki.map((t) => t.nazwa)), { produkt: k, inny, zCenami: !indyw })}</div>
 ${indyw ? '' : `<div class="dolny-pasek"><span class="cena liczba" id="cena-dol"></span><button class="przycisk" type="button" ${atrapa}>Do koszyka</button></div>`}`;
 if (!indyw) document.body.classList.add('z-paskiem');
 
@@ -90,6 +93,8 @@ function rysuj() {
   $('opis-ceny').textContent = `Netto, z nadrukiem: ${t.nazwa.toLowerCase()}${t.pelnyKolor ? '' : `, ${stan.kol} ${odmiana(stan.kol, 'kolor', 'kolory', 'kolorów')}`}, ${k.miejsca[stan.m].etykieta.toLowerCase()}. Przygotowanie druku w cenie.`;
   $('wartosc').textContent = c ? `Razem ${zlGr(c * stan.n)} netto za ${szt(stan.n)}` : '';
   $('do-koszyka').disabled = !c;
+  if (inny) $('blizniak').innerHTML = podpowiedzBlizniaka(k, inny, stan.n);
+  odswiezCenyPar(k, inny, stan.n);
   $('progi-opis').textContent = `Dla wybranego nadruku. Przygotowanie druku rozkłada się na więcej sztuk.`;
   $('progi').innerHTML = naklady.map((n) => { const x = cena(n); return x ? `<tr${n === stan.n ? ' class="wybrany"' : ''}><td>${szt(n)}</td><td class="liczba" style="text-align:right">${zlGr(x)}</td><td class="liczba" style="text-align:right">${zlGr(x * n)}</td></tr>` : ''; }).join('');
 }

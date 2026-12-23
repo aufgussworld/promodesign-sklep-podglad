@@ -550,6 +550,28 @@ h1, h2, h3 { margin: 0; }
 .zanim-technika { padding: 20px; border: 1px solid var(--linia); border-radius: 4px; display: grid; gap: 8px; align-content: start; }
 .zanim-technika p { margin: 0; }
 .zanim-technika a { font-weight: 600; min-height: 32px; display: inline-flex; align-items: center; }
+/* „Która wybrać”: dwie techniki obok siebie, plusy i minusy; ten sam wygląd w poradniku i na karcie */
+.ktora { margin-top: 32px; }
+.ktora, #dwie-pasuja { scroll-margin-top: 24px; }
+.ktora > p { margin: 8px 0 0; max-width: 46em; }
+.ktora-strony { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); margin-top: 16px; border-top: 2px solid var(--grafit); border-bottom: 1px solid var(--linia); }
+.ktora-strony > div { padding: 16px 24px 20px 0; }
+.ktora-strony > div + div { padding: 16px 0 20px 24px; border-left: 1px solid var(--linia); }
+.ktora-strony h4 { margin: 0; font: 700 16px/1.3 var(--archivo); }
+.ktora-strony h4 + .meta { margin: 2px 0 0; }
+.ktora-lista { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 8px; font-size: 15px; line-height: 1.55; }
+.ktora-lista li { position: relative; padding-left: 22px; }
+.ktora-lista li::before { position: absolute; left: 0; top: 0; font-weight: 700; }
+.ktora-lista .za::before { content: "+"; content: "+" / ""; }
+.ktora-lista .przeciw::before { content: "\2212"; content: "\2212" / ""; }
+.ktora-lista .przeciw { color: var(--olowek); }
+.ktora-cena { margin: 16px 0 0; font: 700 20px/1.2 var(--archivo); }
+.ktora .ktora-werdykt { margin: 16px 0 0; }
+.ktora-werdykt strong { display: block; font: 700 14px/1.4 var(--archivo); }
+.ktora-spis { display: flex; flex-wrap: wrap; gap: 0 20px; margin-top: 8px; }
+.ktora-spis a { min-height: 44px; display: inline-flex; align-items: center; }
+.wybor .podpowiedz-blizniak { margin: 12px 0 0; padding-left: 12px; border-left: 3px solid var(--grafit); }
+.podpowiedz-blizniak a { font-weight: 600; }
 .zanim-dalej { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 16px 0 0; }
 .zanim-dalej a { font-weight: 600; min-height: 44px; display: inline-flex; align-items: center; }
 @media (max-width: 1023px) { .kafle-wiedzy { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
@@ -566,6 +588,9 @@ h1, h2, h3 { margin: 0; }
   .porownanie tr { padding: 12px 0; border-bottom: 1px solid var(--linia); }
   .porownanie th, .porownanie td { border: 0; padding: 2px 0; }
   .porownanie td::before { content: attr(data-l) ": "; color: var(--olowek); }
+  .ktora-strony { grid-template-columns: minmax(0, 1fr); }
+  .ktora-strony > div { padding: 16px 0; }
+  .ktora-strony > div + div { padding: 16px 0; border-left: 0; border-top: 1px solid var(--linia); }
   .technika-fakty { grid-template-columns: 1fr; gap: 0; }
   .technika-fakty dd { margin-bottom: 8px; }
 }

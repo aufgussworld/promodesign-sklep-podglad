@@ -50,6 +50,7 @@ export const WZORY = {
   jesien: svg('pod-lipa-jesien.svg', 'logo2', { barwy: { napis: '#AF4B19', lisc: '#C84B00' }, nazwy: { '#AF4B19': 'rdzawy', '#C84B00': 'pomarańczowy' } }),
   stare: svg('pod-lipa-2019.svg', 'logo2', { barwy: { napis: '#4A2F1D', lisc: '#55A85B' }, zapisane: { '#55A85B': 'T514', '#4A2F1D': 'T390' } }),
   naBialym: svg('pod-lipa-na-bialym.svg', 'logoTlo', { oTlo: 'pytanie' }),
+  dwa: svg('pod-lipa-dwie-wersje.svg', 'dwa', { h: 31, znaki: [{ nazwa: 'górne logo', grafika: 'szyld', linia: null }, { nazwa: 'dolne logo', grafika: 'logo2', linia: 0.3 }], oZnak: 'pytanie' }),
   mail: { nazwa: 'logo-z-maila.jpg', typ: 'JPG', rodzaj: 'raster', w: 30, h: 14, px: [480, 224], kolory: null, tlo: true, oTlo: 'zostaw', grafika: 'logo2', znak: ZNAK_JPG },
   duzyJpg: { nazwa: 'logo-duze.jpg', typ: 'JPG', rodzaj: 'raster', w: 30, h: 14, px: [2400, 1120], kolory: null, tlo: true, oTlo: 'pytanie', grafika: 'logo2', znak: ZNAK_JPG },
   naglowek: svg('podlipa.pl, logo z nagłówka', 'logo2'),
@@ -80,7 +81,9 @@ export const FILTR = `<svg width="0" height="0" style="position:absolute" aria-h
 export const miniatura = (p, mapa = null, klasa = '') => { const ciemne = p.kolory?.every((k) => k.bialy), o = ciemne ? p.h * 0.1 : 0; return `<svg class="nd-mini-logo${ciemne ? ' ciemne' : ''}${klasa}" viewBox="${-o} ${-o} ${p.w + 2 * o} ${p.h + 2 * o}" role="img" aria-label="Logo z pliku ${esc(p.nazwa)}">${wnetrze(p, mapa)}</svg>`; };
 /** Kawałek z literami w powiększeniu, na tle produktu: tu widać, co zostaje z bieli po usunięciu tła. */
 export const zblizenie = (p, tlo) => `<svg class="fk-zblizenie" preserveAspectRatio="xMidYMid slice" viewBox="${p.w * 0.37} ${p.h * 0.17} ${p.w * 0.42} ${p.h * 0.75}" role="img" aria-label="Litery w powiększeniu"><rect width="100%" height="100%" x="${p.w * 0.37}" y="${p.h * 0.17}" fill="${tlo}"/>${wnetrze(p)}</svg>`;
-export const opisPliku = (p) => `${p.typ}, ${p.kolory ? ileKolorow(p.kolory.length) : p.farbaNie ? { przejscie: 'przejście kolorów', przezrocze: 'półprzezroczyste części', duzo: `${p.ileKolorow} kolorów`, obrazek: 'obrazek w środku' }[p.farbaNie] : `${p.px[0]}\u00A0×\u00A0${p.px[1]}\u00A0px`}`;
+/** „dwa logo”: tyle, ile robot znalazł w pliku. */
+export const ileLogo = (p) => `${{ 2: 'dwa', 3: 'trzy', 4: 'cztery' }[p.znaki.length]} logo`;
+export const opisPliku = (p) => `${p.typ}, ${p.oZnak === 'pytanie' ? `${ileLogo(p)} w środku` : p.kolory ? ileKolorow(p.kolory.length) : p.farbaNie ? { przejscie: 'przejście kolorów', przezrocze: 'półprzezroczyste części', duzo: `${p.ileKolorow} kolorów`, obrazek: 'obrazek w środku' }[p.farbaNie] : `${p.px[0]}\u00A0×\u00A0${p.px[1]}\u00A0px`}`;
 
 // ── Geometria (mm) ──────────────────────────────────────
 export const prop = (p) => p.w / p.h;
@@ -186,7 +189,7 @@ export function rozpiska(p, t, m, n = {}) {
 export function slabeKolory(p, t, m, n = {}) {
   if (!m.tlo || zasada(t) === 'bez') return [];
   if (!p.czesci) return p.tlo ? [] : (p.znak ?? []).filter((k) => !widac(k.hex, m));
-  const r = rozpiska(p, t, m, n), w = [], kolor = (id) => (r.mapa ? r.mapa[id] : p.czesci[id]), pomijamBiel = m.biel !== 'kolorowy' && Object.keys(p.czesci).some((id) => kolor(id) && !bialy(kolor(id)));
+  const r = rozpiska(p, t, m, n), w = [], kolor = (id) => (r.mapa ? r.mapa[id] : r.z === 'folia' ? FOLIA : p.czesci[id]), pomijamBiel = m.biel !== 'kolorowy' && Object.keys(p.czesci).some((id) => kolor(id) && !bialy(kolor(id)));
   for (const [id, hex] of Object.entries(p.czesci)) {
     const k = kolor(id), pod = p.na?.[id];
     if (!k || (pomijamBiel && bialy(k)) || widac(k, m) || (pod && kolor(pod))) continue;
@@ -194,6 +197,14 @@ export function slabeKolory(p, t, m, n = {}) {
   }
   return w;
 }
+/** Z produktem zlewa się tylko płyta pod znakiem, a wszystko, co na niej leży, odcina się wyraźnie: znak zostaje czytelny, więc ostrzegamy spokojniej. */
+export function ginieSamaPlyta(p, t, m, n = {}) {
+  if (!p.czesci || !m.tlo) return false;
+  const r = rozpiska(p, t, m, n), kolor = (id) => (r.mapa ? r.mapa[id] : p.czesci[id]), id_ = Object.keys(p.czesci).filter(kolor), gina = id_.filter((id) => !widac(kolor(id), m) && !(p.na?.[id] && kolor(p.na[id])));
+  return gina.length > 0 && gina.every((id) => { const na = id_.filter((x) => p.na?.[x] === id); return na.length > 0 && na.every((x) => kontrast(kolor(x), m.tlo) >= 3); });
+}
+/** To samo zdanie w kafelku przed wyborem logo i przy nadruku po nim; '' = nie chodzi o samą płytę. */
+export const oPlycie = (p, t, m, n) => (zasada(t) !== 'folia' && ginieSamaPlyta(p, t, m, n) ? `tło logo ${slabeKolory(p, t, m, n).every((k) => niewidoczna(k.hex, m)) ? 'zleje się z produktem' : 'będzie słabo widać'}, ale reszta zostanie czytelna.` : '');
 const ktoreCzesci = (cz) => Object.keys(cz).filter((id) => cz[id]).sort().join();
 export const taSamaWersja = (a, b) => ktoreCzesci(a.czesci) === ktoreCzesci(b.czesci);
 /** Wersje w jednej farbie: najwyżej trzy różne, najpierw te bez ostrzeżenia. Wersji, z której zostałaby sama plama, nie pokazujemy wcale. */
@@ -269,13 +280,16 @@ export function sprawdz(p, t, m, n) {
   else if (r.z === 'pelny' && m.biel === 'bialy' && p.kolory?.every((k) => k.bialy)) blad('bialy', 'Nikt go nie zobaczy. Zmień kolor produktu, użyj innego pliku albo wydrukuj logo jedną ciemną farbą.');
   else if (r.nic) blad('nic', 'W tej wersji nic się nie wydrukuje. Dodaj białą farbę albo wydrukuj logo jedną, ciemniejszą.');
   const slabe = zle.some((x) => x.kod === 'bialy') ? [] : slabeKolory(p, t, m, n).map((k) => k.nazwa);
-  if (slabe.length) {
+  const plyta = slabe.length ? oPlycie(p, t, m, n) : '';
+  if (plyta) uwagi.push(plyta[0].toUpperCase() + plyta.slice(1));
+  else if (slabe.length) {
     const kto = r.z === 'folia' ? 'Srebrna folia będzie na tym produkcie słabo widoczna.' : r.wyjatek ? `Farba ${slabe[0]} będzie na tym produkcie słabo widoczna.` : slabe.length > 1 ? `Winne są ${lista(slabe)}: na tym produkcie będą słabo widoczne.` : `Winny jest ${slabe[0]}: na tym produkcie będzie słabo widoczny.`;
     ryzyko.unshift({ kod: 'kontrast', krotko: 'logo będzie słabo widać', tekst: `${kto}${r.z === 'folia' ? ' Zmień technikę albo kolor produktu.' : r.z !== 'numery' ? ' Zmień kolor produktu albo użyj innego pliku.' : r.wyjatek ? ' Wybierz ciemniejszą albo jaśniejszą, taką, która odcina się od produktu.' : ' Wydrukuj logo jedną, dobrze widoczną farbą albo użyj innego pliku.'}` });
   }
   if (!raster && wys >= 3 && wys < 10) uwagi.push(`Logo będzie miało ${mmk(wys)} mm wysokości. Jeśli jest w nim drobny napis, porównaj go z monetą na rysunku pola.`);
   // do ceny i do limitu idzie liczba farb, które trafią na produkt, a nie liczba kolorów w pliku
   const kolory = r.z === 'numery' && r.mapa ? Math.max(1, r.farby.length) : r.z === 'niepewne' ? p.kolory?.length ?? 1 : 1, farb = (k) => `${k} ${odmiana(k, 'farbę', 'farby', 'farb')}`;
+  if (p.oZnak === 'pytanie') return { zle: zle.filter((x) => ['plik', 'technika'].includes(x.kod)), ryzyko: [], uwagi: [], dobrze, kolory, farby: r, dpiMaks: null }; // najpierw wybór logo z pliku: blokada kolorów, rozmiar i rady mogą zniknąć razem z drugim logo
   if (r.czeka) blad('kolory', `Twoje logo ma ${ileKolorow(p.kolory.length)}, a folia odblaskowa tylko jeden. Wybierz wersję logo, która dobrze wygląda w jednym kolorze.`);
   else if (r.z === 'numery' && r.mapa) {
     if (kolory > t.maxKolory) blad('kolory', `Ta technika przyjmuje ${t.maxKolory === 1 ? 'tylko jedną farbę' : `najwyżej ${t.maxKolory} ${odmiana(t.maxKolory, 'farbę', 'farby', 'farb')}`}, a Twoje logo potrzebuje ${{ 2: 'dwóch', 3: 'trzech', 4: 'czterech' }[kolory] ?? kolory}. Wydrukuj je jedną farbą albo zmień technikę nadruku.`);
@@ -322,6 +336,7 @@ const SYTUACJE = {
   mniej: { pliki: ['szyld'], nadruki: { '0-0': ['szyld', 'auto', 0, 'RS6'], '1-0': ['szyld', 'auto', 1, 'RS3'], '2-0': ['szyld', 'auto', 0, 'P2'], '3-0': ['szyld', 'auto', 0, 'TR'], '4-0': ['szyld', 'gotowy', 0, 'P4'], '4-1': ['szyld', 'auto'] } },
   biel: { pliki: ['biale', 'szyld'], bez: [1], nadruki: { '0-0': ['szyld', 'gotowy'], '2-0': ['szyld', 'gotowy', 3, 'P2'], '3-0': ['biale', 'gotowy', 0, 'S1'], '4-0': ['biale', 'auto', 0, 'P4'], '4-1': ['biale', 'auto'] } },
   tlo: { pliki: ['naBialym', 'duzyJpg'], bez: [2], nadruki: { '0-0': ['naBialym', 'gotowy'], '1-0': ['duzyJpg', 'auto'], '3-0': ['naBialym', 'auto', 0, 'S1'], '4-0': ['naBialym', 'gotowy', 0, 'P4'], '4-1': ['naBialym', 'auto'] } },
+  dwa: { pliki: ['dwa'], bez: [1], nadruki: { '0-0': ['dwa', 'auto', 0, 'RS6'], '2-0': ['dwa', 'gotowy', 0, 'P2'], '3-0': ['dwa', 'auto', 0, 'S1'], '4-0': ['dwa', 'gotowy', 0, 'P4'], '4-1': ['dwa', 'auto'] } },
 };
 SYTUACJE.brak = SYTUACJE.awaria = { pliki: ['kolor', 'biale'], bez: [1], nadruki: { '0-0': ['kolor', 'gotowy'], '2-0': ['kolor', 'gotowy', 0, 'P2'], '3-0': ['biale', 'gotowy', 0, 'S1'], '4-0': ['kolor', 'gotowy', 0, 'P4'], '4-1': ['kolor', 'auto'] } };
 export function wczytaj() { try { const s = JSON.parse(sessionStorage.getItem(PAMIEC)); if (s && WSZYSTKIE.every((n) => s.nadruki[n])) return ubierz(s); } catch { /* brak zapisu */ } return stanPoczatkowy(); }
@@ -354,6 +369,11 @@ function uporzadkuj(p) {
     Object.assign(w, { kod: n.kod, d: n.d }, n.kod === naj.kod ? {} : { wspolna: naj.kod, zKim: zajeta(p.farby, hex, naj.kod), ...(n.d > 5 ? { pytanie: 'para' } : {}) });
   }
 }
+/** Farbę tego koloru wskazał klient dla innego, więc robot bierze następną wolną. O wspólną farbę nie pytamy: klient przed chwilą sam zdecydował, a dla jego koloru nie musi to być najbliższa. */
+function ustapFarbe(p, hex, komu) {
+  const { zgoda, pytanie, ...w } = p.farby[hex], n = najblizsze(hex, 1, Object.entries(p.farby).filter(([h]) => h !== hex).map(([, x]) => x.kod))[0];
+  p.farby[hex] = { ...w, kod: n.kod, d: n.d, wspolna: p.farby[komu].kod, zKim: komu };
+}
 /** Kolor, który w tej karcie już ma tę farbę; dwa kolory z jedną farbą to jedna plama. */
 const zajeta = (karta, hex, kod) => Object.entries(karta).find(([h, w]) => h !== hex && w.kod === kod)?.[0] ?? null;
 /** Nadruki, w których ten kolor z pliku naprawdę się drukuje farbą z karty. Nadruk, w którym farb jest za dużo, się nie liczy: tak i tak go nie wydrukujemy. */
@@ -374,9 +394,10 @@ export function ustawFarbe(S, id, hex, kod) {
 }
 /** Ten sam numer we wszystkich plikach z tym kolorem, także tam, gdzie klient wybrał inny. */
 export function wyrownaj(S, id, hex) { const { kod } = S.pliki[id].farby[hex]; for (const c of inneNumery(S, id, hex)) { S.pliki[c.id].farby[c.hex] = { ...decyzja(c.hex, kod), skad: 'robot' }; uporzadkuj(S.pliki[c.id]); } }
-/** Pytania bez odpowiedzi przy pliku: białe tło, dwa kolory na jedną farbę, numer z pliku, wyraźnie inna farba. */
+/** Pytania bez odpowiedzi przy pliku: które logo z pliku (dopóki wisi, o resztę nie pytamy, bo zależy od wyboru), białe tło, dwa kolory na jedną farbę, numer z pliku, wyraźnie inna farba. */
 export function pytania(S, id) {
   const p = S.pliki[id], w = [];
+  if (p.oZnak === 'pytanie' && numery(S).some((nr) => S.nadruki[nr].plik === id)) return [{ typ: 'znak', id }];
   if (p.oTlo === 'pytanie' && numery(S).some((nr) => S.nadruki[nr].plik === id && (miejsceNr(S, nr).biel !== 'bialy' || zasada(technikaNr(S, nr)) === 'bez'))) w.push({ typ: 'tlo', id });
   if (S.zrodlo !== 'jest') return w;
   for (const [hex, f] of Object.entries(p.farby ?? {})) {
@@ -387,9 +408,9 @@ export function pytania(S, id) {
 }
 /** Co jeszcze dzieli koszyk od wizualizacji do akceptacji: pytania o logo, nadruki, których na razie nie sprzedajemy, i te bez dobranej farby. */
 export const coZostalo = (S) => { const w = numery(S); return { pytania: S.kolejnosc.flatMap((id) => pytania(S, id)), niepewne: w.filter((nr) => S.nadruki[nr].plik && zasada(technikaNr(S, nr)) === 'niepewne'), czeka: w.filter((nr) => czekaNaNumer(S, nr)) }; };
-export const pytanieNadruku = (S, nr) => { const n = S.nadruki[nr]; return n.plik ? pytania(S, n.plik).find((q) => (q.hex ? nadrukiKoloru(S, n.plik, q.hex).includes(nr) : miejsceNr(S, nr).biel !== 'bialy' || zasada(technikaNr(S, nr)) === 'bez')) ?? null : null; };
+export const pytanieNadruku = (S, nr) => { const n = S.nadruki[nr]; return n.plik ? pytania(S, n.plik).find((q) => (q.typ === 'znak' ? true : q.hex ? nadrukiKoloru(S, n.plik, q.hex).includes(nr) : miejsceNr(S, nr).biel !== 'bialy' || zasada(technikaNr(S, nr)) === 'bez')) ?? null : null; };
 /** Decyzje, które klient już podjął przy tym pliku: do pokazania na liście i zmiany. */
-export const decyzje = (S, id) => [...(S.pliki[id].oTlo && S.pliki[id].oTlo !== 'pytanie' ? [{ typ: 'tlo', id }] : []), ...Object.entries(S.pliki[id].farby ?? {}).filter(([, f]) => f.skad === 'klient' && f.zgoda).map(([hex, f]) => ({ typ: 'farba', id, hex, f }))];
+export const decyzje = (S, id) => [...(S.pliki[id].oZnak && S.pliki[id].oZnak !== 'pytanie' ? [{ typ: 'znak', id }] : []), ...(S.pliki[id].oTlo && S.pliki[id].oTlo !== 'pytanie' ? [{ typ: 'tlo', id }] : []), ...Object.entries(S.pliki[id].farby ?? {}).filter(([, f]) => f.skad === 'klient' && f.zgoda).map(([hex, f]) => ({ typ: 'farba', id, hex, f }))];
 /** Nadruk czeka na numer farby, bo nie ma wzornika. Biała i czarna numeru nie potrzebują. */
 export const czekaNaNumer = (S, nr) => S.zrodlo !== 'jest' && wynik(S, nr).r.farby.some((f) => f.bezNumeru);
 /** To samo dla techniki, której klient jeszcze nie wybrał. */
@@ -404,6 +425,45 @@ export function zmienTlo(S, id, co) {
   if (p.kolory) { const stare = p.farby; nadajFarby(S, id); for (const h of Object.keys(p.farby)) if (stare?.[h]) p.farby[h] = stare[h]; }
   for (const n of Object.values(S.nadruki)) if (n.plik === id) { delete n.wyjatek; delete n.ksztalt; delete n.biel; if (n.stan === 'gotowy') n.stan = 'auto'; }
 }
+/** Pytanie, które trzeba zamknąć przed wyborem farb i wersji: które logo z pliku albo białe tło. */
+export const najpierw = (p) => (p?.oZnak === 'pytanie' ? 'znak' : p?.oTlo === 'pytanie' ? 'tlo' : '');
+/** Która wersja pliku jest w użyciu: wybrane logo i decyzja o tle. */
+export const wersjaPliku = (p) => (p ? `${p.oZnak ?? ''}|${p.oTlo ?? ''}` : null);
+/** Odpowiedzi „cały plik” i „zostaw białe tło” niczego w logo nie zmieniają: dla nadruku to ta sama wersja co przed pytaniem. */
+const toSamoLogo = (a, b) => { const k = (x) => (x ?? '').replace(/^(pytanie|calosc)\|/, '|').replace(/\|(pytanie|zostaw)$/, '|'); return k(a) === k(b); };
+const wzorPliku = (p) => Object.values(WZORY).find((x) => x.nazwa === p.nazwa) ?? p, calyPlik = (x) => !x || x === 'pytanie' || x === 'calosc';
+/** Wymiary jednego logo z pliku albo całego pliku. */
+const ramkaZnaku = (p, co) => { const w = wzorPliku(p), grafika = calyPlik(co) ? w.grafika : w.znaki[co - 1].grafika; return { grafika, w: GRAFIKI[grafika].w, h: GRAFIKI[grafika].h, linia: calyPlik(co) ? w.linia : w.znaki[co - 1].linia }; };
+const uklad = ({ cx, cy, szer, kat }) => ({ cx, cy, szer, kat }), takSamo = (a, b) => Object.keys(a).every((k) => Math.abs(a[k] - b[k]) < 1e-6);
+/** Układ po zmianie logo z pliku: ten sam środek i obrót, największy rozmiar w ramce poprzedniej wersji. Gdy tamta miała największy rozmiar w tym miejscu, nowa też go dostaje. */
+function wpiszZnak(u, ramka, p, m, t) {
+  if (ramka.grafika === p.grafika) return { ...u };
+  const stary = { ...p, w: ramka.w, h: ramka.h }, tyle = (szer) => Math.abs(szer - u.szer) < 0.05;
+  const szer = tyle(wstaw(stary, m, u.kat, t).szer) ? wstaw(p, m, u.kat, t).szer : tyle(najwieksza(stary, m, u.kat)) ? najwieksza(p, m, u.kat) : Math.max(1, dol01(u.szer * Math.min(1, prop(p) / prop(stary))));
+  return uklad(domiesc({ ...u, szer }, p, m));
+}
+/** Logo z pliku zmieniło się pod nadrukiem. `przedZnakiem` pamięta ustawienie klienta i liczymy zawsze od niego, więc klikanie tam i z powrotem niczego nie zmniejsza, a „Cały plik” oddaje je co do cyfry. Klient ruszył logo: liczymy od nowego miejsca. */
+function przeniesZnak(n, p, m, t, ramka) {
+  const z = n.przedZnakiem, od = z && z.plik === p.id && z.m === n.m && takSamo(z.po, n) ? z : { przed: uklad(n), ramka }, po = wpiszZnak(od.przed, od.ramka, p, m, t);
+  delete n.wyjatek; delete n.ksztalt; delete n.biel; if (n.stan === 'gotowy') n.stan = 'auto';
+  Object.assign(n, po, { przedZnakiem: { plik: p.id, m: n.m, przed: od.przed, ramka: od.ramka, po } });
+}
+/** Nadruk zapamiętany przy innej wersji pliku, przeliczony na logo wybrane w międzyczasie: wybór dotyczy całego pliku, więc cofnięcie zmian w jednym nadruku go nie rusza. null = to samo logo, nie ma czego liczyć. */
+export function naObecneLogo(S, nr, n, wersja) {
+  const p = S.pliki[n.plik], bylo = wersja?.split('|')[0], ramka = p?.oZnak && bylo ? ramkaZnaku(p, bylo) : null; if (!ramka || ramka.grafika === p.grafika) return null;
+  const k = structuredClone(n), m = czesci(nr).poz.miejsca[k.m]; przeniesZnak(k, p, m, m.techniki.find((t) => t.id === k.t), ramka); return k;
+}
+/** Jedno logo z pliku, w którym jest ich kilka; numer od 1, bo 0 czytałoby się jak „brak wyboru”. „Cały plik” jako pierwsza odpowiedź zapisuje tylko wybór. */
+export function zmienZnak(S, id, co) {
+  const p = S.pliki[id], bylo = p.oZnak, ramka = ramkaZnaku(p, bylo), nowa = ramkaZnaku(p, co);
+  p.oZnak = co; if (nowa.grafika === ramka.grafika) return;
+  const g = GRAFIKI[nowa.grafika], stare = p.farby ?? {}; delete p.na;
+  p.wybrane = Object.fromEntries([...Object.entries(p.wybrane ?? {}).filter(([h]) => !stare[h]), ...Object.entries(stare).filter(([, f]) => f.skad === 'klient')]); // farba wybrana przez klienta czeka, aż jej kolor wróci razem z drugim logo
+  Object.assign(p, structuredClone({ ...nowa, ...(g.na ? { na: g.na } : {}), ...zCzesci(g.czesci) }));
+  nadajFarby(S, id); // karta jak dla nowego pliku, a na nią decyzje klienta
+  for (const h of Object.keys(p.farby)) if (p.wybrane[h]) { const kto = zajeta(p.farby, h, p.wybrane[h].kod); p.farby[h] = p.wybrane[h]; if (kto && p.farby[kto].skad === 'robot') ustapFarbe(p, kto, h); }
+  for (const [nr, n] of Object.entries(S.nadruki)) if (n.plik === id) przeniesZnak(n, p, miejsceNr(S, nr), technikaNr(S, nr), ramka);
+}
 /** Nazwa pliku łamie się po myślniku, kropce albo podkreśleniu, a nie w środku słowa. */
 export const nazwaPliku = (x) => esc(x).replace(/[-_.](?=.)/g, '$&<wbr>');
 /** Inny kolor produktu: biel liczy się od nowa, a ustawienie z blokadą wraca do sprawdzenia. */
@@ -417,7 +477,7 @@ export function wzornikWrocil(S) { S.zrodlo = 'jest'; BRAK = false; for (const i
 export function doCofniecia(S, kopia) { const k = ubierz(JSON.parse(kopia)); if (S.zrodlo === 'jest' && k.zrodlo === 'awaria') wzornikWrocil(k); return k; }
 /** Najlepsza wersja w jednej farbie bez żadnego ostrzeżenia; null, gdy takiej nie ma. `takzeJeden` – także dla logo, które już ma jeden kolor (białe na białym). */
 export function jednaFarba(p, t, m, n, takzeJeden = false) {
-  if (!p?.czesci || (p.kolory.length < 2 && !takzeJeden) || p.oTlo === 'pytanie' || zasada(t) !== 'numery') return null;
+  if (!p?.czesci || (p.kolory.length < 2 && !takzeJeden) || najpierw(p) || zasada(t) !== 'numery') return null;
   const w = wersje(p, m).find((x) => !x.ostrzez), f = farbyWersji(p, m).find((x) => !x.slabo && !(BRAK && x.bezNumeru)); if (!w || !f) return null;
   const wyjatek = wyjatekZ(p, w, f), o = sprawdz(p, t, m, { ...n, wyjatek });
   return o.zle.length || o.ryzyko.length ? null : { wyjatek, wersja: w, farba: f };
@@ -455,7 +515,9 @@ export function pokazNotke(tu = null, powiedz = notkaMakiety, zAkcja = (tekst, n
   zAkcja(z.tekst, 'Cofnij zmianę', () => {
     const s = wczytaj(), n = s.nadruki[z.nr] = z.przed, { i } = czesci(z.nr);
     if (z.kolor && z.kolor !== D.pozycje[i].kolor) { s.kolory = { ...s.kolory, [i]: z.kolor }; for (const [nr, stan] of Object.entries(z.stany ?? {})) if (nr !== z.nr) s.nadruki[nr].stan = stan; }
-    if ((s.pliki[n.plik]?.oTlo ?? null) !== (z.tlo ?? null)) { delete n.wyjatek; delete n.ksztalt; delete n.biel; if (n.stan === 'gotowy') n.stan = 'auto'; } // decyzja o tle zostaje, a stara wersja mogła mieć części, których już nie ma
+    const p = s.pliki[n.plik], teraz = naObecneLogo(s, z.nr, n, z.tlo);
+    if (teraz) s.nadruki[z.nr] = teraz;
+    else if (!toSamoLogo(wersjaPliku(p), z.tlo)) { delete n.wyjatek; delete n.ksztalt; delete n.biel; if (n.stan === 'gotowy') n.stan = 'auto'; } // decyzja o pliku zostaje, a stara wersja mogła mieć części, których już nie ma
     zapisz(s); location.reload();
   });
 }

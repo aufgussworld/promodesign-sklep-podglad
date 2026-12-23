@@ -1376,8 +1376,12 @@ span.nd-strzalka { color: var(--tint-3); border-color: var(--linia); }
 .fk-wersja[aria-pressed="true"]::after { content: ''; position: absolute; inset: -1px; border: 3px solid var(--grafit); border-radius: 4px; pointer-events: none; padding: 0; } /* nad zdjęciem, inaczej zdjęcie przykrywa górę ramki */
 .fk-ta { display: flex; align-items: center; gap: 4px; font-weight: 700; }
 .fk-ta .nd-znak { width: 18px; height: 18px; flex: none; }
+.fk-znak { margin: 0 0 8px; font-size: 14px; line-height: 1.5; }
+.fk-znak .link-przycisk { font-size: 14px; min-height: 0; padding: 0; }
 .fk-najpierw { margin: 8px 0 0; font-size: 14px; line-height: 1.5; display: grid; gap: 8px; justify-items: start; }
 .fk-tlo .fk-wersja .nd-kadr + .nd-kadr { border-top: 2px solid var(--biel); }
+.fk-tlo .fk-wersja > .fk-samo { grid-column: 1 / -1; padding: 16px; margin-bottom: 6px; background: var(--pole); }
+.fk-samo .nd-mini-logo { height: 96px; }
 @container (min-width: 600px) {
   /* dwie decyzje: ciemny i jasny produkt obok siebie w jednym kafelku */
   .fk-tlo .fk-wersje.dwie { grid-template-columns: repeat(2, minmax(0, 1fr)); }

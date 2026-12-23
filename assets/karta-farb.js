@@ -37,8 +37,8 @@ const para = (a, b, klasa = '') => `<i class="fk-para${klasa}" style="--a:${a};-
 
 /** api: S() – stan; zmien(tekst, fn, skup) – zmiana z „Cofnij”; odswiez(skup, doNiej) – samo przerysowanie; nr – nadruk w edytorze albo null; naKolei(id) – czy sprawa tego pliku jest teraz pierwsza (tylko ona ma ciemny przycisk). */
 export function kartaFarb(api) {
-  /* plik – otwarta karta; hex – otwarta lista farb; proba – farby zaznaczone w pytaniach, osobno dla każdego koloru; moje – numery wpisane przez klienta, zostają na liście farb; numerPrzy – otwarte pole numeru; odp i wpis – odpowiedź na numer przy kolorze odpHex; tlo – ponownie otwarta decyzja o tle; kod, wlasna, wersje, odpW, wpisW – wersje w jednej farbie */
-  const U = { plik: null, hex: null, proba: {}, moje: {}, numerPrzy: null, wpis: '', odp: null, odpHex: null, tlo: null, kod: null, wlasna: null, wersje: false, odpW: null, wpisW: '' };
+  /* plik – otwarta karta; hex – otwarta lista farb; proba – farby zaznaczone w pytaniach, osobno dla każdego koloru; moje – numery wpisane przez klienta, zostają na liście farb; numerPrzy – otwarte pole numeru; odp i wpis – odpowiedź na numer przy kolorze odpHex; tlo, znak – ponownie otwarta decyzja o tle albo o tym, które logo z pliku drukujemy; kod, wlasna, wersje, odpW, wpisW – wersje w jednej farbie */
+  const U = { plik: null, hex: null, proba: {}, moje: {}, numerPrzy: null, wpis: '', odp: null, odpHex: null, tlo: null, znak: null, kod: null, wlasna: null, wersje: false, odpW: null, wpisW: '' };
   const S = () => api.S(), P = (id) => S().pliki[id];
   /** O ile zmieni się cały koszyk, gdyby klient kliknął. */
   const skutek = (fn) => { const s = structuredClone(S()); fn(s); return N.ceny(s).suma - N.ceny(S()).suma; };
@@ -51,11 +51,16 @@ export function kartaFarb(api) {
   const PRZERWA = 'Dobieranie farb chwilowo nie działa. Gdy ruszy, farby do Twojego logo pojawią się tu same, a cena od tego nie wzrośnie.';
 
   // ── Przy pliku ────────────────────────────────────────
-  const TRESC = { tlo: (q) => `Plik ${P(q.id).nazwa} ma białe tło.`, roznica: (q) => `${wielka(nazwa(q.id, q.hex))} wyjdzie wyraźnie inaczej niż w pliku.`, para: () => 'Dla dwóch kolorów z logo najbliższa jest ta sama farba.', nazwa: () => 'Farba zapisana w pliku nie pasuje do koloru logo.' };
+  const TRESC = { znak: (q) => `W pliku ${P(q.id).nazwa} są ${N.ileLogo(P(q.id))}.`, tlo: (q) => `Plik ${P(q.id).nazwa} ma białe tło.`, roznica: (q) => `${wielka(nazwa(q.id, q.hex))} wyjdzie wyraźnie inaczej niż w pliku.`, para: () => 'Dla dwóch kolorów z logo najbliższa jest ta sama farba.', nazwa: () => 'Farba zapisana w pliku nie pasuje do koloru logo.' };
   /** O czym jest pytanie, w dwóch słowach: do dopisku przy nadruku i do podsumowania. */
-  const temat = (q) => (q.typ === 'tlo' ? 'białe tło w logo' : q.typ === 'para' ? `${nazwa(q.id, P(q.id).farby[q.hex].zKim)} i ${nazwa(q.id, q.hex)}` : `kolor ${nazwa(q.id, q.hex)}`);
+  const temat = (q) => (q.typ === 'znak' ? 'które logo drukujemy' : q.typ === 'tlo' ? 'białe tło w logo' : q.typ === 'para' ? `${nazwa(q.id, P(q.id).farby[q.hex].zKim)} i ${nazwa(q.id, q.hex)}` : `kolor ${nazwa(q.id, q.hex)}`);
   /** Co da się zrobić i ile to zmieni w cenie: do listy „Sprawdzenie koszyka”. */
+  const napis = (q) => (q.typ === 'znak' ? 'Wybierz logo' : 'Zdecyduj');
+  /** Co drukujemy z pliku, w którym jest kilka logo; stoi na stałe przy pliku i w edytorze. */
+  const ktoreZnak = (p) => (p.oZnak === 'calosc' ? 'Drukujemy cały plik, z oboma logo.' : `Drukujemy ${p.znaki[p.oZnak - 1].nazwa}.`);
+  const linijkaZnaku = (id) => { const p = P(id); return p.oZnak && p.oZnak !== 'pytanie' && U.plik !== id ? `<p class="fk-znak">${ktoreZnak(p)} <button type="button" class="link-przycisk" data-fk="znak-zmien" data-id="${id}" aria-label="Zmień logo z pliku ${esc(p.nazwa)}">Zmień</button></p>` : ''; };
   function wyjscia(q) {
+    if (q.typ === 'znak') return 'Wybierz jedno albo zostaw oba. Teraz na produktach są oba.';
     if (q.typ === 'tlo') return `Możesz je usunąć (${naKoszyk(skutek((s) => N.zmienTlo(s, q.id, P(q.id).rodzaj === 'raster' ? 'samoTlo' : 'bezTla')))}) albo zostawić.`;
     if (q.typ === 'para') return `Możesz wydrukować oba tą samą farbą (${naKoszyk(skutek((s) => odpowiedz(s, q.id, q.hex, 'tak')))}) albo zostawić dwie.`;
     if (q.typ === 'nazwa') return 'Możesz użyć farby z pliku albo dobranej do koloru logo. Cena się nie zmieni.';
@@ -68,13 +73,15 @@ export function kartaFarb(api) {
   }
   /** Prawa połowa próbki przed decyzją: farba, którą proponujemy; przy dwóch równych propozycjach sam kolor logo. */
   const proponowana = (k, f, q) => (q?.typ === 'nazwa' ? k.hex : farba(q?.typ === 'para' ? f.wspolna : f.kod).hex);
+  /** Pierwsze pytanie przy pliku. O logo pytamy też przy pliku, którego żaden nadruk jeszcze nie używa: od tego zależą jego farby. */
+  const pierwsze = (id) => (N.najpierw(P(id)) === 'znak' ? { typ: 'znak', id } : N.pytania(S(), id)[0]);
   /** Farby pod plikiem na półce. */
   function przyPliku(id) {
-    const p = P(id), q = N.pytania(S(), id)[0], ot = U.plik === id;
-    const farby = p.kolory && p.rodzaj === 'wektor' ? `<ul class="fk-lista">${p.kolory.map((k) => wiersz(id, k)).join('')}</ul>` : `<p class="fk-bez">${p.farbaNie && p.farbaNie !== 'obrazek' ? 'Takie logo' : 'Zwykły obrazek'} drukujemy tylko w pełnym kolorze, a nie każdy produkt ma taki druk.</p>`;
-    const przycisk = ((p.kolory?.some((k) => !k.bialy) && S().zrodlo === 'jest') || p.oTlo) && (ot || q?.typ !== 'tlo'); // przy pytaniu o tło tę samą kartę otwiera „Zdecyduj”
-    return `<div class="fk-przy">${farby}${przycisk ? `<button type="button" class="nd-maly" data-fk="karta" data-id="${id}" aria-expanded="${ot}">${ot ? 'Zwiń' : p.kolory ? 'Zmień farby' : 'Zmień tło'}</button>` : ''}</div>
-      ${q && !ot ? `<p class="fk-pyta">${ZNAK.ryzyko}<span>${esc(TRESC[q.typ](q))}</span><button type="button" class="nd-maly${api.naKolei?.(id) === false ? '' : ' mocny'}" data-fk="otworz" data-id="${id}" data-hex="${q.hex ?? ''}">Zdecyduj</button></p>` : ''}`;
+    const p = P(id), q = pierwsze(id), ot = U.plik === id;
+    const farby = q?.typ === 'znak' ? '' : p.kolory && p.rodzaj === 'wektor' ? `<ul class="fk-lista">${p.kolory.map((k) => wiersz(id, k)).join('')}</ul>` : `<p class="fk-bez">${p.farbaNie && p.farbaNie !== 'obrazek' ? 'Takie logo' : 'Zwykły obrazek'} drukujemy tylko w pełnym kolorze, a nie każdy produkt ma taki druk.</p>`;
+    const przycisk = ((p.kolory?.some((k) => !k.bialy) && S().zrodlo === 'jest') || p.oTlo || (p.oZnak && ot)) && (ot || !['tlo', 'znak'].includes(q?.typ)); // przy pytaniu o tło albo o logo tę samą kartę otwiera „Zdecyduj”
+    return `<div class="fk-przy">${linijkaZnaku(id) ? `<div>${linijkaZnaku(id)}${farby}</div>` : farby}${przycisk ? `<button type="button" class="nd-maly" data-fk="karta" data-id="${id}" aria-expanded="${ot}">${ot ? 'Zwiń' : p.kolory ? 'Zmień farby' : 'Zmień tło'}</button>` : ''}</div>
+      ${q && !ot ? `<p class="fk-pyta">${ZNAK.ryzyko}<span>${esc(TRESC[q.typ](q))}</span><button type="button" class="nd-maly${api.naKolei?.(id) === false ? '' : ' mocny'}" data-fk="otworz" data-id="${id}" data-hex="${q.hex ?? ''}">${napis(q)}</button></p>` : ''}`;
   }
   /** Dlaczego nie ma numerów i co mimo to da się zamówić; mówimy o tym tylko tam, gdzie któryś nadruk naprawdę czeka. */
   function brakWzornika(nr = null) {
@@ -88,10 +95,10 @@ export function kartaFarb(api) {
 
   // ── Karta ─────────────────────────────────────────────
   function karta(id = U.plik) {
-    const p = id && P(id); if (!p) return ''; const pyta = N.pytania(S(), id).length > 0;
-    return `<section class="fk" id="karta-farb" aria-labelledby="t-karta"><header><h3 class="h3" id="t-karta" tabindex="-1">${p.kolory && p.oTlo !== 'pytanie' ? 'Farby do pliku' : 'Tło w pliku'} <span class="fk-plik">${N.nazwaPliku(p.nazwa)}</span></h3></header>
-      ${p.oTlo ? tlo(p, id) : ''}
-      ${p.kolory && p.oTlo !== 'pytanie' ? `<p class="meta">Po lewej kolor z Twojego pliku, po prawej ${pyta ? 'proponowana farba' : 'farba, której użyjemy'}. Kwoty są netto.${odcienie(p)}</p>${p.kolory.map((k) => kolor(p, id, k)).join('')}` : ''}<footer><button type="button" class="nd-maly" data-fk="zamknij">${pyta ? 'Zdecyduję później' : 'Gotowe'}</button></footer></section>`;
+    const p = id && P(id); if (!p) return ''; const pyta = Boolean(pierwsze(id));
+    return `<section class="fk" id="karta-farb" aria-labelledby="t-karta"><header><h3 class="h3" id="t-karta" tabindex="-1">${{ znak: 'Logo w pliku', tlo: 'Tło w pliku' }[N.najpierw(p)] ?? (p.kolory ? 'Farby do pliku' : p.oTlo ? 'Tło w pliku' : 'Logo w pliku')} <span class="fk-plik">${N.nazwaPliku(p.nazwa)}</span></h3></header>
+      ${p.oZnak ? znak(p, id) : ''}${p.oTlo && N.najpierw(p) !== 'znak' ? tlo(p, id) : ''}
+      ${p.kolory && !N.najpierw(p) ? `<p class="meta">Po lewej kolor z Twojego pliku, po prawej ${pyta ? 'proponowana farba' : 'farba, której użyjemy'}. Kwoty są netto.${odcienie(p)}</p>${p.kolory.map((k) => kolor(p, id, k)).join('')}` : ''}<footer><button type="button" class="nd-maly" data-fk="zamknij">${pyta ? 'Zdecyduję później' : 'Gotowe'}</button></footer></section>`;
   }
   /** Dwie czernie w pliku to na produkcie jedna farba; bez tego zdania liczba farb by się nie zgadzała. */
   const odcienie = (p) => ['czarna', 'biala'].map((kod) => [kod, p.kolory.filter((k) => p.farby?.[k.hex]?.kod === kod).length]).filter(([, ile]) => ile > 1).map(([kod, ile]) => ` ${ile === 2 ? 'Dwa' : ile < 5 ? { 3: 'Trzy', 4: 'Cztery' }[ile] : 'Wszystkie'} odcienie ${kod === 'biala' ? 'bieli' : 'czerni'} z pliku wydrukujemy jedną ${czym(kod)}.`).join('');
@@ -186,21 +193,53 @@ export function kartaFarb(api) {
 
   // ── Białe tło ─────────────────────────────────────────
   const gotowe = (s, id) => N.numery(s).filter((nr) => s.nadruki[nr].plik === id && s.nadruki[nr].stan === 'gotowy');
-  function tlo(p, id) {
-    const s = S(), pyta = p.oTlo === 'pytanie', obrazek = p.rodzaj === 'raster';
-    if (!pyta && U.tlo !== id) return `<div class="fk-tlo"><p class="znacznik-sprawdzenia">${ZNAK.ok}<span>${{ zostaw: 'Białe tło zostaje.', bezTla: 'Białe tło usunięte. Oryginał mamy, więc możesz wrócić.', samoTlo: 'Usunięte samo tło, biel w literach została.', bezBieli: 'Usunięta cała biel, także w literach.' }[p.oTlo]} <button type="button" class="link-przycisk" data-fk="tlo-zmien" data-id="${id}">Zmień decyzję</button></span></p></div>`;
-    const opcje = obrazek ? [['samoTlo', 'Usuń samo tło', 'Biel w środku liter zostaje.'], ['bezBieli', 'Usuń całą biel', 'Przez środek liter widać produkt.'], ['zostaw', 'Zostaw białe tło', 'Logo będzie na białym prostokącie.']] : [['bezTla', 'Usuń białe tło', 'Zostaje samo logo.'], ['zostaw', 'Zostaw białe tło', 'Logo będzie na białym prostokącie.']];
-    // porównanie na dwóch produktach z koszyka: najciemniejszym (tam tło widać najbardziej) i najjaśniejszym
-    const wgJasnosci = N.numery(s).filter((nr) => N.zasada(N.technikaNr(s, nr)) !== 'bez').sort((a, b) => lab(N.miejsceNr(s, a).tlo).l - lab(N.miejsceNr(s, b).tlo).l), ciemny = wgJasnosci[0], jasny = wgJasnosci.filter((nr) => N.czesci(nr).i !== N.czesci(ciemny).i).at(-1);
+  /** Kafelki do wyboru wersji pliku na dwóch produktach z koszyka: najciemniejszym i najjaśniejszym. opcje: [co, napis, skutek]; zmien(stan, co) robi wersję na kopii stanu. */
+  function kafelki(p, id, { akcja, opcje, teraz, pyta, zmien, calosc = null, obrazek = false }) {
+    const s = S(), zFarba = N.numery(s).filter((nr) => N.zasada(N.technikaNr(s, nr)) !== 'bez'), wgJasnosci = (zFarba.length ? zFarba : N.numery(s)).sort((a, b) => lab(N.miejsceNr(s, a).tlo).l - lab(N.miejsceNr(s, b).tlo).l), ciemny = wgJasnosci[0], jasny = ciemny && wgJasnosci.filter((nr) => N.czesci(nr).i !== N.czesci(ciemny).i).at(-1); // pusty koszyk: samo logo, bez zdjęcia i bez ceny
     const ustawienie = (x, nr) => (x.nadruki[nr].plik === id ? x.nadruki[nr] : { ...x.nadruki[nr], plik: id, wyjatek: null, ksztalt: null, biel: null, ...N.wstaw(x.pliki[id], N.miejsceNr(x, nr)) });
     const zdjecie = (x, nr) => N.kadr(N.czesci(nr).poz, N.miejsceNr(x, nr), { n: ustawienie(x, nr), p: x.pliki[id], t: N.technikaNr(x, nr), zblizenie: 1.05, aspekt: 1.2 });
-    const wariant = (co) => { const x = structuredClone(s); N.zmienTlo(x, id, co); return x; };
-    const slabo = (x) => N.numery(x).map((nr) => ({ nr, k: x.nadruki[nr].plik === id || nr === ciemny ? N.slabeKolory(x.pliki[id], N.technikaNr(x, nr), N.miejsceNr(x, nr), ustawienie(x, nr)) : [] })).filter((y) => y.k.length);
-    /** Co klient straci z oczu po usunięciu tła i co może z tym zrobić; stoi w kafelku, przed kliknięciem. */
-    const slabe = Object.fromEntries(opcje.map(([co]) => { const y = co === 'zostaw' ? [] : slabo(wariant(co)), znika = y.some(({ nr, k }) => k.some((c) => N.niewidoczna(c.hex, N.miejsceNr(s, nr)))); return [co, y.length ? `${znika ? 'Część logo prawie zniknie' : 'Logo będzie słabo widać'} na ${y.length === 1 ? 'tym produkcie' : 'tych produktach'}: ${[...new Set(y.map(({ nr }) => mala(N.czesci(nr).poz.nazwa)))].join(', ')}. ${obrazek ? 'Użyj tam potem pliku z jaśniejszym logo.' : 'Możesz je tam potem wydrukować jedną jasną farbą.'}` : '']; })), ileFarb = (x) => N.numery(x).filter((nr) => x.nadruki[nr].plik === id).reduce((a, nr) => a + N.wynik(x, nr).r.farby.length, 0), cofa = [...new Set(gotowe(s, id).map((nr) => N.czesci(nr).poz.nazwa))].map(mala);
+    const wariant = (co) => { const x = structuredClone(s); zmien(x, co); return x; }, ileFarb = (x) => N.numery(x).filter((nr) => x.nadruki[nr].plik === id).reduce((a, nr) => a + N.wynik(x, nr).r.farby.length, 0);
+    /** Co klient straci z oczu po tym wyborze i co może z tym zrobić; stoi w kafelku, przed kliknięciem. */
+    const slabo = (x, co) => {
+      if (akcja === 'znak') return coZniknie(x);
+      const y = co === calosc ? [] : N.numery(x).map((nr) => ({ nr, k: x.nadruki[nr].plik === id || nr === ciemny ? N.slabeKolory(x.pliki[id], N.technikaNr(x, nr), N.miejsceNr(x, nr), ustawienie(x, nr)) : [] })).filter((z) => z.k.length); if (!y.length) return '';
+      return `${y.some(({ nr, k }) => k.some((c) => N.niewidoczna(c.hex, N.miejsceNr(s, nr)))) ? 'Część logo prawie zniknie' : 'Logo będzie słabo widać'} na ${y.length === 1 ? 'tym produkcie' : 'tych produktach'}: ${[...new Set(y.map(({ nr }) => mala(N.czesci(nr).poz.nazwa)))].join(', ')}. ${obrazek ? 'Użyj tam potem pliku z jaśniejszym logo.' : 'Możesz je tam potem wydrukować jedną jasną farbą.'}`;
+    };
+    /** Przy wyborze logo: który kolor zginie i na czym; tylko produkty z tym plikiem. Nazwy produktów w mianowniku, bo ze sklepu przychodzą nieodmienione. */
+    function coZniknie(x) {
+      const w = new Map();
+      for (const nr of N.numery(x)) if (x.nadruki[nr].plik === id) {
+        const t = N.technikaNr(x, nr), m = N.miejsceNr(x, nr), n = x.nadruki[nr], k = N.slabeKolory(x.pliki[id], t, m, n); if (!k.length) continue;
+        const kto = (c, jeden, wiele) => (c.length ? `${lista(c.map((x) => x.nazwa))} ${c.length > 1 ? wiele : jeden}` : '');
+        const zleja = kto(k.filter((c) => N.niewidoczna(c.hex, m)), 'zleje się z produktem', 'zleją się z produktem'), blade = kto(k.filter((c) => !N.niewidoczna(c.hex, m)), 'będzie słabo widoczny', 'będą słabo widoczne');
+        const co = N.zasada(t) === 'folia' ? 'srebrna folia będzie słabo widoczna.' : N.oPlycie(x.pliki[id], t, m, n) || `${[zleja, blade].filter(Boolean).join(', a ')}.`;
+        w.set(co, [...new Set([...(w.get(co) ?? []), N.czesci(nr).poz.nazwa])]);
+      }
+      return [...w].map(([co, gdzie]) => `${gdzie.map((g, i) => (i ? mala(g) : g)).join(', ')}: ${co}`).join(' ');
+    }
+    return `<div class="fk-wersje ${opcje.length === 2 ? 'dwie' : 'trzy'}">${opcje.map(([co, napis, skutekSlowem]) => { const x = wariant(co), r = N.ceny(x).suma - N.ceny(s).suma, tu = co === teraz, uw = slabo(x, co), mniej = r < 0 && ileFarb(x) < ileFarb(s); return `<button type="button" class="fk-wersja" data-fk="${akcja}" data-id="${id}" data-co="${co}"${pyta ? '' : ` aria-pressed="${tu}"`}>${!ciemny ? `<span class="fk-samo">${N.miniatura(x.pliki[id])}</span>` : `${zdjecie(x, ciemny)}${obrazek ? `<span class="fk-zbl">${N.zblizenie(x.pliki[id], N.miejsceNr(x, ciemny).tlo)}<i>zbliżenie liter</i></span>` : jasny ? zdjecie(x, jasny) : ''}`}<strong>${napis}</strong><span>${skutekSlowem}</span><span class="liczba">${tu ? 'Tak jest teraz' : !ciemny ? '' : `${wielka(naKoszyk(r))}${mniej ? (akcja === 'tlo' ? ', bo odpada biała farba' : ', bo jest mniej farb') : ''}`}</span>${uw ? `<small>${ZNAK.ryzyko}<span>${esc(uw)}</span></small>` : ''}${tu ? '' : WYBIERAM}</button>`; }).join('')}</div>`;
+  }
+  const nazwyProduktow = (nry) => [...new Set(nry.map((nr) => N.czesci(nr).poz.nazwa))].map(mala);
+  const obejrzyj = (id, kiedy) => {
+    const w = nazwyProduktow(gotowe(S(), id)), wersje = nazwyProduktow(N.numery(S()).filter((nr) => { const n = S().nadruki[nr]; return n.plik === id && (n.wyjatek || n.ksztalt); }));
+    return `${w.length ? `<p class="meta">${kiedy} obejrzyj jeszcze raz gotowe nadruki: ${esc(w.join(', '))}.</p>` : ''}${wersje.length ? `<p class="meta">${wersje.length > 1 ? 'Po zmianie znikną wybrane wersje logo' : 'Po zmianie zniknie wybrana wersja logo'}: ${esc(wersje.join(', '))}. Wybierzesz ${wersje.length > 1 ? 'je' : 'ją'} jeszcze raz.</p>` : ''}`;
+  };
+  function tlo(p, id) {
+    const pyta = p.oTlo === 'pytanie', obrazek = p.rodzaj === 'raster';
+    if (!pyta && U.tlo !== id) return `<div class="fk-tlo"><p class="znacznik-sprawdzenia">${ZNAK.ok}<span>${{ zostaw: 'Białe tło zostaje.', bezTla: 'Białe tło usunięte. Oryginał mamy, więc możesz wrócić.', samoTlo: 'Usunięte samo tło, biel w literach została.', bezBieli: 'Usunięta cała biel, także w literach.' }[p.oTlo]} <button type="button" class="link-przycisk" data-fk="tlo-zmien" data-id="${id}">Zmień decyzję</button></span></p></div>`;
+    const opcje = obrazek ? [['samoTlo', 'Usuń samo tło', 'Biel w środku liter zostaje.'], ['bezBieli', 'Usuń całą biel', 'Przez środek liter widać produkt.'], ['zostaw', 'Zostaw białe tło', 'Logo będzie na białym prostokącie.']] : [['bezTla', 'Usuń białe tło', 'Zostaje samo logo.'], ['zostaw', 'Zostaw białe tło', 'Logo będzie na białym prostokącie.']];
     return `<div class="fk-tlo pyta"><p><strong>Plik ${esc(p.nazwa)} ma białe tło.</strong> Jeśli je zostawisz, na produktach innych niż białe będzie widać biały prostokąt. Decyzja dotyczy wszystkich nadruków z tym plikiem.</p>
-      <div class="fk-wersje ${opcje.length === 2 ? 'dwie' : 'trzy'}">${opcje.map(([co, napis, skutekSlowem]) => { const x = wariant(co), r = N.ceny(x).suma - N.ceny(s).suma, tu = co === p.oTlo; return `<button type="button" class="fk-wersja" data-fk="tlo" data-id="${id}" data-co="${co}"${pyta ? '' : ` aria-pressed="${tu}"`}>${zdjecie(x, ciemny)}${obrazek ? `<span class="fk-zbl">${N.zblizenie(x.pliki[id], N.miejsceNr(x, ciemny).tlo)}<i>zbliżenie liter</i></span>` : jasny ? zdjecie(x, jasny) : ''}<strong>${napis}</strong><span>${skutekSlowem}</span><span class="liczba">${tu ? 'Tak jest teraz' : `${wielka(naKoszyk(r))}${r < 0 && ileFarb(x) < ileFarb(s) ? ', bo odpada biała farba' : ''}`}</span>${slabe[co] ? `<small>${ZNAK.ryzyko}<span>${esc(slabe[co])}</span></small>` : ''}${tu ? '' : WYBIERAM}</button>`; }).join('')}</div>
-      ${cofa.length ? `<p class="meta">${pyta || p.oTlo === 'zostaw' ? 'Po usunięciu tła' : 'Po zmianie'} logo będzie wyglądało inaczej, więc obejrzyj jeszcze raz gotowe nadruki: ${esc(cofa.join(', '))}.</p>` : ''}</div>`;
+      ${kafelki(p, id, { akcja: 'tlo', opcje, teraz: p.oTlo, pyta, zmien: (x, co) => N.zmienTlo(x, id, co), calosc: 'zostaw', obrazek })}
+      ${obejrzyj(id, `${pyta || p.oTlo === 'zostaw' ? 'Po usunięciu tła' : 'Po zmianie'} logo będzie wyglądało inaczej, więc`)}</div>`;
+  }
+  // ── Kilka logo w jednym pliku ─────────────────────────
+  function znak(p, id) {
+    const pyta = p.oZnak === 'pytanie';
+    if (!pyta && U.znak !== id) return `<div class="fk-tlo"><p class="znacznik-sprawdzenia">${ZNAK.ok}<span>${ktoreZnak(p)}${p.oZnak === 'calosc' ? '' : ' Drugie zostaje w pliku, więc możesz zmienić zdanie.'} <button type="button" class="link-przycisk" data-fk="znak-zmien" data-id="${id}">Zmień decyzję</button></span></p></div>`;
+    return `<div class="fk-tlo pyta"><p><strong>W tym pliku są ${N.ileLogo(p)}. Które drukujemy?</strong></p>
+      ${kafelki(p, id, { akcja: 'znak', opcje: [...p.znaki.map((z, i) => [i + 1, wielka(z.nazwa), 'Drugiego nie drukujemy.']), ['calosc', 'Cały plik', 'Na produkcie będą oba logo, jedno pod drugim.']], teraz: p.oZnak, pyta, zmien: (x, co) => N.zmienZnak(x, id, co) })}
+      <p class="meta">Wybór dotyczy wszystkich nadruków z tym plikiem. Chcesz różne logo na różnych produktach? Wgraj każde w osobnym pliku.</p>
+      ${obejrzyj(id, pyta ? 'Po wyborze jednego logo' : 'Po zmianie logo')}</div>`;
   }
 
   // ── Przy nadruku ──────────────────────────────────────
@@ -231,12 +270,12 @@ export function kartaFarb(api) {
   }
   /** Gdy jest tylko jedna wersja, ramka z ostrzeżeniem naprawia nadruk od razu, bez szukania kafelka niżej. */
   function odRazu(nr) {
-    const { p, t, r } = N.wynik(S(), nr); if (r.z !== 'numery' || !p?.czesci || p.oTlo === 'pytanie' || r.wyjatek) return '';
+    const { p, t, r } = N.wynik(S(), nr); if (r.z !== 'numery' || !p?.czesci || N.najpierw(p) || r.wyjatek) return '';
     const w = wersjeTu(nr), f = farbaTeraz(nr); if (w.length !== 1 || w[0].ostrzez || !f || f.slabo || f.bezNumeru) return '';
     return `<button type="button" class="nd-maly mocny" data-fk="wersja" data-w="0" data-nr="${nr}">Wydrukuj ${czym(f.kod)} (${naKoszyk(skutek((q) => { q.nadruki[nr][N.poleWersji(t)] = N.wyjatekZ(p, w[0], f); }))})</button>`;
   }
   /** Bez wzornika: farba, którą ten nadruk da się zamówić już dziś; '' = nie ma takiej. */
-  const dzisFarba = (nr) => { const { p, m, r } = N.wynik(S(), nr); if (r.z !== 'numery' || !p?.czesci || p.oTlo === 'pytanie' || r.wyjatek) return ''; const f = N.farbyWersji(p, m).find((x) => !x.bezNumeru && !x.slabo); return f && N.wersje(p, m).some((x) => !x.ostrzez) ? czym(f.kod) : ''; };
+  const dzisFarba = (nr) => { const { p, m, r } = N.wynik(S(), nr); if (r.z !== 'numery' || !p?.czesci || N.najpierw(p) || r.wyjatek) return ''; const f = N.farbyWersji(p, m).find((x) => !x.bezNumeru && !x.slabo); return f && N.wersje(p, m).some((x) => !x.ostrzez) ? czym(f.kod) : ''; };
   /** „Zrób tam tak samo” po wybraniu wersji. */
   function tezTu(nr) {
     const s = S(), inne = N.tezTu(s, nr); if (!inne.length) return '';
@@ -260,23 +299,24 @@ export function kartaFarb(api) {
     const s = S(), { p, m, t, r, o, n } = N.wynik(s, nr), q = N.pytanieNadruku(s, nr); if (!p) return '';
     const numeryTu = r.z === 'numery' && Boolean(p.kolory), klopot = N.klopotWersji(o, p, t), stoi = klopot && o.zle.length > 0, ksztalt = r.z === 'bez' && Boolean(r.wyjatek || r.domyslna || r.plama), jedna = numeryTu && (p.kolory.length > 1 || r.nic || N.czekaNaNumer(s, nr));
     const maWersje = Boolean(r.wyjatek) || ksztalt || jedna || (r.z === 'folia' && p.kolory?.length > 1), otwarte = maWersje && (U.wersje || klopot), otwartaKarta = U.plik === n.plik;
-    if (r.z === 'bez' && !ksztalt && !q && !otwartaKarta) return '';
+    if (N.najpierw(p) === 'znak') return otwartaKarta ? karta() : '';
+    if (r.z === 'bez' && !ksztalt && !q && !otwartaKarta && !p.oZnak) return '';
     const f = numeryTu && r.wyjatek && N.farbaKodu(r.wyjatek.kod), wraca = numeryTu && r.wyjatek && p.kolory.length > 1 && !N.sprawdz(p, t, m, { ...n, wyjatek: null }).zle.length, zFarbami = numeryTu && !r.wyjatek && (!stoi || (r.nic !== 'bialy' && t.maxKolory > 1));
     const przyciski = [
       zFarbami && p.kolory.some((k) => !k.bialy) && s.zrodlo === 'jest' ? `<button type="button" class="nd-maly" data-fk="karta" data-id="${n.plik}" aria-expanded="${otwartaKarta}">${otwartaKarta ? 'Zwiń farby' : 'Zmień farby'}</button>` : '',
       maWersje && !klopot ? `<button type="button" class="nd-maly" data-fk="wersje" aria-expanded="${U.wersje}">${U.wersje ? 'Zwiń wersje' : r.wyjatek || ksztalt ? 'Zmień wersję' : 'Wydrukuj jedną farbą'}</button>` : '',
       wraca ? `<button type="button" class="nd-maly" data-fk="wroc" data-nr="${nr}">Wróć do wszystkich farb${wNawiasie(skutek((x) => { delete x.nadruki[nr].wyjatek; }))}</button>` : ''].join('');
-    const tresc = `${f ? `<ul class="fk-lista"><li>${para(f.hex, f.hex)}<span><b>1 farba:</b> <span class="liczba">${esc(f.nazwa)}</span><small>${esc(r.wyjatek.krotko)}</small></span></li></ul>` : zFarbami ? `<ul class="fk-lista">${p.kolory.filter((k) => !(k.bialy && r.biel && !r.biel.druk)).map((k) => wiersz(n.plik, k)).join('')}</ul>` : ''}
+    const tresc = `${linijkaZnaku(n.plik)}${f ? `<ul class="fk-lista"><li>${para(f.hex, f.hex)}<span><b>1 farba:</b> <span class="liczba">${esc(f.nazwa)}</span><small>${esc(r.wyjatek.krotko)}</small></span></li></ul>` : zFarbami ? `<ul class="fk-lista">${p.kolory.filter((k) => !(k.bialy && r.biel && !r.biel.druk)).map((k) => wiersz(n.plik, k)).join('')}</ul>` : ''}
       ${q ? `<p class="fk-pyta">${ZNAK.ryzyko}<span>${esc(TRESC[q.typ](q))}</span>${otwartaKarta ? '' : `<button type="button" class="nd-maly mocny" data-fk="otworz" data-id="${n.plik}" data-hex="${q.hex ?? ''}">Zdecyduj</button>`}</p>` : ''}
       ${biel(nr)}${zdania(nr).map((x) => `<p class="fk-zdanie">${esc(x)}</p>`).join('')}${numeryTu ? brakWzornika(nr) : ''}${przyciski ? `<div class="nd-dalej">${przyciski}</div>` : ''}
-      ${otwarte && !(q?.typ === 'tlo' && otwartaKarta) ? wersje(nr, klopot && !r.wyjatek ? (!numeryTu ? 'Wybierz wersję logo' : p.kolory.length < 2 ? 'Wybierz inną farbę' : 'Wydrukuj jedną farbą') : '') : ''}${tezTu(nr)}${otwartaKarta ? karta() : ''}`.trim();
+      ${otwarte && !(['tlo', 'znak'].includes(q?.typ) && otwartaKarta) ? wersje(nr, klopot && !r.wyjatek ? (!numeryTu ? 'Wybierz wersję logo' : p.kolory.length < 2 ? 'Wybierz inną farbę' : 'Wydrukuj jedną farbą') : '') : ''}${tezTu(nr)}${otwartaKarta ? karta() : ''}`.trim();
     return tresc ? `<h2 class="h3">${numeryTu ? 'Farby' : r.z === 'bez' || r.z === 'folia' ? 'Wersja logo' : 'Kolor nadruku'}</h2>${tresc}${numeryTu ? stopka() : ''}` : '';
   }
 
   // ── Kliknięcia ────────────────────────────────────────
   const wiersze = (id, hex) => `#fk-${id}-${hex.slice(1)}`;
   const zamknijWybor = () => Object.assign(U, { hex: null, numerPrzy: null, wpis: '', odp: null, odpHex: null, odpW: null });
-  function otworz(id, hex = null) { zamknijWybor(); Object.assign(U, { plik: id, hex, tlo: null }); for (const [h, f] of Object.entries(P(id).farby ?? {})) if (f.skad === 'klient' && !standard(f.kod) && !najblizej(id, h).some((x) => x.kod === f.kod)) U.moje[`${id}|${h}`] = f.kod; api.odswiez(hex ? `${wiersze(id, hex)} h4` : '#t-karta', true); }
+  function otworz(id, hex = null) { zamknijWybor(); Object.assign(U, { plik: id, hex, tlo: null, znak: null }); for (const [h, f] of Object.entries(P(id).farby ?? {})) if (f.skad === 'klient' && !standard(f.kod) && !najblizej(id, h).some((x) => x.kod === f.kod)) U.moje[`${id}|${h}`] = f.kod; api.odswiez(hex ? `${wiersze(id, hex)} h4` : '#t-karta', true); }
   const doSprawdzenia = (n) => { if (n.stan === 'gotowy') n.stan = 'auto'; };
   /** Zapisuje wybraną wersję; `skup` – na czym zostaje klawiatura. Karta wszystkich farb się zamyka, bo drukuje się już tylko jedna. */
   function ustawWersje(nr, x, f, skup) {
@@ -292,7 +332,7 @@ export function kartaFarb(api) {
   const AKCJE = {
     karta: ({ id }) => { if (U.plik === id) AKCJE.zamknij(); else otworz(id); },
     otworz: ({ id, hex }) => otworz(id, hex || null),
-    zamknij: () => { const id = U.plik; U.plik = null; U.tlo = null; zamknijWybor(); api.odswiez(`[data-fk="karta"][data-id="${id}"], [data-fk="otworz"][data-id="${id}"]`); },
+    zamknij: () => { const id = U.plik; U.plik = null; U.tlo = null; U.znak = null; zamknijWybor(); api.odswiez(`[data-fk="karta"][data-id="${id}"], [data-fk="otworz"][data-id="${id}"]`); },
     kolor: ({ id, hex }) => { const byl = U.hex === hex; zamknijWybor(); U.hex = byl ? null : hex; api.odswiez(`[data-fk="kolor"][data-hex="${hex}"]`); },
     uzyj: ({ id, hex, kod, zostaw, wpisany }) => { if (wpisany) U.moje[`${id}|${hex}`] = kod; const byloPytanie = N.pytania(S(), id).some((q) => q.hex === hex), uw = zostaje(id, hex, kod); zamknijWybor(); if (zostaw && !byloPytanie) U.hex = hex; api.zmien(() => `${zapisane(id, hex, kod)}${uw ? ` ${uw}` : ''}`, (s) => N.ustawFarbe(s, id, hex, kod), U.hex === hex ? `${wiersze(id, hex)} input[value="${kod}"]` : `${wiersze(id, hex)} h4`); },
     zgoda: (d) => AKCJE.uzyj(d),
@@ -300,7 +340,9 @@ export function kartaFarb(api) {
     para: ({ id, hex, odp }) => { const f = P(id).farby[hex], z = nazwa(id, f.zKim); zamknijWybor(); api.zmien(() => (odp === 'tak' ? `Zapisane. ${wielka(z)} i ${nazwa(id, hex)} wydrukujemy jedną farbą: ${f.wspolna}.` : 'Zostają dwie farby. Została jeszcze decyzja o drugiej.'), (s) => odpowiedz(s, id, hex, odp), `${wiersze(id, hex)} h4`); },
     pelny: ({ nr }) => { const x = N.pelnyKolor(S(), nr); zamknijWybor(); if (api.nr) U.plik = null; api.zmien(() => `${N.czesci(nr).poz.nazwa}: teraz druk w pełnym kolorze${bezNawiasu(x.miejsce)}. Sprawdź położenie logo.`, (s) => Object.assign(s.nadruki[nr], x.zmiana, { stan: 'auto' }), api.nr ? '[name="technika"]:checked' : '#t-karta'); },
     tlo: ({ id, co }) => { const s = S(), bylo = s.pliki[id].oTlo, przed = gotowe(s, id).length; U.tlo = null; if (co === bylo) { api.odswiez('#t-karta'); return; } api.zmien(() => { const ile = przed - gotowe(S(), id).length; return `${co !== 'zostaw' ? 'Tło usunięte.' : bylo === 'pytanie' ? 'Białe tło zostaje.' : 'Białe tło wróciło.'}${ile ? ` Sprawdź jeszcze raz ${ile} ${odmiana(ile, 'nadruk', 'nadruki', 'nadruków')}.` : ''}`; }, (x) => N.zmienTlo(x, id, co), '#t-karta'); },
-    'tlo-zmien': ({ id }) => { zamknijWybor(); Object.assign(U, { plik: id, tlo: id }); api.odswiez('#t-karta', true); },
+    'tlo-zmien': ({ id }) => { zamknijWybor(); Object.assign(U, { plik: id, tlo: id, znak: null }); api.odswiez('#t-karta', true); },
+    znak: ({ id, co }) => { const s = S(), bylo = s.pliki[id].oZnak, wybor = co === 'calosc' ? co : Number(co), przed = gotowe(s, id).length; U.znak = null; if (wybor === bylo) { api.odswiez('#t-karta'); return; } api.zmien(() => { const ile = przed - gotowe(S(), id).length; return `${wybor === 'calosc' ? 'Drukujemy cały plik, z oboma logo.' : `Drukujemy ${s.pliki[id].znaki[wybor - 1].nazwa}.`}${ile ? ` Sprawdź jeszcze raz ${ile} ${odmiana(ile, 'nadruk', 'nadruki', 'nadruków')}.` : ''}`; }, (x) => N.zmienZnak(x, id, wybor), '#t-karta', true); if (document.querySelector('#t-karta')?.getBoundingClientRect().top < 210) api.odswiez('#t-karta', true); }, // zmienia kilka produktów naraz, więc edytor podaje też kwotę dla koszyka; karta robi się krótsza, więc na telefonie wracamy na jej początek
+    'znak-zmien': ({ id }) => { zamknijWybor(); Object.assign(U, { plik: id, znak: id, tlo: null }); api.odswiez('#t-karta', true); },
     biel: ({ nr, druk }) => api.zmien(() => (druk ? 'Białe części wydrukujemy białą farbą.' : 'Białych części nie drukujemy.'), (s) => { s.nadruki[nr].biel = { kolor: N.miejsceNr(s, nr).produkt, druk: Boolean(druk) }; if (api.nr) doSprawdzenia(s.nadruki[nr]); }, `[data-fk="biel"][data-nr="${nr}"]`), // w koszyku to pełna decyzja, w edytorze czeka na „Zapisz”
     wersje: () => { U.wersje = !U.wersje; U.odpW = null; api.odswiez('[data-fk="wersje"]'); },
     wersja: ({ nr, w }) => ustawWersje(nr, wersjeTu(nr)[w], N.wynik(S(), nr).r.z === 'numery' ? farbaTeraz(nr) : undefined, '[data-fk="wersja"][aria-pressed="true"]'),
@@ -325,5 +367,5 @@ export function kartaFarb(api) {
       if (o.typ === 'jest' && o.kod) { U.wlasna = o.kod; farbaWersji(nr, o.kod); } else { U.odpW = o; api.odswiez(o.kod ? '[data-fk="wersja-uzyj"]' : '#fk-inny'); }
     }
   });
-  return { U, odRazu, dzisFarba, przyPliku, karta, biel, zdania, sekcja, brakWzornika, stopka, otworz, temat, wyjscia, CZEKAMY, PRZERWA, trescPytania: (q) => TRESC[q.typ](q) };
+  return { U, odRazu, dzisFarba, przyPliku, karta, biel, zdania, sekcja, brakWzornika, stopka, otworz, temat, napis, wyjscia, CZEKAMY, PRZERWA, trescPytania: (q) => TRESC[q.typ](q) };
 }

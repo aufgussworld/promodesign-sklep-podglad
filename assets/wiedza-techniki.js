@@ -336,7 +336,7 @@ export const PARY = [
     id: 'para-polo', skrot: 'Polo: haft, nadruk', tytul: 'Polo dla zespołu: haft czy nadruk',
     a: { id: 'haft', nazwa: 'Haft', re: /haft/i,
       plus: [['Zwykle wytrzymuje tyle co samo polo.', 'Zwykle wytrzymuje tyle co sam materiał.'], 'Płacisz głównie za ściegi, więc szósty kolor w logo nie wywróci ceny.'],
-      minus: ['Zwykle kosztuje więcej niż nadruk, a im większy wzór, tym większa różnica.', 'Adres strony małym drukiem odpada, bo litera musi mieć 6–7 mm.', 'Zdjęcia i cieniowania nicią się nie wyszyje.', ['Cienki T-shirt marszczy się pod igłą.', 'Cienka tkanina marszczy się pod igłą.']] },
+      minus: ['Cena rośnie razem ze wzorem, więc duży haft szybko robi się droższy od nadruku.', 'Adres strony małym drukiem odpada, bo litera musi mieć 6–7 mm.', 'Zdjęcia i cieniowania nicią się nie wyszyje.', ['Cienki T-shirt marszczy się pod igłą.', 'Cienka tkanina marszczy się pod igłą.']] },
     b: { id: 'transfer', nazwa: ['Nadruk (sitodruk albo transfer)', 'Nadruk'], re: /sitodruk|transfer|dtf/i,
       plus: [['Zmieści drobniejszy tekst niż haft, a transfer DTF także zdjęcie.', (k) => (k.ma(PELNY_TRANSFER) ? 'Zmieści drobniejszy tekst niż haft, a transfer cyfrowy (DTF) także zdjęcie.' : 'Zmieści drobniejszy tekst niż haft.')],
         ['Przy dużym napisie na plecach nikt nie liczy ci ściegów.', 'Przy dużym wzorze nikt nie liczy ci ściegów.']],

@@ -1,4 +1,5 @@
 /* Makieta sklepu PromoDesign – wspólne elementy wszystkich widoków (nagłówek, stopka, formaty). */
+import './zdjecia.js';
 const ZL = new Intl.NumberFormat('pl-PL', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const SZT = new Intl.NumberFormat('pl-PL');
 export const zl = (x) => (x == null ? '–' : ZL.format(Number(x)) + ' zł');

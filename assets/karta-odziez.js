@@ -51,7 +51,7 @@ document.getElementById('kolory-wiecej').addEventListener('click', (e) => {
 function rysuj() {
   const kol = k.kolory[stan.k];
   const foto = $('foto');
-  if (foto.getAttribute('src') !== kol.zdjecie) { if (foto.getAttribute('src')) { foto.style.opacity = 0; foto.onload = () => (foto.style.opacity = 1); } foto.src = kol.zdjecie; }
+  if (foto.dataset.wybrane !== kol.zdjecie) { foto.dataset.wybrane = kol.zdjecie; if (foto.getAttribute('src')) { foto.style.opacity = 0; foto.onload = () => (foto.style.opacity = 1); } foto.src = kol.zdjecie; }
   $('kod').textContent = kol.kod;
   $('nazwa-koloru').textContent = `Kolor: ${kolor(kol.kolor)} (${k.kolory.length} do wyboru)`;
   $('kolory').innerHTML = k.kolory.map((x, i) => `<button type="button" data-k="${i}" aria-pressed="${i === stan.k}" title="${esc(kolor(x.kolor))}" aria-label="${esc(kolor(x.kolor))}"

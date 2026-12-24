@@ -1,0 +1,253 @@
+/* Kreator zdobienia. Tokeny i przyciski ze style.css; tu tylko układ ekranów kreatora. */
+.kr { padding-bottom: 72px; }
+.kr h1 { font: 800 clamp(26px, 3vw, 40px)/1.1 var(--archivo); font-stretch: 112%; letter-spacing: -.015em; text-wrap: balance; }
+.kr canvas { display: block; width: 100%; height: 100%; }
+.kr-czekaj { padding: 120px 0; text-align: center; color: var(--olowek); }
+.kr-makieta { padding-top: 16px; }
+.kr-makieta .wz-przypadki { margin-bottom: 8px; }
+.kr-makieta .fk-podpowiedz { margin: 8px 0 0; max-width: 90ch; }
+.kr .okruchy .link-przycisk { min-height: 24px; padding: 0; font: inherit; text-decoration: none; }
+.kr-glowa { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 32px; padding-bottom: 20px; }
+.kr-co { display: flex; flex-wrap: wrap; gap: 2px 16px; margin: 0; font-size: 15px; color: var(--olowek); }
+.kr-co strong { color: var(--grafit); }
+
+/* ── Logo, branża, nakład ─────────────────────────────────── */
+.kr-ustawienia { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr); gap: 0 24px; align-items: end; padding: 16px 0; border-block: 1px solid var(--linia); }
+.kr-pole { display: grid; gap: 4px; min-width: 0; }
+.kr-pole[hidden] { display: none; }
+.kr-et { display: flex; justify-content: space-between; gap: 12px; font-weight: 600; font-size: 14px; line-height: 1.4; }
+.kr-et .meta { font-weight: 400; }
+.kr-pole input:not([type="range"]), .kr-pole select { width: 100%; min-height: 44px; border: 1px solid var(--obrys); border-radius: 4px; padding: 0 12px; background: var(--biel); }
+.kr-pole input::placeholder { color: #76767A; }
+.kr-logo-wiersz { display: flex; align-items: center; gap: 12px; min-height: 44px; min-width: 0; }
+.kr-logo { height: 40px; max-width: 120px; flex: none; }
+.kr-logo.ciemne { box-sizing: border-box; padding: 4px 6px; background: var(--olowek); border-radius: 4px; }
+.kr-nazwa { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; }
+.kr-uwaga-logo { grid-column: 1 / -1; margin: 12px 0 0; }
+.kr-panel-logo { grid-column: 1 / -1; border-top: 1px solid var(--linia); margin-top: 16px; padding-top: 20px; }
+.kr-panel-logo[hidden] { display: none; }
+.kr-dwa { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 32px; }
+.kr-dwa h3 { font: 700 18px/1.3 var(--archivo); margin-bottom: 8px; }
+.kr-dwa form { display: grid; gap: 16px; justify-items: start; }
+.kr-dwa form .kr-pole { width: min(100%, 360px); }
+.kr-plik { position: relative; overflow: hidden; }
+.kr-plik input { position: absolute; inset: 0; opacity: 0; cursor: pointer; font-size: 0; }
+.kr-plik:focus-within { outline: 2px solid var(--grafit); outline-offset: 2px; }
+.kr fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.kr fieldset legend { padding: 0; margin-bottom: 6px; }
+.kr-kroje, .kr-barwy, .kr-wybor { display: flex; flex-wrap: wrap; gap: 8px; }
+.kr-kroje label, .kr-barwy label, .kr-wybor label { position: relative; cursor: pointer; }
+.kr-kroje input, .kr-barwy input, .kr-wybor input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; margin: 0; }
+.kr-kroje label > span, .kr-wybor label > span, .kr-auto > span { display: flex; align-items: center; min-height: 44px; padding: 0 14px; border: 1px solid var(--obrys); border-radius: 4px; font-size: 14px; font-weight: 600; }
+.kr-kroje svg { height: 27px; }
+.kr-kroje input:checked + span, .kr-wybor input:checked + span, .kr-auto input:checked + span { background: var(--grafit); border-color: var(--grafit); color: var(--biel); }
+.kr-barwy label:not(.kr-auto) > span { display: block; width: 44px; height: 44px; border-radius: 4px; border: 1px solid rgba(60, 60, 62, .35); }
+.kr-barwy label:not(.kr-auto) input:checked + span { box-shadow: 0 0 0 2px var(--biel), 0 0 0 4px var(--grafit); }
+.kr-kroje input:focus-visible + span, .kr-barwy input:focus-visible + span, .kr-wybor input:focus-visible + span { outline: 2px solid var(--grafit); outline-offset: 5px; }
+.kr-sciaga { max-width: 92ch; margin: 20px 0 28px; }
+.kr-sciaga a { font-weight: 600; }
+.kr-klopot { max-width: 92ch; margin: 0 0 28px; padding: 16px 20px; background: var(--pole); border-radius: 4px; }
+.kr-klopot p { margin: 0 0 12px; }
+.kr-klopot .kr-do-skopiowania { flex: 1 1 100%; margin: 0; padding: 12px; background: var(--biel); border-radius: 4px; user-select: all; }
+.kr-powrot { display: grid; grid-template-columns: 120px minmax(0, 1fr) auto; gap: 8px 20px; align-items: center; margin-bottom: 32px; padding: 16px 20px; background: var(--pole); border-radius: 4px; }
+.kr-powrot h2 { font: 700 18px/1.3 var(--archivo); }
+.kr-powrot p { margin: 0; overflow-wrap: anywhere; }
+.kr-powrot svg { display: block; max-width: 100%; max-height: 72px; width: auto; height: auto; margin: 0 auto; }
+
+/* ── Inspiracje ───────────────────────────────────────────── */
+.kr-siatka { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px 24px; }
+.kr-karta { display: grid; grid-template-rows: auto auto 1fr auto; min-width: 0; }
+.kr-obraz { display: grid; width: 100%; padding: 0; border: 1px solid var(--linia); border-radius: 4px; background: var(--biel); cursor: pointer; overflow: hidden; aspect-ratio: 4 / 3; }
+.kr-obraz:hover { border-color: var(--grafit); }
+.kr-obraz.para { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.kr-obraz.kr-kubek { aspect-ratio: 2 / 1; column-gap: 16px; }
+.kr-dwie-strony { margin: 0 0 12px; }
+.kr-obraz canvas { min-width: 0; min-height: 0; opacity: 0; transition: opacity .2s; }
+.gotowa .kr-obraz canvas { opacity: 1; }
+/* butelka w jednym ujęciu: obok projekt na płasko, bo na ściance hasła często nie da się przeczytać */
+.kr-obraz.z-plaskim { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.kr-plaski { display: grid; place-items: center; min-width: 0; min-height: 0; padding: 16px 16px 16px 0; }
+.kr-plaski > svg { display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; outline: 1px solid var(--linia); }
+.kr-obok-obraz { display: grid; grid-template-rows: minmax(0, 1fr) auto; min-width: 0; min-height: 0; }
+.kr-podpis { text-wrap: balance; padding: 0 8px 10px 0; font: 400 13px/1.35 var(--open); color: var(--olowek); text-align: center; }
+.kr-obraz.kr-butelka { aspect-ratio: 1; }
+.kr-obraz.kr-torba { aspect-ratio: 4 / 5; }
+.kr-obraz.kr-dlugopis { aspect-ratio: 5 / 2; }
+.kr-opis { display: flex; justify-content: space-between; align-items: baseline; gap: 4px 16px; flex-wrap: wrap; margin-top: 12px; }
+.kr-opis h3 { font: 700 18px/1.3 var(--archivo); }
+.kr-cena { margin: 0; }
+.kr-czemu { margin: 4px 0 12px; }
+.kr-karta > .nd-maly { justify-self: start; }
+.kr-licznik { display: none; }
+.kr-wiecej { margin: 32px 0 0; }
+.kr-historia, .kr-decyzja { margin-bottom: 40px; padding-bottom: 32px; border-bottom: 1px solid var(--linia); }
+.kr-historia .h2 { margin-bottom: 16px; }
+.kr-porownanie { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.kr-porownanie figure { margin: 0; }
+.kr-porownanie canvas { aspect-ratio: 1; height: auto; }
+.kr-porownanie figcaption strong, .kr-porownanie figcaption .meta { display: block; }
+.kr-ai { margin-top: 48px; padding-top: 32px; border-top: 1px solid var(--linia); }
+.kr-ai form { display: grid; gap: 16px; max-width: 720px; }
+.kr-ai form p { margin: 0; }
+.kr-ai-podp { display: flex; flex-wrap: wrap; gap: 8px; margin-top: -4px; }
+.kr-ai-opis { margin: 24px 0; padding: 16px 20px; background: var(--pole); border-radius: 4px; max-width: 720px; }
+.kr-ai-opis p { margin: 0 0 12px; font-weight: 600; }
+.kr-zgoda { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 10px; align-items: center; min-height: 44px; font-size: 14px; line-height: 1.4; cursor: pointer; }
+.kr-zgoda input, .kr-podobny input { width: 22px; height: 22px; margin: 0; accent-color: var(--grafit); }
+
+/* ── Dopracowanie ─────────────────────────────────────────── */
+.kr-uklad { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 48px; align-items: start; }
+.kr-stol { position: sticky; top: calc(var(--wys-naglowka, 72px) + 12px); min-width: 0; }
+.kr-scena { display: grid; aspect-ratio: 16 / 9; max-height: 56vh; width: 100%; }
+.kr-scena.para { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: minmax(0, 1fr) auto; aspect-ratio: 2 / 1; max-height: none; }
+.kr-ktora { padding-top: 4px; text-align: center; }
+.kr-scena.kr-dlugopis { aspect-ratio: 5 / 2; }
+.kr-scena.kr-torba, .kr-scena.kr-butelka { aspect-ratio: 1; }
+.kr-scena canvas { min-width: 0; min-height: 0; }
+.kr-widoki { display: flex; gap: 8px; justify-content: center; margin-top: 8px; }
+.kr-widoki .nd-maly[aria-pressed="true"] { background: var(--grafit); border-color: var(--grafit); color: var(--biel); }
+.kr-zawija { margin: 8px 0 0; }
+.kr-zawija .link-przycisk { min-height: 24px; padding: 0; }
+.kr-mk { font-size: 13px; color: var(--olowek); white-space: nowrap; }
+#styk:not([hidden]) { display: block; margin-top: 8px; }
+.kr-z-koszyka { max-width: 92ch; margin: 0 0 16px; }
+.kr-rozn-tel, #razem br { display: none; }
+.kr-plasko { margin: 16px 0 0; }
+.kr-plasko figcaption { font-size: 14px; margin-bottom: 6px; }
+.kr-plasko > div > svg { display: block; width: auto; max-width: 100%; height: auto; max-height: 34vh; outline: 1px solid var(--linia); }
+.kr-kadruj { cursor: grab; touch-action: pan-y; }
+.kr-kadruj:active { cursor: grabbing; }
+#plasko-op { margin: 6px 0 0; }
+#plasko-op:empty { display: none; }
+/* butelka i torba na komputerze: gadżet i plik do druku obok siebie, razem między nagłówkiem a paskiem ceny */
+@media (min-width: 1024px) {
+  .kr-obok { --wys: min(max(420px, 100vh - 424px), 100vh - 240px); display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); grid-template-rows: auto 1fr auto; column-gap: 24px; }
+  .kr-obok .kr-scena { grid-area: 1 / 1 / 3 / 2; aspect-ratio: auto; height: var(--wys); max-height: none; }
+  .kr-obok .kr-torba { height: calc(var(--wys) + 40px); } /* nie ma pod nią przycisków, więc mieszczą się całe uchwyty */
+  .kr-obok-torba { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); } /* klient kupuje torbę, a plik do druku tylko sprawdza */
+  .kr-obok .kr-widoki { grid-area: 3 / 1; }
+  .kr-obok .kr-plasko { grid-area: 1 / 2; margin: 0; }
+  .kr-obok .kr-plasko > div > svg { width: auto; max-width: 100%; max-height: var(--wys); }
+  .kr-obok .kr-butelka ~ .kr-plasko > div > svg { max-height: calc(var(--wys) - 128px); }
+  .kr-obok .kr-zawija { grid-area: 2 / 2; }
+}
+/* laptop: kubek mniejszy na szerokość, bo samo ograniczenie wysokości by go spłaszczyło, a plik do druku ma zostać nad paskiem ceny */
+@media (min-width: 1024px) and (max-height: 960px) {
+  .kr-edycja .kr-scena.para { width: min(100%, 68vh); }
+  .kr-stol:not(.kr-obok) .kr-plasko > div > svg { max-height: 26vh; }
+}
+.kr-prawa { min-width: 0; }
+.kr-panel { display: grid; gap: 28px; min-width: 0; }
+.kr-sekcja { display: grid; gap: 12px; min-width: 0; }
+.kr-sekcja + .kr-sekcja { padding-top: 24px; border-top: 1px solid var(--linia); }
+.kr-sekcja h2 { font: 700 18px/1.3 var(--archivo); }
+.kr-sekcja p { margin: 0; }
+.kr-podp { justify-content: space-between; }
+.kr-wiersze { display: flex; align-items: center; gap: 8px; }
+.kr-wiersze select { min-height: 44px; border: 1px solid var(--obrys); border-radius: 4px; padding: 0 8px; background: var(--biel); }
+.kr-wiecej-pol summary { min-height: 44px; display: flex; align-items: center; font-weight: 600; font-size: 14px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.kr-wiecej-pol[open] { display: grid; gap: 12px; }
+.kr-miniatury { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; padding: 4px; margin: -4px; }
+.kr-miniatury button { padding: 4px; border: 1px solid var(--linia); border-radius: 4px; background: var(--biel); cursor: pointer; aspect-ratio: 1; min-width: 0; }
+.kr-miniatury canvas:not(.gotowa) { background: var(--pole); }
+.kr-miniatury.zdj { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.kr-miniatury.zdj button { aspect-ratio: 16 / 9; padding: 0; overflow: hidden; }
+.kr-miniatury img { width: 100%; height: 100%; object-fit: cover; }
+.kr-miniatury [aria-pressed="true"], .kr-uklady [aria-pressed="true"], .kr-przejscia [aria-pressed="true"] { border-color: var(--grafit); box-shadow: 0 0 0 2px var(--grafit); }
+.kr-uklady { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.kr-uklady button, .kr-przejscia button { display: grid; gap: 6px; align-content: start; padding: 6px 6px 8px; border: 1px solid var(--linia); border-radius: 4px; background: var(--biel); font: 600 13px/1.3 var(--open); text-align: left; cursor: pointer; min-width: 0; }
+.kr-mini { display: grid; place-items: center; height: 56px; overflow: hidden; background: var(--pole); }
+.kr-mini svg { display: block; max-width: 100%; max-height: 56px; width: auto; height: auto; }
+.waskie .kr-mini { height: 96px; }
+.waskie .kr-mini svg { max-height: 96px; }
+.kr-przejscia { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.kr-przejscia button > span { height: 32px; border-radius: 2px; }
+.kr-napisy { list-style: none; margin: 0; padding: 0; }
+.kr-napisy li { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 12px; padding: 6px 0; font-size: 15px; line-height: 1.45; overflow-wrap: anywhere; }
+#powiedz, #blokada { overflow-wrap: anywhere; } /* komunikat cytuje słowo klienta, czasem długie jak adres strony */
+.kr-napisy em { font-style: normal; font-size: 14px; color: var(--olowek); }
+.kr-blizniak { position: relative; display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 16px; margin-bottom: 28px; padding: 16px; background: var(--pole); border-radius: 4px; }
+.kr-blizniak img { width: 88px; height: 88px; object-fit: contain; background: var(--biel); }
+.kr-sekcja .kr-blizniak { margin-bottom: 0; }
+.kr-blizniak p { margin: 0 0 6px; }
+.kr-blizniak p:first-child { padding-right: 32px; }
+.kr-zamknij { position: absolute; right: 0; top: 0; width: 44px; height: 44px; border: 0; background: none; font: 400 24px/1 var(--open); cursor: pointer; }
+.kr-blizniak a { font-size: 14px; font-weight: 600; }
+#uzyj.kr-czeka { background: var(--tint-2); color: var(--grafit); }
+.nd-maly:disabled, .nd-maly.mocny:disabled, .nd-maly.mocny:disabled:hover { background: var(--tint-2); border-color: var(--tint-2); color: var(--olowek); cursor: not-allowed; }
+
+/* ── Koniec: projekt w koszyku i pozostałe gadżety ────────── */
+.kr-gotowe { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 48px; align-items: center; padding-bottom: 32px; border-bottom: 1px solid var(--linia); }
+.kr-podobne { padding-top: 32px; }
+.kr-lista { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin: 20px 0; }
+.kr-podobny { position: relative; display: grid; gap: 8px; align-content: start; cursor: pointer; font-size: 15px; line-height: 1.45; }
+.kr-podobny canvas { aspect-ratio: 1; height: auto; border: 1px solid var(--linia); border-radius: 4px; }
+.kr-podobny input { position: absolute; left: 10px; top: 10px; z-index: 1; }
+.kr-podobny > span > * { display: block; }
+.kr-podobny .liczba .meta { display: inline; }
+#krotsze:not(:empty) { max-width: 760px; margin-bottom: 20px; padding: 16px 20px; background: var(--pole); border-radius: 4px; }
+#krotsze p { margin: 0 0 12px; }
+#bez-miejsca, #krotsze-ok { margin: 0; }
+#bez-miejsca:not(:empty), #krotsze-ok:not(:empty) { margin-bottom: 20px; }
+
+@media (max-width: 1100px) {
+  .kr-siatka { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kr-uklad, .kr-gotowe { gap: 32px; }
+  .kr-miniatury { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .kr-miniatury.zdj { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .kr-uklady, .kr-przejscia { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 767px) {
+  .kr-makieta .wz-przypadki { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(var(--margines) * -1); padding-inline: var(--margines); scrollbar-width: none; }
+  .kr-makieta .wz-przypadki a { white-space: nowrap; flex: none; }
+  .kr .okruchy { padding: 16px 0 12px; }
+  .kr-ustawienia { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 12px; }
+  .kr-pole select { padding: 0 6px 0 8px; }
+  .kr-pole-logo { grid-column: 1 / -1; }
+  .kr-dwa { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .kr-sciaga { margin: 32px 0 0; }
+  .kr-ustawienia { margin-bottom: 20px; }
+  .kr-powrot { grid-template-columns: 72px minmax(0, 1fr); gap: 12px; margin-bottom: 24px; padding: 12px; }
+  .kr-powrot .nd-maly { grid-column: 1 / -1; }
+  .kr-siatka { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(var(--margines) * -1); padding-inline: var(--margines); scroll-padding-inline: var(--margines); scrollbar-width: none; }
+  .kr-karta { flex: 0 0 86%; scroll-snap-align: start; }
+  .kr-licznik { display: block; margin: 12px 0 0; text-align: center; }
+  .kr-karta > .nd-maly { justify-self: stretch; }
+  .kr-wiecej { margin-top: 16px; } .kr-wiecej .przycisk { width: 100%; }
+  .kr-porownanie { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kr-uklad, .kr-gotowe { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .kr-miniatury:not(.zdj) { max-height: 232px; overflow-y: auto; }
+  .kr-scena.kr-torba, .kr-scena.kr-butelka { aspect-ratio: 4 / 3; }
+  .kr-lista { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .kr-podobny { grid-template-columns: 24px 96px minmax(0, 1fr); align-items: center; }
+  .kr-podobny input { position: static; }
+  .kr-napisy li { grid-template-columns: 72px minmax(0, 1fr); }
+  .kr-uklady, .kr-przejscia { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* ── Edycja na telefonie ──────────────────────────────────── */
+@media (max-width: 767px) {
+  .kr-edycja .kr-uklad { display: block; }
+  .kr-edycja .kr-stol { display: contents; } /* podgląd ma się trzymać ekranu przez cały panel, a nie tylko przez własną sekcję */
+  .kr-edycja .kr-prawa { margin-top: 24px; }
+  .kr-edycja input[type="range"] { scroll-margin-top: 32px; } /* razem z podpisem nad suwakiem */
+  .kr-gotowe .kr-scena { position: static; }
+  .kr-rozn-tel { display: block; margin: 8px 0 0; font-weight: 600; }
+  .kr-edycja + .nd-dol .kontener { flex-wrap: nowrap; gap: 12px; }
+  .kr-edycja + .nd-dol .nd-cena { display: block; width: auto; flex: 1 1 0; min-width: 0; font-size: 13px; line-height: 1.3; }
+  .kr-edycja + .nd-dol .nd-cena .cena { margin-right: 6px; line-height: 1.2; }
+  .kr-edycja + .nd-dol #razem br { display: inline; }
+  .kr-edycja + .nd-dol .nd-roznica { display: none; }
+  .kr-edycja + .nd-dol .nd-akcje { flex: none; width: auto; }
+}
+@media (max-width: 359px) {
+  .kr-edycja + .nd-dol .nd-cena .cena { display: block; }
+  .kr-edycja + .nd-dol #razem br { display: none; }
+}
+@media (max-width: 767px) and (min-height: 560px) {
+  .kr-edycja .kr-scena { position: sticky; top: var(--wys-naglowka, 64px); z-index: 5; background: var(--biel); max-height: 30vh; width: calc(100% + 2 * var(--margines)); margin-inline: calc(-1 * var(--margines)); padding-inline: var(--margines); border-bottom: 1px solid var(--linia); }
+  html:has(.kr-edycja) { scroll-padding-top: calc(var(--wys-naglowka, 64px) + 30vh + 8px); }
+}
+html:has(body.nd-strona) { scroll-padding-bottom: 140px; }
+.okruchy a, .kr-blizniak a { display: inline-flex; align-items: center; min-height: 24px; } /* cel dotyku */
+@media (max-width: 767px) { html:has(.kr-edycja + .nd-dol .nd-powiedz:not(:empty)) { scroll-padding-bottom: 200px; } } /* z komunikatem pasek ceny ma kilka wierszy więcej */

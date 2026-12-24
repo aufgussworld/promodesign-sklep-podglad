@@ -10,6 +10,8 @@ import {
 } from './nadruk.js';
 import { kartaFarb, probkiKolorow, adresElementu, naKoszyk } from './karta-farb.js';
 import { TECHNIKI } from './wiedza-techniki.js';
+import { wepnijPasek, czyProjekt } from './kreator-pasek.js';
+import { kafelkiWEdytorze } from './kreator-koszyk.js';
 
 const S = wczytaj();
 const NUMERY = numery(S);
@@ -19,6 +21,7 @@ if (zadany && NUMERY.length && !NUMERY.includes(zadany)) { zostawNotke('Tego pro
 const NR = NUMERY.includes(zadany) ? zadany : NUMERY[0];
 const { i: I, poz } = czesci(NR);
 const N = S.nadruki[NR], NAKLAD = nakladNr(S, I);
+if (czyProjekt(N)) { location.replace(`koszyk.html#projekt-${NR}`); await new Promise(() => {}); } // gotowy projekt wypełnia pole, więc nie ma tu czego przesuwać
 const bylo = ceny(S).szt[I]; // cena, z którą klient tu wszedł
 const telefon = matchMedia('(max-width: 767px)'), waski = matchMedia('(max-width: 1023px)'); // waski: jedna kolumna, podgląd przyklejony u góry
 let widok = 'produkt', wzorzec = !telefon.matches || Math.max(miejsceNr(S, NR).W, miejsceNr(S, NR).H) <= 90, // na telefonie karta przy dużym polu zmniejszyłaby logo do kropki
@@ -71,6 +74,7 @@ function powiedz(tekst = '') { const el = $('#powiedz'); if (el.textContent !== 
 /** „Cofnij” przy tej wiadomości; znika razem z nią. */
 function cofnij(fn, napis = 'Cofnij') { const b = document.createElement('button'); b.type = 'button'; b.className = 'link-przycisk'; b.textContent = napis; b.addEventListener('click', fn); $('#powiedz').append(' ', b); }
 document.body.classList.add('nd-strona');
+const POMYSLY = wepnijPasek(S, NR); kafelkiWEdytorze(S, NR);
 osadz('gadzety');
 
 function skok(o) {
@@ -452,7 +456,7 @@ function odswiez() {
 function wszystko(skup = null, zFarb = false) {
   const m = miejsceNr(S, NR), { o, p, t } = wynik(S, NR);
   if (!zFarb) najpierwFarby = klopotWersji(o, p, t) || najpierw(p) === 'znak'; // wybór farby stoi pod ramką, dopóki klient nie zmieni techniki, miejsca albo pliku; sam wybór go nie przestawia
-  $('.nd-ekrany').classList.toggle('szerokie', m.W / m.H > 1.8); panel(); ster(); plotno(); odswiez(); if (skup) $(skup)?.focus({ preventScroll: true }); }
+  $('.nd-ekrany').classList.toggle('szerokie', m.W / m.H > 1.8); panel(); ster(); plotno(); odswiez(); POMYSLY.odswiez(); if (skup) $(skup)?.focus({ preventScroll: true }); }
 document.querySelectorAll('[data-widok]').forEach((b) => b.addEventListener('click', () => {
   widok = b.dataset.widok;
   document.querySelectorAll('[data-widok]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));

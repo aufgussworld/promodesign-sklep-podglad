@@ -1,0 +1,22 @@
+Kroje w tym folderze są udostępnione na licencji SIL Open Font License, wersja 1.1.
+Pełny tekst licencji: https://scripts.sil.org/OFL
+
+AlfaSlabOne-Regular.ttf
+  Alfa Slab One. Copyright 2016 The Alfa Slab One Project Authors, z zastrzeżoną nazwą "Alfa Slab". Projekt: JM Sole.
+
+Anton-Regular.ttf
+  Anton. Copyright 2020 The Anton Project Authors (https://github.com/googlefonts/AntonFont). Projekt: Vernon Adams.
+
+BarlowCondensed-Medium.ttf, BarlowCondensed-SemiBold.ttf
+  Barlow Condensed. Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow). Projekt: Jeremy Tribby.
+
+CaveatBrush-Regular.ttf
+  Caveat Brush. Copyright 2015 Google Inc. Projekt: Pablo Impallari, Creative Lab NY.
+
+PatrickHand-Regular.ttf
+  Patrick Hand. Copyright (c) 2012 Patrick Wagesreiter. Projekt: Patrick Wagesreiter.
+
+SairaStencilOne-Regular.ttf
+  Saira Stencil One. Copyright 2019 The Saira Stencil Project Authors (https://github.com/Omnibus-Type/Saira). Projekt: Hector Gatti, Omnibus-Type.
+
+Pliki krojów są niezmienione. Kroje można używać, osadzać i rozpowszechniać razem z programem; nie wolno sprzedawać ich osobno.

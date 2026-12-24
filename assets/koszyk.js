@@ -53,9 +53,11 @@ function koszykAsystenta(a) {
    Farby przy pliku i pytania o kolor rysuje assets/karta-farb.js, ten sam moduł co w edytorze.
    ?stan=… – sytuacje do obejrzenia w makiecie, lista STANY niżej. */
 async function koszykZNadrukami() {
-const N = await import('./nadruk.js'), { kartaFarb, naKoszyk, adresElementu } = await import('./karta-farb.js');
+const N = await import('./nadruk.js'), { kartaFarb, naKoszyk, adresElementu } = await import('./karta-farb.js'), { wepnij } = await import('./kreator-koszyk.js');
 const { D, ZNAK, WZORY, nazwaPliku, mmk, numery, nakladNr, czesci, wynik, ceny, kadr, miniatura, opisPliku, wstawWszedzie, prop, wypalany } = N;
-const STANY = [['praca', 'Koszyk w trakcie'], ['pierwszy', 'Pierwsze wejście, bez logo'], ['strona', 'Logo ze strony www'], ['cudzy', 'Link do cudzego koszyka']];
+const STANY = [['praca', 'Koszyk w trakcie'], ['pierwszy', 'Pierwsze wejście, bez logo'], ['strona', 'Logo ze strony www'], ['cudzy', 'Link do cudzego koszyka'],
+  ['jak', 'Jak zdobimy?', 'Trzy drogi do nadruku. Wybierz jedną, a potem cofnij się przez „Zmień”. Możesz też od razu dodać logo: kafelki zostaną, a w koszyku będzie samo logo.'],
+  ['projekt', 'Mam gotowy projekt', 'Klikaj po kolei przykładowe pliki i czytaj, co sklep o nich mówi. Szablony naprawdę się pobierają, w skali 1:1.']];
 /** Etap 4: sytuacje z kolorami i podpowiedź, co w nich obejrzeć (tylko w makiecie). */
 const KOLORY = [
   ['roznica', 'Farba wyraźnie inna', 'Limonkowy liść nie ma dobrej farby. Kliknij „Zdecyduj” przy pliku i sprawdź, co można zrobić.'],
@@ -71,7 +73,8 @@ const KOLORY = [
 const zadany = new URLSearchParams(location.search).get('stan');
 let S = N.wczytaj();
 if (zadany && [...STANY, ...KOLORY].some(([k]) => k === zadany)) {
-  S = N.stanPoczatkowy({ strona: 'pierwszy', cudzy: 'praca' }[zadany] ?? zadany); N.zapisz(S);
+  S = N.stanPoczatkowy({ strona: 'pierwszy', cudzy: 'praca', jak: 'pierwszy', projekt: 'pierwszy' }[zadany] ?? zadany); if (zadany === 'jak' || zadany === 'projekt') S.tryb = zadany; N.zapisz(S);
+  for (const k of ['pd-sposoby', 'pd-pomysly', 'pd-sposob', ...(['jak', 'projekt', 'pierwszy'].includes(zadany) ? ['pd-kreator', 'pd-bez-blizniaka'] : [])]) sessionStorage.removeItem(k); if (zadany === 'projekt') sessionStorage.setItem('pd-sposob', 'projekt');
   if (zadany !== 'cudzy') history.replaceState(null, '', 'koszyk.html');
 }
 const tryb = zadany ?? S.tryb;
@@ -81,7 +84,7 @@ const malaLitera = (x) => x[0].toLowerCase() + x.slice(1), wielka = (x) => x[0].
 const ileFarba = (n) => (n === 1 ? '1 farbą' : `najwyżej ${n} farbami`);
 const nadrukow = (n) => `${n} ${odmiana(n, 'nadruku', 'nadrukach', 'nadrukach')}`;
 const PDF = 'W sklepie od razu dostaniesz ofertę PDF z datą, do której ceny są ważne. Znajdziesz w niej też wszystkie uwagi ze sprawdzenia koszyka. Kopia trafi do opiekuna w agencji.';
-const chipy = (lista) => lista.map(([k, t]) => `<a href="koszyk.html?stan=${k}"${k === tryb ? ' aria-current="page"' : ''}>${t}</a>`).join(''), podpowiedz = KOLORY.find(([k]) => k === tryb)?.[2];
+const chipy = (lista) => lista.map(([k, t]) => `<a href="koszyk.html?stan=${k}"${k === tryb ? ' aria-current="page"' : ''}>${t}</a>`).join(''), podpowiedz = [...STANY, ...KOLORY].find(([k]) => k === tryb)?.[2];
 const wybor = `<nav class="wz-przypadki" aria-label="Sytuacje do obejrzenia (tylko w makiecie)">${chipy(STANY)}</nav><nav class="wz-przypadki fk-przypadki" aria-label="Sytuacje z kolorami (tylko w makiecie)"><span>Kolory:</span>${chipy(KOLORY)}</nav>${podpowiedz ? `<p class="fk-podpowiedz"><strong>Co tu obejrzeć:</strong> ${podpowiedz}</p>` : ''}`;
 if (zadany === 'cudzy') { cudzyKoszyk(); return; }
 
@@ -103,6 +106,7 @@ document.getElementById('tresc').innerHTML = `${N.FILTR}<div class="kontener nd-
 </div>
 <div class="dolny-pasek" id="pasek"></div>`;
 document.body.classList.add('z-paskiem');
+const KR = wepnij({ S: () => S, wszystko, zCofnieciem }); // trzy drogi zdobienia: kafelki, kreator, gotowy projekt
 document.getElementById('do-mojego')?.addEventListener('click', () => { S = N.ubierz(JSON.parse(sessionStorage.getItem('pd-moj-koszyk'))); sessionStorage.removeItem('pd-moj-koszyk'); N.zapisz(S); N.zostawNotke('To znowu Twój koszyk. Tamten otworzysz z linku.'); location.href = 'koszyk.html'; });
 document.getElementById('kopiuj').addEventListener('click', () => notkaMakiety('W sklepie link trafi do schowka. Kto go ma, może zmieniać ten koszyk, więc wysyłaj go tylko swoim.'));
 
@@ -115,7 +119,8 @@ const FK = kartaFarb({
 /** Najbliższa sprawa w koszyku. Tylko ona dostaje ciemny przycisk: przy samym nadruku albo pliku i drugi raz w podsumowaniu. Pytania o logo idą pierwsze, bo jedna odpowiedź załatwia kilka nadruków. */
 function naKolei() {
   const w = numery(S), stan = (nr) => wynik(S, nr).stan, z = N.coZostalo(S), znajdz = (typ, nr) => (nr ? { typ, nr } : null);
-  if (!S.kolejnosc.length) return { typ: 'logo' };
+  const droga = KR.naKolei(); if (droga) return droga;
+  if (!S.kolejnosc.length && w.some((nr) => !S.nadruki[nr].plik)) return { typ: 'logo' };
   if (z.pytania.length) return { typ: 'pytanie', q: z.pytania[0], ile: z.pytania.length };
   return znajdz('nadruk', w.find((nr) => stan(nr) === 'zle') ?? w.find((nr) => !ustawiony(stan(nr)))) ?? znajdz('zmywarka', w.find((nr) => { const y = N.zmywarka(S, nr); return y && !y.recznie; })) ?? znajdz('niepewne', z.niepewne[0]) ?? (z.czeka.length ? { typ: 'wzornik' } : { typ: 'gotowe' });
 }
@@ -148,7 +153,7 @@ function loga() {
     <p class="meta">${pusto ? 'Dodaj je raz. Samo wskoczy na wszystkie produkty w koszyku, na środek pola i w rozsądnym rozmiarze. Potem poprawisz, co zechcesz.' : 'Nowe logo dodamy od razu do produktów, które jeszcze żadnego nie mają.'}</p>
     ${pusto ? '' : `<ul class="nd-polka">${S.kolejnosc.map(polka).join('')}</ul>${FK.brakWzornika()}${FK.stopka()}`}
     <div class="nd-dodawanie">
-      <label class="nd-zrzut" id="zrzut">${ZNAK.plus}<span><strong>Wybierz plik z logo</strong><span class="meta"><span class="nd-mysz">albo upuść go tutaj. </span>SVG do 5 MB, PNG lub JPG do 25 MB. Masz PDF, AI albo CDR? Prześlij opiekunowi, pomoże.</span></span><input type="file" class="ukryte" accept=".svg,.png,.jpg,.jpeg" id="plik"></label>
+      <label class="nd-zrzut" id="zrzut">${ZNAK.plus}<span><strong>Wybierz plik z logo</strong><span class="meta"><span class="nd-mysz">albo upuść go tutaj. </span>SVG do 5 MB, PNG lub JPG do 25 MB. Masz logo w PDF, CDR albo w pliku z Illustratora? Poproś o SVG osobę, która je projektowała.</span></span><input type="file" class="ukryte" accept=".svg,.png,.jpg,.jpeg" id="plik"></label>
       <form class="nd-adres" id="adres"><label for="url">Nie masz pliku? Podaj adres strony firmy</label><div><input id="url" type="text" inputmode="url" autocomplete="url" maxlength="2048" placeholder="np. twojafirma.pl"><button class="przycisk drugi" type="submit">Znajdź logo</button></div><span class="meta">Zajrzymy tam i pokażemy, co znajdziemy. Link prosto do pliku też zadziała.</span></form>
     </div>
     <div id="szukanie" aria-live="polite">${szukanieHtml()}</div>`;
@@ -276,16 +281,16 @@ function suma(c) {
   const stany = N_.map((nr) => wynik(S, nr).stan), ile = (f) => stany.filter(f).length, gotowe = ile(ustawiony), zle = ile((x) => x === 'zle'), bez = ile((x) => x === 'brak'), od = bez || zle;
   const zostalo = N_.length - gotowe, mycie = N_.find((nr) => { const z = N.zmywarka(S, nr); return z && !z.recznie; }), { pytania, niepewne, czeka } = N.coZostalo(S), kolej = naKolei(), oLogo = `${pytania.length} ${odmiana(pytania.length, 'pytanie', 'pytania', 'pytań')} o logo`;
   const otworz = (klasa, napis) => `<button type="button" class="${klasa}" data-fk="otworz" data-id="${kolej.q.id}" data-hex="${kolej.q.hex ?? ''}">${napis}</button>`;
-  const dalej = { logo: () => '<a class="nd-maly mocny" href="#loga">Dodaj logo</a>', pytanie: () => otworz('nd-maly mocny', kolej.q.typ === 'znak' ? 'Wybierz, które logo drukujemy' : `Zdecyduj: ${esc(FK.temat(kolej.q))}`), nadruk: () => `<a class="nd-maly mocny" href="edytor.html?n=${kolej.nr}">${wynik(S, kolej.nr).stan === 'zle' ? 'Popraw nadruk' : 'Ustaw następny'}</a>`, zmywarka: () => `<a class="nd-maly mocny nd-decyzja-p" href="#zmywarka-${kolej.nr}">Zdecyduj: mycie w zmywarce</a>`, niepewne: () => `<a class="nd-maly mocny" href="edytor.html?n=${kolej.nr}">Zmień technikę</a>`, wzornik: () => '', gotowe: () => '<button type="button" class="nd-maly mocny" data-makieta="W sklepie zobaczysz tu swoje nadruki. Makieta pokazuje gotowy przykład na butelce." data-link="wizualizacja.html|Otwórz przykład">Zobacz wizualizację do akceptacji</button>' }[kolej.typ]();
+  const dalej = { ...KR.dalej(kolej), logo: () => '<a class="nd-maly mocny" href="#loga">Dodaj logo</a>', pytanie: () => otworz('nd-maly mocny', kolej.q.typ === 'znak' ? 'Wybierz, które logo drukujemy' : `Zdecyduj: ${esc(FK.temat(kolej.q))}`), nadruk: () => `<a class="nd-maly mocny" href="edytor.html?n=${kolej.nr}">${wynik(S, kolej.nr).stan === 'zle' ? 'Popraw nadruk' : 'Ustaw następny'}</a>`, zmywarka: () => `<a class="nd-maly mocny nd-decyzja-p" href="#zmywarka-${kolej.nr}">Zdecyduj: mycie w zmywarce</a>`, niepewne: () => `<a class="nd-maly mocny" href="edytor.html?n=${kolej.nr}">Zmień technikę</a>`, wzornik: () => '', gotowe: () => '<button type="button" class="nd-maly mocny" data-makieta="W sklepie zobaczysz tu swoje nadruki. Makieta pokazuje gotowy przykład na butelce." data-link="wizualizacja.html|Otwórz przykład">Zobacz wizualizację do akceptacji</button>' }[kolej.typ]();
   // reszta spraw po tej, która ma przycisk: każda jest linkiem do swojego miejsca
   const zly = N_.filter((nr) => wynik(S, nr).stan === 'zle'), nieust = N_.filter((nr) => ['auto', 'brak'].includes(wynik(S, nr).stan)), poKolei = (a) => (kolej.typ === 'nadruk' && a.includes(kolej.nr) ? a.filter((x) => x !== kolej.nr) : a);
-  const potem = kolej.typ === 'logo' ? [] : [
+  const potem = ['logo', 'projekt', 'kreator'].includes(kolej.typ) ? [] : [
     ...pytania.slice(1).map((q) => `<button type="button" class="link-przycisk" data-fk="otworz" data-id="${q.id}" data-hex="${q.hex ?? ''}">${esc(FK.temat(q))}</button>`),
     ...[[poKolei(zly), 'do poprawki'], [poKolei(nieust), 'do ustawienia']].filter(([a]) => a.length).map(([a, co]) => `<a href="edytor.html?n=${a[0]}">${a.length} ${odmiana(a.length, 'nadruk', 'nadruki', 'nadruków')} ${co}</a>`),
     ...(mycie && kolej.typ !== 'zmywarka' ? [`<a class="nd-decyzja-p" href="#zmywarka-${mycie}">mycie w zmywarce</a>`] : [])];
   document.getElementById('suma').innerHTML = `<h2 id="t-suma" class="meta" style="font-weight:600;color:var(--grafit)">Razem netto</h2>
     <div class="suma liczba">${od ? '<span class="nd-od">od</span> ' : ''}${gr(c.suma)}</div>
-    ${od ? `<p class="meta nd-dopoki">${bez ? 'Dopóki nie ma logo, liczymy nadruk jedną farbą. Po jego dodaniu cena może się zmienić.' : 'Gdy poprawisz nadruk, cena może się jeszcze zmienić.'}</p>` : ''}${pytania.some((q) => q.typ === 'znak') ? '<p class="meta nd-dopoki">Gdy wybierzesz, które logo drukujemy, cena może się zmienić.</p>' : ''}
+    ${od ? `<p class="meta nd-dopoki">${bez ? `Dopóki nie ma ${KR.czekaNaProjekt() ? 'projektu' : 'logo'}, liczymy nadruk jedną farbą. Po jego dodaniu cena może się zmienić.` : 'Gdy poprawisz nadruk, cena może się jeszcze zmienić.'}</p>` : ''}${pytania.some((q) => q.typ === 'znak') ? '<p class="meta nd-dopoki">Gdy wybierzesz, które logo drukujemy, cena może się zmienić.</p>' : ''}
     <div class="meta">${D.transport ? `Dostawa: ${gr(D.transport)}. Przygotowanie druku jest w cenie.` : 'Dostawa i przygotowanie druku są w cenie.'} Z VAT 23%: ${od ? 'od ' : ''}<span class="liczba">${gr(Math.round(c.suma * 1.23))}</span>.</div>
     ${c.osobno > c.suma ? `<div class="uwaga" style="margin-top:16px"><strong>Razem taniej o ${gr(c.osobno - c.suma)}</strong> niż te same pozycje kupione osobno.</div>` : ''}
     <div class="skala" aria-label="Poziom cenowy koszyka">
@@ -302,13 +307,13 @@ function suma(c) {
     <p class="meta" style="margin:8px 0 0">To jeszcze nie zamówienie. ${zostalo ? 'Ofertę dostaniesz także teraz, a nadruki dokończysz później.' : 'Dostaniesz PDF z cenami, a zamówienie potwierdzisz osobno.'}</p>
     <button class="link-przycisk nd-sprawdz" type="button" id="sprawdz" aria-expanded="false" aria-controls="sprawdzenie">Sprawdź i zoptymalizuj mój koszyk</button>
     <div class="opiekun"><span class="awatar" aria-hidden="true" style="width:40px;height:40px"></span><span>Nietypowe zamówienie? <button type="button" class="link-przycisk" data-makieta="W sklepie otworzy się krótka wiadomość do opiekuna, z dołączonym tym koszykiem.">Napisz do opiekuna</button></span></div>`;
-  document.getElementById('pasek').innerHTML = `<div class="nd-pasek"><span class="cena liczba">${od ? 'od ' : ''}${gr(c.suma)}</span><span class="meta">netto, ${kolej.typ === 'logo' ? '<a href="#loga">dodaj logo</a>' : kolej.typ === 'pytanie' ? otworz('link-przycisk', oLogo) : kolej.typ === 'nadruk' ? `<a href="edytor.html?n=${kolej.nr}">ustawione ${gotowe} z ${N_.length}</a>` : 'nadruki ustawione'}</span></div><a class="przycisk" href="#t-suma" data-makieta="${esc(PDF)}">Poproś o ofertę</a>`;
+  document.getElementById('pasek').innerHTML = `<div class="nd-pasek"><span class="cena liczba">${od ? 'od ' : ''}${gr(c.suma)}</span><span class="meta">netto, ${kolej.typ === 'logo' ? '<a href="#loga">dodaj logo</a>' : ['projekt', 'kreator'].includes(kolej.typ) ? KR.dalej(kolej, '')[kolej.typ]() : kolej.typ === 'pytanie' ? otworz('link-przycisk', oLogo) : kolej.typ === 'nadruk' ? `<a href="edytor.html?n=${kolej.nr}">ustawione ${gotowe} z ${N_.length}</a>` : 'nadruki ustawione'}</span></div><a class="przycisk" href="#t-suma" data-makieta="${esc(PDF)}">Poproś o ofertę</a>`;
   document.getElementById('sprawdz').addEventListener('click', () => pokazSprawdzenie(true));
 }
 /** Na telefonie pasek z ceną znika, gdy widać podsumowanie: dwa przyciski „Poproś o ofertę” naraz tylko mylą. */
 let widacSume = false;
 new IntersectionObserver(([e]) => { widacSume = e.isIntersecting; document.getElementById('pasek').classList.toggle('schowany', widacSume); }, { rootMargin: '0px 0px -72px 0px' }).observe(document.getElementById('suma'));
-function wszystko() { const c = ceny(S); odswiezLicznik(); loga(); pozycje(c); suma(c); if (!document.getElementById('sprawdzenie').hidden) pokazSprawdzenie(false); }
+function wszystko() { const c = ceny(S); odswiezLicznik(); loga(); pozycje(c); suma(c); if (!document.getElementById('sprawdzenie').hidden) pokazSprawdzenie(false); KR.odswiez(); }
 
 /* ── Sprawdź i zoptymalizuj: wszystko, co klient powinien wiedzieć przed zamówieniem (to samo trafia do oferty PDF) ── */
 /* uwaga – błąd, którego nie da się wydrukować (czerwień); decyzja – czeka na klienta albo wymaga jego zgody (pomarańczowy) */
@@ -317,7 +322,8 @@ function sprawdzenie() {
   const pkt = [], stan = (x) => numery(S).filter((nr) => wynik(S, nr).stan === x), bez = stan('brak'), auto = stan('auto');
   for (const q of N.coZostalo(S).pytania) pkt.push({ poziom: 'decyzja', tytul: `Potrzebna Twoja decyzja: ${FK.temat(q)}`, tresc: `${FK.trescPytania(q)} ${FK.wyjscia(q)} Bez odpowiedzi nie zatwierdzisz projektu.`, dalej: `<button type="button" class="nd-maly mocny" data-fk="otworz" data-id="${q.id}" data-hex="${q.hex ?? ''}">${FK.napis(q)}</button>` });
   for (const nr of stan('zle')) pkt.push({ poziom: 'uwaga', tytul: `${czesci(nr).poz.nazwa}, ${wynik(S, nr).m.nazwa.toLowerCase()}`, tresc: `${wynik(S, nr).o.zle[0].kod === 'bialy' ? 'Biały nadruk na białym produkcie. ' : ''}${wynik(S, nr).o.zle[0].tekst}`, dalej: `<a class="nd-maly mocny" href="edytor.html?n=${nr}">Popraw nadruk</a>` });
-  if (bez.length) pkt.push({ poziom: 'decyzja', tytul: `${bez.length} ${odmiana(bez.length, 'nadruk nie ma', 'nadruki nie mają', 'nadruków nie ma')} logo`, tresc: 'Bez niego nie ruszymy z drukiem, a cena jest orientacyjna.', dalej: `<a class="nd-maly mocny" href="${S.kolejnosc.length ? `edytor.html?n=${bez[0]}` : '#loga'}">${S.kolejnosc.length ? 'Wybierz logo' : 'Dodaj logo'}</a>` });
+  if (bez.length && KR.czekaNaProjekt()) pkt.push({ poziom: 'decyzja', tytul: `${bez.length} ${odmiana(bez.length, 'nadruk czeka', 'nadruki czekają', 'nadruków czeka')} na projekt`, tresc: 'Bez pliku nie ruszymy z drukiem, a cena jest orientacyjna.', dalej: `<a class="nd-maly mocny" href="#projekt-${bez[0]}">Wgraj projekt</a>` });
+  else if (bez.length) pkt.push({ poziom: 'decyzja', tytul: `${bez.length} ${odmiana(bez.length, 'nadruk nie ma', 'nadruki nie mają', 'nadruków nie ma')} logo`, tresc: 'Bez niego nie ruszymy z drukiem, a cena jest orientacyjna.', dalej: `<a class="nd-maly mocny" href="${S.kolejnosc.length ? `edytor.html?n=${bez[0]}` : '#loga'}">${S.kolejnosc.length ? 'Wybierz logo' : 'Dodaj logo'}</a>` });
   if (auto.length) pkt.push({ poziom: 'czeka', tytul: `${auto.length} ${odmiana(auto.length, 'nadruk', 'nadruki', 'nadruków')} do ustawienia`, tresc: 'Logo ustawiliśmy na środku pola. Zobacz, czy stoi tam, gdzie chcesz, i zapisz.', dalej: `<a class="nd-maly mocny" href="edytor.html?n=${auto[0]}">Ustaw po kolei</a>` });
   for (const d of S.kolejnosc.filter(uzyte).flatMap((id) => N.decyzje(S, id))) pkt.push({ poziom: 'ok', tytul: d.typ === 'znak' ? `${S.pliki[d.id].nazwa}: ${S.pliki[d.id].oZnak === 'calosc' ? 'drukujemy cały plik' : `drukujemy ${S.pliki[d.id].znaki[S.pliki[d.id].oZnak - 1].nazwa}`}` : d.typ === 'tlo' ? `${S.pliki[d.id].nazwa}: ${{ zostaw: 'białe tło zostaje', bezTla: 'białe tło usunięte', samoTlo: 'białe tło usunięte', bezBieli: 'cała biel usunięta' }[S.pliki[d.id].oTlo]}` : `Kolor ${S.pliki[d.id].kolory.find((k) => k.hex === d.hex).nazwa}: farba ${N.farbaKodu(d.f.kod).nazwa}`, tresc: `Taka jest Twoja decyzja${d.typ === 'farba' && d.f.d >= 2 ? ` (${d.f.zgoda.opis})` : ''}. Dopiszemy ją do oferty.`, dalej: `<button type="button" class="link-przycisk" data-fk="${d.typ === 'farba' ? 'otworz' : `${d.typ}-zmien`}" data-id="${d.id}" data-hex="${d.hex ?? ''}">Zmień decyzję</button>` });
   if (numery(S).some((nr) => N.czekaNaNumer(S, nr))) pkt.push({ poziom: 'czeka', tytul: S.zrodlo === 'brak' ? 'Nadruki czekające na wzornik farb' : 'Dobieramy farby', tresc: S.zrodlo === 'brak' ? FK.CZEKAMY : FK.PRZERWA });
@@ -387,6 +393,7 @@ function cudzyKoszyk() {
 }
 wszystko();
 if (zadany === 'strona') { document.getElementById('url').value = 'podlipa.pl'; szukaj('podlipa.pl'); }
+if (location.hash.startsWith('#projekt-')) KR.otworz(location.hash.slice(9));
 if (location.hash.startsWith('#n-')) {
   // kroje i zdjęcia dochodzą po chwili i przesuwają stronę, więc celujemy ponownie, dopóki klient sam nie ruszy
   history.scrollRestoration = 'manual';

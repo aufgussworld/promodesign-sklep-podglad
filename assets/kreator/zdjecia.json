@@ -1,0 +1,6 @@
+[
+  {"id":"budowa","branza":"budowa","plik":"zdjecia/budowa.jpg","px":[2200,943],"pxOryginalu":[3061,1312],"ciemne":true,"opis":"Dachówki po deszczu","brzeg":"#5E6165","podNapisem":"#556B7D","motyw":0.28},
+  {"id":"instalacje","branza":"instalacje","plik":"zdjecia/instalacje.jpg","px":[2200,1238],"pxOryginalu":[2720,1530],"ciemne":true,"opis":"Miedziane rury z kroplami wody","brzeg":"#3B3F43","podNapisem":"#141C1F","motyw":0.4},
+  {"id":"kawa","branza":"ogolne","plik":"zdjecia/kawa.jpg","px":[2200,943],"pxOryginalu":[3061,1312],"ciemne":true,"opis":"Kawa w locie","brzeg":"#3F2819","podNapisem":"#130B05","motyw":0.22},
+  {"id":"przyklad-pies","branza":"ogolne","plik":"zdjecia/przyklad-pies.jpg","px":[1600,1600],"pxOryginalu":[2048,2048],"ciemne":false,"opis":"Pies szefa na budowie","klienta":true,"brzeg":"#867665","motyw":0.5}
+]

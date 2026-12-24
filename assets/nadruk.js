@@ -662,8 +662,8 @@ function ujednolicKolory(tekst) {
   let przejscie = false, przezrocze = false, ramka = null; const naHex = (x) => { const m = /^rgba?\(([\d.]+), ([\d.]+), ([\d.]+)(?:, ([\d.]+))?\)$/.exec(x); return m && m[4] !== '0' ? '#' + m.slice(1, 4).map((v) => Math.round(v).toString(16).padStart(2, '0')).join('').toUpperCase() : null; };
   for (const x of d.querySelectorAll('path, rect, circle, ellipse, polygon, polyline, line, text')) {
     if (x.closest('clipPath, mask, pattern, defs, symbol')) continue;
-    for (let r = x; r && r !== pud; r = r.parentElement) if (parseFloat(getComputedStyle(r).opacity) < 0.99) przezrocze = true;
     const s = getComputedStyle(x); if (!x.getClientRects().length || s.visibility === 'hidden') continue; // ukryta warstwa się nie drukuje
+    for (let r = x; r && r !== pud; r = r.parentElement) if (parseFloat(getComputedStyle(r).opacity) < 0.99) przezrocze = true;
     const pole = (() => { try { const b = x.getBBox(); return b.width * b.height; } catch { return 0; } })();
     for (const co of ['fill', 'stroke']) { const v = s[co]; if (/url\(/.test(v)) { przejscie = true; continue; } const h = (co === 'fill' || parseFloat(s.strokeWidth) > 0) && naHex(v); if (h && (parseFloat(s[`${co}Opacity`]) < 0.99 || /, 0?\.\d+\)$/.test(v))) przezrocze = true; if (h) { x.style[co] = h; x.setAttribute(co, h); x.style.removeProperty(co); x.style.setProperty(co, h); kolory.set(h, (kolory.get(h) ?? 0) + (co === 'fill' ? pole : 0)); } }
   }
@@ -674,5 +674,5 @@ function ujednolicKolory(tekst) {
   }
   // przeglądarka zapisuje kolor w stylu jako rgb(), a podmiana farb szuka #RRGGBB
   const tresc = new XMLSerializer().serializeToString(d).replace(/rgb\((\d+), (\d+), (\d+)\)/g, (_, r, g, b) => '#' + [r, g, b].map((v) => Number(v).toString(16).padStart(2, '0')).join('').toUpperCase()); pud.remove();
-  return { przejscie, przezrocze, ramka, kolory: [...kolory].sort((a, b) => b[1] - a[1]).map(([h]) => h), adres: `data:image/svg+xml;base64,${btoa(String.fromCharCode(...new TextEncoder().encode(tresc)))}` };
+  return { przejscie, przezrocze, ramka, kolory: [...kolory].sort((a, b) => b[1] - a[1]).map(([h]) => h), adres: `data:image/svg+xml;base64,${btoa(Array.from(new TextEncoder().encode(tresc), (b) => String.fromCharCode(b)).join(''))}` };
 }

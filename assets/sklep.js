@@ -34,7 +34,7 @@ const IKONA = {
 };
 export const ikona = (n) => IKONA[n];
 
-const STRONY = [['index.html', 'Gadżety'], ['odziez.html', 'Odzież'], ['karta.html?p=parasol', 'Karta: parasol'], ['karta.html?p=butelka', 'Karta: butelka'], ['karta.html?p=parasol-raczka', 'Karta: parasol z rączką'], ['karta-odziez.html', 'Karta odzieży'], ['koszyk.html', 'Koszyk ofertowy'], ['edytor.html', 'Edytor nadruku'], ['wizualizacja.html', 'Wizualizacja'], ['wiedza.html', 'Wiedza']];
+const STRONY = [['index.html', 'Gadżety'], ['odziez.html', 'Odzież'], ['karta.html?p=parasol', 'Karta: parasol'], ['karta.html?p=butelka', 'Karta: butelka'], ['karta.html?p=parasol-raczka', 'Karta: parasol z rączką'], ['karta-odziez.html', 'Karta odzieży'], ['koszyk.html', 'Koszyk ofertowy'], ['edytor.html', 'Edytor nadruku'], ['kreator.html', 'Kreator zdobienia'], ['wizualizacja.html', 'Wizualizacja'], ['wiedza.html', 'Wiedza']];
 
 // Sklepy branżowe (strony inspiracji): w pasku makiety jeden link do spisu branż (branze.html, generuje narzedzia/buduj-branze.mjs).
 STRONY.splice(STRONY.findIndex(([h]) => h === 'odziez.html') + 1, 0, ['branze.html', 'Branże']);

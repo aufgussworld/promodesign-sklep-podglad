@@ -1,0 +1,143 @@
+/* Koszyk i edytor: kafelki „Jak zdobimy?”, projekty z kreatora, „Mam gotowy projekt” i pasek „Można i tak”. Zmienne i przyciski z style.css. */
+.kk-sposob, .kk-gotowe, .kk-zkreatora { margin: 20px 0 32px; container-type: inline-size; }
+.kk-sposob > .meta, .kk-gotowe > .meta, .kk-zkreatora > .meta { margin: 6px 0 0; max-width: 68ch; }
+.kk-sposob [aria-pressed="true"].kk-kafelek { border-color: var(--grafit); box-shadow: inset 0 0 0 1px var(--grafit); }
+:is(.kk-sposob, .kk-gotowe, .kk-zkreatora, .kk-panel, .kk-pomysly) :is(h2, h3, p, ul, fieldset, figure) { margin: 0; }
+:is(.kk-sposob, .kk-gotowe, .kk-zkreatora, .kk-panel, .kk-pomysly) :is(ul) { list-style: none; padding: 0; }
+:is(.kk-sposob, .kk-gotowe, .kk-panel) fieldset { border: 0; padding: 0; min-width: 0; }
+:is(#t-sposob, #t-gotowe-projekty, #t-z-kreatora, .kk-projekt):focus { outline: none; }
+.kk-przyciski { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.kk-przyciski .nd-maly { padding-block: 8px; line-height: 1.35; }
+
+/* ── Trzy kafelki ── */
+.kk-kafelki { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 16px; }
+.kk-kafelek { display: flex; flex-direction: column; padding: 0; border: 1px solid var(--obrys); border-radius: 4px; background: var(--biel); color: var(--grafit); font: 400 14px/1.45 var(--open); text-align: left; cursor: pointer; overflow: hidden; }
+.kk-kafelek:hover { border-color: var(--grafit); }
+.kk-kafelek:hover strong { text-decoration: underline; text-underline-offset: 3px; }
+.kk-mini { display: grid; place-items: center; width: 100%; aspect-ratio: 3 / 2; background: var(--biel); border-bottom: 1px solid var(--linia); overflow: hidden; }
+.kk-mini > * { grid-area: 1 / 1; }
+.kk-mini .nd-kadr { height: 100%; }
+.kk-mini-kreator { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.kk-mini-kreator canvas { grid-area: auto; width: 100%; height: 100%; min-height: 0; }
+.kk-mini-projekt { background: var(--pole); }
+.kk-mini-projekt svg { width: 100%; height: 100%; padding: 8px; display: block; }
+.kk-tresc { display: grid; gap: 2px; padding: 12px 14px 14px; }
+.kk-tresc strong { font: 700 17px/1.3 var(--archivo); }
+.kk-tresc .meta { font-size: 13px; line-height: 1.4; margin-top: 4px; }
+.kk-sposob > .link-przycisk { margin-top: 8px; }
+@container (max-width: 599px) {
+  .kk-kafelki { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .kk-kafelek { flex-direction: row; align-items: stretch; }
+  .kk-mini { flex: 0 0 42%; width: 42%; aspect-ratio: auto; min-height: 108px; border-bottom: 0; border-right: 1px solid var(--linia); }
+  .kk-mini-projekt svg { max-height: 160px; }
+  .kk-tresc { align-content: center; padding: 10px 12px; min-width: 0; }
+}
+
+/* ── Wybrana droga ── */
+.kk-wybrane { display: flex; flex-wrap: wrap; align-items: center; gap: 0 14px; padding: 4px 16px; border: 1px solid var(--linia); border-radius: 4px; font-size: 15px; }
+.kk-gadzety { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 8px; margin-top: 16px !important; }
+.kk-gadzety legend { padding: 0; margin-bottom: 8px; font: 600 15px/1.4 var(--open); }
+.kk-gadzety label { display: grid; grid-template-columns: 20px 52px minmax(0, 1fr); gap: 10px; align-items: center; min-height: 68px; padding: 7px 10px; border: 1px solid var(--linia); border-radius: 4px; cursor: pointer; }
+.kk-gadzety label:has(:checked) { border-color: var(--grafit); box-shadow: inset 0 0 0 1px var(--grafit); }
+.kk-gadzety label:focus-within { outline: 2px solid var(--grafit); outline-offset: 2px; }
+.kk-gadzety input, .kk-spad input { width: 18px; height: 18px; margin: 0; accent-color: var(--grafit); }
+.kk-gadzety img { width: 52px; height: 52px; object-fit: contain; }
+.kk-gadzety strong { display: block; font: 600 14px/1.35 var(--open); }
+.kk-gadzety .meta { display: block; margin-top: 2px; font-size: 13px; line-height: 1.4; }
+.kk-glowny { min-height: 48px; padding: 0 28px; margin: 12px 0 16px; font-size: 15px; }
+.kk-sposob .fk-podpowiedz { margin: 0; font-size: 14px; }
+
+/* ── Projekty z kreatora ── */
+.kk-zkreatora ul { display: grid; gap: 8px; margin-top: 12px; }
+.kk-zkreatora li { display: grid; grid-template-columns: 200px minmax(0, 1fr) auto; gap: 16px; align-items: center; padding: 12px; border: 1px solid var(--linia); border-radius: 4px; }
+.kk-scena { display: grid; }
+.kk-scena.para { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.kk-scena canvas { width: 100%; height: 110px; display: block; object-fit: contain; }
+.kk-scena.kk-dlugopis canvas { height: 64px; }
+.kk-zkreatora li > div > strong { display: block; font: 600 15px/1.35 var(--open); }
+.kk-zkreatora li > div > span { display: block; }
+.kk-zkreatora .nd-stan { display: flex; }
+.kk-linki { display: grid; justify-items: center; }
+.kk-wybor-kreatora { grid-column: 1 / -1; display: grid; gap: 10px; padding-top: 12px; border-top: 1px solid var(--linia); font-size: 14px; }
+@container (max-width: 599px) {
+  .kk-zkreatora li { grid-template-columns: 116px minmax(0, 1fr); gap: 10px 12px; }
+  .kk-scena.para canvas { height: 72px; }
+  .kk-linki { grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr) auto; gap: 14px; align-items: center; }
+  .kk-linki .nd-maly { width: 100%; }
+}
+
+/* ── Mam gotowy projekt ── */
+.kk-przyklady { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 16px; padding: 12px; border: 1px dashed var(--obrys); border-radius: 4px; }
+.kk-przyklady > span { flex-basis: 100%; font-size: 14px; color: var(--olowek); }
+.kk-przyklady [aria-pressed="true"], .kk-panel [aria-pressed="true"] { background: var(--grafit); border-color: var(--grafit); color: var(--biel); }
+.kk-gotowe > ul { display: grid; gap: 12px; margin-top: 16px; }
+.kk-projekt { container-type: inline-size; padding: 16px; border: 1px solid var(--linia); border-radius: 4px; scroll-margin-top: calc(var(--wys-naglowka, 72px) + 16px); }
+.kk-projekt:focus-visible { border-color: var(--grafit); }
+.kk-glowka { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 16px; align-items: center; margin-bottom: 12px; }
+.kk-glowka h3 { font: 600 16px/1.35 var(--open); }
+.kk-glowka p { font-size: 15px; }
+.kk-wgraj { position: relative; }
+.kk-wgraj:focus-within { outline: 2px solid var(--grafit); outline-offset: 2px; }
+.kk-trwa { padding-top: 16px; font-size: 14px; color: var(--olowek); }
+.kk-wynik .nd-blad { margin-top: 12px; }
+.kk-ocena { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 20px; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--linia); }
+.kk-obrazy { display: grid; gap: 12px; align-content: start; }
+.kk-obrazy > .nd-kadr { border: 1px solid var(--linia); border-radius: 2px; }
+.kk-plasko { display: block; width: 100%; max-height: 260px; }
+.kk-obrazy figcaption { margin-top: 6px; font-size: 13px; }
+.kk-lista { display: grid; gap: 14px; align-content: start; min-width: 0; }
+.kk-nazwa { font-size: 15px; overflow-wrap: anywhere; }
+.kk-lista ul { display: grid; gap: 12px; }
+.kk-lista li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 10px; font-size: 14px; line-height: 1.5; }
+.kk-lista li strong { font: 600 14px/1.45 var(--open); }
+.kk-lista li .kk-przyciski { margin-top: 8px; }
+.kk-lista li .nd-maly { text-align: left; }
+.kk-zle strong { color: var(--czerwien); }
+.kk-info { color: var(--olowek); }
+.kk-lista .nd-znak { width: 18px; height: 18px; margin-top: 2px; }
+.kk-spad { display: flex; flex-wrap: wrap; align-items: center; gap: 0 16px; padding-top: 12px !important; border-top: 1px solid var(--linia) !important; }
+.kk-spad legend { float: left; width: 100%; padding: 0; font: 600 14px/1.4 var(--open); }
+.kk-przytnij { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0 8px; font-size: 14px; }
+.kk-spad label { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 14px; cursor: pointer; }
+.kk-spad select { min-height: 44px; padding: 0 8px; border: 1px solid var(--obrys); border-radius: 4px; background: var(--biel); color: var(--grafit); font: 400 14px/1.2 var(--open); }
+.kk-suma { font-size: 15px; }
+@container (max-width: 599px) { .kk-ocena { grid-template-columns: minmax(0, 1fr); } }
+@container (max-width: 419px) {
+  .kk-glowka { grid-template-columns: 72px minmax(0, 1fr); gap: 12px; }
+  .kk-projekt > .kk-przyciski { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kk-projekt > .kk-przyciski .kk-wgraj { grid-column: 1 / -1; }
+}
+
+/* ── Sposób przy jednym nadruku ── */
+.kk-wiersz { display: block; margin-top: 4px; font-size: 13px; line-height: 1.5; color: var(--olowek); }
+.kk-wiersz .link-przycisk { position: relative; display: inline; min-height: 0; padding: 0; font-size: 13px; }
+.kk-zkreatora .nd-stan .link-przycisk { position: relative; }
+:is(.kk-wiersz, .kk-zkreatora .nd-stan) .link-przycisk::after { content: ""; position: absolute; inset: -12px -8px; } /* pole dotyku 44 px bez rozpychania wiersza */
+.kk-panel { display: grid; gap: 14px; padding: 16px; border: 1px solid var(--grafit); border-radius: 4px; font-size: 14px; }
+.kk-panel legend { padding: 0; margin-bottom: 8px; font: 600 15px/1.4 var(--open); }
+.kk-panel .kk-projekt { padding: 16px 0 0; border: 0; border-top: 1px solid var(--linia); border-radius: 0; }
+
+/* ── Dolny pasek na najwęższych telefonach: treść ma się zmieścić w 64 px, bo tyle miejsca zostawia pod nim strona ── */
+@media (max-width: 359px) {
+  .dolny-pasek { padding-inline: 12px; gap: 8px; }
+  .dolny-pasek .przycisk { padding-inline: 12px; }
+  .nd-pasek .cena { font-size: 16px; white-space: nowrap; }
+  .nd-pasek .meta { font-size: 12px; }
+}
+
+/* ── Pasek „Można i tak” w edytorze ── */
+.kk-pomysly { order: 2; min-width: 0; margin: 16px 0 0; container-type: inline-size; }
+.kk-pomysly header { display: flex; align-items: center; justify-content: space-between; }
+.kk-pomysly h3 { font: 700 17px/1.3 var(--archivo); }
+.kk-x { width: 44px; height: 44px; margin-right: -12px; border: 0; background: none; color: var(--grafit); font: 400 22px/1 var(--open); cursor: pointer; }
+.kk-pomysly ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.kk-pomysly a { display: block; height: 100%; border: 1px solid var(--linia); border-radius: 4px; color: var(--grafit); text-decoration: none; overflow: hidden; }
+.kk-pomysly a:hover { border-color: var(--grafit); }
+.kk-pomysly a:hover strong { text-decoration: underline; text-underline-offset: 3px; }
+.kk-podpis { display: grid; padding: 8px 10px 10px; border-top: 1px solid var(--linia); font-size: 14px; line-height: 1.4; }
+.kk-podpis strong { font: 600 14px/1.35 var(--open); overflow-wrap: break-word; }
+.kk-podpis .meta { font-size: 13px; }
+@container (max-width: 419px) {
+  .kk-pomysly ul { grid-template-columns: repeat(3, 148px); overflow-x: auto; padding-bottom: 6px; scroll-snap-type: x proximity; }
+  .kk-pomysly li { scroll-snap-align: start; }
+}
